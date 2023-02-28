@@ -23,6 +23,10 @@ body{
   font-family: var(--sora);
 }
 
+a{
+cursor: pointer;
+}
+
 #banner {
   height: 100px;
   display: flex;
