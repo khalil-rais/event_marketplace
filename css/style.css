@@ -702,6 +702,10 @@ section.profile-infos .sub-profile span.blue{
     text-align: center;
 }
 
+.profile-nav-link #slider-nav ul li:nth-child(4) {
+  min-width: 250px;
+}
+
 
 
 .profile-nav-link #slider-nav ul li:first-child a {
@@ -772,6 +776,7 @@ section.profile-infos .sub-profile span.blue{
 .profile-nav-link .cards  {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-evenly;
 }
 
 .profile-nav-link .cards .card {
@@ -1342,7 +1347,7 @@ section.profile-infos .sub-profile span.blue{
     padding: 15px;
     right: 0%;
     list-style: none;
-    width: 50%;
+    width: 49.5%;
     border-left: 3px solid #707070;
 }
 
@@ -1395,7 +1400,7 @@ a{
 .timeline-left {
   position: relative;
   display: flex;
-  margin-left: 100px;
+  margin-left: 130px;
   margin-top: 36px;
   width: fit-content;
 }
@@ -1422,10 +1427,10 @@ a{
   background: inherit;
 }
 
-.timeline-left ul li div {
+.timeline-left ul li div.time-section {
   position: relative;
   bottom: 0;
-  width: 400px;
+  width: 550px;
   /*background: #F45B69;*/
 }
 
@@ -1487,7 +1492,7 @@ a{
   color: #707070;
   /*margin-bottom: 8px;*/
   position: relative;
-  left: -100px;
+  left: -117px;
 }
 
 
@@ -1523,6 +1528,11 @@ a{
   display: flex;
   margin-bottom: 16px;
   flex-direction: column;
+}
+
+.timeline-left ul li.in-view div.time-step {
+  padding-left: 25px;
+  position: absolute;
 }
 
 
