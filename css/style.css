@@ -108,15 +108,6 @@ body{
   margin-top: 15px;
 }
 
-@media screen and (max-width: 770px) {
-  .banner-text h1 {
-      font-size: 44px;
-  }
-  .banner-btn a {
-      display: block;
-      margin: 20px auto;
-  }
-}
 
 
 /* /--features--/  */
@@ -566,11 +557,11 @@ body{
 
 .profile-img {
   position: absolute;
-  right: 16px;
-  top: 50%;
-  border-radius: 50%;
-  text-align: center;
-  text-align: -webkit-center;
+    right: 80px;
+    top: 70%;
+    border-radius: 50%;
+    text-align: center;
+    text-align: -webkit-center;
 }
 
 .profile-img .profile-info {
@@ -1566,6 +1557,233 @@ a{
   }
 } 
 
-
-
 /* End timeline left */
+
+
+/* sm Mobile version */
+@media screen and (max-width: 770px) {
+  .banner-text h1 {
+      font-size: 44px;
+  }
+  .banner-btn a {
+      display: block;
+      margin: 20px auto;
+  }
+
+  #banner, #banner .right-elements{
+    display: block;
+    margin-top: 30px;
+  }
+
+  .bread-crumb {
+    margin: 32px 0px;
+    font-size: 18px;
+  }
+
+  #banner .header-link , #banner .custom-select-trigger {
+    font-size: 20px;
+  }
+
+  section.profile-infos .top-title {
+    font-size: 32px;
+  }
+
+  section.profile-infos .list-btn a {
+    font-size: 18px;
+  }
+
+  .timeline-left .content-time-blue {
+    font-size: 20px;
+  }
+
+  section.profile-infos .sub-profile, section.profile-infos .sub-profile span, section.profile-infos .sub-profile span.blue, .profile-nav-link #slider-nav a{
+    font-size: 22px;
+  }
+
+  .timeline-left .content-time {
+    font-size: 18px;
+  }
+
+  .timeline #nav a {
+    font-size: 24px;
+    padding: 8px 10px;
+  }
+
+  .profile-nav-link .cards .card .card-top .card-title, .profile-nav-link .cards .card .card-top .card-note{
+    font-size: 24px;
+  }
+
+  .profile-nav-link .list-items .item .item-top .item-title {
+    font-size: 24px;
+    line-height: 110%;
+    margin-bottom: 16px;
+  }
+
+  .content-header h1 {
+    font-size: 32px;
+  }
+
+  .profile-nav-link .list-items .item .item-top .item-date {
+    line-height: 110%;
+  }
+
+  .profile-nav-link .list-items .item .item-description , .dropdown .dropdown-label {
+    font-size: 20px;
+  }
+
+  .filter-section .dropdown{
+    margin-bottom: 16px;
+  }
+
+  .checkbox .checkbox-custom + .checkbox-custom-label:before {
+    width: 20px;
+    height: 20px;
+  }
+
+  .checkbox .checkbox-custom-label {
+    font-size: 18px;
+  }
+
+  .custom-select-trigger {
+    padding: 8px 60px 8px 22px;
+  }
+
+  .profile-nav-link .list-items .top-items-info .title, .profile-nav-link .list-items .top-items-info .switcher-title .title {
+    font-size: 24px;
+  }
+
+  .checkbox.blue-checkbox .checkbox-custom-label {
+    font-size: 20px;
+    margin: 16px 0px 0px 0px;
+  }
+
+  .btn.blue-btn {
+    font-size: 20px;
+  }
+
+  .profile-nav-link .list-items .filter-section .filter-title {
+    font-size: 24px;
+  }
+
+  .select.top-select {
+    margin-bottom: 24px;
+  }
+
+  #banner {
+    position: relative;
+    /*top: 20px;*/
+    height: 100%;
+  }
+
+  #menuBtn {
+    right: 8px;
+  }
+
+  #banner .right-elements{
+    right: 0;
+    text-align: center;
+  }
+
+  .content-header {
+    /*height: auto;*/
+  }
+
+  .profile-img{
+    position: relative;
+    right: 0;
+    margin-top: -80px;
+  }
+
+  .profile-img img {
+    max-width: 180px;
+  }
+
+  .content-header h1 {
+    margin: 0;
+  }
+
+  .profile-img .profile-info {
+    font-size: 18px;
+  }
+
+  .profile-img .profile-btn a {
+    font-size: 20px;
+  }
+
+  section > .profile-info {
+    display: block;
+  }
+
+  section.profile-infos .list-btn a {
+    margin: 8px 8px 0px 0px;
+  }
+
+  .profile-nav-link #slider-nav a , .profile-nav-link #slider-nav ul li:first-child a , .profile-nav-link #slider-nav ul li a.active, .profile-nav-link #slider-nav ul li:last-child a{
+    border-radius: 10px;
+    margin: 8px 0px 0px 0px;
+  }
+
+  .profile-nav-link .cards {
+    justify-content: center;
+  }
+
+  .profile-nav-link .cards .card {
+    margin: 0px 0px 16px 0px;
+  }
+
+  .profile-nav-link .list-items .top-items-info {
+    flex-direction: column;
+  }
+
+  .profile-nav-link .list-items .top-items-info .title {
+    margin-bottom: 16px;
+  }
+
+  .profile-nav-link .list-items .main-list {
+    flex-direction: column-reverse;
+  }
+
+  .profile-nav-link .list-items .item {
+    margin: 16px 0px 0px 0px;
+  }
+
+  .profile-nav-link .list-items .top-items-info .switcher-title .title {
+    text-align: left;
+  }
+  .calendar {
+    margin-right: 0px;
+    margin-top: 16px;
+  }
+  .filter-btn {
+    margin-top: 10%;
+  }
+
+  .timeline #nav {
+    position: relative;
+    width: 100%;
+  }
+  .timeline-left ul li:nth-child(even) div {
+    left: inherit;
+  }
+
+  .timeline-left ul li {
+    height: 50%;
+  }
+
+  .time {
+    left: -117px !important;
+  }
+
+  .timeline-left {
+    margin-left: 100px;
+  }
+
+  .timeline-left ul li div {
+    width: calc(100vw - 170px);
+  }
+
+  .timeline {
+    overflow: visible;
+  }
+}
+/* End sm Mobile version */
