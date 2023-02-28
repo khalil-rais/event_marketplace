@@ -1688,6 +1688,19 @@ a{
     /*height: auto;*/
   }
 
+  .profile-nav-link .list-items .item.simple-item {
+    padding: 10px 0px;
+  }
+
+  .profile-nav-link .list-items .switcher-title {
+    align-items: flex-start;
+  }
+
+  .switches-container {
+    height: 30px;
+    margin-top: 8px;
+  }
+
   .profile-img{
     position: relative;
     right: 0;
@@ -1729,6 +1742,7 @@ a{
 
   .profile-nav-link .cards .card {
     margin: 0px 0px 16px 0px;
+    width: 100%;
   }
 
   .profile-nav-link .list-items .top-items-info {
