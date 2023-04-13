@@ -2,1896 +2,566 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>JustClic</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Reunir</title>
+        <meta class="viewport" name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sora">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cairo">
         <!-- Template CSS Files -->
         <link href="css/bootstrap.min.css" rel="stylesheet">
         <link href="css/font-awesome.min.css" rel="stylesheet">
         <link href="css/slider-carrousel.css" rel="stylesheet">
+        
+        <link rel="stylesheet" href="css/jslider.css">
+        <link rel="stylesheet" href="css/revslider/settings.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+
+        
         <link href="css/style.css" rel="stylesheet">
     </head>
 
-    <body class="container-xl">
-
-        <section id="banner">
-            <img src="img/logo.svg" class="logo">
-
-            <div class="right-elements">
-                <div class="select top-select"> 
-                    <select name="sources" id="sources" class="custom-select sources" placeholder="Vous êtes un justiciable">
-                        <option value="Divorce">Divorce</option>
-                        <option value="Accident">Accident</option>
-                        <option value="Pénalité">Pénalité</option>
-                    </select>
-                </div>
-                <a class="header-link">Besoin d'aide?</a>
-                <img src="img/sm-avatar.svg"></img>
-            </div>
-        </section>
-
-        <div id="sideNav">
-            <nav>
-                <ul>
-                    <li><a href="#banner">HOME</a></li>
-                    <li><a href="#features">FEATURES</a></li>
-                    <li><a href="#service">SERVICES</a></li>
-                    <li><a href="#testimonials">TESTIMONIALS</a></li>
-                    <li><a href="#footer">MEET US</a></li>
+    <body>
+        <header id="fixed-header">
+          <nav class="nav-bar">
+            <div class="container">
+                <img src="img/logo-blanc.svg" class="logo-header">
+                <ul class="main-nav small-caps">
+                    <li><a href="#">Qui sommes-nous</a></li>
+                    <li><a href="#">Magazine Réunir</a></li>
+                    <li><span>Nos événements</span>
+                        <ul>
+                            <li><a href="#">événement 1</a></li>
+                            <li><a href="">événement 2</a></li>
+                            <li><a href="#">événement 3</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Activ'Assistante</a></li>
                 </ul>
-            </nav>
-        </div>
-        <div id="menuBtn">
-            <img src="https://i.postimg.cc/j5RRCtb2/menu.png" id="menu">
-        </div>
-
-
-    <section class="top-header">
-        <div class="bread-crumb-outer">
-            <ul class="bread-crumb clearfix">
-                Accueil /Galerie des avocats/ Vitrine
-            </ul>
-        </div>
-    </section>
-
-    <section class="content-header" style="background-image:url(img/top-header.png);">
-        <div class="content-title">
-            <h1>Avocat</h1>
-        </div>
-    </section>
-
-    <section class="profile-infos">
-        <div class="c_info">
-            <div class="profile-info">
-                <div class="top-title col-md-auto">
-                    Frank Discepoli
+                <div class="right-box-header">
+                    <a href="#" class="star-header"><i class="fa fa-star" aria-hidden="true"></i></a>
+                    <a href="#" class="inscription-header"> Inscription</a>
+                    <a href="#" class="avatar-header"><i class="fa fa-user" aria-hidden="true"></i></a>
                 </div>
-        </div>
-            <div class="sub-profile"> Email: frankdiscepoli@gmail.com</div>
-            <div class="sub-profile"> Pays: <span>Belgique</span></div>
-            <div class="sub-profile"> Adresse: <span>Belgique</span></div>
-            <div class="sub-profile"> Langues pratiquées: <span>Belgique</span></div>
-            <div class="sub-profile"> Ordre: <span class="blue">OBFG</span></div>   
-        </div> 
-        <div class="profile-img">
-            <img src="img/avatar.png" alt="avatar"/> 
-            <div class="profile-info">Avocat spécialisé</div>
-            <div class="profile-info">Partner chez X</div>
-            <div class="profile-info">Enseignant à X </div>
-            <div class="profile-info">Enseignant à X  </div>
-            <div class="profile-btn"><a class="btn blue-btn">Contactez-moi</a></div>
-        </div>
-  
-    </section>
-
-    <section class="profile-nav-link">
-        <div class="post">
-            <div>
-              <div class="slider">
-                <div data-hash="Evaluations" data-title="Evaluations" class="slide">
-                  <div class="cards">
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-top">
-                            <div class="card-title">Tag1</div>
-                            <div class="card-note">4.2/5</div>
-                        </div>
-                        <div class="card-info">
-                            <div>
-                                <div class="info-title">Satisfaction</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Qualité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Compétence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Expérience</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Reconnaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Référence</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Notoriété</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Activité</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Connaissance</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="info-title">Altruisme</div>
-                                <div class="info-tags">
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="true"></i>
-                                    <i class="fa fa-star" aria-hidden="false"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                  </div>
-                </div>
-                <div data-hash="Contribution" data-title="Contribution" class="slide">
-                  <div class="list-items">
-                    <div class="top-items-info">
-                        <div class="title">Qu'est-ce que vous cherchez exactement? Lancez votre recherche:</div>
-                        <div class="select"> 
-                            <select name="sources" id="sources" class="custom-select sources" placeholder="Divorce, Accident, Pénalité….">
-                                <option value="Divorce">Divorce</option>
-                                <option value="Accident">Accident</option>
-                                <option value="Pénalité">Pénalité</option>
-                              </select>
-                        </div>
-                    </div>
-                    <div class="col main-list">
-                        <div class="col-md-8">
-                            <div class="item">
-                                <div>
-                                    <img class="item-img" src="img/avatar.png"/>
-                                </div>
-                                <div>
-                                    <div class="item-top">
-                                        <h1 class="item-title">Loi N°1254: Que faire pour ….   </h1>
-                                        <div class="item-date">Publié le 21/01/2022</div>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
-                                        ullamco laboris nisi ut aliquip ex ea commodo consequat.  Duis aute irure dolor in reprehenderit in voluptate 
-                                        velit esse cillum dolore eu fugiat nulla pariatur… <a>Voir plus</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="item">
-                              <div>
-                                <div class="item-top">
-                                    <h1 class="item-title">Loi N°1254: Que faire pour ….   </h1>
-                                    <div class="item-date">Publié le 21/01/2022</div>
-                                </div>
-                                <div class="item-description">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                                    ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
-                                    ullamco laboris nisi ut aliquip ex ea commodo consequat.  Duis aute irure dolor in reprehenderit in voluptate 
-                                    velit esse cillum dolore eu fugiat nulla pariatur… <a>Voir plus</a>
-                                </div>
-                              </div>
-                            </div>
-
-                            <div class="item">
-                                <div>
-                                    <div class="item-top">
-                                        <h1 class="item-title">Loi N°1254: Que faire pour ….   </h1>
-                                        <div class="item-date">Publié le 21/01/2022</div>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
-                                        ullamco laboris nisi ut aliquip ex ea commodo consequat.  Duis aute irure dolor in reprehenderit in voluptate 
-                                        velit esse cillum dolore eu fugiat nulla pariatur… <a>Voir plus</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="item">
-                                <div>
-                                    <div class="item-top">
-                                        <h1 class="item-title">Loi N°1254: Que faire pour ….   </h1>
-                                        <div class="item-date">Publié le 21/01/2022</div>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                                        ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation 
-                                        ullamco laboris nisi ut aliquip ex ea commodo consequat.  Duis aute irure dolor in reprehenderit in voluptate 
-                                        velit esse cillum dolore eu fugiat nulla pariatur… <a>Voir plus</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="col-md-4">
-                            <div class="filter-section">
-                                <div class="filter-title">Filtres</div>
-                                <div class="filter-items">
-                                    <div class="dropdown">
-                                        <label for="checkbox-custom_00" class="dropdown-label">Publication</label>
-                                        <div class="dropdown-list">
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_01"/>
-                                            <label for="checkbox-custom_01" class="checkbox-custom-label">Question/réponse</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_02"/>
-                                            <label for="checkbox-custom_02" class="checkbox-custom-label">Article</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_03"/>
-                                            <label for="checkbox-custom_03" class="checkbox-custom-label">Rapport de gestion</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_04"/>
-                                            <label for="checkbox-custom_04" class="checkbox-custom-label">Chiffres</label>
-                                          </div>
-
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_04"/>
-                                            <label for="checkbox-custom_04" class="checkbox-custom-label">Culture & Justice</label>
-                                          </div>
-
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_04"/>
-                                            <label for="checkbox-custom_04" class="checkbox-custom-label">Documents</label>
-                                          </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dropdown">
-                                        <label for="checkbox-custom_06" class="dropdown-label">Service</label>
-                                        <div class="dropdown-list">
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_06"/>
-                                            <label for="checkbox-custom_06" class="checkbox-custom-label">Liste des types de services</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_07"/>
-                                            <label for="checkbox-custom_07" class="checkbox-custom-label">Premier conseil</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_08"/>
-                                            <label for="checkbox-custom_08" class="checkbox-custom-label">Ect</label>
-                                          </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dropdown">
-                                        <label for="checkbox-custom_09" class="dropdown-label">Participations</label>
-                                        <div class="dropdown-list">
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_10"/>
-                                            <label for="checkbox-custom_10" class="checkbox-custom-label">Commissions</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_11"/>
-                                            <label for="checkbox-custom_11" class="checkbox-custom-label">Groupes</label>
-                                          </div>
-                                          
-                                          <div class="checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_12"/>
-                                            <label for="checkbox-custom_12" class="checkbox-custom-label">Projets</label>
-                                          </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                  </div>
-                </div>
-                <div data-hash="Business" data-title="Business" class="slide">
-                    <div class="list-items">
-                        <div class="top-items-info">
-                            <div class="title">Prenez un rendez-vous en ligne</div>
-                            <div class="switcher-title">
-                                <div class="title">Je pratique l’aide juridique</div>
-                                <div class="switches-container">
-                                    <input type="radio" id="switchMonthly" name="switchPlan" value="Monthly" checked="checked" />
-                                    <input type="radio" id="switchYearly" name="switchPlan" value="Yearly" />
-                                    <label for="switchMonthly">ON</label>
-                                    <label for="switchYearly">OFF</label>
-                                    <div class="switch-wrapper">
-                                      <div class="switch">
-                                        <div>ON</div>
-                                        <div>OFF</div>
-                                      </div>
-                                    </div>
-                                  </div>
-                            </div>
-                               
-                        </div>
-                        <div class="col main-list">
-                            <div class="col-md-8">
-                               <div class="calendar">
-                                Calendrier
-                               </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="filter-section">
-                                    <div class="filter-title">Horaires disponibles:</div>
-                                    <div class="filter-items">
-                                        <div class="checkbox blue-checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_02"/>
-                                            <label for="checkbox-custom_02" class="checkbox-custom-label">10h</label>
-                                          </div>
-                                          
-                                          <div class="checkbox blue-checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_03"/>
-                                            <label for="checkbox-custom_03" class="checkbox-custom-label">11h</label>
-                                          </div>
-                                          
-                                          <div class="checkbox blue-checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_04"/>
-                                            <label for="checkbox-custom_04" class="checkbox-custom-label">13h</label>
-                                          </div>
-                                          
-                                          <div class="checkbox blue-checkbox">
-                                            <input type="checkbox" name="dropdown-group" class="check checkbox-custom" id="checkbox-custom_04"/>
-                                            <label for="checkbox-custom_04" class="checkbox-custom-label">14h30</label>
-                                          </div>
-                                    </div>
-                                    <div class="filter-btn">
-                                        <a class="btn blue-btn">Prendre le RDV</a>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-                      </div>
-                </div>
-                <div data-hash="Aproposdemoi" data-title="A propos de moi" class="slide">
-                    <div class="list-items">
-                        <div class="col main-list">
-                            <div class="col-md-12">
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Présentation</h1>
-                                    </div>
-                                    <div class="item-description">
-                                        Maître Frank DISCEPOLI intervient à tous les stades de la procédure pénale tant devant 
-                                        le Tribunal de Police que le Tribunal Correctionnel, la Cour d’Appel, la Cour d’Assises 
-                                        et la Cour de Cassation.<a>Voir plus</a>
-                                    </div>
-                                </div>
-    
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Ce dans quoi je me sens le plus compétent</h1>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                        labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                    </div>
-                                </div>
-    
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Ce dont je suis le plus fier</h1>
-                                    </div>
-                                    <div class="contrib-left">
-                                        <h2 class="item-sub-title">Résultats</h2>
-                                        <div class="item-description">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                            ut labore et dolore magna aliqua. Ut enim ad 
-                                        </div>
-                                    </div>
-                                    <div class="contrib-left">
-                                        <h2 class="item-sub-title">Emplois –fonctions – postes - mandats</h2> 
-                                        <div class="item-description">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                            ut labore et dolore magna aliqua. Ut enim ad 
-                                        </div>
-                                    </div>
-
-                                    <div class="contrib-left">
-                                        <h2 class="item-sub-title">PUBLICATIONS</h2>
-                                        <div class="item-description">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                            ut labore et dolore magna aliqua. Ut enim ad 
-                                        </div>
-                                    </div>
-                                   
-
-                                    <div class="contrib-left">
-                                        <h2 class="item-sub-title">lIVRES</h2>
-                                        <div class="item-description">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                            ut labore et dolore magna aliqua. Ut enim ad 
-                                        </div>
-                                    </div>
-                                   
-
-                                    <div class="contrib-left">
-                                        <h2 class="item-sub-title">Textes de loi</h2>
-                                        <div class="item-description">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                            ut labore et dolore magna aliqua. Ut enim ad 
-                                        </div>
-                                    </div>
-                                    
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Mes centres d'intérêts </h1>
-                                    </div>
-                                    <div class="item-description">
-                                        Peinture
-                                    </div>
-                                    <div class="item-description">
-                                        Lecture
-                                    </div>
-                                    <div class="item-description">
-                                        Voyage
-                                    </div>
-                                </div>
-    
-                            </div>
-                        </div>
-                      </div>
-                </div>
-                <div data-hash="Communication" data-title="Communication" class="slide">
-                    <div class="list-items">
-                        <div class="col main-list">
-                            <div class="col-md-12">
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Revue de presse</h1>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                        labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                    </div>
-                                    <a class="custom-link">Voir plus</a>
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Interview</h1>
-                                    </div>
-                                    <div class="item-description">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                        labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad 
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt 
-                                        ut labore et dolore magna aliqua. Ut enim ad
-                                    </div>
-                                    <a class="custom-link">Voir plus</a>
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Réseaux sociaux</h1>
-                                    </div>
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Colloques</h1>
-                                    </div>
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Conférences</h1>
-                                    </div>
-                                </div>
-
-                                <div class="item simple-item">
-                                    <div class="item-top">
-                                        <h1 class="item-title">Webinaires</h1>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div data-hash="Carrière" data-title="Carrière" class="slide">
-                    <div class="timeline">
-                        <ul id="nav">
-                            <li><a href="#section-1" class="js-anchor-link">Professorat</a></li>
-                            <li><a href="#section-2" class="js-anchor-link">Certifications</a></li>
-                            <li><a href="#section-3" class="js-anchor-link">Récompenses & titres honorifiques</a></li>
-                            <li><a href="#section-4" class="js-anchor-link">Ancienneté</a></li>
-                            <li><a href="#section-5" class="js-anchor-link">Statut</a></li>
-                            <li><a href="#section-6" class="js-anchor-link">Formations</a></li>
-                            <li><a href="#section-7" class="js-anchor-link">Evénements de carrière</a></li>
+                
+            </div>
+        </nav>
+        </header>
+        <main>
+          <div id="inner-header">
+            <nav class="nav-bar">
+              <div class="container">
+                  <img src="img/logo-blanc.svg" class="logo-header">
+                  <ul class="main-nav small-caps">
+                      <li><a href="#">Qui sommes-nous</a></li>
+                      <li><a href="#">Magazine Réunir</a></li>
+                      <li><span>Nos événements</span>
+                          <ul>
+                              <li><a href="#">événement 1</a></li>
+                              <li><a href="">événement 2</a></li>
+                              <li><a href="#">événement 3</a></li>
                           </ul>
-                          
-                        <section class="timeline-left">
-                            <ul>
-                              <li>
-                                <div class="time-section" id="section-1">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
+                      </li>
+                      <li><a href="#">Activ'Assistante</a></li>
+                  </ul>
+                  <div class="right-box-header">
+                      <a href="#" class="star-header"><i class="fa fa-star" aria-hidden="true"></i></a>
+                      <a href="#" class="inscription-header"> Inscription</a>
+                      <a href="#" class="avatar-header"><i class="fa fa-user" aria-hidden="true"></i></a>
+                  </div>
+                  
+              </div>
+          </nav>
+          </div>
+        </main>
+          <div class="clearfix"></div>
+          
+          <div id="main">
+            <section id="home" class="full-width-box">
+              <div class="slider rs-slider full-width load">
+              <div class="tp-banner-container">
+              <div class="rev_slider tp-banner">
+                <ul>
+                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                  <div class="elements">
+                  <h2 class="tp-caption title"
+                    data-x="center"
+                    data-y="240"
+                    data-voffset="170"
+                    data-start="700"
+                    data-transform_in="x:left;s:1000;e:Power4.easeOut"
+                    data-transform_out="x:left;s:400;e:Power1.easeIn">
+                    L’organisateur de vos événements,<br>
+                     séminaires, congrès, conventions
+                  </h2>
+            
+                 
+            
+                  <div class="tp-caption"
+                    data-x="500"
+                    data-y="20"
+                    data-start="450"
+                    data-transform_in="y:bottom;s:1000;e:Power4.easeOut"
+                    data-transform_out="y:bottom;s:500;e:Power1.easeIn"
+                    style="z-index: 3">
+                    <!--<img class="replace-2x" src="img/bg-picture.png" width="" height="" alt="">-->
+                  </div>
+                  </div>
+                  
+                  <img class="replace-2x" src="img/bg-picture.png" alt="" data-bgfit="cover" data-bgposition="center top" data-bgrepeat="no-repeat">
+                </li>
+
+                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                    <div class="elements">
+                    <h2 class="tp-caption title"
+                      data-x="center"
+                      data-y="240"
+                      data-voffset="170"
+                      data-start="700"
+                      data-transform_in="x:left;s:1000;e:Power4.easeOut"
+                      data-transform_out="x:left;s:400;e:Power1.easeIn">
+                      L’organisateur de vos événements,<br>
+                       séminaires, congrès, conventions
+                    </h2>
+              
+                    <div class="tp-caption"
+                      data-x="500"
+                      data-y="20"
+                      data-start="450"
+                      data-transform_in="y:bottom;s:1000;e:Power4.easeOut"
+                      data-transform_out="y:bottom;s:500;e:Power1.easeIn"
+                      style="z-index: 3">
+                      <!--<img class="replace-2x" src="img/bg-picture.png" width="" height="" alt="">-->
+                    </div>
+                    </div>
+                    
+                    <img class="replace-2x" src="img/bg-picture2.png" alt="" data-bgfit="cover" data-bgposition="center top" data-bgrepeat="no-repeat">
+                  </li>
+                
+                </ul>
+              </div>
+              <div class="fixed-banner-search">
+              
+              </div>
+              <div class="tp-message">
+                <a href="#">
+                  <svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M27.125 0H3.875C1.7377 0 0 1.73759 0 3.87477V21.3113C0 23.4484 1.7377 25.186 3.875 25.186H9.6875V30.2717C9.6875 30.865 10.3656 31.2101 10.8439 30.8589L18.4062 25.186H27.125C29.2623 25.186 31 23.4484 31 21.3113V3.87477C31 1.73759 29.2623 0 27.125 0Z" fill="white"/>
+                    </svg>
+                </a>
+              </div>   
+              </div>
+            </div>
+            </section>
+
+            <section id="services" class="we-offer-area text-center">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="site-heading text-center">
+                                <h2>Notre Savoir-faire</h2>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="row our-offer-items less-carousel">
+                            <div class="col equal-height">
+                                <div class="item">
+                                    <img src="img/love-hands.svg" class="services-logo">
+                                    <h4>La bienveillance</h4>                           
                                 </div>
-                              </li>
-                              <li>
-                                <div class="time-section" id="section-2">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="col equal-height">
+                                <div class="item">
+                                  <img src="img/collaboration.svg" class="services-logo">
+                                    <h4>La collaboration</h4>
                                 </div>
-                              </li>                               
-                               <li>
-                                 <div class="time-section" id="section-3">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
-                                 </div>
-                              </li>  
-                               <li>
-                                 <div class="time-section" id="section-4">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
-                                 </div>
-                              </li>  
-                               <li>
-                                 <div class="time-section" id="section-5">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
-                                 </div>
-                              </li>  
-                               <li>
-                                 <div class="time-section" id="section-6">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
-                                 </div>
-                              </li>  
-                               <li>
-                                 <div class="time-section" id="section-7">
-                                    <div class="time">1982/ 1983</div> 
-                                    <div class="time-step">
-                                        <div class="content-time-blue">
-                                            Licence spéciale en droit économique
-                                        </div> 
-                                        <div class="content-time">
-                                            Facultés Notre Dame de la Paix à Namur
-                                        </div>
-                                    </div>
-                                 </div>
-                              </li>  
-                              
-                        </section>
+                            </div>
+                            <div class="col equal-height">
+                                <div class="item">
+                                  <img src="img/creativity.svg" class="services-logo">
+                                    <h4>La créativité</h4>
+                                </div>
+                            </div>
+                            <div class="col equal-height">
+                                <div class="item">
+                                  <img src="img/prosolutions.svg" class="services-logo">
+                                    <h4>Le professionnalisme</h4>
+                                </div>
+                            </div>
+                        </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                          <div class="site-heading text-center">
+                              <p>
+                                Découvrez les solutions Réunir 
+                                pour chacune de vos manifestations professionnelles.
+                              </p>
+                              <a href="" class="btn btn-primary-theme">Notre histoire</a>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+            </section>
+
+            <section id="suggestions" class="full-width-box">
+              <div class="container">
+                <div class="row">
+                  <h2>Nos suggestions<img class="sugg-heart" src="img/love.svg"/></h2>
+                </div>
+                <div class="row">
+                  <div class="col-md-4 col-sm-4">
+                    <div class="content">
+                      <div class="card">
+                        <div class="card-img-top">
+                          <div id="carousel1" class="carousel slide" data-interval="false">
+                            <div class="carousel-inner">
+                              <div class="carousel-item active" data-interval="false">
+                                <img src="img/hotel.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item" data-interval="false">
+                                <img src="img/jardin.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item">
+                                <img src="img/piscine-hotel.png" class="d-block w-100" alt="...">
+                              </div>
+                          </div>
+                          <a class="carousel-control-prev" href="#carousel1" role="button" data-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                          </a>
+                          <a class="carousel-control-next" href="#carousel1" role="button" data-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                          </a>
+                          </div>
+                        </div>
+                        <div class="card-body">
+                          <h4 class="card-title">Lorem</h4>
+                        </div>
+                      </div>
+                      <div class="card-out">
+                        <h4 class="card-title">Worem ipsum do</h4>
+                        <div class="inch-icons">
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/restaurant.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/appartement.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/bag.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/tree.svg" /></a>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-4">
+                    <div class="content">
+                      <div class="card">
+                        <div class="card-img-top">
+                          <div id="carousel2" class="carousel slide" data-interval="false">
+                            <div class="carousel-inner">
+                              <div class="carousel-item active" data-interval="false">
+                                <img src="img/hotel.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item" data-interval="false">
+                                <img src="img/hotel3.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item">
+                                <img src="img/hotel4.png" class="d-block w-100" alt="...">
+                              </div>
+                          </div>
+                          <a class="carousel-control-prev" href="#carousel2" role="button" data-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                          </a>
+                          <a class="carousel-control-next" href="#carousel2" role="button" data-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                          </a>
+                          </div>
+                        </div>
+                        <div class="card-body">
+                          <h4 class="card-title">Lorem</h4>
+                        </div>
+                      </div>
+                      <div class="card-out">
+                        <h4 class="card-title">Worem ipsum do</h4>
+                        <div class="inch-icons">
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/sleep.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/cloud.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/needed.svg"/></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-4">
+                    <div class="content">
+                      <div class="card">
+                        <div class="card-img-top">
+                          <div id="carousel4" class="carousel slide" data-interval="false">
+                            <div class="carousel-inner">
+                              <div class="carousel-item active" data-interval="false">
+                                <img src="img/jardin.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item" data-interval="false">
+                                <img src="img/piscine-hotel.png" class="d-block w-100" alt="...">
+                              </div>
+                              <div class="carousel-item">
+                                <img src="img/hotel4.png" class="d-block w-100" alt="...">
+                              </div>
+                          </div>
+                          <a class="carousel-control-prev" href="#carousel4" role="button" data-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Previous</span>
+                          </a>
+                          <a class="carousel-control-next" href="#carousel4" role="button" data-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="sr-only">Next</span>
+                          </a>
+                          </div>
+                        </div>
+                        
+                        <div class="card-body">
+                          <h4 class="card-title">Lorem</h4>
+                        </div>
+                      </div>
+                      <div class="card-out">
+                        <h4 class="card-title">Worem ipsum do</h4>
+                        <div class="inch-icons">
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/sleep.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/cloud.svg" /></a>
+                          <a href="#" class="star-header"><img class="icon-blue" src="img/needed.svg"/></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="assistant" class="full-width-box">
+              <div class="container">
+                <div class="title">Vous manquez de temps pour l’organisation de votre prochain projet ? </div>
+                <div class="sub-title">Nous vous accompagnons dans l’organisation de vos événements</div>
+                <div class="assist-img" style="background-image: url('img/customer-service.png');"> 
+                
+                </div>
+                <div class="end">
+                  <div class="assist-content">
+                    <div class="title">Réunir Sérénity</div>
+                    <div class="info-assist">appelez-nous au <a>01 53 60 61 87</a> ou <a>01 53 61 60 00</a></div>
+                    <div class="assist-desc">
+                      Un service d’assistance gratuit qui vous aide à trouver le meilleur lieu au tarif le plus avantageux dans les meilleurs établissements 
+                    </div>
+                  </div>
+                </div>
+                <div class="sub-content">
+                  <p>Notre priorité, votre sérénité </p>
+                  <p>Confiez-nous votre projet ! </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="contact" class="we-offer-area text-center">
+              <div class="container">
+                      <div class="row our-offer-items less-carousel">
+                          <div class="col equal-height">
+                              <div class="item">
+                                  <img src="img/tache.svg" class="services-logo">
+                                  <p>Vous remplissez votre cahier des charges en ligne</p>                           
+                              </div>
+                          </div>
+                          <div class="col equal-height">
+                              <div class="item">
+                                <img src="img/computer.svg" class="services-logo">
+                                  <p>Nous recherchons les meilleures offres du marché</p>
+                              </div>
+                          </div>
+                          <div class="col equal-height">
+                              <div class="item">
+                                <img src="img/share.svg" class="services-logo">
+                                  <p>Vous recevez les devis ou une synthèse comparative gratuite selon  votre choix</p>
+                              </div>
+                          </div>
+                      </div>
+                  <div class="row">
+                    <div class="col-md-12">
+                        <div class="site-heading text-center">
+                            <a href="" class="btn btn-primary-theme">Contactez-nous</a>
+                            <a href="" class="btn btn-simple-theme">pour plus d’informations 
+                            </a>
+                        </div>
                     </div>
                 </div>
               </div>
+          </section>
+
+          <section id="splitters" class="splitters">
+            <div class="container">
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="splitter-image" style="background-image: url('img/splitter.png');">
+                        <div class="splitter-title">
+                          Nos derniers événements<br>
+                          dans vos villes 
+                          </div>
+                         <div class="splitter-content">
+                          <div class="splitter-desc">
+                            Salons, séminaires,<br>
+                            workshop, expositions,<br> 
+                            reportages photos...
+                          </div>
+                          <a href="#" class="btn btn-simple-theme">voir les actualités</a>
+                         </div>
+                      </div>
+                  </div>
+              </div>
             </div>
+        </section>
+
+
           </div>
-    </section>
+
+        <div class="hr-custom">
+          <hr class="hr-1">
+        </div>
+
+<footer class="new_footer_area bg_color">
+  <div class="new_footer_top">
+      <div class="container">
+        <div class="row footer-btm-space">
+          <div class="col-lg-6 col-md-6">
+              <div class="f_widget company_widget wow fadeInLeft" data-wow-delay="0.2s" style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInLeft;">
+                  <h3 class="f-title_0">Suivre toute l'actualité du MICE</h3>
+                  <form action="#" class="f_subscribe_two mailchimp footer-form" method="post" novalidate="true" _lpchecked="1">
+                      <input type="text" name="EMAIL" class="form-control memail right-space" placeholder="Votre@courriel.com">
+                      <a class="btn btn-primary-theme">Envoyer</a>
+                      <p class="mchimp-errmessage" style="display: none;"></p>
+                      <p class="mchimp-sucmessage" style="display: none;"></p>
+                  </form>
+                  <p>Abonnez-nous à notre newsletter pour recevoir nos actualités à venir</p>
+              </div>
+          </div>
+          </div>
+          <div class="row">
+              <div class="col-lg-3 col-md-6">
+                <div class="f_widget about-widget pl_70 wow fadeInLeft" data-wow-delay="0.4s" style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInLeft;">
+                    <h3 class="f-title ">REUNIR</h3>
+                    <ul class="list-unstyled f_list">
+                        <li><a href="#">Notre histoire</a></li>
+                        <li><a href="#">Magazine Réunir</a></li>
+                        <li><a href="#">nos événements</a></li>
+                        <li><a href="#">Activ'Assistante</a></li>
+                        <li><a href="#">Aide & F.A.Q.</a></li>
+                    </ul>
+                </div>
+            </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="f_widget about-widget pl_70 wow fadeInLeft" data-wow-delay="0.4s" style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInLeft;">
+                      <h3 class="f-title ">ENTREPRISE</h3>
+                      <ul class="list-unstyled f_list">
+                          <li><a href="#">Mon compte</a></li>
+                          <li><a href="#" class="bold">Ma sélection</a></li>
+                      </ul>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="f_widget about-widget pl_70 wow fadeInLeft" data-wow-delay="0.6s" style="visibility: visible; animation-delay: 0.6s; animation-name: fadeInLeft;">
+                      <h3 class="f-title ">PARTENAIRES</h3>
+                      <ul class="list-unstyled f_list">
+                          <li><a href="#" class="bold">Référencer mon lieu</a></li>
+                          <li><a href="#">Connexion à mon espace</a></li>
+                      </ul>
+                  </div>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                  <div class="f_widget about-widget comm-widget pl_70 wow fadeInLeft" data-wow-delay="0.8s" style="visibility: visible; animation-delay: 0.8s; animation-name: fadeInLeft;">
+                      <h3 class="f-title-custom">Rencontres & Communication</h3>
+                      <ul class="list-unstyled f_list">
+                        <li><p href="#"> 260, rue Saint-Honoré,<br> 
+                          75001 Paris<br>
+                          <span>01 53 61 60 00</span></p></li>
+                      </ul>
+                      <div class="footer-form more-space">
+                        <a class="btn btn-primary-theme">Contactez-nous</a>
+                      </div>
+      
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="container">
+        <div class="row center-content">
+   
+          <div class="col-lg-6 col-md-12">
+            <div class="social-links">
+              <a href="#">Linkedin</a>
+              <a href="#">Facebook</a>
+              <a href="#">Youtube</a>
+            </div>
+            <img class="footer-logo" src="img/logo-color.svg">
+           
+          </div>
+          <div class="col-xs-6 col-sm-3 col-md-3 up-end">
+            <a href="#" class="up">
+              <span class="glyphicon glyphicon-arrow-up">
+                <svg width="30" height="31" viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.00985 17.8196L0.484425 16.2836C-0.161475 15.6332 -0.161475 14.5815 0.484425 13.9381L13.8353 0.48778C14.4812 -0.162593 15.5257 -0.162593 16.1647 0.48778L29.5156 13.9311C30.1615 14.5815 30.1615 15.6332 29.5156 16.2766L27.9902 17.8126C27.3374 18.4699 26.2723 18.4561 25.6333 17.785L17.7519 9.45464V29.3395C17.7519 30.2597 17.0167 31 16.1028 31H13.904C12.9902 31 12.2549 30.2597 12.2549 29.3395V9.45464L4.3667 17.7919C3.72767 18.4699 2.66262 18.4838 2.00985 17.8196Z" fill="white"/>
+                  </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+  </div>
+  <div class="footer_bottom">
+      <div class="container">
+          <div class="row align-items-center">
+              <div class="col-lg-3 col-sm-7">
+                  <p class="footer-copyright">Copyright © 1986-2023 - Groupe Réunir</p>
+              </div>
+              <div class="col-lg col-sm-5 text-right footer-copytags">
+                  <a href="#" target="_blank">Conditions générales d’utilisation </a>
+                  <a href="#" target="_blank">Mentions légales</a>
+                  <a href="#" target="_blank">Politique de confidentialité</a>
+              </div>
+          </div>
+      </div>
+      
+  </div>
+</footer>
 
 
-    <script src="js/jquery-3.5.0.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
     <script src="js/slick.js"></script>
     <script src="js/bootstrap.js"></script>
     <script src="js/custom.js"></script>
-    </body>
+    <script src="js/jquery.carouFredSel-6.2.1-packed.js"></script>
+    <script src="js/jquery.touchwipe.min.js"></script>
+    <script src="js/jquery.elevateZoom-3.0.8.min.js"></script>
+    <script src="js/jquery.imagesloaded.min.js"></script>
+    <script src="js/jquery.appear.js"></script>
+    <script src="js/jquery.sparkline.min.js"></script>
+    <script src="js/jquery.easypiechart.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.fancybox.pack.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/jquery.knob.js"></script>
+    <script src="js/jquery.selectBox.min.js"></script>
+    <script src="js/jquery.royalslider.min.js"></script>
+    <script src="js/jquery.tubular.1.0.js"></script>
+    <script src="js/layerslider/greensock.js"></script>
+    <script src="js/layerslider/layerslider.transitions.js"></script>
+    <script src="js/layerslider/layerslider.kreaturamedia.jquery.js"></script>
+    <script src="js/revolution/jquery.themepunch.tools.min.js"></script>
+    <script src="js/revolution/jquery.themepunch.revolution.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.actions.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.carousel.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.kenburn.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.layeranimation.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.migration.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.navigation.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.parallax.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.slideanims.min.js"></script>
+    <script src="js/revolution/extensions/revolution.extension.video.min.js"></script>
+    <script src="js/main.js"></script>
+        </body>
 </html>
