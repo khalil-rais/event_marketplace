@@ -1,6 +1,14 @@
 (function($) {
 	"use strict";
 	
+	$(document).on('click', '.toggle', function(event) {
+		event.preventDefault();
+		
+		var target = $(this).data('target');
+		$('#' + target).toggleClass('hide');
+	  });
+
+	  
   var $ = jQuery;
   var hash = window.location.hash;
   
@@ -211,6 +219,7 @@ function checkboxDropdown(el) {
   });
   
   
+
 	// define variables
 	var items = document.querySelectorAll(".timeline-left li");
   

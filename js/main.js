@@ -70,7 +70,7 @@ function formStylization() {
 	$(radio).wrap('<div class="new-radio"></div>');
 	$('.new-radio').append('<span></span>');
 	$(checkbox).wrap('<div class="new-checkbox"></div>');
-	$('.new-checkbox').append('<svg x="0" y="0" width="15px" height="15px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"><polygon fill="#1e1e1e" points="9.298,13.391 4.18,9.237 3,10.079 9.297,17 17.999,4.678 16.324,3 "/></svg>');
+	//$('.new-checkbox').append('<svg x="0" y="0" width="15px" height="15px" viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve"><polygon fill="#1e1e1e" points="9.298,13.391 4.18,9.237 3,10.079 9.297,17 17.999,4.678 16.324,3 "/></svg>');
 	$(checkbox + ':checked').parent('.new-checkbox').addClass('checked');
 	$(radio + ':checked').parent('.new-radio').addClass('checked');
 	$(checkbox + ':disabled').parent().addClass('disabled');
@@ -2340,3 +2340,96 @@ $(window).on('load', function(){
 		});
 	}
 }());
+
+(function($) {
+	var CheckboxDropdown = function(el) {
+	  var _this = this;
+	  this.isOpen = false;
+	  this.areAllChecked = false;
+	  this.$el = $(el);
+	  this.$label = this.$el.find('.dropdown-label');
+	  this.$checkAll = this.$el.find('[data-toggle="check-all"]').first();
+	  this.$inputs = this.$el.find('[type="checkbox"]');
+	  
+	  this.onCheckBox();
+	  
+	  this.$label.on('click', function(e) {
+		e.preventDefault();
+		_this.toggleOpen();
+	  });
+	  
+	  this.$checkAll.on('click', function(e) {
+		e.preventDefault();
+		_this.onCheckAll();
+	  });
+	  
+	  this.$inputs.on('change', function(e) {
+		_this.onCheckBox();
+	  });
+	};
+	
+	CheckboxDropdown.prototype.onCheckBox = function() {
+	  this.updateStatus();
+	};
+	
+	CheckboxDropdown.prototype.updateStatus = function() {
+	  var checked = this.$el.find(':checked');
+	  
+	  this.areAllChecked = false;
+	  this.$checkAll.html('Check All');
+	  
+	  /*if(checked.length <= 0) {
+		this.$label.html('Select Options');
+	  }
+	  else if(checked.length === 1) {
+		this.$label.html(checked.parent('label').text());
+	  }
+	  else if(checked.length === this.$inputs.length) {
+		this.$label.html('All Selected');
+		this.areAllChecked = true;
+		this.$checkAll.html('Uncheck All');
+	  }
+	  else {
+		this.$label.html(checked.length + ' Selected');
+	  }*/
+	};
+	
+	CheckboxDropdown.prototype.onCheckAll = function(checkAll) {
+	  if(!this.areAllChecked || checkAll) {
+		this.areAllChecked = true;
+		this.$checkAll.html('Uncheck All');
+		this.$inputs.prop('checked', true);
+	  }
+	  else {
+		this.areAllChecked = false;
+		this.$checkAll.html('Check All');
+		this.$inputs.prop('checked', false);
+	  }
+	  
+	  this.updateStatus();
+	};
+	
+	CheckboxDropdown.prototype.toggleOpen = function(forceOpen) {
+	  var _this = this;
+	  
+	  if(!this.isOpen || forceOpen) {
+		 this.isOpen = true;
+		 this.$el.addClass('on');
+		$(document).on('click', function(e) {
+		  if(!$(e.target).closest('[data-control]').length) {
+		   _this.toggleOpen();
+		  }
+		});
+	  }
+	  else {
+		this.isOpen = false;
+		this.$el.removeClass('on');
+		$(document).off('click');
+	  }
+	};
+	
+	var checkboxesDropdowns = document.querySelectorAll('[data-control="checkbox-dropdown"]');
+	for(var i = 0, length = checkboxesDropdowns.length; i < length; i++) {
+	  new CheckboxDropdown(checkboxesDropdowns[i]);
+	}
+  })(jQuery);

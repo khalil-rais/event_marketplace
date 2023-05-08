@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
 :root {
@@ -1932,6 +1933,24 @@ transition: .4s linear;
   justify-content: center;
 }
 
+.searches {
+  overflow: hidden;
+}
+.searches .search-content-page {
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+.searches .search-content-page .left-side, .searches .search-content-page .right-side {
+  padding: 0;
+  margin: 0px;
+}
+.searches .search-content-page .left-side {
+  margin-left: 60px;
+}
+.searches .search-content-page .left-side .custom-dpd {
+  margin-bottom: 40px;
+}
 .searches .title {
   font-family: "Montserrat";
   font-style: normal;
@@ -1987,12 +2006,392 @@ transition: .4s linear;
   color: rgba(17, 86, 119, 0.8);
   margin: 20px 0px 32px;
 }
+.searches .line-search-item {
+  padding: 0px;
+}
+.searches .custom-dpd .dropdown {
+  position: relative;
+  font-size: 14px;
+  color: #333;
+}
+.searches .custom-dpd .dropdown .dropdown-list {
+  padding: 12px;
+  background: #fff;
+  /*position: absolute;*/
+  top: 30px;
+  left: 2px;
+  right: 2px;
+  transform-origin: 50% 0;
+  transform: scale(1, 0);
+  transition: transform 0.15s ease-in-out 0.15s;
+  max-height: 66vh;
+  /*overflow-y: scroll;*/
+}
+.searches .custom-dpd .dropdown .dropdown-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+.searches .custom-dpd .dropdown .dropdown-label {
+  display: block;
+  height: 30px;
+  background: #fff;
+  padding: 6px 12px;
+  line-height: 1;
+  cursor: pointer;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+  color: rgba(19, 86, 119, 0.8);
+}
+.searches .custom-dpd .dropdown .dropdown-label:before {
+  content: "▼";
+  float: right;
+  margin-right: 14px;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 4px solid;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 1px;
+  text-indent: -624.9375rem;
+  transform: translateX(0px) rotate(-45deg);
+  margin-top: 10px;
+  color: #F48A69;
+}
+.searches .custom-dpd .dropdown.on .dropdown-list {
+  transform: scale(1, 1);
+  transition-delay: 0s;
+}
+.searches .custom-dpd .dropdown.on .dropdown-list .dropdown-option {
+  opacity: 1;
+  transition-delay: 0.2s;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+  color: rgba(16, 16, 15, 0.8);
+}
+.searches .custom-dpd .dropdown.on .dropdown-label:before {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 4px solid;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 1px;
+  text-indent: -624.9375rem;
+  transform: translateY(-10px) rotate(135deg);
+  margin-top: 10px;
+  color: #F48A69;
+}
+.searches .custom-dpd .dropdown [type=checkbox] {
+  position: relative;
+  top: -1px;
+  margin-right: 4px;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 22px;
+  height: 22px;
+  transform: translateY(-0.075em);
+  display: grid;
+  place-content: center;
+  margin-right: 14px;
+  border: 1px solid #F48A69;
+  border-radius: 5px;
+}
+.searches .custom-dpd .dropdown [type=checkbox]:before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--form-control-color);
+  background-color: #F48A69;
+  transform-origin: bottom left;
+  -webkit-clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+          clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.searches .custom-dpd .dropdown input[type=checkbox]:checked::before {
+  transform: scale(1);
+}
+.searches .hide {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+  -moz-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+  -o-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+  -webkit-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+}
+.searches .close {
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  width: 51px;
+  height: 51px;
+  font-size: 0;
+  cursor: pointer;
+  opacity: 1;
+}
+.searches .popup-title-center {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.907937px;
+  color: #10100F;
+  width: 100%;
+}
+.searches .close:before, .searches .close:after {
+  content: "";
+  position: absolute;
+  background: #10100F;
+  border-radius: 1px;
+  left: 14px;
+  right: 14px;
+  top: 30px;
+  height: 4px;
+  border-radius: 10px;
+  transform: rotate(45deg);
+  transition: all 100ms ease-in;
+  -moz-transition: all 100ms ease-in;
+  -webkit-transition: all 100ms ease-in;
+  -o-transition: all 100ms ease-in;
+}
+.searches .popup-top-title {
+  display: flex;
+  flex-direction: column;
+  margin-right: 30px;
+}
+.searches .search-item-popup {
+  display: flex;
+  margin-bottom: 40px;
+}
+.searches .search-item-popup .popup-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+}
+.searches .search-item-popup .popup-checkboxes .popup-card {
+  max-width: 100px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-right: 16px;
+  border-radius: 10px;
+  padding: 8px;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 19px;
+  color: rgba(16, 16, 15, 0.8);
+}
+.searches .search-item-popup .popup-checkboxes .popup-card:hover {
+  background: #115677;
+  color: #FFFFFF;
+}
+.searches .search-item-popup .popup-checkboxes .popup-card img, .searches .search-item-popup .popup-checkboxes .popup-card svg {
+  max-height: 40px;
+}
+.searches .search-item-popup .title {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 30px;
+  letter-spacing: 0.4px;
+  color: #000000;
+  margin-top: 0;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+.searches .search-item-popup .sub-title {
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 17px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+  color: rgba(17, 86, 119, 0.7);
+}
+.searches .search-item-popup span {
+  margin: 0px 16px;
+}
+.searches .search-item-popup .custom-dpd .dropdown.on .dropdown-list {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+.searches .search-item-popup .custom-dpd .dropdown.on .dropdown-list .dropdown-option {
+  margin: 0;
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 19px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.40533px;
+  color: #000000;
+}
+.searches .search-item-popup input[type=text] {
+  border: 2px solid #aaa;
+  border-radius: 4px;
+  /*margin:8px 0;*/
+  outline: none;
+  padding: 16px 40px;
+  box-sizing: border-box;
+  transition: 0.3s;
+  height: 55px;
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+  color: rgba(17, 86, 119, 0.5);
+  background: rgba(17, 86, 119, 0.05);
+  border-radius: 10px;
+  border: none;
+  margin-top: -10px;
+  margin-right: 16px;
+}
+.searches .search-item-popup input[type=text]::-moz-placeholder {
+  color: rgba(17, 86, 119, 0.5);
+}
+.searches .search-item-popup input[type=text]:-ms-input-placeholder {
+  color: rgba(17, 86, 119, 0.5);
+}
+.searches .search-item-popup input[type=text]::placeholder {
+  color: rgba(17, 86, 119, 0.5);
+}
+.searches .search-item-popup .custom-dpd .dropdown [type=checkbox] {
+  background: rgba(17, 86, 119, 0.05);
+  box-shadow: 0px 2.91282px 2.91282px rgba(0, 0, 0, 0.25);
+  border-radius: 3.64103px;
+  border: none;
+}
+.searches .search-item-popup input[type=text]:focus {
+  border-color: dodgerBlue;
+  box-shadow: 0 0 8px 0 dodgerBlue;
+}
+.searches .search-item-popup .custom-dpd {
+  flex: 1 1 192px;
+}
+.searches .search-item-popup input[type=date] {
+  display: block;
+  position: relative;
+  padding: 16px 40px;
+  height: 55px;
+  border: 1px solid #8292a2;
+  border-radius: 0.25rem;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22'%3E%3Cg fill='none' fill-rule='evenodd' stroke='%23688EBB' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' transform='translate(1 1)'%3E%3Crect width='18' height='18' y='2' rx='2'/%3E%3Cpath d='M13 0L13 4M5 0L5 4M0 8L18 8'/%3E%3C/g%3E%3C/svg%3E") right 1rem center no-repeat;
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+  color: rgba(17, 86, 119, 0.5);
+  cursor: pointer;
+  background: rgba(17, 86, 119, 0.05);
+  border-radius: 10px;
+  border: none;
+  margin-top: -10px;
+}
+.searches .search-item-popup input[type=date]:focus {
+  outline: none;
+  border-color: #3acfff;
+  box-shadow: 0 0 0 0.25rem rgba(0, 120, 250, 0.1);
+}
+.searches .close:after {
+  transform: rotate(-45deg);
+}
+.searches .popup {
+  position: fixed;
+  z-index: 9999999;
+  padding-top: 100px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+.searches .popup .btn-primary-theme {
+  color: #FFFFFF;
+}
+.searches .popup .popup-footer {
+  float: right;
+}
+.searches .popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  background: #F5F5F5;
+  border-radius: 10px;
+  width: 90%;
+  box-shadow: 0px 7px 10px rgba(0, 0, 0, 0.09), 0px 11px 12px 7px rgba(0, 0, 0, 0.02);
+  transition: all 120ms;
+  z-index: 99;
+  padding: 60px;
+  margin: auto;
+  overflow-y: scroll;
+  max-height: 600px;
+}
+.searches .popup-content::-webkit-scrollbar {
+  z-index: -1;
+}
+@media screen and (max-width: 1000px) {
+  .searches .popup {
+    width: 80%;
+  }
+}
+.searches .popup-header {
+  text-transform: uppercase;
+  font-size: 18px;
+}
+.searches .popup-body {
+  padding: 60px 0 0;
+}
 
 .content-vertical {
   display: flex;
+  margin-bottom: 40px;
+}
+.content-vertical .card {
+  max-width: 433px;
+  width: 100%;
 }
 .content-vertical .card-out {
-  margin: 0px 24px;
+  margin: 0px 0px 0px 24px;
+  max-width: 300px;
 }
 .content-vertical .card-out .card-title {
   font-family: "Montserrat";
@@ -2005,9 +2404,87 @@ transition: .4s linear;
 }
 .content-vertical .card-out .fa-star {
   color: var(--primary-bg-color);
+  font-size: 22px;
+}
+.content-vertical .card-out .sub-title {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  color: rgba(16, 16, 15, 0.8);
+  margin: 10px 0px;
+}
+.content-vertical .card-out .sub-title span {
+  color: rgba(17, 86, 119, 0.8);
+}
+.content-vertical .card-out .description {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+  color: #000000;
+}
+.content-vertical .card-out .stars-icons {
+  display: flex;
+}
+.content-vertical .card-out .stars-icons span {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 17px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+  color: #6A6868;
+  margin-left: 8px;
+  display: flex;
+  align-self: start;
+}
+.content-vertical .card-out .people-icons {
+  display: flex;
+}
+.content-vertical .card-out .people-icons span {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.4px;
+  color: rgba(16, 16, 15, 0.8);
+  margin-left: 8px;
+}
+.content-vertical .card-out .icons {
+  display: flex;
+  justify-content: space-between;
 }
 .content-vertical .carousel-inner {
+  /*height: 289px;
+  width: 433px;*/
+  border-radius: 10px;
+}
+.content-vertical .card-btm-option {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0px;
+}
+.content-vertical .card-btm-option img {
+  height: 25px;
+}
+.content-vertical .card-btm-option img:first-child {
+  margin-right: 16px;
+}
+.content-vertical .card-img-top {
   height: 289px;
   width: 433px;
-  border-radius: 10px;
+}
+.content-vertical .carousel-item img {
+  height: 289px;
+  width: 433px !important;
 }/*# sourceMappingURL=style.css.map */
