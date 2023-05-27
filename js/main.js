@@ -61,9 +61,15 @@ if (scrollWidth === undefined) {
 	scrollWidth = child.innerWidth() - child.height(99).innerWidth();
 	parent.remove();
 }
+$('.slick-next').text("");
+$('.slick-next').html("");
+$(".slick-next").text("");
+//or
+$(".slick-next").html("cc");
+
 
 //Form Stylization
-function formStylization() {
+/*function formStylization() {
 	var radio    = 'input[type="radio"]',
 		checkbox = 'input[type="checkbox"]';
 
@@ -89,7 +95,7 @@ function formStylization() {
 
 	if($.fn.selectBox)
 		$('select:not(".without-styles")').selectBox();
-}
+}*/
 
 //Full Width Box
 function fullWidthBox() {
@@ -2432,4 +2438,43 @@ $(window).on('load', function(){
 	for(var i = 0, length = checkboxesDropdowns.length; i < length; i++) {
 	  new CheckboxDropdown(checkboxesDropdowns[i]);
 	}
+
+
+	$(".custom-selectd").each(function() {
+	
+		var classes = $(this).attr("class"),
+			id      = $(this).attr("id"),
+			name    = $(this).attr("name");
+		var template =  '<div class="' + classes + '">';
+			template += '<span class="custom-selectd-trigger">' + $(this).attr("placeholder") + '</span>';
+			template += '<div class="custom-options">';
+			$(this).find("option").each(function() {
+			  template += '<span class="custom-option ' + $(this).attr("class") + '" data-value="' + $(this).attr("value") + '">' + $(this).html() + '</span>';
+			});
+		template += '</div></div>';
+		
+		$(this).wrap('<div class="custom-selectd-wrapper"></div>');
+		$(this).hide();
+		$(this).after(template);
+	  });
+	  $(".custom-option:first-of-type").hover(function() {
+		$(this).parents(".custom-options").addClass("option-hover");
+	  }, function() {
+		$(this).parents(".custom-options").removeClass("option-hover");
+	  });
+	  $(".custom-selectd-trigger").on("click", function() {
+		$('html').one('click',function() {
+		  $(".custom-selectd").removeClass("opened");
+		});
+		$(this).parents(".custom-selectd").toggleClass("opened");
+		event.stopPropagation();
+	  });
+	  $(".custom-option").on("click", function() {
+		$(this).parents(".custom-selectd-wrapper").find("select").val($(this).data("value"));
+		$(this).parents(".custom-options").find(".custom-option").removeClass("selection");
+		$(this).addClass("selection");
+		$(this).parents(".custom-selectd").removeClass("opened");
+		$(this).parents(".custom-selectd").find(".custom-selectd-trigger").text($(this).text());
+	  });
+	  $('a.selectBox-dropdown').css('display','none');
   })(jQuery);
