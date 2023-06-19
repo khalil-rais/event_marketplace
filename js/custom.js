@@ -1,6 +1,15 @@
 (function($) {
 	"use strict";
 	
+	$(".Click-here").on('click', function() {
+		$(".custom-model-main").addClass('model-open');
+	  }); 
+	  $(".close-btn, .bg-overlay").click(function(){
+		$(".custom-model-main").removeClass('model-open');
+	  });
+
+	  
+	  
 	$(document).on('click', '.toggle', function(event) {
 		event.preventDefault();
 		
@@ -8,7 +17,7 @@
 		$('#' + target).toggleClass('hide');
 	  });
 
-	
+
 	  $(document).ready(function(){
 
 		$('.my-slider').slick({
@@ -22,14 +31,23 @@
 		  breakpoint: 991,
 		  settings: {
 			slidesToShow: 3,
+			slidesToScroll: 1,
 		  }
 		},
 		{
 		  breakpoint: 767,
 		  settings: {
-			slidesToShow: 1,
+			slidesToShow: 2,
+			slidesToScroll: 1,
 		  }
-		}
+		},
+		{
+			breakpoint: 576,
+			settings: {
+			  slidesToShow: 2,
+			  slidesToScroll: 1,
+			}
+		  }
 	  ]
 		});
 	  });
@@ -182,7 +200,7 @@ function checkboxDropdown(el) {
 
   $(document).ready(function() {
 
-	/*  $("a").on('click', function(event) {
+	  $("a").on('click', function(event) {
 
 		  if (this.hash !== "") {
 
@@ -195,7 +213,7 @@ function checkboxDropdown(el) {
 				  window.location.hash = hash;
 			  });
 		  }
-	  });*/
+	  });
   });
   /* End Menu */
 

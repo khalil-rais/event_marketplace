@@ -67,6 +67,13 @@ ul, li {
 	text-align: center;
 }
 
+#main {
+@include media-breakpoint-down(sm){
+	padding: 0px 16px;
+	}
+}
+
+
 .site-logo {
 	font-size: 2rem;
 	font-weight: bolder;
@@ -91,10 +98,17 @@ ul, li {
     height: 100%;
     padding: 0;
     max-width: 1200px;
+	@include media-breakpoint-down(sm) {
+		justify-content: center;
+	}
 }
 
 .nav-bar .container .logo-header{
 	margin-bottom: 24px;
+	@include media-breakpoint-down(sm) {
+		width: 80px;
+		margin-bottom: 0;
+	}
 }
 
 
@@ -168,6 +182,9 @@ ul, li {
 	ul {
 		padding-left: 0;
 	}
+	@include media-breakpoint-down(sm) {
+		display: none;
+	}
 }
 
 .main-nav li {
@@ -178,17 +195,37 @@ ul, li {
 	text-align: center;
 }
 
-.main-nav li a,
-.main-nav li span {
-	display: block;
-	width: 100%;
-	height: 100%;
-  font-family: 'Montserrat';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: 0.4px;
-  color: #FFFFFF;
+.main-nav li a{
+    width: 100%;
+    height: 100%;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    color: #FFFFFF;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  &:hover {
+    color: var(--primary-bg-color);
+  }
+}
+
+.main-nav li span{
+    width: 100%;
+    height: 100%;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    color: #FFFFFF;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   &:hover {
     color: var(--primary-bg-color);
   }
@@ -236,19 +273,7 @@ ul, li {
 		display: block; /* unhide the mobile nav button */
 	}
 	
-	.main-nav {
-		max-height: 0px; /* same vertical grow transition trick as above */
-		height: calc(100vh - 60px); /* take full vertical viewport height, -60px for nav-bar */
-		overflow: hidden;
-		position: absolute;
-		top: 60px;
-		line-height: auto;
-		left: 0;
-		width: 100%;
-		flex-direction: column;
-		background-color: white;
-		transition: all 500ms ease-in-out;
-	}
+
 	
 	#drop-down-cbox:checked ~ .main-nav {
 		max-height: calc(100vh - 60px);
@@ -300,6 +325,9 @@ ul, li {
 
 .slider.rs-slider.full-width.slick-initialized.slick-slider {
   margin-top: -20px;
+  @include media-breakpoint-down(sm) {
+	margin-top: -16px;
+  }
 }
 
 .slider.rs-slider .tp-bullets .tp-bullet {
@@ -324,6 +352,9 @@ ul, li {
   border-radius: 10px;
   width: fit-content;
   padding: 14px;
+  @include media-breakpoint-down(sm) {
+	padding: 6px;
+  }
   &:hover {
     border: 2px solid var(--primary-bg-color);
     .fa-star {
@@ -334,6 +365,9 @@ ul, li {
     color: var(--primary-bg-color);
     font-size: 24px;
     display: flex;
+	@include media-breakpoint-down(sm) {
+		font-size: 16px;
+	}
   }
 }
 
@@ -352,6 +386,9 @@ ul, li {
   align-items: center;
   text-align: center;
   color: #FFFFFF;
+  @include media-breakpoint-down(sm) {
+	display: none;
+  }
   &:hover {
     color: var(--primary-bg-color);
     background: transparent;
@@ -366,6 +403,9 @@ ul, li {
   width: fit-content;
   padding: 14px;
   border: 2px solid transparent;
+  @include media-breakpoint-down(sm) {
+	padding: 6px;
+  }
   &:hover {
     background: transparent;
     border: 2px solid var(--primary-bg-color);
@@ -378,6 +418,9 @@ ul, li {
     color: #FFFFFF;
     font-size: 24px;
     display: flex;
+	@include media-breakpoint-down(sm) {
+		font-size: 16px;
+	  }
   }
 }
 
@@ -402,6 +445,467 @@ h2.tp-caption.title {
   text-align: center;
   letter-spacing: 0.4px;
   color: #FFFDFD;
+  margin-top: -68px !important;
+  @include media-breakpoint-down(lg) {
+	margin-top: 0px !important;
+  }
+  @include media-breakpoint-down(sm) {
+	font-size: 25px !important;
+	white-space: wrap !important;
+	line-height: 32px !important;
+	margin: 0px !important;
+	margin-top: 0px !important;
+  }
+  }
+  .tp-parallax-wrap {
+	@include media-breakpoint-down(sm) {
+		top: 45px !important;
+	}
+  }
+  .rev_slider.tp-banner.revslider-initialised {
+	@include media-breakpoint-down(sm) {
+		/*min-height: 416px;*/
+		/*height: 100% !important;*/
+	}
+  }
+
+  #home {
+	.checkboxes {
+		display: flex;
+		margin: 0px auto;
+	}
+	.btn-send {
+		margin-right: 48px;
+	}
+
+	.filter-elements div{
+		position: relative !important;
+		top: 0 !important;
+	}
+	.btn-group, .btn-group-vertical {
+		width: 100%;
+	}
+	.align-content-center {
+		justify-content: center;
+		margin-top: 16px;
+		justify-content: space-between;
+	}
+	.btn-send {
+		a {
+
+			&:hover {
+				path {
+					fill: var(--primary-bg-color);
+				}
+			}
+		}
+	}
+
+	.custom-dpd {
+		.dropdown {
+			position: relative;
+			font-size: 14px;
+			color: #333;
+		  
+			.dropdown-list {
+			  padding: 12px;
+			  background: transparent;
+			  /*position: absolute;*/
+			  top: 30px;
+			  left: 2px;
+			  right: 2px;
+			  transform-origin: 50% 0;
+			  transform: scale(1, 0);
+			  transition: transform .15s ease-in-out .15s;
+			  max-height: 66vh;
+			  /*overflow-y: scroll;*/
+			}
+			
+			.dropdown-option {
+			  display: flex;
+			  align-items: center;
+			  padding: 8px 12px;
+			  opacity: 0;
+			  display: none;
+			  transition: opacity .15s ease-in-out;
+			}
+			
+			.dropdown-label {
+			  display: block;
+			  height: 30px;
+			  background: #fff;
+			  
+			  padding: 6px 12px;
+			  line-height: 1;
+			  cursor: pointer;
+			  font-family: 'Montserrat';
+			font-style: normal;
+			font-weight: 700;
+			font-size: 20px;
+			line-height: 24px;
+			display: flex;
+			align-items: center;
+			letter-spacing: 0.4px;
+			color: rgba(19, 86, 119, 0.8);
+			  &:before {
+				content: '▼';
+				float: right;
+				margin-right: 14px;
+				display: inline-block;
+				width: 1rem;
+				height: 1rem;
+				border: 4px solid;
+				border-bottom: 0;
+				border-left: 0;
+				border-radius: 1px;
+				text-indent: -624.9375rem;
+				transform: translateX(0px) rotate(-45deg);
+				margin-top: 10px;
+				color: #F48A69;
+			  }
+			}
+			
+			&.on {
+			 .dropdown-list {
+				transform: scale(1, 1);
+				transition-delay: 0s;
+				
+				.dropdown-option {
+				  opacity: 1;
+				  transition-delay: .2s;
+				  font-family: 'Montserrat';
+					font-style: normal;
+					font-weight: 600;
+					font-size: 16px;
+					line-height: 20px;
+					display: flex;
+					align-items: center;
+					letter-spacing: 0.4px;
+					color: rgba(16, 16, 15, 0.8);
+				}
+			  }
+			  
+			  .dropdown-label:before {
+				display: inline-block;
+				width: 1rem;
+				height: 1rem;
+				border: 4px solid;
+				border-bottom: 0;
+				border-left: 0;
+				border-radius: 1px;
+				text-indent: -624.9375rem;
+				transform: translateY(-10px) rotate(135deg);
+				margin-top: 10px;
+				color: #F48A69;
+			  }
+			}
+			
+			[type="checkbox"] {
+				position: relative;
+				top: -1px;
+				margin-right: 4px;
+				appearance: none;
+				background-color: #fff;
+				margin: 0;
+				font: inherit;
+				color: currentColor;
+				width: 22px;
+				height: 22px;
+				transform: translateY(-0.075em);
+				display: grid;
+				place-content: center;
+				margin-right: 14px;
+				border: 1px solid #F48A69;
+				border-radius: 5px;
+			  &:before {
+				content: "";
+				width: 0.65em;
+				height: 0.65em;
+				transform: scale(0);
+				transition: 120ms transform ease-in-out;
+				box-shadow: inset 1em 1em var(--form-control-color);
+				background-color: #F48A69;
+				transform-origin: bottom left;
+ 				clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+				 
+			  }
+			}
+			input[type="checkbox"]:checked::before {
+				transform: scale(1);
+			  }
+			  
+		  }
+	}
+	.fixed-banner-search {
+		position: absolute;
+		z-index: 999999;
+		top: 60%;
+		position: absolute;
+		top: 45%;
+		left: 0;
+		width: inherit;
+		padding: 0px 48px;
+		@include media-breakpoint-down(xl) {
+			top: 40%;
+		}
+		@include media-breakpoint-down(lg) {
+			display: none;
+		}
+	}
+	.works .filter-list.filter-buttons .dropdown-menu {
+		border-radius: 0px;
+		border: 0px solid #D9D9D9;
+		margin-bottom: 0;
+		width: 100%;
+	}
+
+	.filter-elements {
+		background: #FFFFFF;
+		padding-top: 32px;
+	}
+
+	
+
+	.works .filter-list.filter-buttons .dropdown-menu > li > a.active {
+		color: #10100F;
+		text-decoration-line: none;
+		line-height: 50px;
+		display: flex;
+		flex-direction: column;
+		height: auto;
+	}
+	.content {
+		display: flex;
+   		 width: 100%;
+		}
+	
+		.time input[type="text"] {
+			display:block;
+			position:relative;
+			padding:1rem 3.5rem 1rem 3.5rem;
+			font-size:1rem;
+			font-family:monospace;
+			border: 0px solid transparent;
+			box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+			border-radius: 4px;
+			font-family: 'Montserrat';
+			font-style: italic;
+			font-weight: 300;
+			font-size: 14px;
+			letter-spacing: 0.4px;
+			color: rgba(17, 86, 119, 0.9);
+			background:
+			rgba(148, 175, 192, 0.1)
+			  url("../img/time.svg")
+			  left 1rem
+			  center
+			  no-repeat;
+			cursor:pointer;
+			&::placeholder {
+				color: rgba(17, 86, 119, 0.9);
+			}
+		  }
+
+		  .people input[type="text"] {
+			display:block;
+			position:relative;
+			padding:1rem 3.5rem 1rem 3.5rem;
+			font-size:1rem;
+			font-family:monospace;
+			border: 0px solid transparent;
+			box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+			border-radius: 4px;
+			font-family: 'Montserrat';
+			font-style: italic;
+			font-weight: 300;
+			font-size: 14px;
+			letter-spacing: 0.4px;
+			color: rgba(17, 86, 119, 0.9);
+			background:
+			rgba(148, 175, 192, 0.1)
+			  url("../img/people-input.svg")
+			  left 1rem
+			  center
+			  no-repeat;
+			cursor:pointer;
+			&::placeholder {
+				color: rgba(17, 86, 119, 0.9);
+			}
+		  }
+
+	.search-box {
+		width: 360px;
+		position: relative;
+		display: flex;
+		bottom: 0;
+		left: 4px;
+		right: 0;
+	  }
+
+	  .calendar-box {
+		input[type="date"] {
+			display:block;
+			position:relative;
+			padding:1rem 3.5rem 1rem 3.5rem;
+			font-size:1rem;
+			font-family:monospace;
+			border: 0px solid transparent;
+			box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+			border-radius: 4px;
+			font-family: 'Montserrat';
+			font-style: italic;
+			font-weight: 300;
+			font-size: 14px;
+			letter-spacing: 0.4px;
+			color: rgba(17, 86, 119, 0.9);
+			background:
+			rgba(148, 175, 192, 0.1)
+			  url("../img/calendar-icon.svg")
+			  left 1rem
+			  center
+			  no-repeat;
+			cursor:pointer;
+		  }
+		  .time input[type="text"] {
+			display:block;
+			position:relative;
+			padding:1rem 3.5rem 1rem 3.5rem;
+			font-size:1rem;
+			font-family:monospace;
+			border: 0px solid transparent;
+			box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+			border-radius: 4px;
+			font-family: 'Montserrat';
+			font-style: italic;
+			font-weight: 300;
+			font-size: 14px;
+			letter-spacing: 0.4px;
+			color: rgba(17, 86, 119, 0.9);
+			background:
+			rgba(148, 175, 192, 0.1)
+			  url("../img/time.svg")
+			  left 1rem
+			  center
+			  no-repeat;
+			cursor:pointer;
+		  }
+		  input[type="date"]:focus {
+			outline:none;
+		  }
+		  
+		  ::-webkit-datetime-edit {}
+		  ::-webkit-datetime-edit-fields-wrapper {}
+		  ::-webkit-datetime-edit-month-field:hover,
+		  ::-webkit-datetime-edit-day-field:hover,
+		  ::-webkit-datetime-edit-year-field:hover {
+			
+		  }
+		  ::-webkit-datetime-edit-text {
+			opacity:0;
+		  }
+		  ::-webkit-clear-button,
+		  ::-webkit-inner-spin-button {
+			display:none;
+		  }
+		  ::-webkit-calendar-picker-indicator {
+			position:absolute;
+			width:2.5rem;
+			height:100%;
+			top:0;
+			right:0;
+			bottom:0;
+			opacity:0;
+			opacity: 0;
+			cursor:pointer;   
+		  }
+		  
+		  input[type="date"]:hover::-webkit-calendar-picker-indicator { opacity:0; }
+		  input[type="date"]:hover::-webkit-calendar-picker-indicator:hover { opacity:0; }
+		  
+	  }
+	  
+	  
+	  .search-input {
+		width: 100%;
+		font-family: 'Montserrat', sans-serif;
+		font-size: 16px;
+		padding: 15px 15px 15px 64px;
+		background: rgba(148, 175, 192, 0.1);
+		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+		border-radius: 4px;
+		color: rgba(17, 86, 119, 0.9);
+		border:none;
+		transition: all .4s;
+	  }
+	  
+	  .search-input:focus {
+		border:none;
+		outline:none;
+		box-shadow: 0 1px 12px #b8c6db;
+		-moz-box-shadow: 0 1px 12px #b8c6db;
+		-webkit-box-shadow: 0 1px 12px #b8c6db;
+	  }
+	  
+	  .search-btn {
+		background-color: transparent;
+		font-size: 18px;
+		padding: 6px 9px;
+		margin-right: -54px;
+		border:none;
+		color: #6c6c6c;
+		transition: all .4s;
+		z-index: 10;
+	  }
+	  
+	  .search-btn:hover {
+		transform: scale(1.2);
+		cursor: pointer;
+		color: black;
+	  }
+	  
+	  .search-btn:focus {
+		outline:none;
+		color:black;
+	  }
+	  
+
+	.works .filter-list.filter-buttons .dropdown-menu > li > a {
+		font-family: 'Montserrat';
+		font-style: normal;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 50px;
+		letter-spacing: 0.4px;
+		color: #FFFFFF;
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		align-items: center;
+		@include media-breakpoint-down(xl) {
+			font-size: 14px;
+		}
+		img {
+			max-width: 39px;
+			height: 39px;
+		}
+	}
+	.works .filter-list.filter-buttons .dropdown-menu li {
+		width: max-content;
+		background: rgba(17, 86, 119, 0.75);
+		width: inherit;
+		&:hover {
+			background: #FFFFFF;
+			a {
+				color: #10100F;
+			}
+		}
+	}
+
+	.works .filter-list.filter-buttons .dropdown-menu li:has(a.active) {
+		background: #FFFFFF;
+
+	}
+	
   }
 
   .slick-slide .tp-message a{
@@ -419,15 +923,24 @@ h2.tp-caption.title {
 			fill: var(--primary-bg-color);
 		}
 	}
+	@include media-breakpoint-down(sm) {
+		padding: 6px;
+		svg {
+			max-width: 24px;
+		}
+	}
   }
 
   .slick-slide .tp-message{
 	position: absolute;
     z-index: 99;
-    bottom: 60px;
+    bottom: 40px;
     margin: 0px auto;
     width: auto;
-    right: 8%;
+    right: 2%;
+	@include media-breakpoint-down(sm) {
+		bottom: 24px;
+	}
   }
   .slider.rs-slider .tp-bullets .tp-bullet.selected {
 	background: var(--primary-bg-color);
@@ -441,6 +954,9 @@ h2.tp-caption.title {
 
   #services {
 	margin-top: 80px;
+	@include media-breakpoint-down(sm) {
+		margin-top: 40px;
+	}
   }
 .bg-gray {
     background-color: #f9f9f9;
@@ -456,7 +972,13 @@ h2.tp-caption.title {
   line-height: 50px;
   letter-spacing: 0.4px;
   color: #10100F;
+  @include media-breakpoint-down(sm){
+	font-weight: 700;
+	font-size: 25px;
+	line-height: 40px;
+	}
 }
+
 
 .site-heading p {
 	font-family: 'Montserrat';
@@ -468,6 +990,12 @@ h2.tp-caption.title {
 	color: #10100F;
 	max-width: 716px;
     margin: 40px auto;
+	@include media-breakpoint-down(sm) {
+		margin: 16px auto;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 20px;
+	}
   }
 
 .site-heading h2 span {
@@ -500,6 +1028,9 @@ h2.tp-caption.title {
     display: flex;
     flex-direction: column;
     align-items: center;
+	@include media-breakpoint-down(sm){
+		margin-bottom: 20px;
+	}
 }
 
 .carousel-shadow .owl-stage-outer {
@@ -537,7 +1068,17 @@ h2.tp-caption.title {
   background: #ffffff none repeat scroll 0 0;
   border: medium none;
   padding: 67px 0px 64px;
+  @include media-breakpoint-down(sm){
+	padding: 24px 0px 24px;
+  }
 }
+
+.we-offer-area.text-center .item  img {
+	@include media-breakpoint-down(sm){
+		max-width: 56px;
+		height: 50px;
+		}
+  }
 
 .we-offer-area.text-center .item i {
   background: rgba(17, 86, 119, 0.75) none repeat scroll 0 0;
@@ -612,6 +1153,12 @@ h2.tp-caption.title {
 	letter-spacing: 0.4px;
 	color: #10100F;
 	margin-top: 60px;
+	@include media-breakpoint-down(sm){
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 20px;
+		margin-top: 24px;
+	}
 }
 
 .we-offer-area .item p {
@@ -623,6 +1170,11 @@ h2.tp-caption.title {
 	text-align: center;
 	color: #10100F;
 	margin-top: 60px;
+	@include media-breakpoint-down(sm) {
+		margin-top: 16px;
+		font-size: 10px;
+		line-height: 15px;
+	}
 }
 
 .we-offer-area .item h4 {
@@ -712,6 +1264,11 @@ h2.tp-caption.title {
 	font-size: 20px;
 	line-height: 26px;
 	color: #FFFFFF;
+	@include media-breakpoint-down(sm){
+		font-weight: 700;
+		font-size: 14px;
+		line-height: 24px;
+	}
 	&:hover {
 		color: var(--primary-bg-color);
 		background: transparent;
@@ -728,6 +1285,12 @@ h2.tp-caption.title {
 	letter-spacing: 0.4px;
 	color: #115677;
 	margin-top: 40px;
+	@include media-breakpoint-down(sm) {
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 0px;
+		margin-top: 0px;
+	}
 	&:hover {
 		color:  var(--primary-bg-color);
 	  }
@@ -753,11 +1316,21 @@ h2.tp-caption.title {
 	color: #10100F;
 	display: flex;
     justify-content: center;
+	@include media-breakpoint-down(sm){
+		font-weight: 700;
+		font-size: 25px;
+		line-height: 40px;
+		margin: 24px auto;
+	}
   }
 
   .sugg-heart {
 	max-width: 36px;
 	margin-left: 36px;
+	@include media-breakpoint-down(sm){
+		margin-left: 8px;
+		max-width: 20px;
+	}
   }
   #suggestions .card img{
 	//border-radius: 25px;
@@ -771,6 +1344,11 @@ h2.tp-caption.title {
 	line-height: 50px;
 	letter-spacing: 0.4px;
 	color: #FFFFFF;
+	@include media-breakpoint-down(sm){
+		font-weight: 700;
+		font-size: 17px;
+		line-height: 40px;
+	}
   }
 
 
@@ -778,6 +1356,10 @@ h2.tp-caption.title {
 	position: absolute;
 	bottom: 0px;
 	left: 24px;
+	@include media-breakpoint-down(sm) {
+		left: 0;
+		padding-bottom: 0;
+	}
   .card-title {
 	font-family: 'Montserrat';
 	font-style: normal;
@@ -791,6 +1373,9 @@ h2.tp-caption.title {
 
  .card-out{
 	margin: 14px 24px;
+	@include media-breakpoint-down(sm) {
+		margin: 0px 16px 16px;
+	}
 .card-title {
 	font-family: 'Montserrat';
 	font-style: normal;
@@ -801,12 +1386,26 @@ h2.tp-caption.title {
 	align-items: center;
 	letter-spacing: 0.4px;
 	color: #10100F;
-	
+	@include media-breakpoint-down(sm) {
+		font-weight: 500;
+		font-size: 12px;
+		line-height: 24px;
+		margin-bottom: 0px;
+	}
   } 
 
 .inch-icons a {
 	margin-right: 12px;
-}} 
+	@include media-breakpoint-down(sm) {
+		margin-right: 4px;
+	}
+}
+.inch-icons img {
+	@include media-breakpoint-down(sm) {
+		width: 12px;
+	}
+}
+} 
 
 #assistant {
 	margin-top: 40px;
@@ -823,6 +1422,17 @@ h2.tp-caption.title {
 		flex-direction: column;
 		align-items: center;
 		margin: 32px 0px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 500;
+			font-size: 17px;
+			line-height: 30px;
+			margin: 16px 0px 0px;
+		}
+		p {
+			@include media-breakpoint-down(sm) {
+				margin-bottom: 0;
+			}
+		}
 	}
 	.title {
 		font-family: 'Montserrat';
@@ -835,12 +1445,22 @@ h2.tp-caption.title {
 		letter-spacing: 0.4px;
 		color: #10100F;
 		justify-content: center;
+		@include media-breakpoint-down(sm) {
+			font-style: normal;
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 25px;
+			text-align: center;
+		}
 	}
 	.end {
 		display: flex;
 		justify-content: end;
 		margin-top: -160px;
 		position: relative;
+		@include media-breakpoint-down(sm) {
+			margin-top: -30px;
+		}
 	}
 	
 	.center {
@@ -876,6 +1496,12 @@ h2.tp-caption.title {
 		display: flex;
 		justify-content: center;
 		margin: 45px 0px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 20px;
+			margin: 24px 0px;
+		}
 	}
 	.assist-img {
 		-webkit-backdrop-filter: blur(2px);
@@ -888,6 +1514,12 @@ h2.tp-caption.title {
 		background-size: cover;
 		height: 80vh;
 		border-radius: 10px;
+		@include media-breakpoint-down(xl) {
+			height: 40vh;
+		}
+		@include media-breakpoint-down(sm) {
+			height: 40vh;
+		}
 	}
 	
 }
@@ -903,6 +1535,10 @@ h2.tp-caption.title {
     text-align: center;
 	filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
 	margin-right: -20px;
+	@include media-breakpoint-down(sm) {
+		margin-right: 0px;
+		padding: 18px 70px 18px 70px;
+	}
 	.title {
 		font-family: 'Montserrat';
 		font-style: normal;
@@ -911,6 +1547,12 @@ h2.tp-caption.title {
 		line-height: 40px;
 		letter-spacing: 0.4px;
 		color: #10100F;
+		@include media-breakpoint-down(sm) {
+			font-style: normal;
+			font-weight: 700;
+			font-size: 20px;
+			line-height: 13px;
+		}
 	}
 	.info-assist {
 		font-family: 'Montserrat';
@@ -921,6 +1563,11 @@ h2.tp-caption.title {
 		letter-spacing: 0.4px;
 		margin: 24px 0px;
 		max-width: 323px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 500;
+			font-size: 14px;
+			line-height: 15px;
+		}
 		a {
 			color: #115677;
 		}
@@ -934,6 +1581,12 @@ h2.tp-caption.title {
 		letter-spacing: 0.4px;
 		color: #115677;
 		margin-top: 24px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 400;
+			font-size: 10px;
+			line-height: 12px;
+			margin-top: 0px;
+		}
 	}
 }
 
@@ -952,6 +1605,10 @@ h2.tp-caption.title {
 		background-position: center center;
 		background-repeat: no-repeat;
 		border-radius: 10px;
+		@include media-breakpoint-down(sm) {
+			height: auto;
+			padding: 32px 0px;
+		}
 		.splitter-content-bg-first {
 			background: rgba(255, 255, 255, 0.4);
 			border-radius: 10px;
@@ -1013,6 +1670,13 @@ h2.tp-caption.title {
 			color: #10100F;
 			text-align: center;
 			margin-bottom: 24px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 700;
+				font-size: 25px;
+				line-height: 30px;
+				padding: 0px 16px;
+				margin-bottom: 0px;
+			}
 		}
 		.splitter-content {
 			background: rgba(255, 255, 255, 0.5);
@@ -1020,6 +1684,10 @@ h2.tp-caption.title {
 			display: flex;
 			flex-direction: column;
 			width: 70%;
+			@include media-breakpoint-down(sm) {
+				width: 90%;
+				padding: 16px 0px;
+			}
 			
 			.splitter-desc {
 				font-family: 'Montserrat';
@@ -1031,6 +1699,16 @@ h2.tp-caption.title {
 				color: #10100F;
 				text-align: center;
 				margin: 10px 0px 40px 0px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 400;
+					font-size: 20px;
+					line-height: 30px;
+					margin: 0px 0px 16px 0px;
+				}
+				
+			}
+			.btn.btn-simple-theme {
+				text-decoration-line: underline;
 			}
 		}
 	}
@@ -1061,6 +1739,15 @@ h2.tp-caption.title {
 		text-align: center;
 		align-items: center;
 		justify-content: flex-end;
+
+		.mobile-logo-footer {
+			@include media-breakpoint-down(sm) {
+				display: flex;
+				flex-direction: column-reverse;
+				align-items: center;
+				margin-bottom: 40px;
+			}
+		}
 	}
 	.social-links {
 		margin-top: 40px;
@@ -1077,11 +1764,24 @@ h2.tp-caption.title {
 			&:hover {
 				color: var(--primary-bg-color);
 			}
+
+			@include media-breakpoint-down(sm) {
+				font-weight: 600;
+				font-size: 10px;
+				line-height: 14px;
+				letter-spacing: 0.2px;
+				text-transform: capitalize;
+				color: #94AFC0;
+			}
 		}
 	}
 	.footer-logo {
 		margin-top: 24px;
 		max-width: 189px;
+		@include media-breakpoint-down(sm) {
+			margin-top: 0px;
+			max-width: 120px;
+		}
 	}
 	.footer-copyright {
 		font-family: 'Montserrat';
@@ -1095,6 +1795,14 @@ h2.tp-caption.title {
 		letter-spacing: 0.4px;
 		color: #10100F;	
 		margin: 0;	
+		@include media-breakpoint-down(sm) {
+			margin-top: 24px;
+			font-weight: 400;
+			font-size: 8px;
+			line-height: 16px;
+			justify-content: center;
+			letter-spacing: 0.4px;
+		}
 	}
 
 	.footer-copytags a {
@@ -1106,6 +1814,20 @@ h2.tp-caption.title {
 		text-transform: uppercase;
 		color: rgba(0, 0, 0, 0.8);
 		margin-right: 38px;
+
+		@include media-breakpoint-down(sm) {
+			display: flex;
+			flex-direction: column;
+			font-weight: 300;
+			font-size: 10px;
+			text-transform: lowercase;
+		}
+	}
+	.text-right {
+		text-align: left !important;
+	}
+	.align-items-center {
+		flex-direction: column-reverse;
 	}
 }
 
@@ -1113,11 +1835,19 @@ h2.tp-caption.title {
 .new_footer_top {
     padding: 48px 0px;
     position: relative;
-      overflow-x: hidden;
+    overflow-x: hidden;
+	@include media-breakpoint-down(sm) {
+		display: flex;
+		flex-direction: column-reverse;
+		padding: 24px 0px;
+	}
 }
 .new_footer_area .footer_bottom {
     padding-top: 5px;
     padding-bottom: 50px;
+	@include media-breakpoint-down(sm) {
+		padding-bottom: 24px;
+	}
 }
 .footer_bottom {
     font-size: 14px;
@@ -1135,6 +1865,9 @@ h2.tp-caption.title {
 	letter-spacing: 0.4px;
 	color: #10100F;
 	margin-top: 16px;
+	@include media-breakpoint-down(sm) {
+		margin-bottom: 0;
+	}
 }
 .new_footer_top .company_widget .f_subscribe_two .btn_get {
     border-width: 1px;
@@ -1160,13 +1893,20 @@ a:hover, a:focus, .btn:hover, .btn:focus, button:hover, button:focus {
     outline: none;
 }
 
-
+.f_widget {
+	@include media-breakpoint-down(sm) {
+		margin-bottom: 24px;
+	}
+}
 
 .new_footer_top .f_widget.about-widget .f_list li a:hover, .new_footer_top .f_widget.about-widget .f_list li a.bold:hover {
     color: var(--primary-bg-color);
 }
 .new_footer_top .f_widget.about-widget .f_list li {
     margin-bottom: 11px;
+	@include media-breakpoint-down(sm) {
+		margin-bottom: 8px;
+	}
 }
 .f_widget.about-widget .f_list li:last-child {
     margin-bottom: 0px;
@@ -1242,10 +1982,19 @@ a:hover, a:focus, .btn:hover, .btn:focus, button:hover, button:focus {
 	letter-spacing: 0.4px;
 	color: #115677;
 	margin-bottom: 34px;
+	@include media-breakpoint-down(sm) {
+		font-weight: 600;
+		font-size: 14px;
+		line-height: 16px;
+		margin-bottom: 16px;
+	}
 }
 
 .new_footer_top .footer-btm-space {
 	margin-bottom: 32px;
+	@include media-breakpoint-down(sm) {
+		margin-bottom: 16px;
+	}
 }
 
 .new_footer_top .f-title-custom {
@@ -1256,6 +2005,13 @@ a:hover, a:focus, .btn:hover, .btn:focus, button:hover, button:focus {
 	line-height: 16px;
 	color: #115677;
 	width: max-content;
+	@include media-breakpoint-down(xl) {
+		display: contents;
+	}
+	@include media-breakpoint-down(sm) {
+		font-size: 14px;
+		margin: 0px 0px 16px 0px;
+	}
 }
 
 .new_footer_top .f-title_0 {
@@ -1267,6 +2023,10 @@ a:hover, a:focus, .btn:hover, .btn:focus, button:hover, button:focus {
 	letter-spacing: 0.4px;
 	color: #1A1A17;
 	margin: 0px 0px 27px 0px;
+	@include media-breakpoint-down(sm) {
+		font-size: 14px;
+		margin: 0px 0px 16px 0px;
+	}
 }
 
 
@@ -1288,6 +2048,11 @@ h1, h2, h3, h4, h5, h6 {
 	line-height: 16px;
 	letter-spacing: 0.4px;
 	color: #1A1A17;
+	@include media-breakpoint-down(sm) {
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 16px;
+	}
 }
 
 .new_footer_top .f_widget.about-widget.comm-widget .f_list li p {
@@ -1297,6 +2062,9 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 18px;
     line-height: 32px;
     color: #115677;
+	@include media-breakpoint-down(sm) {
+		font-size: 14px;
+	}
 	
 	span {
 		font-family: "Montserrat";
@@ -1305,6 +2073,9 @@ h1, h2, h3, h4, h5, h6 {
 		font-size: 18px;
 		line-height: 16px;
 		color: #115677;
+		@include media-breakpoint-down(sm) {
+			font-size: 14px;
+		}
 	}
 }
  
@@ -1316,6 +2087,9 @@ h1, h2, h3, h4, h5, h6 {
 	line-height: 16px;
 	letter-spacing: 0.4px;
 	color: #10100F;
+	@include media-breakpoint-down(sm) {
+		font-size: 14px;
+	}
 }
 
 .footer-form.more-space {
@@ -1323,7 +2097,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 .footer-form {
 	display: flex;
-
+	@include media-breakpoint-down(sm) {
+		display: block;
+	}
+	input {
+		@include media-breakpoint-down(sm) {
+			margin-bottom: 8px;
+		}	
+	}
 	.btn.btn-primary-theme {
 		font-family: 'Montserrat';
 		font-style: normal;
@@ -1342,6 +2123,9 @@ h1, h2, h3, h4, h5, h6 {
 display: flex;
 justify-content: center;
 margin: 62px 0px 18px 0px;
+@include media-breakpoint-down(sm) {
+	margin: 30px 0px 18px 0px;
+}
 	hr {
 	width: 994px;
 	height: 0px;
@@ -1363,6 +2147,32 @@ margin: 62px 0px 18px 0px;
 	transition: all 0.3s ease 0s;
 	transform: translateY(-180px);
 	z-index: 99999;
+	@include media-breakpoint-down(sm) {
+		display: none;
+	}
+  }
+  .mobile-header {
+	display: flex;
+    justify-content: center;
+	align-items: center;
+	height: 110px;
+	display: none;
+	@include media-breakpoint-down(sm) {
+		display: flex;
+	}
+	.logo-center {
+		display: flex;
+		position: relative;
+		z-index: 999;
+		justify-content: center;
+	}
+	.right-buttons {
+		float: right;
+		display: flex;
+		right: 16px;
+		position: absolute;
+		z-index: 99;
+	}
   }
   #inner-header {
 	width: 100%;
@@ -1370,6 +2180,12 @@ margin: 62px 0px 18px 0px;
 	position: absolute;
     top: 0;
     z-index: 9999999;
+	@include media-breakpoint-down(xl) {
+		padding: 0px 16px;
+	}
+	@include media-breakpoint-down(sm) {
+		display: none;
+	}
   }
 
   .up {
@@ -1380,6 +2196,15 @@ margin: 62px 0px 18px 0px;
 	width: 61px;
 	height: 59px;
 	padding: 14px;
+	@include media-breakpoint-down(sm){
+		width: 40px;
+		height: 40px;
+		padding: 8px;
+		svg {
+			width: 20px;
+			height: 20px;
+		}
+	}
 	&:hover {
 		background: #FFFFFF;
 		border: 2px solid #F69A7F;
@@ -1391,10 +2216,19 @@ margin: 62px 0px 18px 0px;
   .up-end {
 	display: flex;
     justify-content: flex-end;
+	@include media-breakpoint-down(sm){
+		position: absolute;
+		bottom: 0;
+	}
   }
 
   .equal-height {
 	padding: 0;
+	@include media-breakpoint-down(sm){
+		flex: 50%;
+		max-width: 50%;
+		margin-bottom: 8px;
+	}
   }
 
   .fixed-banner-search {
@@ -1439,11 +2273,25 @@ margin: 62px 0px 18px 0px;
     width: 100%;
     margin: 0px auto;
 	padding: 0;
-
+	@include media-breakpoint-down(sm) {
+		padding: 0px 16px;
+	}
 	.item-history {
+		img {
+
+		@include media-breakpoint-down(sm) {
+			width: 132px;
+		}
+		}
 	}
 	.history-top {
 		padding: 0;
+
+		img {
+			@include media-breakpoint-down(sm) {
+				width: inherit;
+			}
+		}
 	}
 	.title-m0 {
 		font-family: 'Montserrat';
@@ -1456,6 +2304,14 @@ margin: 62px 0px 18px 0px;
 		display: flex;
 		justify-content: center;
 		margin: 64px 0px 64px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 600;
+			font-size: 25px;
+			line-height: 30px;
+			text-align: center;
+			letter-spacing: 0.4px;
+			margin: 32px 0px;
+		}
 		span {
 			
 			font-family: 'Montserrat';
@@ -1472,10 +2328,17 @@ margin: 62px 0px 18px 0px;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 30px;
-		line-height: 40px;	
+		line-height: 24px;	
 		letter-spacing: 0.4px;
 		color: #10100F;
 		margin: 40px 0px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			font-size: 20px;
+			line-height: 24px;
+			
+			margin: 40px 0px 12px;
+		}
 	}
 	.description {
 		font-family: 'Montserrat';
@@ -1485,6 +2348,11 @@ margin: 62px 0px 18px 0px;
 		line-height: 30px;
 		letter-spacing: 0.4px;
 		color: #10100F;
+		@include media-breakpoint-down(sm) {
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 20px;
+		}
 	}
   }
 
@@ -1500,6 +2368,10 @@ margin: 62px 0px 18px 0px;
 		background-size: cover;
 		background-position: center center;
 		background-repeat: no-repeat;
+		@include media-breakpoint-down (sm) {
+			height: auto;
+			padding: 24px 0px;
+		}
 		.splitter-content-bg {
 			background: rgba(255, 255, 255, 0.4);
 			border-radius: 10px;
@@ -1530,6 +2402,13 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #10100F;
 				margin-bottom: 24px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 700;
+					font-size: 25px;
+					line-height: 30px;
+					padding: 0px 16px;
+					margin-bottom: 16px;
+				}
 			}
 			.splitter-desc {
 				font-family: 'Montserrat';
@@ -1539,6 +2418,11 @@ margin: 62px 0px 18px 0px;
 				text-align: center;
 				letter-spacing: 0.4px;
 				color: #10100F;
+				@include media-breakpoint-down(sm) {
+		
+					font-size: 16px;
+				
+				}
 				ul {
 					padding: 0;
 					margin: 0;
@@ -1562,6 +2446,10 @@ margin: 62px 0px 18px 0px;
 		background-size: cover;
 		background-position: center center;
 		background-repeat: no-repeat;
+		@include media-breakpoint-down(sm) {
+			justify-content: start;
+			padding: 16px 0px;
+		}
 
 		.splitter-content-bg {
 			background: rgba(255, 253, 253, 0.2);
@@ -1574,6 +2462,12 @@ margin: 62px 0px 18px 0px;
 			top: 0px;
 			z-index: 0;
 			left: 50px;
+			@include media-breakpoint-down(sm) {
+				width: 80%;
+				align-self: center;
+				padding: 20px;
+				opacity: 0;
+			}
 		}
 		.splitter-content {
 			background: rgba(255, 253, 253, 0.2);
@@ -1583,6 +2477,12 @@ margin: 62px 0px 18px 0px;
 			width: 40%;
 			padding: 45px;
 			z-index: 1;
+			@include media-breakpoint-down(sm) {
+				width: 80%;
+				align-self: center;
+				padding: 20px;
+				text-align: center;
+			}
 			.splitter-title {
 				font-family: 'Montserrat';
 				font-style: normal;
@@ -1592,6 +2492,11 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #FFFFFF;
 				margin-bottom: 24px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 700;
+					font-size: 28px;
+					margin: 0px 0px 16px 0px;
+				}
 			}
 			.splitter-desc {
 				font-family: 'Montserrat';
@@ -1600,6 +2505,16 @@ margin: 62px 0px 18px 0px;
 				font-size: 20px;
 				letter-spacing: 0.4px;
 				color: #FFFFFF;
+				@include media-breakpoint-down(sm) {
+					font-weight: 700;
+					font-size: 17px;
+					line-height: 25px;
+					position: absolute;
+					bottom: 36px;
+					right: 10%;
+					left: 10%;
+					text-align: center;
+				}
 				ul {
 					padding: 0;
 					margin: 0;
@@ -1614,6 +2529,9 @@ margin: 62px 0px 18px 0px;
 
 .history-contents {
 	margin: 0px 0px 80px ;
+	@include media-breakpoint-down(sm) {
+		margin: 0px 0px 32px ;
+	}
 }
 
 .history-custom {
@@ -1630,6 +2548,11 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin: 64px 0px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 700;
+				font-size: 25px;
+				margin: 50px 0px;
+			}
 		}
 		.item-history{
 			padding: 64px;
@@ -1637,6 +2560,11 @@ margin: 62px 0px 18px 0px;
 			margin-top: 0px;
 			max-width: 500px;
 			border-radius: 10px;
+			@include media-breakpoint-down(sm) {
+				padding: 64px 0;
+				margin: 0px 0px 32px; 
+				text-align: center;
+			}
 		}
 		.description-mt0{
 			font-family: 'Montserrat';
@@ -1647,9 +2575,18 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: rgba(16, 16, 15, 0.9);
 			margin-top: 24px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 500;
+				font-size: 17px;
+				line-height: 20px;
+				padding: 0px 64px;
+			}
 		}
 		.description{
 			margin-top: 24px;
+			@include media-breakpoint-down(sm) {
+				margin-top: -64px;
+			}
 		}
 
 		.history-buttom {
@@ -1660,8 +2597,8 @@ margin: 62px 0px 18px 0px;
 }
 
 .works {
-	@media (min-width: 768px){
-		.filter-list.filter-buttons .dropdown-toggle{display:none}
+
+		//.filter-list.filter-buttons .dropdown-toggle{display:none}
 		.filter-list.filter-buttons .dropdown-menu{
 			background:none;
 			border:0 none;
@@ -1680,6 +2617,9 @@ margin: 62px 0px 18px 0px;
 			display: flex;
 			align-items: center;
 			margin-bottom: 28px;
+			@include media-breakpoint-down(sm) {
+				flex-wrap: wrap;
+			}
 		}
 			
 			.filter-list.filter-buttons .dropdown-menu>li>a{
@@ -1699,6 +2639,12 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.767173px;
 				color: #000000;
 				margin: 8px 0px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 700;
+					font-size: 14px;
+					line-height: 17px;
+    				padding: 0 8px;
+				}
 			}
 			.filter-list.filter-buttons .dropdown-menu>li>a:hover{
 				background:transparent;
@@ -1722,8 +2668,14 @@ margin: 62px 0px 18px 0px;
 					opacity:1;
 					filter:alpha(opacity=100);
 					/*text-decoration:none*/
+					@include media-breakpoint-down(sm) {
+						font-weight: 700;
+						font-size: 14px;
+						line-height: 17px;
+						height: auto;
+					}
 				}
-			}	
+				
 }
 
         a.decoration {
@@ -1731,6 +2683,7 @@ margin: 62px 0px 18px 0px;
 		}      
 
 #works {
+	
 	.page-header {
 		.title {
 			font-family: 'Montserrat';
@@ -1741,6 +2694,11 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #000000;
 			margin: 36px 0px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 600;
+				font-size: 25px;
+				margin: 24px 0px;
+			}
 		}
 	}
 	.card-out {
@@ -1752,6 +2710,12 @@ margin: 62px 0px 18px 0px;
 			line-height: 50px;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 500;
+				font-size: 12px;
+				line-height: 24px;
+				margin-bottom: 0px;
+			}
 		}
 	}
 	.card-body {
@@ -1774,6 +2738,10 @@ margin: 62px 0px 18px 0px;
     justify-content: center;
     z-index: 99;
     position: relative;
+	@include media-breakpoint-down(sm) {
+		font-weight: 400;
+		font-size: 14px;
+	}
 }
 
 .actualities {
@@ -1784,6 +2752,11 @@ margin: 62px 0px 18px 0px;
 		font-size: 35px;
 		line-height: 43px;
 		color: #000000;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+		}
 	}
 
 	.sub-title {
@@ -1794,16 +2767,33 @@ margin: 62px 0px 18px 0px;
 		line-height: 30px;
 		letter-spacing: 0.4px;
 		color: #000000;
+		@include media-breakpoint-down(sm) {
+			font-weight: 500;
+			font-size: 20px;
+			line-height: 24px;
+			margin-top: 16px;
+		}
 	}
 	.top-actus {
 		margin: 24px 0px;
+		@include media-breakpoint-down(sm){
+			margin: 24px 0px 0px;
+		}
 	}
 	.actus-item {
 		padding: 0px 16px;
 		margin-bottom: 32px;
+		@include media-breakpoint-down(sm){
+			padding: 0px;
+		}
 		img {
 			border-radius: 15.5874px;
 			max-width: 530px;
+			@include media-breakpoint-down(sm){
+				max-width: 100%;
+				width: 100%;
+			}
+
 		}
 	
 		.title {
@@ -1825,6 +2815,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 31px;
 			letter-spacing: 0.623498px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 		}
 
 		.buttom-option {
@@ -1856,6 +2851,9 @@ margin: 62px 0px 18px 0px;
 	.actus-item-single-it {
 		img {
 			border-radius: 10px;
+			@include media-breakpoint-down(sm) {
+				width: inherit;
+			}
 		}
 	}
 	.actus-item-single {
@@ -1874,6 +2872,12 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #115677;
 			margin: 50px 0px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 700;
+				font-size: 17px;
+				line-height: 21px;
+				margin: 24px 0px;
+			}
 		}
 
 		.description {
@@ -1884,6 +2888,7 @@ margin: 62px 0px 18px 0px;
 			line-height: 20px;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			
 		}
 	}
 	.actus-item.dashed {
@@ -1932,6 +2937,12 @@ margin: 62px 0px 18px 0px;
 	font-weight: 700;
 	transition: .3s linear;
 	padding: 0px 16px;
+	@include media-breakpoint-down(sm) {
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 17px;
+		padding: 0px 8px;
+	}
   }
   
   .pagination a.fa-chevron,.pagination a:hover{
@@ -2018,7 +3029,11 @@ margin: 62px 0px 18px 0px;
 		letter-spacing: 0.4px;
 		color: #000000;
 		margin: 16px 0px;
-		
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			font-size: 25px;
+			line-height: 30px;
+		}
 	}
 
 	.top-searching {
@@ -2047,9 +3062,11 @@ margin: 62px 0px 18px 0px;
 		}
 	}
 	.search-tags a {
-		margin-right: 10px;margin-bottom: 10px;
+		margin-right: 10px;
+		margin-bottom: 10px;
 		box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 		border-radius: 10px;
+		padding: 8px;
 	}
 	.search-tags .blue-tag {
 		background: rgba(19, 86, 119, 0.7);
@@ -2272,6 +3289,10 @@ margin: 62px 0px 18px 0px;
 	  .search-item-popup {
 		display: flex;
 		margin-bottom: 40px;
+		@include media-breakpoint-down(sm) {
+			flex-direction: column;
+			margin-bottom: 20px;
+		}
 
 		.popup-checkboxes {
 			display: flex;
@@ -2290,6 +3311,9 @@ margin: 62px 0px 18px 0px;
 				font-size: 13px;
 				line-height: 19px;
 				color: rgba(16, 16, 15, 0.8);
+				@include media-breakpoint-down(sm){
+					margin-right: 4px;
+				}
 				&:hover {
 					background: #115677;
 					color: #FFFFFF;
@@ -2307,10 +3331,16 @@ margin: 62px 0px 18px 0px;
 			line-height: 30px;
 			letter-spacing: 0.4px;
 			color: #000000;
-		
 			margin-top: 0;
 			margin-bottom: 8px;
 			white-space: nowrap;
+			@include media-breakpoint-down(sm) {
+				white-space: normal;
+				font-weight: 600;
+				font-size: 14px;
+				line-height: 17px;
+				margin-bottom: 16px;
+			}
 		}
 		.sub-title {
 			font-family: 'Montserrat';
@@ -2342,6 +3372,9 @@ margin: 62px 0px 18px 0px;
 				text-align: center;
 				letter-spacing: 0.40533px;
 				color: #000000;
+				@include media-breakpoint-down(sm) {
+					text-align: start;
+				}
 			}
 		}
 		input[type=text]{
@@ -2365,6 +3398,10 @@ margin: 62px 0px 18px 0px;
 			border: none;
 			margin-top: -10px;
 			margin-right: 16px;
+			@include media-breakpoint-down(sm) {
+				margin-right: 0px;
+				margin-top: 0px;
+			}
 			&::placeholder {
 				color: rgba(17, 86, 119, 0.5);
 			}
@@ -2381,6 +3418,9 @@ margin: 62px 0px 18px 0px;
 		  }
 		  .custom-dpd {
 			flex: 1 1 192px;
+			@include media-breakpoint-down(sm) {
+				flex: 1 1 1px;
+			}
 		}
 	
 		  input[type="date"] {
@@ -2433,11 +3473,18 @@ margin: 62px 0px 18px 0px;
 		overflow: auto;
 		background-color: rgb(0,0,0);
 		background-color: rgba(0,0,0,0.4);
+		@include media-breakpoint-down(sm) {
+			width: 100%;
+		}
 		.btn-primary-theme {
 			color: #FFFFFF;
 		}
 		.popup-footer {
 			float: right;
+			@include media-breakpoint-down(sm) {
+				text-align: center;
+				float: none;
+			}
 		}
 	  }
 	  .popup-content {
@@ -2464,15 +3511,16 @@ margin: 62px 0px 18px 0px;
     	  margin: auto;
 		  overflow-y: scroll;
 		  max-height: 600px;
+		  @include media-breakpoint-down(sm) {
+			padding: 20px;
+		  }
 		  &::-webkit-scrollbar {
 			z-index: -1;
 		  }
 	  }
 	  
 	  @media screen and (max-width: 1000px) {
-		.popup {
-		  width: 80%;
-		}
+		
 	  }
 	  
 	  .popup-header {
@@ -2489,6 +3537,10 @@ margin: 62px 0px 18px 0px;
   .content-vertical {
 	display: flex;
 	margin-bottom: 40px;
+	@include media-breakpoint-down(sm) {
+		flex-direction: column;
+		margin-bottom: 24px;
+	}
 	.card {
 		max-width: 433px;
 		width: 100%;
@@ -2496,6 +3548,10 @@ margin: 62px 0px 18px 0px;
 	.card-out {
 		margin: 0px 0px 0px 24px;
 		max-width: 300px;
+		@include media-breakpoint-down(sm) {
+			margin: 0px 0px 0px 0px;
+			max-width: 100%;
+		}
 		.card-title {
 			font-family: 'Montserrat';
 			font-style: normal;
@@ -2504,6 +3560,14 @@ margin: 62px 0px 18px 0px;
 			line-height: 24px;
 			letter-spacing: 0.4px;
 			color: #000000;
+			@include media-breakpoint-down(sm) {
+				font-style: normal;
+				font-weight: 700;
+				font-size: 16px;
+				line-height: 20px;
+				margin-bottom: 0px;
+				margin: 16px 0px;
+			}
 		}
 		.fa-star {
 			color: var(--primary-bg-color);
@@ -2530,6 +3594,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 22px;
 			letter-spacing: 0.4px;
 			color: #000000;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 		}
 		.stars-icons {
 			display: flex;
@@ -2588,6 +3657,10 @@ margin: 62px 0px 18px 0px;
 	.card-img-top {
 		height: 289px;
 		width: 433px;
+		@include media-breakpoint-down(sm) {
+			height: auto;
+			width: auto;
+		}
 	}
 	.carousel-item {
 		img {
@@ -2603,8 +3676,14 @@ margin: 62px 0px 18px 0px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		@include media-breakpoint-down(sm) {
+			margin-bottom: 16px;
+		}
+		
 	}
 	.page-header {
+	}
+	
 	}
 	.title {
 		font-family: 'Montserrat';
@@ -2618,11 +3697,40 @@ margin: 62px 0px 18px 0px;
 		color: #000000;
 		margin-bottom: 0px;
 		margin-right: 24px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			font-size: 25px;
+			line-height: 30px;
+			margin-right: 16px;
+		}
 	}
 	.left-header {
 		display: flex;
 		align-items: center;
+		@include media-breakpoint-down(sm) {
+			display: block;
+		}
+
+		.title {
+			@include media-breakpoint-down(sm) {
+				width: 100%;
+				margin-bottom: 8px;
+			}
+		}
 	}
+	.location {
+		img {
+			@include media-breakpoint-down(sm) {
+				max-width: 40px;
+			}
+		}
+		@include media-breakpoint-down(sm) {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 100%;
+		}
+		}
 	.stars-icons {
 	
 		span {
@@ -2636,23 +3744,30 @@ margin: 62px 0px 18px 0px;
 			line-height: 24px;
 			letter-spacing: 0.7px;
 			color: #6A6868;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 12px;
+				line-height: 15px;
+				top: 0;
+			}
 		}
 		.fa-star {
 			color: #F48A69;
 			font-size: 34px;
-		}
-
-		.location {
-
-			a {
-
+			@include media-breakpoint-down(sm) {
+				font-size: 18px;
 			}
 		}
+
+	
 	}
 
 	.lieu-row {
 		display: flex;
 		margin-bottom: 40px;
+		@include media-breakpoint-down(sm) {
+			display: block;
+		}
 
 		.lieu-img {
 			padding: 0;
@@ -2664,6 +3779,9 @@ margin: 62px 0px 18px 0px;
 		}
 		.lieu-info {
 			padding-left: 32px;
+			@include media-breakpoint-down(sm) {
+				padding-left: 0;
+			}
 			.title {
 				font-family: 'Montserrat';
 				font-style: normal;
@@ -2673,6 +3791,12 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #10100F;
 				margin-bottom: 8px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 600;
+					font-size: 25px;
+					line-height: 30px;
+					margin-top: 24px;
+				}
 			}
 			.subtitle {
 				font-family: 'Montserrat';
@@ -2687,6 +3811,9 @@ margin: 62px 0px 18px 0px;
 
 			.lieu-cards {
 				display: flex;
+				@include media-breakpoint-down(sm) {
+					flex-wrap: wrap;
+				}
 			}
 
 			.popup-card {
@@ -2704,6 +3831,10 @@ margin: 62px 0px 18px 0px;
 				line-height: 19px;
 				color: rgba(16, 16, 15, 0.8);
 				border: 1px solid rgba(17, 86, 119, 0.4);
+				@include media-breakpoint-down(sm) {
+					margin-right: 8px;
+					margin-bottom: 8px;
+				}
 				&:hover {
 					background: #115677;
 					color: #FFFFFF;
@@ -2757,6 +3888,11 @@ margin: 62px 0px 18px 0px;
 					color: rgba(17, 86, 119, 0.8);
 					background: rgba(17, 86, 119, 0.05);
 					border-radius: 10px;
+					@include media-breakpoint-down(sm) {
+						font-weight: 400;
+						font-size: 14px;
+						line-height: 17px;
+					}
 					  &:before {
 						content: '▼';
 						float: right;
@@ -2794,6 +3930,11 @@ margin: 62px 0px 18px 0px;
 							align-items: center;
 							letter-spacing: 0.4px;
 							color: rgba(16, 16, 15, 0.8);
+							@include media-breakpoint-down(sm) {
+								font-weight: 400;
+								font-size: 14px;
+								line-height: 17px;
+							}
 						}
 					  }
 					  
@@ -2876,13 +4017,22 @@ margin: 62px 0px 18px 0px;
 				display: flex;
 				justify-content: flex-end;
 				margin-top: 40px;
+				@include media-breakpoint-down(sm) {
+					margin-top: 24px;
+				}
 				img {
 					width: 40px;
+					@include media-breakpoint-down(sm) {
+						width: 30px;
+					}
 				}
 			}
 		}
 
 		.lieu-blc {
+			@include media-breakpoint-down(sm) {
+				margin-bottom: 32px;
+			}
 			.centered-btn {
 				display: flex;
 				justify-content: center;
@@ -2899,6 +4049,18 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #000000;
 				margin-bottom: 32px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 600;
+					font-size: 20px;
+					line-height: 24px;  
+					margin-bottom: 20px;
+				}
+			}
+			.icons-orange {
+				@include media-breakpoint-down(sm) {
+					display: flex;
+					flex-direction: column;
+				}
 			}
 			.blue-description {
 				font-family: 'Montserrat';
@@ -2909,7 +4071,12 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #115677;
 				margin-bottom: 32px;
-			
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 17px;
+				margin-bottom: 16px;
+			}
 			}
 			strong {
 				font-family: 'Montserrat';
@@ -2919,6 +4086,10 @@ margin: 62px 0px 18px 0px;
 				line-height: 22px;
 				letter-spacing: 0.4px;
 				color: #115677;
+				@include media-breakpoint-down(sm) {
+					font-size: 14px;
+					line-height: 17px;
+				}
 			}
 
 			.icons {
@@ -2936,8 +4107,11 @@ margin: 62px 0px 18px 0px;
 					letter-spacing: 0.4px;
 					color: rgba(16, 16, 15, 0.9);
 					margin-right: 24px;
-
-					img {
+					@include media-breakpoint-down(sm) {
+						margin-right: 16px;
+						margin-bottom: 10px;
+					}
+ 					img {
 						margin-right: 8px;
 					}
 				}
@@ -2951,6 +4125,13 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				color: #000000;
 				display: flex;
+				@include media-breakpoint-down(sm) {
+					flex-direction: column;
+					font-weight: 500;
+					font-size: 17px;
+					line-height: 21px;
+					margin-bottom: 24px;
+				}
 				a {
 				font-family: 'Montserrat';
 				font-style: normal;
@@ -2960,10 +4141,19 @@ margin: 62px 0px 18px 0px;
 				letter-spacing: 0.4px;
 				text-decoration-line: underline;
 				color: #000000;
+				@include media-breakpoint-down(sm) {
+					font-weight: 500;
+					font-size: 17px;
+					line-height: 21px;
+					margin-bottom: 8px;
+				}
 				}
 			}
 			.lieu-tag-title {
 				padding: 0;
+				@include media-breakpoint-down(sm) {
+					margin-bottom: 8px;
+				}
 			}
 			.black-description {
 				font-family: 'Montserrat';
@@ -2973,6 +4163,11 @@ margin: 62px 0px 18px 0px;
 				line-height: 30px;
 				letter-spacing: 0.4px;
 				color: #000000;
+				@include media-breakpoint-down(sm) {
+					font-weight: 400;
+					font-size: 14px;
+					line-height: 22px;
+				}
 			}
 		}
 		table {
@@ -3033,6 +4228,12 @@ margin: 62px 0px 18px 0px;
 			border-bottom: none;
 			border-bottom: 1px solid transparent;
 			width: 50px;
+			@include media-breakpoint-down(sm) {
+				width: auto;
+				font-weight: 600;
+				font-size: 18px;
+				line-height: 15px;
+			}
 		  }
 		  
 		  tr th {
@@ -3092,6 +4293,10 @@ margin: 62px 0px 18px 0px;
 			background: rgba(245, 245, 245, 0.5);
 			border-radius: 10px;
 			padding: 32px 64px;
+			@include media-breakpoint-down(sm) {
+				flex-direction: column;
+				padding: 64px 24px;
+			}
 		  }
 
 		  .contact-items ,.contact-item{
@@ -3106,6 +4311,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 24px;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 
 			span {
 				font-family: 'Montserrat';
@@ -3115,6 +4325,12 @@ margin: 62px 0px 18px 0px;
 				line-height: 24px;
 				letter-spacing: 0.4px;
 				color: #10100F;
+				@include media-breakpoint-down(sm) {
+					font-weight: 600;
+					font-size: 17px;
+					line-height: 20px;
+					margin-bottom: 8px;
+				}
 			}
 			.title {
 				font-family: 'Montserrat';
@@ -3124,10 +4340,16 @@ margin: 62px 0px 18px 0px;
 				line-height: 24px;
 				letter-spacing: 0.4px;
 				color: #10100F;
+				@include media-breakpoint-down(sm) {
+					font-weight: 600;
+					font-size: 17px;
+					line-height: 20px;
+					margin-bottom: 8px;
+				}
 			}
 		  }
 	}
-  }
+  
 
   .card-scroll {
 	.my-slider{
@@ -3140,8 +4362,15 @@ margin: 62px 0px 18px 0px;
 	  
 	  .card {
 		border: none;
+		@include media-breakpoint-down(sm) {
+			width: 50%;
+		}
 	  }
-	  
+	.inch-icons {
+		@include media-breakpoint-down(sm) {
+			margin-top: 16px;
+		}
+	}
 	  .slick-next.slick-arrow {
 		position: absolute;
 		top: 40%; 
@@ -3185,8 +4414,13 @@ margin: 62px 0px 18px 0px;
 		line-height: 37px;
 		letter-spacing: 0.4px;
 		color: #10100F;
-	
 		margin-bottom: 65px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 600;
+			font-size: 25px;
+			line-height: 30px;
+			margin-bottom: 40px;
+		}
 	  }
 	  .slick-prev {
 		display: none !important;
@@ -3231,6 +4465,11 @@ margin: 62px 0px 18px 0px;
 		align-items: center;
 		letter-spacing: 0.4px;
 		color: #000000;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+		}
 	}
 
 	.top-subtitle {
@@ -3244,6 +4483,12 @@ margin: 62px 0px 18px 0px;
 		letter-spacing: 0.4px;
 		color: #115677;
 		margin: 24px 0px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			font-size: 17px;
+			line-height: 21px;
+			margin: 16px 0px;
+		}
 		.fa-star {
 			color: #F48A69;
 			margin-right: 16px;
@@ -3294,6 +4539,9 @@ margin: 62px 0px 18px 0px;
 		.card-img-top {
 			width: 100%;
 			height: 400px;
+			@include media-breakpoint-down(sm) {
+				height: 250px;
+			}
 		}
 		.card {
 			max-width: 580px;
@@ -3301,8 +4549,22 @@ margin: 62px 0px 18px 0px;
 		.carousel-item img {
 			width: 100% !important;
 			height: 400px;
+			@include media-breakpoint-down(sm) {
+				height: 250px;
+			}
 		}
 	}
+	.btn.btn-simple-theme {
+		@include media-breakpoint-down(sm) {
+			margin-top: 16px;
+		}
+	}
+	.card-out {
+		@include media-breakpoint-down(sm) {
+			margin: 16px 16px 16px;
+		}
+	}
+	
 	.cards-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -3350,7 +4612,9 @@ margin: 62px 0px 18px 0px;
 		display: block;
 		padding: 24px 16px;
 		border-radius: 20px;
-
+		@include media-breakpoint-down(sm) {
+			padding: 24px 0px;
+		}
 
 		.card-out {
 			margin: 16px 0px 0px 0px;
@@ -3390,6 +4654,9 @@ margin: 62px 0px 18px 0px;
 		.card-img-top {
 			width: 100%;
 			height: 540px;
+			@include media-breakpoint-down(sm) {
+				height: 320px;
+			}
 		}
 		.card {
 			max-width: 100%;
@@ -3398,12 +4665,18 @@ margin: 62px 0px 18px 0px;
 		.carousel-item img {
 			width: 100% !important;
 			height: 540px;
+			@include media-breakpoint-down(sm) {
+				height: 320px;
+			}
 		}
 	}
 	.cards-list {
 		display: block;
 		.card-item {
 			padding: 0 10px;
+			@include media-breakpoint-down(sm) {
+				padding: 0;
+			}
 		}
 	}
   }
@@ -3415,6 +4688,9 @@ margin: 62px 0px 18px 0px;
 	margin: 0px auto;
 	.content {
 		padding: 40px 32px 32px 32px;
+		@include media-breakpoint-down(sm) {
+			padding: 24px 0px 24px 0px;
+		}
 		.title {
 			font-family: 'Montserrat';
 			font-style: normal;
@@ -3425,6 +4701,10 @@ margin: 62px 0px 18px 0px;
 			text-decoration-line: underline;
 			color: #115677;
 			margin-bottom: 16px;
+			@include media-breakpoint-down(sm) {
+				font-size: 18px;
+				line-height: 20px;
+			}
 		}
 		.custom-date {
 			font-family: 'Montserrat';
@@ -3437,8 +4717,15 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin-bottom: 16px;
+			@include media-breakpoint-down(sm) {
+				font-size: 18px;
+				line-height: 20px;
+			}
 			img {
 				margin-right: 16px;
+				@include media-breakpoint-down(sm) {
+					max-height: 34px;
+				}
 			}
 		}
 		.big-description {
@@ -3452,6 +4739,11 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin-bottom: 24px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 18px;
+				line-height: 20px;
+			}
 		}
 
 		.description {
@@ -3464,6 +4756,11 @@ margin: 62px 0px 18px 0px;
 			align-items: center;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 		}
 		.small-title {
 			font-family: 'Montserrat';
@@ -3494,6 +4791,12 @@ margin: 62px 0px 18px 0px;
 		letter-spacing: 0.4px;	
 		color: #10100F;
 		margin-bottom: 40px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+			margin-bottom: 24px;
+		}
 	}
 	.form-content {
 
@@ -3508,22 +4811,45 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin-bottom: 60px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 500;
+				font-size: 20px;
+				line-height: 24px;
+				margin-bottom: 24px;
+			}
 		}
 
 		.form-container {
 			display: flex;
 			margin-bottom: 32px;
+			@include media-breakpoint-down(sm) {
+				flex-direction: column;
+				margin-bottom: 16px;
+			}
 			.form-label {
 				max-width: 320px;
 				margin-right: 20px;
+				@include media-breakpoint-down(sm) {
+					max-width: 100%;
+					margin-right: 0px;
+				}
+			}
+			.form-group.custom-checkbox label {
+				@include media-breakpoint-down(sm) {
+					margin-bottom: 0;
+				}
 			}
 			.multiple-checkboxes {
 				.date-container .custom-checkbox {
 					margin-bottom: 30px;
+					
 				}
 			}
 			.date-container {
 				display: flex;
+				@include media-breakpoint-down(sm) {
+					margin-bottom: 16px;
+				}
 				label {
 
 				}
@@ -3615,6 +4941,12 @@ margin: 62px 0px 18px 0px;
 				width: 100%;
 				margin: 0;
 				margin-right: 20px;
+				@include media-breakpoint-down(sm) {
+					font-weight: 600;
+					font-size: 16px;
+					margin-right: 0;
+					margin-bottom: 16px;
+				}
 				span {
 					color: #771111;
 				}
@@ -3637,6 +4969,11 @@ margin: 62px 0px 18px 0px;
 					align-items: center;
 					letter-spacing: 0.4px;
 					color: rgba(17, 86, 119, 0.5);
+					@include media-breakpoint-down(sm) {
+						font-weight: 400;
+						font-size: 14px;
+						line-height: 15px;
+					}
 				}
 			}
 			.custom-selectd-wrapper {
@@ -3794,6 +5131,12 @@ margin: 62px 0px 18px 0px;
 							letter-spacing: 0.4px;
 							color: rgba(17, 86, 119, 0.5);
 							width: 104%;
+							@include media-breakpoint-down(sm) {
+								max-width: 100%;
+								font-weight: 400;
+								font-size: 14px;
+								line-height: 17px;
+							}
 						  &:before {
 							content: '▼';
 							float: right;
@@ -3831,6 +5174,11 @@ margin: 62px 0px 18px 0px;
 								align-items: center;
 								letter-spacing: 0.4px;
 								color: #FFFFFF;
+								@include media-breakpoint-down (sm) {
+									font-weight: 400;
+									font-size: 14px;
+									line-height: 17px;
+								}
 							}
 						  }
 						  
@@ -3899,10 +5247,16 @@ margin: 62px 0px 18px 0px;
 					text-align: right;
 					letter-spacing: 0.4px;
 					color: #A49F9F;
+					@include media-breakpoint-down(sm) {
+						top: -30px;
+					}
 				}
 			.sm-input {
 				max-width: 120px;
 				padding: 8px 24px 8px 8px;
+				@include media-breakpoint-down(sm) {
+					max-width: 100%;
+				}
 			}
 		}
 		
@@ -3918,11 +5272,18 @@ margin: 62px 0px 18px 0px;
 		letter-spacing: 0.4px;
 		color: #115677;
 		margin-top: 40px;
+		@include media-breakpoint-down(sm) {
+			margin-top: 24px;
+			font-size: 14px;
+		}
 	}
 	.form-btn {
 		margin-top: 16px;
 		display: flex;
 		justify-content: flex-end;
+		@include media-breakpoint-down(sm) {
+			justify-content: center;
+		}
 	}
   }
 
@@ -3943,10 +5304,18 @@ margin: 62px 0px 18px 0px;
 		line-height: 43px;
 		letter-spacing: 0.4px;
 		color: #10100F;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+		}
 	}
 
 	.content {
 		margin: 50px 32px 24px 32px;
+		@include media-breakpoint-down(sm) {
+			margin: 24px 0px 24px 0px;
+		}
 		.sub-title {
 			font-family: 'Montserrat';
 			font-style: normal;
@@ -3956,6 +5325,12 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin-bottom: 40px;
+			@include media-breakpoint-down(sm) {
+				font-weight: 700;
+				line-height: 24px;
+				font-size: 25px;
+				margin-bottom: 24px;
+			}
 		}
 
 		p {
@@ -3966,6 +5341,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 30px;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 		}
 
 	}
@@ -3984,6 +5364,7 @@ margin: 62px 0px 18px 0px;
 			letter-spacing: 0.4px;
 			color: #10100F;
 			margin-bottom: 40px;
+			
 		}
 
 		p {
@@ -3994,6 +5375,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 30px;
 			letter-spacing: 0.4px;
 			color: #10100F;
+			@include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 20px;
+			}
 		}
 
 	}
@@ -4018,18 +5404,34 @@ margin: 62px 0px 18px 0px;
 		letter-spacing: 0.4px;	
 		color: #10100F;
 		margin-bottom: 32px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+			margin-bottom: 24px;
+		}
 	}
 
 	.contact-box {
 		display: flex;
+		@include media-breakpoint-down(sm) {
+			flex-wrap: wrap;
+		}
 		.box {
 			background: rgba(17, 86, 119, 0.05);
 			border-radius: 10px;
 			padding: 24px;
 			width: 100%;
 			margin-right: 20px;
+			@include media-breakpoint-down(sm) {
+				margin-right: 0px;
+				margin-bottom: 16px;
+			}
 			&:last-child {
 				margin-right: 0px;
+				@include media-breakpoint-down(sm) {
+					margin-bottom: 0px;
+				}
 			}
 			.top-box.multiple {
 				img {
@@ -4040,9 +5442,16 @@ margin: 62px 0px 18px 0px;
 				display: flex;
 				align-items: center;
 				margin-bottom: 24px;
+				@include media-breakpoint-down(sm) {
+					margin-bottom: 16px;
+				}
 				img {
 					max-width: 32px;
 					margin-right: 24px;
+					@include media-breakpoint-down(sm) {
+						max-width: 24px;
+						margin-right: 8px;
+					}
 				}
 				.top-title {
 					font-family: 'Montserrat';
@@ -4052,6 +5461,9 @@ margin: 62px 0px 18px 0px;
 					line-height: 30px;
 					letter-spacing: 0.4px;
 					color: #115677;
+					@include media-breakpoint-down(sm) {
+						font-size: 17px;
+					}
 				}
 
 			}
@@ -4065,6 +5477,9 @@ margin: 62px 0px 18px 0px;
 					line-height: 16px;
 					color: #10100F;
 					margin-bottom: 16px;
+					@include media-breakpoint-down(sm) {
+						font-size: 18px;
+					}
 					span {
 						font-family: 'Montserrat';
 						font-style: normal;
@@ -4073,6 +5488,9 @@ margin: 62px 0px 18px 0px;
 						line-height: 24px;
 						letter-spacing: 0.4px;
 						color: #000000;
+						@include media-breakpoint-down(sm) {
+							font-size: 18px;
+						}
 					}
 				}
 				.smx-title {
@@ -4094,6 +5512,9 @@ margin: 62px 0px 18px 0px;
 					letter-spacing: 0.4px;
 					color: #000000;
 					margin-bottom: 16px;
+					@include media-breakpoint-down(sm) {
+						font-size: 18px;
+					}
 				}
 				.links {
 					display: flex;
@@ -4106,6 +5527,9 @@ margin: 62px 0px 18px 0px;
 						line-height: 16px;
 						color: #115677;
 						margin-bottom: 16px;
+						@include media-breakpoint-down(sm) {
+							font-size: 18px;
+						}
 					}
 				}
 			}
@@ -4129,6 +5553,9 @@ margin: 62px 0px 18px 0px;
 		display: flex;
 		justify-content: center;
 		margin-bottom: 40px;
+		@include media-breakpoint-down(sm) {
+			margin-bottom: 24px;
+		}
 		.title {
 			font-family: 'Montserrat';
 			font-style: normal;
@@ -4137,6 +5564,11 @@ margin: 62px 0px 18px 0px;
 			line-height: 37px;
 			letter-spacing: 0.4px;
 			color: #000000;
+			@include media-breakpoint-down(sm) {
+				font-weight: 700;
+				line-height: 24px;
+				font-size: 25px;
+			}
 		}
 	}
 
@@ -4144,18 +5576,24 @@ margin: 62px 0px 18px 0px;
 
 		input, textarea{
 			background: rgba(17, 86, 119, 0.1);
-			border-radius: 15.3375px;
+			border-radius: 16px;
 			padding: 16px 32px;
 			border: 0px;
 			width: 100%;
+			@include media-breakpoint-down(sm) {
+				padding: 8px 16px;
+			}
 			&::placeholder {
 				font-family: 'Montserrat';
 				font-style: normal;
 				font-weight: 300;
-				font-size: 18.405px;
+				font-size: 18px;
 				line-height: 31px;
 				letter-spacing: 0.6135px;
 				color: #115677;
+				@include media-breakpoint-down(sm) {
+					font-size: 14px;
+				}
 			}
 		}
 		input[type="text"] {
@@ -4200,6 +5638,9 @@ margin: 62px 0px 18px 0px;
 				line-height: 25px;
 				letter-spacing: 0.4px;
 				color: #115677;
+				@include media-breakpoint-down(sm) {
+					font-size: 14px;
+				}
 			  }
 			  
 			   label:before {
@@ -4243,6 +5684,9 @@ margin: 62px 0px 18px 0px;
 			margin-top: 30px;
 			display: flex;
 			justify-content: end;
+			@include media-breakpoint-down(sm) {
+				margin-top: 24px;
+			}
 			a {
 				font-family: 'Montserrat';
 				font-style: normal;
@@ -4253,6 +5697,11 @@ margin: 62px 0px 18px 0px;
 				text-decoration-line: underline;
 				text-transform: uppercase;
 				color: #F48A69;
+				@include media-breakpoint-down(sm) {
+					font-weight: 700;
+					font-size: 14px;
+					line-height: 24px;
+				}
 			}
 		}
 	}
@@ -4299,8 +5748,12 @@ margin: 62px 0px 18px 0px;
 		align-items: center;
 		letter-spacing: 0.4px;
 		color: #000000;
-		
 		border-radius: 10px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 17px;
+		}
 		a {
 			text-decoration-line: underline;
 		}
@@ -4340,6 +5793,11 @@ margin: 62px 0px 18px 0px;
 				align-items: center;
 				letter-spacing: 0.4px;
 				color: rgba(16, 16, 15, 0.8);
+				@include media-breakpoint-down(sm) {
+					font-weight: 400;
+					font-size: 14px;
+					line-height: 17px;
+				  }
 			}
 		  }
 		  
@@ -4442,6 +5900,11 @@ margin: 62px 0px 18px 0px;
 		color:#000000;
 		background: rgba(17, 86, 119, 0.05);
 		border-radius: 10px;
+		@include media-breakpoint-down(sm) {
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 17px;
+		}
 		span {
 			margin-right: 8px;
 		}
@@ -4472,6 +5935,13 @@ margin: 62px 0px 18px 0px;
 			transition-delay: 0s;
 			padding: 24px;
 			display: block;
+			p {
+				@include media-breakpoint-down(sm) {
+					font-weight: 400;
+					font-size: 14px;
+					line-height: 20px;
+				}
+			}
 			.dropdown-option {
 			  opacity: 1;
 			  transition-delay: .2s;
@@ -4484,6 +5954,11 @@ margin: 62px 0px 18px 0px;
 			  align-items: center;
 			  letter-spacing: 0.4px;
 			  color: rgba(16, 16, 15, 0.8);
+			  @include media-breakpoint-down(sm) {
+				font-weight: 400;
+				font-size: 14px;
+				line-height: 17px;
+			  }
 			}
 		  }
 		  
@@ -4542,8 +6017,356 @@ margin: 62px 0px 18px 0px;
 
 .top-50 {
 	margin-top: 50px;
+	@include media-breakpoint-down(sm) {
+		margin-top: 24px;
+	}
 }
 
 .top-100 {
 	margin-top: 100px;
+	@include media-breakpoint-down(sm) {
+		margin-top: 40px;
+	}
 }
+
+.col-md-6.item-history, .row.content-md {
+	@include media-breakpoint-down(sm) {
+		padding: 0;
+	}
+}
+
+
+.burger-responsive-menu {
+	display: none;
+	@include media-breakpoint-down(sm) {
+	display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    /*z-index: 99;*/
+    max-height: 100%;
+	top: 0;
+	background: transparent;
+	}
+/* Mixin */
+@mixin flexBox() {
+	display: -ms-flexbox;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+  }
+  
+  @mixin align-items($align) {
+	-webkit-align-items: $align;
+	align-items: $align;
+  }
+  
+  @mixin justify-content($justify) {
+	-webkit-justify-content: $justify;
+	justify-content: $justify;
+	-ms-flex-pack: $justify;
+  }
+  
+  @mixin box-sizing($border-box) {
+	-webkit-box-sizing: $border-box;
+	-moz-box-sizing: $border-box;
+	box-sizing: $border-box;
+  }
+  
+  @mixin transform($transforms) {
+	-moz-transform: $transforms;
+	-o-transform: $transforms;
+	-ms-transform: $transforms;
+	-webkit-transform: $transforms;
+	transform: $transforms;
+  }
+  
+  @mixin translate ($x, $y) {
+	@include transform(translate($x, $y));
+  }
+  
+  @mixin transition($transition...) {
+	-moz-transition:    $transition;
+	-o-transition:      $transition;
+	-webkit-transition: $transition;
+	transition:         $transition;
+  }
+  
+  /* reset */
+  * {
+	padding: 0;
+	margin: 0;
+  }
+  
+  nav {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.3);
+    width: 100%;
+    height: 110px;
+    top: 0;
+    left: 0;
+    transition: all 0.3s ease 0s;
+    z-index: 99999;
+	.m-menu__checkbox {
+	  display: none;
+	}
+	
+	label.m-menu__toggle {
+	  cursor: pointer;
+	}
+	
+	.m-menu {
+	  position: absolute;
+	  top: 33px;
+	  left: 0;
+	  max-width: 450px;
+	  width: calc(100vw);
+	  height: 100%;
+	  @include transform(translate3d(-450px, 0, 0));
+	  @include transition(transform 0.35s);
+	  z-index: 1;
+	  overflow: hidden;
+	  background-color: #fff;
+	  z-index: 99;
+	  &__overlay {
+		
+		position: absolute;
+		top: 0;
+		width: 100%;
+		bottom: 0;
+		z-index: 1;
+		display: none;
+	  }
+	  
+	  &__header {
+		padding: 0 16px;
+		height: 50px;
+		@include flexBox();
+		@include justify-content(space-around);
+		@include align-items(center);
+		border-bottom: 0px solid #e8e8e8;
+		background: #FFFFFF;
+		margin-bottom: 16px;
+		justify-content: start;
+		span {
+		  font-size: 1.2rem;
+		  font-weight: bold;
+		  text-align: center;
+		  width: 100%;
+		}
+	  }
+	  
+	  .m-menu {
+		  @include transform(translate3d(480px, 0, 0));
+		  top: 0;
+	  }
+	  
+	  ul {
+		height: 100%;
+		overflow-y: auto;
+		background: rgba(17, 86, 119, 0.9);
+		li {
+		
+		  a, label {
+			display: block;
+			text-align: left;
+			padding: 16px;
+			line-height: 47px;
+			text-decoration: none;
+			color: #FFFFFF;
+			cursor: pointer;
+			border-bottom: 1px solid #FFFFFF;
+			position: relative;
+			font-weight: 700;
+			line-height: 24px;
+			font-size: 25px;
+			font-family: "Montserrat";
+			font-style: normal;
+		  }
+  
+		  label {
+			&.a-label__chevron::after {
+			  content: '';
+			  position: absolute;
+			  display: inline-block;
+			  height: 14px;
+			  width: 14px;
+			  border-color: var(--primary-bg-color);
+			  border-style: solid;
+			  border-width: 4px 4px 0 0;
+			  @include transform(rotate(45deg));
+			  top: 50%;
+			  margin-top: -5px;
+			  right: 16px;
+			}
+		  }
+  
+		  .-invisible {
+			border-bottom: 0;
+		  }
+  
+		}
+	  }
+	}
+	
+	.m-menu .m-menu label.m-menu__toggle {
+	  @include flexBox();
+	  border-bottom: 0;
+	  padding: 0;
+	  @include box-sizing(content-box);
+	}
+  
+	/* fade in checked menu */
+	.m-menu__checkbox:checked {
+	  ~ .m-menu__overlay {
+		display: block;
+	  }
+	  ~ .m-menu {
+		@include transform(translate3d(0, 0, 0));
+	  }
+	}
+  }
+  
+  .wrapper {
+	width: 100%;
+	height: 100%;
+	margin: 0 auto;
+	overflow: hidden;
+	background-color: transparent;
+	position: relative;
+  }
+}
+.Click-here {
+	cursor: pointer;
+	background-image: linear-gradient(190deg, #f83600 0%, #fee140 100%);
+	color: #fff;
+	width: 180px;
+	text-align: center;
+	font-size:16px;
+	padding: 18px 0;
+	margin: 0 auto;
+	transition:background-image 3s ease-in-out;
+  }
+  .Click-here:hover{
+	transition:background-image 3s ease-in-out;
+	background-image: linear-gradient(90deg, #fee140 0%, #f83600 100%);
+  }
+  .custom-model-main {
+	text-align: end;
+	overflow: hidden;
+	position: fixed;
+	top: 0;
+	right: 85px;
+	bottom: 0;
+	left: 0; /* z-index: 1050; */
+	-webkit-overflow-scrolling: touch;
+	outline: 0;
+	opacity: 0;
+	-webkit-transition: opacity 0.15s linear, z-index 0.15;
+	-o-transition: opacity 0.15s linear, z-index 0.15;
+	transition: opacity 0.15s linear, z-index 0.15;
+	z-index: -1;
+	overflow-x: hidden;
+	overflow-y: auto;
+  }
+  
+  .model-open {
+	z-index: 99999;
+	opacity: 1;
+	overflow: hidden;
+  }
+  .custom-model-inner {
+	-webkit-transform: translate(0, -25%);
+	-ms-transform: translate(0, -25%);
+	transform: translate(0, -25%);
+	-webkit-transition: -webkit-transform 0.3s ease-out;
+	-o-transition: -o-transform 0.3s ease-out;
+	transition: -webkit-transform 0.3s ease-out;
+	-o-transition: transform 0.3s ease-out;
+	transition: transform 0.3s ease-out;
+	transition: transform 0.3s ease-out, -webkit-transform 0.3s ease-out;
+	display: inline-block;
+	vertical-align: middle;
+	width: fit-content;
+	margin: 30px auto;
+	max-width: 97%;
+  }
+  .custom-model-wrap {
+	display: block;
+	width: 100%;
+	position: relative;
+	background-color: #fff;
+	border: 1px solid #999;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 10px;
+	-webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+	box-shadow: 0 3px 9px rgba(0, 0, 0, 0.5);
+	padding: 60px 40px 35px 40px;
+	  .title {
+		font-family: 'Montserrat';
+		font-style: normal;
+		font-weight: 800;
+		font-size: 18px;
+		line-height: 24px;
+		margin-bottom: 32px;
+	  }
+	  a {
+		width: 100% !important;
+	  }
+	  a.blue-btn-header {
+		background: #115677;
+	  }
+  }
+  .model-open .custom-model-inner {
+	-webkit-transform: translate(0, -22%);
+	-ms-transform: translate(0, -22%);
+	transform: translate(0, -22%);
+	position: relative;
+	top: 0;
+	z-index: 999;
+  }
+  .model-open .bg-overlay {
+	z-index: 99;
+  }
+  .bg-overlay {
+	background: rgba(0, 0, 0, 0);
+	height: 100vh;
+	width: 100%;
+	position: fixed;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 0;
+	-webkit-transition: background 0.15s linear;
+	-o-transition: background 0.15s linear;
+	transition: background 0.15s linear;
+  }
+  .close-btn {
+	position: absolute;
+    right: 16px;
+    top: 0;
+    cursor: pointer;
+    z-index: 99;
+    font-size: 45px;
+    color: #000000;
+    border-radius: 100%;
+}
+  
+  @media screen and (min-width:800px){
+	  .custom-model-main:before {
+		content: "";
+		display: inline-block;
+		height: auto;
+		vertical-align: middle;
+		margin-right: -0px;
+		height: 100%;
+	  }
+  }
+  @media screen and (max-width:799px){
+	.custom-model-inner{margin-top: 45px;}
+  }
+  
