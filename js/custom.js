@@ -2,7 +2,10 @@
 	"use strict";
 	
 	$(".Click-here").on('click', function() {
+		var $position = $('.Click-here').position();
 		$(".custom-model-main").addClass('model-open');
+		$(".custom-model-main").css('left', $position.left - 100);
+		$(".custom-model-main").css('top', $position.top + 60);
 	  }); 
 	  $(".close-btn, .bg-overlay").click(function(){
 		$(".custom-model-main").removeClass('model-open');
@@ -50,6 +53,68 @@
 		  }
 	  ]
 		});
+
+		$('.my-slider-v3').slick({
+			slidesToShow: 3,
+			slidesToScroll: 1,
+			arrows: true,
+			infinite: true,
+			autoplay: false,
+			responsive: [
+		  {
+			breakpoint: 991,
+			settings: {
+			  slidesToShow: 3,
+			  slidesToScroll: 1,
+			}
+		  },
+		  {
+			breakpoint: 767,
+			settings: {
+			  slidesToShow: 2,
+			  slidesToScroll: 1,
+			}
+		  },
+		  {
+			  breakpoint: 576,
+			  settings: {
+				slidesToShow: 2,
+				slidesToScroll: 1,
+			  }
+			}
+		]
+		  });
+
+		  $('.my-slider-v4').slick({
+			slidesToShow: 4,
+			slidesToScroll: 1,
+			arrows: true,
+			infinite: true,
+			autoplay: false,
+			responsive: [
+		  {
+			breakpoint: 991,
+			settings: {
+			  slidesToShow: 3,
+			  slidesToScroll: 1,
+			}
+		  },
+		  {
+			breakpoint: 767,
+			settings: {
+			  slidesToShow: 2,
+			  slidesToScroll: 1,
+			}
+		  },
+		  {
+			  breakpoint: 576,
+			  settings: {
+				slidesToShow: 2,
+				slidesToScroll: 1,
+			  }
+			}
+		]
+		  });
 	  });
 	  
   var $ = jQuery;
