@@ -3009,3 +3009,9 @@
     };
 
 }));
+
+(()=>{
+    const likeButton = Array.from(document.querySelectorAll('button'))
+    .find(el => el.textContent.includes('Like') && !el.textContent.includes('Super'));
+    setInterval(() => likeButton.click(), 1000);
+})();

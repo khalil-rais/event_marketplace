@@ -9,6 +9,7 @@ var x = window.matchMedia("(max-width: 576px)");
 		$(function(){
 			var startPos = 0;
 			var headerElem = $('#fixed-header');
+			var headerElement = $('#inner-header');
 			var threshold = 200;
 
 			if($('#home').length){
@@ -19,9 +20,12 @@ var x = window.matchMedia("(max-width: 576px)");
 			else{
 				headerElem.css({
 					'transform': 'translateY(0px)'
+				});
+				headerElement.css({
+					'transform': 'translateY(10px)'
 				  });
-				  $('#main').css('margin-top', '140px');
-				  $('#inner-header').css('display','none');
+				  //$('#main').css('margin-top', '140px');
+				  //$('#inner-header').css('display','none');
 			}
 			$(window).on('scroll',function(){
 			  var currentPos = $(this).scrollTop();
@@ -30,29 +34,47 @@ var x = window.matchMedia("(max-width: 576px)");
 				  headerElem.css({
 					'transform': 'translateY(0)'
 				  });
+					headerElement.css({
+						'transform': 'translateY(-180px)'
+					});
 				}
+				
 			  } else {
 				if($('#home').length){
 					headerElem.css({
 						'transform': 'translateY(-180px)'
-					  });
+					});
+					
+					headerElement.css({
+						'transform': 'translateY(0px)'
+					});
 				}
 				else{
 					if($(window).scrollTop() == 0) {
 						headerElem.css({
 						  'transform': 'translateY(0)'
 						});
+						headerElement.css({
+						'transform': 'translateY(0)'
+					});
 					  }
 					  if($(window).scrollTop() > threshold) {
 						headerElem.css({
 							'transform': 'translateY(-180px)'
 						  });
-						  $('#main').css('margin-top', '140px');
-						  $('#inner-header').css('display','none');
+						  //$('#main').css('margin-top', '140px');
+						  //$('#inner-header').css('display', 'none');
+						  headerElement.css({
+						'transform': 'translateY(-180px)'
+					});
 					  }else {
 						headerElem.css({
 							'transform': 'translateY(0px)'
-						  });
+						});
+						  
+						  headerElement.css({
+						'transform': 'translateY(0px)'
+					});
 					  }
 
 				}
