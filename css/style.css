@@ -353,7 +353,7 @@ ul, li {
   border: 2px solid var(--primary-bg-color);
 }
 .right-box-header .star-header:hover .fa-star {
-  color: #FFFFFF;
+  color: #94AFC0;
 }
 .right-box-header .star-header .fa-star {
   color: var(--primary-bg-color);
