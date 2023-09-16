@@ -82,31 +82,6 @@
         </div>
         
       </div>
-        <header id="fixed-header">
-          <nav class="nav-bar">
-            <div class="container">
-                <img src="img/logo-blanc.svg" class="logo-header">
-                <ul class="main-nav small-caps">
-                    <li><a href="#">Qui sommes-nous</a></li>
-                    <li><a href="#">Magazine Réunir</a></li>
-                    <li><span>Nos événements</span>
-                        <ul>
-                            <li><a href="#">événement 1</a></li>
-                            <li><a href="">événement 2</a></li>
-                            <li><a href="#">événement 3</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#">Activ'Assistante</a></li>
-                </ul>
-                <div class="right-box-header">
-                    <a href="#" class="star-header"><i class="fa fa-star" aria-hidden="true"></i></a>
-                    <a href="#" class="inscription-header"> Inscription</a>
-                    <a href="#" class="avatar-header"><i class="fa fa-user" aria-hidden="true"></i></a>
-                </div>
-                
-            </div>
-        </nav>
-        </header>
 
           <div class="custom-model-main">
             <div class="custom-model-inner">        
@@ -127,11 +102,24 @@
         </div> 
 
 
-        <main>
+        <main class="custom-header">
+          
           <div id="inner-header">
+            <div class="logo-component">
+              <div class="container-xl">
+                <div class="header-top">
+                  <img src="img/logo-color.svg" class="logo-header">
+                 <div class="right-box-header">
+                      <a href="#" class="star-header"><i class="fa fa-star" aria-hidden="true"></i></a>
+                      <a href="#" class="inscription-header Click-here">Inscription</a>
+                      <a href="#" class="avatar-header"><i class="fa fa-user" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            
+          </div>
             <nav class="nav-bar">
-              <div class="container">
-                  <img src="img/logo-blanc.svg" class="logo-header">
+              <div class="container-xl sub-menu">
                   <ul class="main-nav small-caps">
                       <li><a href="#">Qui sommes-nous</a></li>
                       <li><a href="#">Magazine Réunir</a></li>
@@ -144,11 +132,12 @@
                       </li>
                       <li><a href="#">Activ'Assistante</a></li>
                   </ul>
-                  <div class="right-box-header">
-                      <a href="#" class="star-header"><i class="fa fa-star" aria-hidden="true"></i></a>
-                      <a href="#" class="inscription-header Click-here">Inscription</a>
-                      <a href="#" class="avatar-header"><i class="fa fa-user" aria-hidden="true"></i></a>
-                  </div>
+
+                  <ul class="main-nav small-caps custom-link">
+                      <li><a href="#" class="btn-header-top">Annoncer sur Réunir</a></li>
+                  </ul>
+
+                 
                   
               </div>
           </nav>
@@ -226,9 +215,9 @@
                     <div class="btn-group filter-buttons filter-list">
                     <ul class="dropdown-menu" role="menu">
                       <li><a href="#" data-filter=".reunion" class="active"><img src="img/conseil.svg">Réunion, conférence</a></li>
-                      <li><a href="#" data-filter=".hebergement"><img src="img/seminaires.svg">Séminaire, congrès</a></li>
-                      <li><a href="#" data-filter=".restauration"><img src="img/soiree.svg">Restauration </a></li>
-                      <li><a href="#" data-filter=".activites-animations"><img src="img/conseil.svg">Activités & Animations </a></li>
+                      <li><a href="#" data-filter=".hebergement"><img src="img/Confetti.svg">Soirée entreprise</a></li>
+                      <li><a href="#" data-filter=".restauration"><img src="img/plate.svg">Repas d’affaires </a></li>
+                      <li><a href="#" data-filter=".activites-animations"><img src="img/rugby.svg">Activités & Animations </a></li>
                     </ul>
                     <div class="clearfix"></div>
                     </div>
@@ -242,18 +231,28 @@
                           <button class="search-btn"><img src="img/icon-search.svg"></button>
                           <input class="search-input" type="text" placeholder="Paris, 75, ile-de-france...">
                         </div>
+                        <!---
                         <div class="calendar-box">
                            <input type="date" value="2017-01-01" min="2005-01-01" max="2019-01-01">
                         </div>
                         <div class="time">
                           <input type="text"  placeholder="Demi-journée, 2 jours...">
                        </div>
+                       -->
                        <div class="people">
                         <input type="text"  placeholder="10 personnes... " >
                      </div>
+                     <div class="btn-send">
+                          <a href="#" class="btn btn-primary-theme">
+                            <svg width="28" height="25" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11.9892 1.95684L13.3311 0.735486C13.8992 0.218337 14.818 0.218337 15.3801 0.735486L27.1304 11.4251C27.6986 11.9422 27.6986 12.7785 27.1304 13.2901L15.3801 23.9852C14.8119 24.5023 13.8932 24.5023 13.3311 23.9852L11.9892 22.7638C11.415 22.2412 11.4271 21.3884 12.0134 20.8768L19.2969 14.561L1.92527 14.561C1.12136 14.561 0.474609 13.9723 0.474609 13.2406L0.474609 11.4801C0.474609 10.7484 1.12136 10.1597 1.92527 10.1597L19.2969 10.1597L12.0134 3.84388C11.421 3.33223 11.4089 2.47949 11.9892 1.95684Z" fill="white"/>
+                              </svg>
+                          </a>
+                        </div>
                       </div>
 
                       <div class="content align-content-center">
+                        <!--
                         <div class="checkboxes">
                           <div class="custom-dpd">
                           <div>
@@ -280,14 +279,8 @@
                           </div>
                         </div>
                         </div>
-
-                        <div class="btn-send">
-                          <a href="#" class="btn btn-primary-theme">
-                            <svg width="28" height="25" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M11.9892 1.95684L13.3311 0.735486C13.8992 0.218337 14.818 0.218337 15.3801 0.735486L27.1304 11.4251C27.6986 11.9422 27.6986 12.7785 27.1304 13.2901L15.3801 23.9852C14.8119 24.5023 13.8932 24.5023 13.3311 23.9852L11.9892 22.7638C11.415 22.2412 11.4271 21.3884 12.0134 20.8768L19.2969 14.561L1.92527 14.561C1.12136 14.561 0.474609 13.9723 0.474609 13.2406L0.474609 11.4801C0.474609 10.7484 1.12136 10.1597 1.92527 10.1597L19.2969 10.1597L12.0134 3.84388C11.421 3.33223 11.4089 2.47949 11.9892 1.95684Z" fill="white"/>
-                              </svg>
-                          </a>
-                        </div>
+                        -->
+                        
                       </div>
                     </div>
     
@@ -335,25 +328,25 @@
                         <div class="row our-offer-items less-carousel">
                             <div class="col equal-height">
                                 <div class="item">
-                                    <img src="img/love-hands.svg" class="services-logo">
+                                    <img src="img/bienveillance web.png" class="services-logo">
                                     <h4>La bienveillance</h4>                           
                                 </div>
                             </div>
                             <div class="col equal-height">
                                 <div class="item">
-                                  <img src="img/collaboration.svg" class="services-logo">
+                                  <img src="img/handss.png" class="services-logo">
                                     <h4>La collaboration</h4>
                                 </div>
                             </div>
                             <div class="col equal-height">
                                 <div class="item">
-                                  <img src="img/creativity.svg" class="services-logo">
+                                  <img src="img/lamp.png" class="services-logo">
                                     <h4>La créativité</h4>
                                 </div>
                             </div>
                             <div class="col equal-height">
                                 <div class="item">
-                                  <img src="img/prosolutions.svg" class="services-logo">
+                                  <img src="img/peoples.png" class="services-logo">
                                     <h4>Le professionnalisme</h4>
                                 </div>
                             </div>
@@ -690,9 +683,9 @@
           <hr class="hr-1">
         </div>
 
-        <footer class="new_footer_area bg_color">
+           <footer class="new_footer_area bg_color">
           <div class="new_footer_top">
-              <div class="container">
+              <div class="container-xl">
                 <div class="row footer-btm-space">
                   <div class="col-lg-6 col-md-6">
                       <div class="f_widget company_widget wow fadeInLeft" data-wow-delay="0.2s" style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInLeft;">
@@ -755,7 +748,7 @@
                   </div>
               </div>
         
-              <div class="container">
+              <div class="container-xl">
                 <div class="row center-content">
            
                   <div class="col-lg-6 col-md-12 mobile-logo-footer">
@@ -780,12 +773,12 @@
               </div>
           </div>
           <div class="footer_bottom">
-              <div class="container">
+              <div class="container-xl">
                   <div class="row align-items-center">
                       <div class="col-lg-3 col-sm-7">
                           <p class="footer-copyright">Copyright © 1986-2023 - Groupe Réunir</p>
                       </div>
-                      <div class="col-lg col-sm-5 text-right footer-copytags">
+                      <div class="col-lg  text-right footer-copytags">
                           <a href="#" target="_blank">Conditions générales d’utilisation </a>
                           <a href="#" target="_blank">Mentions légales</a>
                           <a href="#" target="_blank">Politique de confidentialité</a>
