@@ -491,7 +491,8 @@ h2.tp-caption.title {
   margin: 0px auto;
 }
 #home .btn-send {
-  margin-right: 48px;
+  margin-right: 24px;
+  margin-left: 10px;
 }
 #home .filter-elements div {
   position: relative !important;
@@ -662,7 +663,7 @@ h2.tp-caption.title {
 }
 #home .filter-elements {
   background: #FFFFFF;
-  padding-top: 32px;
+  padding-top: 10px;
 }
 #home .works .filter-list.filter-buttons .dropdown-menu > li > a.active {
   color: #10100F;
@@ -671,6 +672,14 @@ h2.tp-caption.title {
   display: flex;
   flex-direction: column;
   height: auto;
+  color: #10100F;
+  font-family: Montserrat;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  width: 100%;
 }
 #home .content {
   display: flex;
@@ -721,7 +730,7 @@ h2.tp-caption.title {
   color: rgba(17, 86, 119, 0.9);
   background: rgba(148, 175, 192, 0.1) url("../img/people-input.svg") left 1rem center no-repeat;
   cursor: pointer;
-  width: 95%;
+  width: 100%;
   height: 100%;
 }
 #home .people input[type=text]::-moz-placeholder {
@@ -806,13 +815,21 @@ h2.tp-caption.title {
   width: 100%;
   font-family: "Montserrat", sans-serif;
   font-size: 16px;
-  padding: 15px 15px 15px 64px;
+  padding: 6px 15px 6px 64px;
   background: rgba(148, 175, 192, 0.1);
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 4px;
   color: rgba(17, 86, 119, 0.9);
   border: none;
+  color: rgba(17, 86, 119, 0.9);
+  font-family: Montserrat;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 33px;
+  letter-spacing: 0.6px;
   transition: all 0.4s;
+  margin-right: 10px;
 }
 #home .search-input:focus {
   border: none;
@@ -847,11 +864,19 @@ h2.tp-caption.title {
   font-size: 16px;
   line-height: 50px;
   letter-spacing: 0.6px;
-  color: #FFFFFF;
   display: flex;
   flex-direction: column;
   height: auto;
   align-items: center;
+  color: #FFFDFD;
+  font-family: Montserrat;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.4px;
+  width: 100%;
+  text-wrap: nowrap;
 }
 @media (max-width: 1279.98px) {
   #home .works .filter-list.filter-buttons .dropdown-menu > li > a {
@@ -860,13 +885,13 @@ h2.tp-caption.title {
 }
 #home .works .filter-list.filter-buttons .dropdown-menu > li > a img {
   max-width: 39px;
-  height: 39px;
+  max-width: 39px;
+  height: 46px;
+  margin-bottom: 10px;
 }
 #home .works .filter-list.filter-buttons .dropdown-menu li {
-  width: -moz-max-content;
-  width: max-content;
+  width: 100%;
   background: rgba(17, 86, 119, 0.75);
-  width: inherit;
 }
 #home .works .filter-list.filter-buttons .dropdown-menu li:hover {
   background: #FFFFFF;
@@ -943,7 +968,7 @@ h2.tp-caption.title.title-left {
 
 .site-heading h2 {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 0px;
   font-family: "Montserrat";
   font-style: normal;
   font-weight: 900;
@@ -1003,9 +1028,8 @@ h2.tp-caption.title.title-left {
 }
 
 .site-heading {
-  margin-bottom: 60px;
+  margin-bottom: 50px;
   overflow: hidden;
-  margin-top: -5px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1454,21 +1478,21 @@ h2.tp-caption.title.title-left {
 }
 #assistant .title {
   font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 30px;
-  line-height: 40px;
   display: flex;
   align-items: center;
-  letter-spacing: 0.6px;
-  color: #10100F;
   justify-content: center;
+  color: #10100F;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 20px; /* 71.429% */
+  letter-spacing: 0.4px;
 }
 @media (max-width: 575.98px) {
   #assistant .title {
     font-style: normal;
     font-weight: 500;
-    font-size: 20px;
+    font-size: 24px;
     line-height: 25px;
     text-align: center;
   }
@@ -1504,17 +1528,18 @@ h2.tp-caption.title.title-left {
 }
 #assistant .sub-title {
   font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 25px;
-  line-height: 40px;
   display: flex;
   align-items: center;
   letter-spacing: 0.6px;
-  color: #10100F;
   display: flex;
   justify-content: center;
-  margin: 20px 0px 40px;
+  margin: 30px 0px 60px;
+  color: #10100F;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px; /* 83.333% */
+  letter-spacing: 0.6px;
 }
 @media (max-width: 575.98px) {
   #assistant .sub-title {
@@ -2550,7 +2575,7 @@ h1, h2, h3, h4, h5, h6 {
 
 #splitters-partner .splitter-image {
   width: 100%;
-  height: 370px;
+  height: 555px;
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -2567,15 +2592,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 #splitters-partner .splitter-image .splitter-content-bg {
   background: rgba(255, 253, 253, 0.2);
-  border-radius: 0px 0px 10px 10px;
   display: flex;
   flex-direction: column;
-  width: 40%;
+  width: 40.2%;
   position: absolute;
   height: 48%;
   top: 0px;
   z-index: 0;
-  left: 50px;
+  left: 0px;
 }
 @media (max-width: 575.98px) {
   #splitters-partner .splitter-image .splitter-content-bg {
@@ -2587,12 +2611,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 #splitters-partner .splitter-image .splitter-content {
   background: rgba(255, 253, 253, 0.2);
-  border-radius: 10px;
   display: flex;
   flex-direction: column;
   width: 40%;
   padding: 45px;
   z-index: 1;
+  height: 100%;
+  top: 32%;
+  position: relative;
 }
 @media (max-width: 575.98px) {
   #splitters-partner .splitter-image .splitter-content {
@@ -2911,18 +2937,52 @@ a.decoration {
     margin: 24px 0px 0px;
   }
 }
+.actualities .actus-item:nth-child(2n+1) {
+  margin-right: 40px;
+}
 .actualities .actus-item {
-  padding: 0px 16px;
   margin-bottom: 20px;
+  border-radius: 10px;
+  padding-top: 16px;
+  background: rgba(17, 86, 119, 0.05);
+  max-width: 540px;
 }
 @media (max-width: 575.98px) {
   .actualities .actus-item {
-    padding: 0px;
+    padding: 16px;
   }
 }
+.actualities .actus-item .sub-content {
+  padding: 20px 35px 0px;
+}
+@media (max-width: 575.98px) {
+  .actualities .actus-item .sub-content {
+    padding: 20px 0px;
+  }
+}
+.actualities .actus-item .share {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  color: rgba(17, 86, 119, 0.8);
+  font-family: Montserrat;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.6px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.actualities .actus-item .share img {
+  border-radius: 0px;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+}
 .actualities .actus-item img {
-  border-radius: 15.5874px;
-  max-width: 530px;
+  border-radius: 10px;
+  max-width: 510px;
 }
 @media (max-width: 575.98px) {
   .actualities .actus-item img {
@@ -2932,22 +2992,22 @@ a.decoration {
 }
 .actualities .actus-item .title {
   font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 22.2182px;
-  line-height: 30px;
-  letter-spacing: 0.623498px;
   color: #115677;
   margin: 0px 0px 20px;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 30px; /* 136.364% */
+  letter-spacing: 0.623px;
 }
 .actualities .actus-item .description {
   font-family: "Montserrat";
+  color: #10100F;
+  font-size: 18px;
   font-style: normal;
   font-weight: 400;
-  font-size: 21.8224px;
-  line-height: 31px;
-  letter-spacing: 0.623498px;
-  color: #10100F;
+  line-height: 30px; /* 166.667% */
+  letter-spacing: 0.6px;
 }
 @media (max-width: 575.98px) {
   .actualities .actus-item .description {
@@ -2957,20 +3017,27 @@ a.decoration {
   }
 }
 .actualities .actus-item .buttom-option {
-  margin: 16px 0px;
   display: flex;
   justify-content: center;
+  margin: 20px 0px 40px;
+}
+@media (max-width: 575.98px) {
+  .actualities .actus-item .buttom-option {
+    margin: 10px 0px 20px;
+  }
 }
 .actualities .actus-item .buttom-option .lined {
   font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 47px;
-  letter-spacing: 0.623498px;
-  text-decoration-line: underline;
   color: #135677;
   margin-top: 0px;
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 46px;
+  letter-spacing: 0.623px;
+  text-decoration-line: underline;
 }
 .actualities .actus-item .buttom-option a.share {
   position: absolute;
@@ -3030,7 +3097,7 @@ a.decoration {
   color: #10100F;
 }
 .actualities .actus-item.dashed {
-  border-radius: 15.5874px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3038,8 +3105,13 @@ a.decoration {
   background: rgba(17, 86, 119, 0.05);
   border: 1px dashed rgba(17, 86, 119, 0.3);
   box-sizing: border-box;
-  max-width: 524px;
-  margin: 0px 20px 32px;
+  max-width: 536px;
+  margin: 0px 40px 20px 0px;
+}
+@media (max-width: 575.98px) {
+  .actualities .actus-item.dashed {
+    padding: 60px;
+  }
 }
 .actualities .actus-item.dashed a {
   font-family: "Montserrat";
@@ -3234,10 +3306,9 @@ transition: .4s linear;
 }
 .searches .custom-dpd .dropdown.open .dropdown-label {
   background: rgba(148, 175, 192, 0.2);
-  padding: 24px;
 }
 .searches .custom-dpd .dropdown .dropdown-label {
-  background: green;
+  padding: 20px;
 }
 .searches .custom-dpd .dropdown {
   position: relative;
@@ -3682,7 +3753,7 @@ transition: .4s linear;
   }
 }
 .content-vertical .card {
-  max-width: 433px;
+  max-width: 436px;
   width: 100%;
 }
 .content-vertical .card-out {
@@ -3795,10 +3866,10 @@ transition: .4s linear;
   margin: 30px 0px 10px;
 }
 .content-vertical .card-btm-option img {
-  height: 32px;
+  height: 26px;
 }
 .content-vertical .card-btm-option img:first-child {
-  margin-right: 16px;
+  margin-right: 8px;
 }
 .content-vertical .card-btm-option a {
   color: rgba(17, 86, 119, 0.8);
@@ -7312,11 +7383,11 @@ transition: .4s linear;
 }
 .fixed-banner-search-section .works .filter-list.filter-buttons .dropdown-menu > li > a img {
   max-width: 39px;
-  height: 39px;
+  height: 46px;
+  margin-bottom: 10px;
 }
 .fixed-banner-search-section .works .filter-list.filter-buttons .dropdown-menu li {
-  width: -moz-max-content;
-  width: max-content;
+  width: 100%;
   background: rgba(17, 86, 119, 0.75);
   width: inherit;
 }
@@ -7408,9 +7479,67 @@ main.custom-header {
   flex-direction: column-reverse;
 }
 
+.my-slider-v3 {
+  max-width: 958px;
+  width: 100%;
+  margin: 0px auto 60px;
+}
+.my-slider-v3 .slick-next.slick-arrow {
+  top: 30%;
+}
+
 @media (max-width: 575.98px) {
   #contact .btn.btn-simple-theme {
     margin-top: 16px;
+  }
+}
+
+#contact {
+  margin-top: 80px;
+}
+@media (max-width: 575.98px) {
+  #contact {
+    margin-top: 40px;
+  }
+}
+#contact .top-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-bottom: 60px;
+}
+@media (max-width: 575.98px) {
+  #contact .top-content {
+    margin-top: 30px;
+  }
+}
+#contact .title {
+  color: #10100F;
+  font-family: Montserrat;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 30px; /* 125% */
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+@media (max-width: 575.98px) {
+  #contact .title {
+    font-size: 20px;
+  }
+}
+#contact .sub-title {
+  color: #10100F;
+  font-family: Montserrat;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 30px; /* 136.364% */
+  letter-spacing: 0.6px;
+}
+@media (max-width: 575.98px) {
+  #contact .sub-title {
+    font-size: 18px;
   }
 }
 
@@ -7487,7 +7616,6 @@ main.custom-header {
 .login .login-box .sub-title {
   color: #000;
   text-align: center;
-  font-feature-settings: "clig" off, "liga" off;
   font-family: Montserrat;
   font-size: 18px;
   font-style: normal;
@@ -7735,4 +7863,30 @@ main.custom-header {
   font-style: normal;
   font-weight: 700;
   line-height: 24px;
+}
+
+#home .portfolio {
+  max-width: 1008px;
+  margin: 0px auto;
+}
+#home .portfolio .btn-send a {
+  border-radius: 0px;
+  padding: 10px;
+}
+
+.actualities.actuality .actus-item {
+  background: transparent;
+}
+
+.actualities.actuality .actus-item:nth-child(2n+1) {
+  margin-right: 0px;
+}
+
+.actualities.actuality .actus-item {
+  max-width: 100%;
+  padding-top: 0px;
+}
+
+.actualities.actuality .actus-item .share {
+  margin-top: 10px;
 }/*# sourceMappingURL=style.css.map */

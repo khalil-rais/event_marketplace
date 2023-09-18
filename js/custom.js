@@ -23,7 +23,8 @@
 
 	  $(document).ready(function(){
 
-		$('.my-slider').slick({
+		  if($('.my-slider').length) {
+			  	$('.my-slider').slick({
 		  slidesToShow: 5,
 		  slidesToScroll: 1,
 		  arrows: true,
@@ -53,8 +54,10 @@
 		  }
 	  ]
 		});
-
-		$('.my-slider-v3').slick({
+		  }
+	
+		  if ($('.my-slider-v3').length) {
+			  $('.my-slider-v3').slick({
 			slidesToShow: 3,
 			slidesToScroll: 1,
 			arrows: true,
@@ -63,6 +66,13 @@
 			responsive: [
 		  {
 			breakpoint: 991,
+			settings: {
+			  slidesToShow: 3,
+			  slidesToScroll: 1,
+			}
+				},
+		  {
+			breakpoint: 958,
 			settings: {
 			  slidesToShow: 3,
 			  slidesToScroll: 1,
@@ -84,8 +94,10 @@
 			}
 		]
 		  });
-
-		  $('.my-slider-v4').slick({
+		   }
+		
+		  if ($('..my-slider-v4').length) {
+			    $('.my-slider-v4').slick({
 			slidesToShow: 4,
 			slidesToScroll: 1,
 			arrows: true,
@@ -115,6 +127,8 @@
 			}
 		]
 		  });
+		   }
+		 
 	  });
 	  
   var $ = jQuery;
@@ -249,10 +263,13 @@ function checkboxDropdown(el) {
   checkboxDropdown('.dropdown');
   
   /* Begin Menu */
-  var menuBtn = document.getElementById("menuBtn")
+  /*var menuBtn = document.getElementById("menuBtn")
   var sideNav = document.getElementById("sideNav")
-  var menu = document.getElementById("menu")
-  sideNav.style.right == "-350px";
+	var menu = document.getElementById("menu")
+	if ($('#sideNav').length) {
+		  sideNav.style.right == "-350px";
+	}
+
   menuBtn.onclick = function() {
 	  if (sideNav.style.right == "-350px") {
 		  sideNav.style.right = "0";
@@ -261,7 +278,7 @@ function checkboxDropdown(el) {
 		  sideNav.style.right = "-350px";
 		  menu.src = "https://i.postimg.cc/j5RRCtb2/menu.png";
 	  }
-  }
+  }*/
 
   $(document).ready(function() {
 
