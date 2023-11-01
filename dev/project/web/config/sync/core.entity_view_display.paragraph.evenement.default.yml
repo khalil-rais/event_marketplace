@@ -1,0 +1,25 @@
+uuid: 8d22f039-4467-4468-8b6a-7809a179e0b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.evenement.field_paragraph_multi_1
+    - paragraphs.paragraphs_type.evenement
+  module:
+    - entity_reference_revisions
+id: paragraph.evenement.default
+targetEntityType: paragraph
+bundle: evenement
+mode: default
+content:
+  field_paragraph_multi_1:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

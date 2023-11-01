@@ -1,0 +1,25 @@
+uuid: bc2b7cec-2943-48a2-815d-19adec3729fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_carrelage.field_paragraph_multi_1
+    - paragraphs.paragraphs_type.image_carrelage
+  module:
+    - entity_reference_revisions
+id: paragraph.image_carrelage.default
+targetEntityType: paragraph
+bundle: image_carrelage
+mode: default
+content:
+  field_paragraph_multi_1:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

@@ -1,0 +1,10 @@
+uuid: afa138d0-2ca8-4bb3-b077-b217c7fa7f28
+langcode: en
+status: true
+dependencies: {  }
+id: bi_image
+label: 'Double Image'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

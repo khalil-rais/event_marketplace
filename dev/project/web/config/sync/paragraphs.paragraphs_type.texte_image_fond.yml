@@ -1,0 +1,10 @@
+uuid: 50d63258-f5bd-4cbf-8231-31bb51270648
+langcode: en
+status: true
+dependencies: {  }
+id: texte_image_fond
+label: 'Texte avec Image de fond'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

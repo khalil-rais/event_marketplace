@@ -1,0 +1,23 @@
+uuid: 820c86f0-8321-4859-8aec-5b1bf2c4ed0d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_cta
+    - paragraphs.paragraphs_type.cta
+  module:
+    - options
+id: paragraph.cta.field_mode_cta
+field_name: field_mode_cta
+entity_type: paragraph
+bundle: cta
+label: 'Mode CTA'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '2'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

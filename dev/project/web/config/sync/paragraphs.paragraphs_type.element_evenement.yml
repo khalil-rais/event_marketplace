@@ -1,0 +1,10 @@
+uuid: 974397ae-be74-4ec8-ad8c-71a742b2d9e3
+langcode: en
+status: true
+dependencies: {  }
+id: element_evenement
+label: 'Élément Évènement'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

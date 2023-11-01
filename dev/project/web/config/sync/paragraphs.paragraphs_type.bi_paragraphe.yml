@@ -1,0 +1,10 @@
+uuid: 70d21ac5-55fc-45d1-b177-806693f14fb4
+langcode: en
+status: true
+dependencies: {  }
+id: bi_paragraphe
+label: 'Double Paragraphe'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

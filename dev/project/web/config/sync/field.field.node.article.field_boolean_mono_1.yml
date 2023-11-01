@@ -1,0 +1,21 @@
+uuid: 610f982c-1aa8-46aa-9c12-27214717af7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boolean_mono_1
+    - node.type.article
+id: node.article.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: node
+bundle: article
+label: 'Lister sous Actualité'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

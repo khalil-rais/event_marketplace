@@ -1,0 +1,10 @@
+uuid: 38f764fb-a535-48a8-b007-f8f7a48b02ef
+langcode: en
+status: true
+dependencies: {  }
+id: image_carrelage
+label: 'Image en Carrelage'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

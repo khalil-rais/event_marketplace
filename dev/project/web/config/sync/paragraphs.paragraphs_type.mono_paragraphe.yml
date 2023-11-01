@@ -1,0 +1,10 @@
+uuid: c66355ea-b012-4bb4-a82f-f4617a034a20
+langcode: en
+status: true
+dependencies: {  }
+id: mono_paragraphe
+label: 'Mono Paragraphe'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

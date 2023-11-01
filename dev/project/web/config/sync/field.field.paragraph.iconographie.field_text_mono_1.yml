@@ -1,0 +1,19 @@
+uuid: 5b7aef8e-193b-4408-951f-8b997fca2efa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.iconographie
+id: paragraph.iconographie.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: iconographie
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

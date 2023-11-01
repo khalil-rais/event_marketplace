@@ -1,0 +1,24 @@
+uuid: 6c3371fb-b7c1-4e0e-be35-8bbac6df44e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.fiche_etablissement
+  module:
+    - text
+id: node.fiche_etablissement.body
+field_name: body
+entity_type: node
+bundle: fiche_etablissement
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

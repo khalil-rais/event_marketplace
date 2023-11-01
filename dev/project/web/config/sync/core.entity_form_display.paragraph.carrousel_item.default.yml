@@ -1,0 +1,42 @@
+uuid: dbfc51ee-074b-4e4e-b34c-4b312eb4bf1b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carrousel_item.field_image_mono_1
+    - field.field.paragraph.carrousel_item.field_text_alignement
+    - field.field.paragraph.carrousel_item.field_text_mono_1
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - svg_image
+id: paragraph.carrousel_item.default
+targetEntityType: paragraph
+bundle: carrousel_item
+mode: default
+content:
+  field_image_mono_1:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_text_alignement:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

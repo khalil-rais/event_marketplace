@@ -1,0 +1,10 @@
+uuid: d3663859-53ee-405c-9cbe-533e460e4e2a
+langcode: en
+status: true
+dependencies: {  }
+id: single_image
+label: 'Single Image'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

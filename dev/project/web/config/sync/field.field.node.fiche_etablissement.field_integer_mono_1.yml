@@ -1,0 +1,23 @@
+uuid: dbd62cdf-d39a-4d8b-b619-4a1eff904738
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_1
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_1
+field_name: field_integer_mono_1
+entity_type: node
+bundle: fiche_etablissement
+label: 'Capacité - Espace'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

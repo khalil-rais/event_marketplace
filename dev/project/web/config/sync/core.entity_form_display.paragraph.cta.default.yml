@@ -1,0 +1,50 @@
+uuid: 7b4f26bd-52b1-42a9-961f-acc61fa9b92c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta.field_link_mono_1
+    - field.field.paragraph.cta.field_mode_cta
+    - field.field.paragraph.cta.field_text_mono_1
+    - field.field.paragraph.cta.field_text_mono_2
+    - paragraphs.paragraphs_type.cta
+  module:
+    - link
+id: paragraph.cta.default
+targetEntityType: paragraph
+bundle: cta
+mode: default
+content:
+  field_link_mono_1:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_mode_cta:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

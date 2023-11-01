@@ -1,0 +1,19 @@
+uuid: 71cad22f-3698-43b6-b874-d9a05c8ecee8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.element_evenement
+id: paragraph.element_evenement.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: element_evenement
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

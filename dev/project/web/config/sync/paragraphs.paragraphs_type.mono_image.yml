@@ -1,0 +1,10 @@
+uuid: e746b0eb-cf88-48cb-95b2-ff7331d39930
+langcode: en
+status: true
+dependencies: {  }
+id: mono_image
+label: 'Mono Image'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

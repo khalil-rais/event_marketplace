@@ -1,0 +1,22 @@
+uuid: c728d6b0-0b9d-4e7a-a144-cf2dbc7481a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partenaire.field_content_multi_1
+    - paragraphs.paragraphs_type.partenaire
+id: paragraph.partenaire.default
+targetEntityType: paragraph
+bundle: partenaire
+mode: default
+content:
+  field_content_multi_1:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

@@ -1,0 +1,8 @@
+uuid: 346afa09-710d-4653-b20d-6a195e853d18
+langcode: en
+status: true
+dependencies: {  }
+name: 'Services et Installations'
+vid: service_installation
+description: ''
+weight: 0

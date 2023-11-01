@@ -1,0 +1,20 @@
+uuid: 7fd06f4a-5776-4b24-be16-b7d3a06d82a9
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_html_simple_mono_1
+field_name: field_html_simple_mono_1
+entity_type: paragraph
+type: text
+settings:
+  max_length: 255
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

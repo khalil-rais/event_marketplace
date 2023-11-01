@@ -1,0 +1,10 @@
+uuid: 37741503-9e06-4d66-9baa-4cc0a68bddd1
+langcode: en
+status: true
+dependencies: {  }
+id: texte_libre
+label: 'Texte Libre'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

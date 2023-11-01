@@ -1,0 +1,21 @@
+uuid: 7f77867a-cfbf-4577-a40b-a5a784922209
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode
+    - paragraphs.paragraphs_type.iconographie
+  module:
+    - options
+id: paragraph.iconographie.field_mode
+field_name: field_mode
+entity_type: paragraph
+bundle: iconographie
+label: Mode
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

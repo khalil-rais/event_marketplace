@@ -1,0 +1,10 @@
+uuid: c56b27bc-f83f-4e0d-bf3f-bfb4ffc67195
+langcode: en
+status: true
+dependencies: {  }
+id: formulaire_integre
+label: 'Formulaire intégré'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

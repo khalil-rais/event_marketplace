@@ -1,0 +1,19 @@
+uuid: a1580526-a9f5-4d10-a9a4-cab2be003ce4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.mono_paragraphe
+id: paragraph.mono_paragraphe.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: mono_paragraphe
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

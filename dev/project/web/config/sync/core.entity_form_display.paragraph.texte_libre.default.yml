@@ -1,0 +1,25 @@
+uuid: 89b266df-cb30-49ad-90ce-b7ab5f2447ab
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.texte_libre.field_html_mono_1
+    - paragraphs.paragraphs_type.texte_libre
+  module:
+    - text
+id: paragraph.texte_libre.default
+targetEntityType: paragraph
+bundle: texte_libre
+mode: default
+content:
+  field_html_mono_1:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,27 @@
+uuid: 890b2683-2965-47b5-b67a-e16e0604e400
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_image_fond
+field_name: field_image_fond
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '1'
+      label: 'Mode 16/9'
+    -
+      value: '2'
+      label: 'Image Libre'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

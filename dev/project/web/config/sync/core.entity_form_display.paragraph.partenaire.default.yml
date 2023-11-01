@@ -1,0 +1,25 @@
+uuid: cc3d53b0-432c-4100-8691-0c441bd4cb53
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partenaire.field_content_multi_1
+    - paragraphs.paragraphs_type.partenaire
+id: paragraph.partenaire.default
+targetEntityType: paragraph
+bundle: partenaire
+mode: default
+content:
+  field_content_multi_1:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

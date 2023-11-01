@@ -1,0 +1,49 @@
+uuid: 226956b2-4d2c-4dfd-ba1d-fec9756abf55
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.single_image.field_html_mono_1
+    - field.field.paragraph.single_image.field_image_mono_1
+    - field.field.paragraph.single_image.field_text_mono_1
+    - paragraphs.paragraphs_type.single_image
+  module:
+    - svg_image
+    - text
+id: paragraph.single_image.default
+targetEntityType: paragraph
+bundle: single_image
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_image_mono_1:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

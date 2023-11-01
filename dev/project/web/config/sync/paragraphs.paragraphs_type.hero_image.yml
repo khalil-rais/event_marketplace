@@ -1,0 +1,10 @@
+uuid: 362e9d82-074e-40d4-8529-5c4bed5aaaf4
+langcode: en
+status: true
+dependencies: {  }
+id: hero_image
+label: 'Hero Image'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

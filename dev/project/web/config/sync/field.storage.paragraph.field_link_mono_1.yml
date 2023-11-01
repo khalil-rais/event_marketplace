@@ -1,0 +1,19 @@
+uuid: 4388bd4b-848d-420a-9c97-252e83424094
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_link_mono_1
+field_name: field_link_mono_1
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

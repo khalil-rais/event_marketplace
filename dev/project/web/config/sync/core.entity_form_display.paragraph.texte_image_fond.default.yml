@@ -1,0 +1,57 @@
+uuid: 648e209a-2ba0-4b30-b11f-f3a5a3dba29c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.texte_image_fond.field_html_mono_1
+    - field.field.paragraph.texte_image_fond.field_image_fond
+    - field.field.paragraph.texte_image_fond.field_mode_rectangle
+    - field.field.paragraph.texte_image_fond.field_text_mono_1
+    - field.field.paragraph.texte_image_fond.field_text_mono_2
+    - paragraphs.paragraphs_type.texte_image_fond
+  module:
+    - text
+id: paragraph.texte_image_fond.default
+targetEntityType: paragraph
+bundle: texte_image_fond
+mode: default
+content:
+  field_html_mono_1:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_image_fond:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_mode_rectangle:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

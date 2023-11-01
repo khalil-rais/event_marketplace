@@ -1,0 +1,38 @@
+uuid: 2af9328d-cfd1-4400-9545-d4e65908b284
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image_mono_2
+    - paragraphs.paragraphs_type.bi_image
+  module:
+    - image
+id: paragraph.bi_image.field_image_mono_2
+field_name: field_image_mono_2
+entity_type: paragraph
+bundle: bi_image
+label: 'Image 2'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

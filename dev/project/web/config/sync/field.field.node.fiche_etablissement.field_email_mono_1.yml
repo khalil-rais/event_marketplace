@@ -1,0 +1,19 @@
+uuid: 1be55d6e-4f58-486f-a8ba-81e7188e4e5a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email_mono_1
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_email_mono_1
+field_name: field_email_mono_1
+entity_type: node
+bundle: fiche_etablissement
+label: E-mail
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

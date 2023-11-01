@@ -1,0 +1,21 @@
+uuid: 55e4fcdd-2245-4c0d-b54c-3cbc33b241de
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_formulaire
+    - paragraphs.paragraphs_type.formulaire_integre
+  module:
+    - options
+id: paragraph.formulaire_integre.field_mode_formulaire
+field_name: field_mode_formulaire
+entity_type: paragraph
+bundle: formulaire_integre
+label: 'Mode Formulaire'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

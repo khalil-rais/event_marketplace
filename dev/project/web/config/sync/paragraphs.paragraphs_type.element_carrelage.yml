@@ -1,0 +1,10 @@
+uuid: df8f539e-96f8-4146-979d-09375da90af9
+langcode: en
+status: true
+dependencies: {  }
+id: element_carrelage
+label: 'Élément Carrelage'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

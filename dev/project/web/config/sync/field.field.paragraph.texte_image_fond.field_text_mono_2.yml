@@ -1,0 +1,19 @@
+uuid: fb786fdb-fdfd-4b8d-a96e-e5a2dff547f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_2
+    - paragraphs.paragraphs_type.texte_image_fond
+id: paragraph.texte_image_fond.field_text_mono_2
+field_name: field_text_mono_2
+entity_type: paragraph
+bundle: texte_image_fond
+label: 'Titre fin'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,58 @@
+uuid: 262011dc-d1ce-48a6-957b-1e5a375258db
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.iconographie.field_image_multi_1
+    - field.field.paragraph.iconographie.field_mode
+    - field.field.paragraph.iconographie.field_text_mono_1
+    - field.field.paragraph.iconographie.field_text_mono_2
+    - paragraphs.paragraphs_type.iconographie
+  module:
+    - options
+    - svg_image
+id: paragraph.iconographie.default
+targetEntityType: paragraph
+bundle: iconographie
+mode: default
+content:
+  field_image_multi_1:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_mode:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text_mono_2:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  search_api_excerpt: true

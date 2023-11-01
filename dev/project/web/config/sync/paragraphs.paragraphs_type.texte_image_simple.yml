@@ -1,0 +1,10 @@
+uuid: 86b209fc-c806-4b05-a0a5-2792bd7d5d9a
+langcode: en
+status: true
+dependencies: {  }
+id: texte_image_simple
+label: 'Texte avec Image Simple'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

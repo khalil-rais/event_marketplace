@@ -1,0 +1,19 @@
+uuid: e633b867-716b-4195-8eb0-358a5f4b788e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.element_carrelage
+id: paragraph.element_carrelage.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: element_carrelage
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

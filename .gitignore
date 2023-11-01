@@ -1,0 +1,66 @@
+# gitignore template for Drupal 8 projects
+#
+# earlier versions of Drupal are tracked in `community/PHP/`
+#
+# follows official upstream conventions:
+# https://www.drupal.org/docs/develop/using-composer
+
+# Ignore configuration files that may contain sensitive information
+/dev/project/web/sites/*/*settings*.php
+/dev/project/web/sites/*/*services*.yml
+
+# Ignore paths that may contain user-generated content
+/dev/project/web/sites/*/files
+/dev/project/web/sites/*/public
+/dev/project/web/sites/*/private
+/dev/project/web/sites/*/files-public
+/dev/project/web/sites/*/files-private
+
+# Ignore paths that may contain temporary files
+/dev/project/web/sites/*/translations
+/dev/project/web/sites/*/tmp
+/dev/project/web/sites/*/cache
+
+# Ignore drupal core (if not versioning drupal sources)
+/dev/project/web/vendor
+/dev/project/web/core
+/dev/project/web/modules/README.txt
+/dev/project/web/profiles/README.txt
+/dev/project/web/sites/development.services.yml
+/dev/project/web/sites/example.settings.local.php
+/dev/project/web/sites/example.sites.php
+/dev/project/web/sites/README.txt
+/dev/project/web/themes/README.txt
+/dev/project/web/.csslintrc
+/dev/project/web/.editorconfig
+/dev/project/web/.eslintignore
+/dev/project/web/.eslintrc.json
+/dev/project/web/.gitattributes
+/dev/project/web/.htaccess
+/dev/project/web/.ht.router.php
+/dev/project/web/autoload.php
+/dev/project/web/composer.json
+/dev/project/web/composer.lock
+/dev/project/web/example.gitignore
+/dev/project/web/index.php
+/dev/project/web/INSTALL.txt
+/dev/project/web/LICENSE.txt
+/dev/project/web/README.txt
+/dev/project/web/robots.txt
+/dev/project/web/update.php
+/dev/project/web/web.config
+
+# Ignore vendor dependencies and scripts
+/dev/project/vendor
+/dev/project/composer.phar
+/dev/project/composer
+/dev/project/robo.phar
+/dev/project/robo
+/dev/project/drush.phar
+/dev/project/drush
+/dev/project/drupal.phar
+/dev/project/drupal
+/dev/project/web/modules/contrib
+/dev/project/web/themes/contrib
+/dev/.env
+/dev/docker-compose.yml

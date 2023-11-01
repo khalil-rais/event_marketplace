@@ -1,0 +1,35 @@
+uuid: 99546a49-de2c-473b-b569-4bb5d9031943
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.bi_paragraphe.field_paragraph_x2_1
+    - paragraphs.paragraphs_type.bi_paragraphe
+  module:
+    - paragraphs
+id: paragraph.bi_paragraphe.default
+targetEntityType: paragraph
+bundle: bi_paragraphe
+mode: default
+content:
+  field_paragraph_x2_1:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

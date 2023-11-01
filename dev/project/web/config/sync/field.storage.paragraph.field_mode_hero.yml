@@ -1,0 +1,27 @@
+uuid: 3f48d828-50a9-456e-8283-b0a1dde07de1
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_mode_hero
+field_name: field_mode_hero
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '1'
+      label: Actualité
+    -
+      value: '2'
+      label: Partenaire
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,28 @@
+uuid: 1f167f2f-31a4-48b5-971f-72085d5512aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_html_mono_1
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.element_evenement
+  module:
+    - text
+id: paragraph.element_evenement.field_html_mono_1
+field_name: field_html_mono_1
+entity_type: paragraph
+bundle: element_evenement
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text_long

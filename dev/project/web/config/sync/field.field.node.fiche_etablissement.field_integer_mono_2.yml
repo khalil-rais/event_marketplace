@@ -1,0 +1,23 @@
+uuid: e402274d-eb51-4076-87d3-0da0fd3a38aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_2
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_2
+field_name: field_integer_mono_2
+entity_type: node
+bundle: fiche_etablissement
+label: Chambre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

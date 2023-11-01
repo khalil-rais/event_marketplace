@@ -1,0 +1,19 @@
+uuid: 0dcc2740-3d7a-456a-bf15-96f2edf1a1e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.texte_image_fond
+id: paragraph.texte_image_fond.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: texte_image_fond
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

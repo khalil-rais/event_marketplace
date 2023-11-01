@@ -1,0 +1,36 @@
+uuid: 1496357a-9698-4d1c-8710-341be4c6c7fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carrousel.field_boolean_mono_1
+    - field.field.paragraph.carrousel.field_paragraph_multi_1
+    - paragraphs.paragraphs_type.carrousel
+  module:
+    - entity_reference_revisions
+id: paragraph.carrousel.default
+targetEntityType: paragraph
+bundle: carrousel
+mode: default
+content:
+  field_boolean_mono_1:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_paragraph_multi_1:
+    type: entity_reference_revisions_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

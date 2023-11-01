@@ -1,0 +1,30 @@
+uuid: 5c72b782-9675-4163-9a4d-f20f627f8569
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_mode_rectangle
+field_name: field_mode_rectangle
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '1'
+      label: 'Sans Rectangles'
+    -
+      value: '2'
+      label: 'Avec 2 rectangles blancs'
+    -
+      value: '3'
+      label: 'Avec 3 rectangles blancs'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

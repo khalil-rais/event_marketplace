@@ -1,0 +1,21 @@
+uuid: dd171738-85f5-43cd-bfb9-c874ac69b781
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_rectangle
+    - paragraphs.paragraphs_type.texte_image_fond
+  module:
+    - options
+id: paragraph.texte_image_fond.field_mode_rectangle
+field_name: field_mode_rectangle
+entity_type: paragraph
+bundle: texte_image_fond
+label: 'Modes Rectangles'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

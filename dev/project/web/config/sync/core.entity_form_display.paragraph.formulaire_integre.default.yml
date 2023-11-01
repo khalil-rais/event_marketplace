@@ -1,0 +1,37 @@
+uuid: 95a85ca8-8362-424b-ba1f-bb2f314f3c37
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.formulaire_integre.field_mode_formulaire
+    - field.field.paragraph.formulaire_integre.field_mode_image
+    - field.field.paragraph.formulaire_integre.field_text_mono_1
+    - paragraphs.paragraphs_type.formulaire_integre
+id: paragraph.formulaire_integre.default
+targetEntityType: paragraph
+bundle: formulaire_integre
+mode: default
+content:
+  field_mode_formulaire:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_mode_image:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

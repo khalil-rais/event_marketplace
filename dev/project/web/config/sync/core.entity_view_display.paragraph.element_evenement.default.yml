@@ -1,0 +1,32 @@
+uuid: 6a660484-e9f9-4279-8218-572437475da5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.element_evenement.field_html_mono_1
+    - field.field.paragraph.element_evenement.field_text_mono_1
+    - paragraphs.paragraphs_type.element_evenement
+  module:
+    - text
+id: paragraph.element_evenement.default
+targetEntityType: paragraph
+bundle: element_evenement
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

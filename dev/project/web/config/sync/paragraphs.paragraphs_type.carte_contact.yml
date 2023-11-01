@@ -1,0 +1,10 @@
+uuid: 6127d814-ec8f-414a-99c2-72a58ff49f4d
+langcode: en
+status: true
+dependencies: {  }
+id: carte_contact
+label: 'Carte Contact'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

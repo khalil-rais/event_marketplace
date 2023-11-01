@@ -1,0 +1,79 @@
+uuid: fc006a83-6ef2-4e3b-b7b3-b734f86aded9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.element_carrelage.field_html_mono_1
+    - field.field.paragraph.element_carrelage.field_image_mono_1
+    - field.field.paragraph.element_carrelage.field_image_mono_2
+    - field.field.paragraph.element_carrelage.field_link_mono_1
+    - field.field.paragraph.element_carrelage.field_text_mono_1
+    - paragraphs.paragraphs_type.element_carrelage
+  module:
+    - link
+    - svg_image
+    - text
+id: paragraph.element_carrelage.default
+targetEntityType: paragraph
+bundle: element_carrelage
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_image_mono_1:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_image_mono_2:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_link_mono_1:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

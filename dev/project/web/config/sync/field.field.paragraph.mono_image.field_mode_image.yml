@@ -1,0 +1,23 @@
+uuid: 1541d4dd-bd51-43f0-986a-9d83196320b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_image
+    - paragraphs.paragraphs_type.mono_image
+  module:
+    - options
+id: paragraph.mono_image.field_mode_image
+field_name: field_mode_image
+entity_type: paragraph
+bundle: mono_image
+label: 'Mode Image'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '1'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

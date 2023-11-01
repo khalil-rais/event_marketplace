@@ -1,0 +1,21 @@
+uuid: 4cafdbe1-04c5-4d63-af69-f54c758275aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_boolean_mono_1
+    - paragraphs.paragraphs_type.carrousel
+id: paragraph.carrousel.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: paragraph
+bundle: carrousel
+label: 'Formulaire actif'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

@@ -1,0 +1,23 @@
+uuid: bee1da20-416c-4816-bbf9-97a87ffe09d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_alignement
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - options
+id: paragraph.carrousel_item.field_text_alignement
+field_name: field_text_alignement
+entity_type: paragraph
+bundle: carrousel_item
+label: 'Alignement du Texte'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '1'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,58 @@
+uuid: 7398de10-b052-4e9c-af9a-2f0408422c86
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.texte_image_fond.field_html_mono_1
+    - field.field.paragraph.texte_image_fond.field_image_fond
+    - field.field.paragraph.texte_image_fond.field_mode_rectangle
+    - field.field.paragraph.texte_image_fond.field_text_mono_1
+    - field.field.paragraph.texte_image_fond.field_text_mono_2
+    - paragraphs.paragraphs_type.texte_image_fond
+  module:
+    - options
+    - text
+id: paragraph.texte_image_fond.default
+targetEntityType: paragraph
+bundle: texte_image_fond
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_image_fond:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_mode_rectangle:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text_mono_2:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  search_api_excerpt: true

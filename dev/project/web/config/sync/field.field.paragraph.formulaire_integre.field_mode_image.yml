@@ -1,0 +1,23 @@
+uuid: 36cb7cbf-c061-4e4c-8255-f3e8c73f1f59
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_image
+    - paragraphs.paragraphs_type.formulaire_integre
+  module:
+    - options
+id: paragraph.formulaire_integre.field_mode_image
+field_name: field_mode_image
+entity_type: paragraph
+bundle: formulaire_integre
+label: Nature
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '1'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

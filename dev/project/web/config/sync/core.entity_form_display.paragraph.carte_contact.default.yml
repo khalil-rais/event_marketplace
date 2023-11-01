@@ -1,0 +1,43 @@
+uuid: 36084202-f590-4e67-b14e-e467b19bcde6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carte_contact.field_html_mono_1
+    - field.field.paragraph.carte_contact.field_text_mono_1
+    - field.field.paragraph.carte_contact.field_text_mono_2
+    - paragraphs.paragraphs_type.carte_contact
+  module:
+    - text
+id: paragraph.carte_contact.default
+targetEntityType: paragraph
+bundle: carte_contact
+mode: default
+content:
+  field_html_mono_1:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,49 @@
+uuid: 1fdc703a-0096-4589-83b7-f800981bac64
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.carrousel_item.field_image_mono_1
+    - field.field.paragraph.carrousel_item.field_text_alignement
+    - field.field.paragraph.carrousel_item.field_text_mono_1
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - options
+    - svg_image
+id: paragraph.carrousel_item.default
+targetEntityType: paragraph
+bundle: carrousel_item
+mode: default
+content:
+  field_image_mono_1:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_alignement:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

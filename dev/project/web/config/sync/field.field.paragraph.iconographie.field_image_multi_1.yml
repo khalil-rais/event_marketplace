@@ -1,0 +1,38 @@
+uuid: 0385eb9c-2564-44c0-b0ac-4fd2d340b175
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image_multi_1
+    - paragraphs.paragraphs_type.iconographie
+  module:
+    - image
+id: paragraph.iconographie.field_image_multi_1
+field_name: field_image_multi_1
+entity_type: paragraph
+bundle: iconographie
+label: Image
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg svg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

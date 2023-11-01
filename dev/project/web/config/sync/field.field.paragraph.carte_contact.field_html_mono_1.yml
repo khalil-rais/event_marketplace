@@ -1,0 +1,28 @@
+uuid: 0e3189dc-af17-46ea-8940-503b52fc1856
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_html_mono_1
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.carte_contact
+  module:
+    - text
+id: paragraph.carte_contact.field_html_mono_1
+field_name: field_html_mono_1
+entity_type: paragraph
+bundle: carte_contact
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text_long

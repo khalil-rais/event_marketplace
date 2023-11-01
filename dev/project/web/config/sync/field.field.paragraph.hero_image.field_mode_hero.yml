@@ -1,0 +1,21 @@
+uuid: 26599e12-0b6d-4547-96d0-091feac95a09
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mode_hero
+    - paragraphs.paragraphs_type.hero_image
+  module:
+    - options
+id: paragraph.hero_image.field_mode_hero
+field_name: field_mode_hero
+entity_type: paragraph
+bundle: hero_image
+label: "Mode\_Hero"
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

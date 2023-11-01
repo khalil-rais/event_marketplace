@@ -1,0 +1,101 @@
+uuid: 001cb668-677b-4248-b737-e7db6040fe2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_multi_2
+    - node.type.fiche_etablissement
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.fiche_grille
+    - paragraphs.paragraphs_type.iconographie
+    - paragraphs.paragraphs_type.mono_image
+    - paragraphs.paragraphs_type.texte_image_fond
+    - paragraphs.paragraphs_type.texte_libre
+  module:
+    - entity_reference_revisions
+id: node.fiche_etablissement.field_paragraph_multi_2
+field_name: field_paragraph_multi_2
+entity_type: node
+bundle: fiche_etablissement
+label: 'Composant Éditorial'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      cta: cta
+      fiche_grille: fiche_grille
+      iconographie: iconographie
+      mono_image: mono_image
+      texte_image_fond: texte_image_fond
+      texte_libre: texte_libre
+    negate: 0
+    target_bundles_drag_drop:
+      bi_image:
+        weight: 22
+        enabled: false
+      bi_paragraphe:
+        weight: 23
+        enabled: false
+      carrousel:
+        weight: 24
+        enabled: false
+      carrousel_item:
+        weight: 25
+        enabled: false
+      carte_contact:
+        weight: 26
+        enabled: false
+      cta:
+        weight: 27
+        enabled: true
+      element_carrelage:
+        weight: 28
+        enabled: false
+      element_evenement:
+        weight: 29
+        enabled: false
+      evenement:
+        weight: 30
+        enabled: false
+      fiche_grille:
+        weight: 31
+        enabled: true
+      formulaire_integre:
+        weight: 32
+        enabled: false
+      hero_image:
+        weight: 33
+        enabled: false
+      iconographie:
+        weight: 34
+        enabled: true
+      image_carrelage:
+        weight: 35
+        enabled: false
+      mono_image:
+        weight: 36
+        enabled: true
+      mono_paragraphe:
+        weight: 37
+        enabled: false
+      partenaire:
+        weight: 38
+        enabled: false
+      single_image:
+        weight: 39
+        enabled: false
+      texte_image_fond:
+        weight: 40
+        enabled: true
+      texte_image_simple:
+        weight: 41
+        enabled: false
+      texte_libre:
+        weight: 42
+        enabled: true
+field_type: entity_reference_revisions

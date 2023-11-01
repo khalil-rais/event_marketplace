@@ -1,0 +1,88 @@
+uuid: 08dd465a-dc09-467d-a1b8-dd1f631c2c41
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_paragraph_multi_1
+    - paragraphs.paragraphs_type.carrousel
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - entity_reference_revisions
+id: paragraph.carrousel.field_paragraph_multi_1
+field_name: field_paragraph_multi_1
+entity_type: paragraph
+bundle: carrousel
+label: 'Élément Carrousel'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      carrousel_item: carrousel_item
+    negate: 0
+    target_bundles_drag_drop:
+      bi_image:
+        weight: 22
+        enabled: false
+      bi_paragraphe:
+        weight: 23
+        enabled: false
+      capacite:
+        weight: 24
+        enabled: false
+      carrousel:
+        weight: 25
+        enabled: false
+      carrousel_item:
+        weight: 21
+        enabled: true
+      carte_contact:
+        weight: 26
+        enabled: false
+      contact:
+        weight: 27
+        enabled: false
+      cta:
+        weight: 28
+        enabled: false
+      evenement:
+        weight: 29
+        enabled: false
+      fiche_grille:
+        weight: 30
+        enabled: false
+      formulaire_integre:
+        weight: 31
+        enabled: false
+      hero_image:
+        weight: 32
+        enabled: false
+      iconographie:
+        weight: 33
+        enabled: false
+      image_carrelage:
+        weight: 34
+        enabled: false
+      mono_image:
+        weight: 35
+        enabled: false
+      mono_paragraphe:
+        weight: 36
+        enabled: false
+      partenaire:
+        weight: 37
+        enabled: false
+      texte_image_fond:
+        weight: 38
+        enabled: false
+      texte_image_simple:
+        weight: 39
+        enabled: false
+      texte_libre:
+        weight: 40
+        enabled: false
+field_type: entity_reference_revisions

@@ -1,0 +1,93 @@
+uuid: 0e7d705a-0a4f-43f9-a1c5-9318de6a88fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_mono_1
+    - node.type.article
+    - paragraphs.paragraphs_type.carrousel
+    - paragraphs.paragraphs_type.hero_image
+  module:
+    - entity_reference_revisions
+id: node.article.field_paragraph_mono_1
+field_name: field_paragraph_mono_1
+entity_type: node
+bundle: article
+label: Header
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      carrousel: carrousel
+      hero_image: hero_image
+    negate: 0
+    target_bundles_drag_drop:
+      bi_image:
+        weight: 22
+        enabled: false
+      bi_paragraphe:
+        weight: 23
+        enabled: false
+      carrousel:
+        weight: 24
+        enabled: true
+      carrousel_item:
+        weight: 25
+        enabled: false
+      carte_contact:
+        weight: 26
+        enabled: false
+      cta:
+        weight: 27
+        enabled: false
+      element_carrelage:
+        weight: 28
+        enabled: false
+      element_evenement:
+        weight: 29
+        enabled: false
+      evenement:
+        weight: 30
+        enabled: false
+      fiche_grille:
+        weight: 31
+        enabled: false
+      formulaire_integre:
+        weight: 32
+        enabled: false
+      hero_image:
+        weight: 33
+        enabled: true
+      iconographie:
+        weight: 34
+        enabled: false
+      image_carrelage:
+        weight: 35
+        enabled: false
+      mono_image:
+        weight: 36
+        enabled: false
+      mono_paragraphe:
+        weight: 37
+        enabled: false
+      partenaire:
+        weight: 38
+        enabled: false
+      single_image:
+        weight: 39
+        enabled: false
+      texte_image_fond:
+        weight: 40
+        enabled: false
+      texte_image_simple:
+        weight: 41
+        enabled: false
+      texte_libre:
+        weight: 42
+        enabled: false
+field_type: entity_reference_revisions

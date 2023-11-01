@@ -1,0 +1,34 @@
+uuid: edaa1e39-3b5b-47e2-bcec-d6b5b7d681e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.element_evenement.field_html_mono_1
+    - field.field.paragraph.element_evenement.field_text_mono_1
+    - paragraphs.paragraphs_type.element_evenement
+  module:
+    - text
+id: paragraph.element_evenement.default
+targetEntityType: paragraph
+bundle: element_evenement
+mode: default
+content:
+  field_html_mono_1:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

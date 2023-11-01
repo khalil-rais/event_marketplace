@@ -1,0 +1,10 @@
+uuid: c4ce33da-ec8e-4310-826c-1c219d04e439
+langcode: en
+status: true
+dependencies: {  }
+id: fiche_grille
+label: 'Fiche en Grille'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

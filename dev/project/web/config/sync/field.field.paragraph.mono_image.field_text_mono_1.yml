@@ -1,0 +1,19 @@
+uuid: 1ac538e7-b0f4-4ed4-90fb-d42918a1aa9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.mono_image
+id: paragraph.mono_image.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: mono_image
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

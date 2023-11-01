@@ -1,0 +1,28 @@
+uuid: 2319dce3-cdf2-4285-a9b2-f85c42d5d79f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_html_simple_mono_1
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.texte_image_simple
+  module:
+    - text
+id: paragraph.texte_image_simple.field_html_simple_mono_1
+field_name: field_html_simple_mono_1
+entity_type: paragraph
+bundle: texte_image_simple
+label: Titre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text

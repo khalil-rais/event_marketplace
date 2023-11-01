@@ -1,0 +1,23 @@
+uuid: a37482f4-5250-4916-a97a-36802a2fcff0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.texte_libre.field_html_mono_1
+    - paragraphs.paragraphs_type.texte_libre
+  module:
+    - text
+id: paragraph.texte_libre.default
+targetEntityType: paragraph
+bundle: texte_libre
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  search_api_excerpt: true

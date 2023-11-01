@@ -1,0 +1,91 @@
+uuid: cebf67f3-32a8-45b7-ba9b-d3274733ecba
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_multi_1
+    - node.type.fiche_etablissement
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - entity_reference_revisions
+id: node.fiche_etablissement.field_paragraph_multi_1
+field_name: field_paragraph_multi_1
+entity_type: node
+bundle: fiche_etablissement
+label: Carrousel
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      carrousel_item: carrousel_item
+    negate: 0
+    target_bundles_drag_drop:
+      bi_image:
+        weight: 22
+        enabled: false
+      bi_paragraphe:
+        weight: 23
+        enabled: false
+      carrousel:
+        weight: 24
+        enabled: false
+      carrousel_item:
+        weight: 25
+        enabled: true
+      carte_contact:
+        weight: 26
+        enabled: false
+      cta:
+        weight: 27
+        enabled: false
+      element_carrelage:
+        weight: 28
+        enabled: false
+      element_evenement:
+        weight: 29
+        enabled: false
+      evenement:
+        weight: 30
+        enabled: false
+      fiche_grille:
+        weight: 31
+        enabled: false
+      formulaire_integre:
+        weight: 32
+        enabled: false
+      hero_image:
+        weight: 33
+        enabled: false
+      iconographie:
+        weight: 34
+        enabled: false
+      image_carrelage:
+        weight: 35
+        enabled: false
+      mono_image:
+        weight: 36
+        enabled: false
+      mono_paragraphe:
+        weight: 37
+        enabled: false
+      partenaire:
+        weight: 38
+        enabled: false
+      single_image:
+        weight: 39
+        enabled: false
+      texte_image_fond:
+        weight: 40
+        enabled: false
+      texte_image_simple:
+        weight: 41
+        enabled: false
+      texte_libre:
+        weight: 42
+        enabled: false
+field_type: entity_reference_revisions

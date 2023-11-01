@@ -1,0 +1,29 @@
+uuid: 18a3e1e7-9e76-4f77-b4ac-5f488b317165
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_content_multi_1
+    - node.type.fiche_etablissement
+    - paragraphs.paragraphs_type.partenaire
+id: paragraph.partenaire.field_content_multi_1
+field_name: field_content_multi_1
+entity_type: paragraph
+bundle: partenaire
+label: 'Fiches sélectionnées'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      fiche_etablissement: fiche_etablissement
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

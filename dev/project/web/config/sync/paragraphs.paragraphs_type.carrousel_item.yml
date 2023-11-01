@@ -1,0 +1,10 @@
+uuid: cea5c1a7-e986-4998-b0e8-88057ddc414c
+langcode: en
+status: true
+dependencies: {  }
+id: carrousel_item
+label: 'Carrousel Item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

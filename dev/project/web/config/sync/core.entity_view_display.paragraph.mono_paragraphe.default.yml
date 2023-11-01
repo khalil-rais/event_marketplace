@@ -1,0 +1,32 @@
+uuid: d9dcc181-dd28-4c49-9f5d-0eaef68ef706
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.mono_paragraphe.field_html_mono_1
+    - field.field.paragraph.mono_paragraphe.field_text_mono_1
+    - paragraphs.paragraphs_type.mono_paragraphe
+  module:
+    - text
+id: paragraph.mono_paragraphe.default
+targetEntityType: paragraph
+bundle: mono_paragraphe
+mode: default
+content:
+  field_html_mono_1:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

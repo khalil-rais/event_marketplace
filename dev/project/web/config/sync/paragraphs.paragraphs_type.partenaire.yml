@@ -1,0 +1,10 @@
+uuid: 9e77719b-8e1f-4f08-8766-272a596a0dd3
+langcode: en
+status: true
+dependencies: {  }
+id: partenaire
+label: Partenaire
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,8 @@
+uuid: 4d3a506d-705c-4e63-930f-5e117b0b3110
+langcode: en
+status: true
+dependencies: {  }
+name: Activité
+vid: activite
+description: ''
+weight: 0

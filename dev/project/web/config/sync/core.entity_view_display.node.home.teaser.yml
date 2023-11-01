@@ -1,0 +1,35 @@
+uuid: ee85ec3d-d2fa-4175-a3d6-c0dcb61ae34c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.home.body
+    - field.field.node.home.field_paragraph_multi_1
+    - field.field.node.home.field_paragraph_multi_2
+    - node.type.home
+  module:
+    - text
+    - user
+id: node.home.teaser
+targetEntityType: node
+bundle: home
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_paragraph_multi_1: true
+  field_paragraph_multi_2: true
+  search_api_excerpt: true

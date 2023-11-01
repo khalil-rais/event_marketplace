@@ -1,0 +1,22 @@
+uuid: 7c1c9c3e-ef52-4db1-a43a-abe4ed727ca4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fiche_grille.field_content_multi_1
+    - paragraphs.paragraphs_type.fiche_grille
+id: paragraph.fiche_grille.default
+targetEntityType: paragraph
+bundle: fiche_grille
+mode: default
+content:
+  field_content_multi_1:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

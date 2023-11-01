@@ -1,0 +1,27 @@
+uuid: 2421c3de-dfe3-4742-b34b-70f6ab7ce594
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_mode_formulaire
+field_name: field_mode_formulaire
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '1'
+      label: 'Recherche Fiches'
+    -
+      value: '2'
+      label: 'Inscription Newsletter'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
