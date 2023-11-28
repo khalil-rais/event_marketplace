@@ -5,11 +5,8 @@ dependencies:
   config:
     - field.storage.node.field_paragraph_multi_2
     - node.type.fiche_etablissement
-    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.bi_paragraphe
     - paragraphs.paragraphs_type.fiche_grille
-    - paragraphs.paragraphs_type.iconographie
-    - paragraphs.paragraphs_type.mono_image
-    - paragraphs.paragraphs_type.texte_image_fond
     - paragraphs.paragraphs_type.texte_libre
   module:
     - entity_reference_revisions
@@ -27,20 +24,20 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
-      cta: cta
+      bi_paragraphe: bi_paragraphe
       fiche_grille: fiche_grille
-      iconographie: iconographie
-      mono_image: mono_image
-      texte_image_fond: texte_image_fond
       texte_libre: texte_libre
     negate: 0
     target_bundles_drag_drop:
+      acces:
+        weight: 24
+        enabled: false
       bi_image:
         weight: 22
         enabled: false
       bi_paragraphe:
         weight: 23
-        enabled: false
+        enabled: true
       carrousel:
         weight: 24
         enabled: false
@@ -50,9 +47,12 @@ settings:
       carte_contact:
         weight: 26
         enabled: false
+      contact:
+        weight: 30
+        enabled: false
       cta:
         weight: 27
-        enabled: true
+        enabled: false
       element_carrelage:
         weight: 28
         enabled: false
@@ -73,13 +73,13 @@ settings:
         enabled: false
       iconographie:
         weight: 34
-        enabled: true
+        enabled: false
       image_carrelage:
         weight: 35
         enabled: false
       mono_image:
         weight: 36
-        enabled: true
+        enabled: false
       mono_paragraphe:
         weight: 37
         enabled: false
@@ -91,7 +91,7 @@ settings:
         enabled: false
       texte_image_fond:
         weight: 40
-        enabled: true
+        enabled: false
       texte_image_simple:
         weight: 41
         enabled: false

@@ -1,0 +1,28 @@
+uuid: 4f62991a-768a-46cb-be4d-f78181b061e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_html_multi_x2
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - paragraphs.paragraphs_type.bi_paragraphe
+  module:
+    - text
+id: paragraph.bi_paragraphe.field_html_multi_x2
+field_name: field_html_multi_x2
+entity_type: paragraph
+bundle: bi_paragraphe
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+    - restricted_html
+    - full_html
+field_type: text_long

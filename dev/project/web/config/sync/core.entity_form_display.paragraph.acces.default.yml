@@ -1,0 +1,32 @@
+uuid: e7cfad0c-4cce-48e8-82f6-d71419673d3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.acces.field_text_mono_1
+    - field.field.paragraph.acces.field_text_mono_2
+    - paragraphs.paragraphs_type.acces
+id: paragraph.acces.default
+targetEntityType: paragraph
+bundle: acces
+mode: default
+content:
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

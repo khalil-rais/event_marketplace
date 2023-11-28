@@ -1,0 +1,22 @@
+uuid: ed7fb517-9f29-47ef-b58d-4412276df7c4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - reunir
+_core:
+  default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
+id: reunir_breadcrumbs
+theme: reunir
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

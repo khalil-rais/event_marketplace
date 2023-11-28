@@ -1,0 +1,74 @@
+/*Hide Countries from Etablissement Nodes Address Field*/
+.node--type-fiche-etablissement .country{
+  display: none;
+}
+
+/*Adding additional margin to services icons*/
+.lieu-row .lieu-blc .icon-blue{
+  margin-right: 8px;
+}
+
+
+/*Champ Capacité*/
+.icons-orange{
+  display: flex;
+}
+
+.icons-orange .star-header{
+  flex-grow: 3;
+}
+
+/*Champ Accès*/
+.lieu-row .lieu-blc .lieu-tag .point-acces{
+	font-family: "Montserrat";
+	color: #000000;
+	font-size: 20px;
+	font-style: normal;
+	font-weight: 500;
+	line-height: normal;
+	letter-spacing: 0.4px;
+}
+
+.lieu-row .lieu-blc .blue-description {
+	font-family: "Montserrat";
+	letter-spacing: 0.6px;
+	color: #115677;
+	margin-bottom: 30px;
+	font-size: 20px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 30px;
+	letter-spacing: 0.6px;
+	max-width: 470px;
+}
+
+.composant-editorial .lieu-row .lieu-blc h2 {
+	font-family: "Montserrat";
+	display: flex;
+	align-items: center;
+	letter-spacing: 0.6px;
+	color: #000000;
+	margin-bottom: 20px;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0.6px;
+}
+
+.lieu-row .lieu-blc .composant-editorial p {
+	font-family: "Montserrat";
+	font-style: normal;
+	font-weight: 400;
+	font-size: 18px;
+	line-height: 30px;
+	letter-spacing: 0.6px;
+	color: #000000;
+}
+
+.lieu-blc.col-md-12,
+.lieu-blc.col-md-6 {
+  padding-right: 0px;
+  padding-left: 0px;
+}
+

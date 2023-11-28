@@ -1,0 +1,10 @@
+uuid: b149a123-7036-4bc8-9db4-de644cbab797
+langcode: en
+status: true
+dependencies: {  }
+id: acces
+label: Accès
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

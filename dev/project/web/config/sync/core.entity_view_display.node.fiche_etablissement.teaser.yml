@@ -5,7 +5,9 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.fiche_etablissement.body
+    - field.field.node.fiche_etablissement.field_address
     - field.field.node.fiche_etablissement.field_email_mono_1
+    - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_integer_mono_1
     - field.field.node.fiche_etablissement.field_integer_mono_2
     - field.field.node.fiche_etablissement.field_integer_mono_3
@@ -13,8 +15,10 @@ dependencies:
     - field.field.node.fiche_etablissement.field_meta_tags
     - field.field.node.fiche_etablissement.field_paragraph_multi_1
     - field.field.node.fiche_etablissement.field_paragraph_multi_2
+    - field.field.node.fiche_etablissement.field_paragraph_multi_3
+    - field.field.node.fiche_etablissement.field_tags
+    - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_text_mono_1
-    - field.field.node.fiche_etablissement.field_text_mono_2
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
     - node.type.fiche_etablissement
@@ -34,13 +38,23 @@ content:
     third_party_settings: {  }
     weight: 101
     region: content
+  field_tags:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
   links:
     settings: {  }
     third_party_settings: {  }
     weight: 100
     region: content
 hidden:
+  field_address: true
   field_email_mono_1: true
+  field_image_multi_1: true
   field_integer_mono_1: true
   field_integer_mono_2: true
   field_integer_mono_3: true
@@ -48,8 +62,9 @@ hidden:
   field_meta_tags: true
   field_paragraph_multi_1: true
   field_paragraph_multi_2: true
+  field_paragraph_multi_3: true
+  field_taxo_multi_1: true
   field_text_mono_1: true
-  field_text_mono_2: true
   field_text_mono_3: true
   field_text_mono_4: true
   search_api_excerpt: true

@@ -1,0 +1,19 @@
+uuid: 8d771172-00aa-4787-a882-9c742e495c98
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_1
+    - paragraphs.paragraphs_type.contact
+id: paragraph.contact.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: paragraph
+bundle: contact
+label: Nom
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

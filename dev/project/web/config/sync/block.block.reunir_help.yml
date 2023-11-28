@@ -1,0 +1,22 @@
+uuid: 30afe20a-3aa5-4d60-a656-514071d7d500
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - reunir
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: reunir_help
+theme: reunir
+region: top_header
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

@@ -1,0 +1,530 @@
+{#
+/**
+ * @file
+ * Bootstrap Barrio's theme implementation to display a node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+     Only "getter" methods (method names starting with "get", "has", or "is")
+     and a few common methods such as "id" and "label" are available. Calling
+     other methods (such as node.delete) will result in an exception.
+ * - label: The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: Themed creation date field.
+ * - author_name: Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - node: The current template type (also known as a "theming hook").
+ *   - node--type-[type]: The current node type. For example, if the node is an
+ *     "Article" it would result in "node--type-article". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+ *     teaser would result in: "node--view-mode-teaser", and
+ *     full: "node--view-mode-full".
+ *   The following are controlled through the node publishing options.
+ *   - node--promoted: Appears on nodes promoted to the front page.
+ *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+ *     teaser listings.
+ *   - node--unpublished: Appears on unpublished nodes visible only to site
+ *     admins.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ * - readmore: Flag for more state. Will be true if the teaser content of the
+ *   node cannot hold the main body content.
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_node()
+ */
+#}
+{{ attach_library('bootstrap_barrio/node') }}
+
+{%
+  set classes = [
+    'node',
+    'node--type-' ~ node.bundle|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+    view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+    'clearfix',
+    'container',
+  ]
+%}
+<article{{ attributes.addClass(classes) }}>
+  <div{{ content_attributes.addClass('node__content', 'clearfix') }}>
+    <section id="lieu" class="full-width-box cm-padding-bottom-36 lieu">
+      <header class="page-header">
+        <div class="container">
+     
+          <div class="top-content">
+            <div class="left-header">
+              <h1 class="title">Les jardins de Sainte-Maxime </h1>
+            <div class="stars-icons">
+              <a><i class="fa fa-star"></i></a>
+              <a><i class="fa fa-star"></i></a>
+              <a><i class="fa fa-star"></i></a>
+              <a><i class="fa fa-star"></i></a>
+            </div>
+            </div>
+          </div>
+          <div class="location">
+            <img src="themes/custom/reunir/images/location.svg" alt="">
+            <a href="#">Voir la carte</a>
+          </div>
+          <div class="custom-tag">
+              <a href="#">Promotions en cours (1)</a>
+              <a href="#">Actualités (0)</a>
+            </div>
+            
+          <div class="lieu-row">
+            <div class="lieu-img col-md-6">
+              {{ content.field_image_multi_1.0 }}
+            </div>
+
+            <div class="lieu-info col-md-6">
+              <div class="title">
+                Devis gratuit 
+              </div>
+              <div class="subtitle">
+                Obtenez une estimation 
+              </div>
+                <div class="lieu-cards">
+                  <div class="popup-card">
+                    <a>
+                      <img src="themes/custom/reunir/images/popup-card1.svg" alt="">
+                    <div class="card-title">
+                      Réunion, conférence
+                    </div>
+                    </a>
+                  </div>
+                  <div class="popup-card">
+                    <a>
+                    <img src="themes/custom/reunir/images/popup-card2.svg" alt="">
+                    <div class="card-title">
+                      Réunion, conférence
+                    </div>
+                  </a>
+                  </div>
+                  <div class="popup-card">
+                  <a>
+                    <img src="themes/custom/reunir/images/popup-card3.svg" alt="">
+                    <div class="card-title">
+                      Réunion, conférence
+                    </div>
+                  </a>
+                  </div>
+                  <div class="popup-card">
+                  <a>
+                    <img src="themes/custom/reunir/images/popup-card4.svg" alt="">
+                    <div class="card-title">
+                      Réunion, conférence
+                    </div>
+                  </a>
+                  </div>
+                  <div class="popup-card">
+                  <a>
+                    <img src="themes/custom/reunir/images/popup-card5.svg" alt="">
+                    <div class="card-title">
+                      Réunion, conférence
+                    </div>
+                  </a>
+                  </div>
+                </div>
+
+                <div class="custom-dpd">
+                  <div>
+                    <div class="dropdown on" data-control="checkbox-dropdown">
+                      <label class="dropdown-label">-- Sélectionner la formule  --</label>
+                      
+                      <div class="dropdown-list">
+                        
+                        <label class="dropdown-option">
+                          <input type="checkbox" name="dropdown-group" value="Selection 1" />
+                          Jusqu’à 25 personnes (927)
+                        </label>
+                        
+                        <label class="dropdown-option">
+                          <input type="checkbox" name="dropdown-group" value="Selection 2" />
+                          Jusqu’à 50 personnes (909) 
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                  <input type="text" placeholder="Nombre participant " class="custom-input">
+                  <a href="#" class="toggle btn btn-primary-theme">Faire la demande</a>
+            </div>
+          </div>
+
+          <div class="lieu-row">
+
+            <div class="lieu-blc  col-md-6">
+              <div class="title">Informations sur le lieu</div>
+              {{ content.field_address }}
+            </div>
+            <div class="lieu-blc  col-md-6">
+              {{ content.field_text_mono_1 }}
+            </div>
+          </div>
+
+         <div class="lieu-row">
+            <div class="lieu-blc  col-md-6">
+              <div class="title">Services & installations </div>
+              <div class="icons">
+                {{ content.field_tags }}
+              </div>
+            </div>
+
+            <div class="lieu-blc  col-md-6">
+              <div class="title">Capacité</div>
+              <div class="icons-orange">
+                <div class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/peoples.svg">{{ content.field_integer_mono_1 }}<span> personnes</span></div>
+                <div class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/parking.svg">{{ content.field_integer_mono_3 }}<span> places</span></div>
+                <div class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/sleep-room.svg">{{ content.field_integer_mono_2 }}<span> chambres </div>
+              </div>
+            </div>
+         </div>
+
+         <div class="lieu-row">
+          <div class="lieu-blc  col-md-6">
+            <div class="title">Activités </div>
+            <div class="icons">
+              {{ content.field_taxo_multi_1 }}
+            </div>
+          </div>
+
+          <div class="lieu-blc  col-md-6">
+            {{ content.field_paragraph_multi_3 }}
+          </div>
+         </div>
+
+         {{ content.field_paragraph_multi_2 }}
+
+         <div class="lieu-row">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="first-td"></th>
+                <th scope="col">Espaces</th>
+                <th scope="col">Surfaces M2 </th>
+                <th scope="col">Places<small>, selon aménagement</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Account" class="first-td">A</td>
+                <td data-label="Account">Provence 1</td>
+                <td data-label="Due Date">85</td>
+                <td data-label="Amount">25 - 80</td>
+              </tr>
+              <tr>
+                <td data-label="Account" class="first-td">B</td>
+                <td scope="row" data-label="Account">Provence 2</td>
+                <td data-label="Due Date">115</td>
+                <td data-label="Amount">25 - 80</td>
+              </tr>
+              <tr>
+                <td data-label="Account" class="first-td">C</td>
+                <td scope="row" data-label="Account">Provence 3</td>
+                <td data-label="Due Date">120</td>
+                <td data-label="Amount">25 - 80</td>
+              </tr>
+              <tr>
+                <td data-label="Account" class="first-td">D</td>
+                <td scope="row" data-label="Acount">Provence 4</td>
+                <td data-label="Due Date">125</td>
+                <td data-label="Amount">25 - 80</td>
+              </tr>
+            </tbody>
+          </table>
+         </div>
+
+         <div class="lieu-row">
+          <div class="contact col-md-12">
+            <div class="col-md-6">
+              <div class="contact-info contact-items st-btm-20">
+                <div class="title">Direction</div>
+                Christophe Briatte
+              </div>
+
+              <div class="contact-info contact-items st-btm-20">
+                <div class="title">Contact</div>
+                Nadine Rolland
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="contact-item">
+                <div class="contact-info contact-items"><span>Téléphone :</span> 04 94 55 45 05</div>
+                <div class="contact-info"><span>Fax : </span> 04 94 43 80 48</div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-info contact-items"><span>Email :</span> Commercial1.max@mileade.com</div>
+                <div class="contact-info contact-items"><span>Web : </span>http://www.hotel-lesjardins.fr</div>
+              </div>
+            </div>
+            
+
+
+          </div>
+         </div>           
+        </div>
+        </div>	
+      </header>
+      </section>
+
+      <section id="card-scroll" class="full-width-box cm-padding-bottom-36 card-scroll">
+        
+        <div class="wrapper">
+          <div class="container">
+            <div class="title">
+              Lieux similaires 
+            </div>
+            <div class="my-slider">
+          
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="card-img-top">
+                      <div class="">
+                        <div class="">
+                          <div class="">
+                            <img src="themes/custom/reunir/images/cheks.png" class="d-block w-100" alt="...">
+                          </div> 
+                      </div>
+                    
+                      </div>
+                    </div>
+                    <div class="card-out">
+                      <div class="inch-icons">
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/restaurant.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/appartement.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/bag.svg" /></a>
+                        <a href="#" class="star-header"><img class="icon-blue" src="themes/custom/reunir/images/tree.svg" /></a>
+                      </div>
+                      </div>
+                  </div>
+                  
+                 
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </div>    
+    {{ content }}
+  </div>
+</article>

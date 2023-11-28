@@ -1,0 +1,13 @@
+{
+  "name": "ice_system",
+  "private": true,
+  "scripts": {
+    "livereload": "livereload css",
+    "sass-dev": "sass --watch --update --style=expanded scss:css",
+    "sass-prod": "sass --no-source-map --style=compressed scss:css"
+  },
+  "devDependencies": {
+    "livereload": "^0.9.3",
+    "sass": "^1.62.1"
+  }
+}

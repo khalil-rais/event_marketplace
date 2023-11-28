@@ -1,0 +1,25 @@
+uuid: 166ec862-a18d-4413-ba28-1f08201c6ff4
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - reunir
+_core:
+  default_config_hash: n_nlgjggHVfQt2H__zvLOKB2YtjPDbQ5tHijF9LE1aM
+id: reunir_site_branding
+theme: reunir
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

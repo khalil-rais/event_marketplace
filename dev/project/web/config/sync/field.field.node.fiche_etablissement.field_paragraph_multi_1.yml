@@ -1,18 +1,18 @@
-uuid: cebf67f3-32a8-45b7-ba9b-d3274733ecba
+uuid: 771a643d-3ef3-44c8-ae61-60310026dde0
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.node.field_paragraph_multi_1
     - node.type.fiche_etablissement
-    - paragraphs.paragraphs_type.carrousel_item
+    - paragraphs.paragraphs_type.contact
   module:
     - entity_reference_revisions
 id: node.fiche_etablissement.field_paragraph_multi_1
 field_name: field_paragraph_multi_1
 entity_type: node
 bundle: fiche_etablissement
-label: Carrousel
+label: Contact
 description: ''
 required: false
 translatable: false
@@ -22,7 +22,7 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
-      carrousel_item: carrousel_item
+      contact: contact
     negate: 0
     target_bundles_drag_drop:
       bi_image:
@@ -36,10 +36,13 @@ settings:
         enabled: false
       carrousel_item:
         weight: 25
-        enabled: true
+        enabled: false
       carte_contact:
         weight: 26
         enabled: false
+      contact:
+        weight: 23
+        enabled: true
       cta:
         weight: 27
         enabled: false

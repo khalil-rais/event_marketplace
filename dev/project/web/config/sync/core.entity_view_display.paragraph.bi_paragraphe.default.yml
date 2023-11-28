@@ -3,21 +3,19 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.bi_paragraphe.field_paragraph_x2_1
+    - field.field.paragraph.bi_paragraphe.field_html_multi_x2
     - paragraphs.paragraphs_type.bi_paragraphe
   module:
-    - entity_reference_revisions
+    - text
 id: paragraph.bi_paragraphe.default
 targetEntityType: paragraph
 bundle: bi_paragraphe
 mode: default
 content:
-  field_paragraph_x2_1:
-    type: entity_reference_revisions_entity_view
-    label: above
-    settings:
-      view_mode: default
-      link: ''
+  field_html_multi_x2:
+    type: text_default
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
     weight: 0
     region: content

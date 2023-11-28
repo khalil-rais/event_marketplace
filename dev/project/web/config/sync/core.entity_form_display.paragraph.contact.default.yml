@@ -1,0 +1,32 @@
+uuid: 84e64d41-db0b-4205-88ff-a0cca8f3526f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.contact.field_text_mono_1
+    - field.field.paragraph.contact.field_text_mono_2
+    - paragraphs.paragraphs_type.contact
+id: paragraph.contact.default
+targetEntityType: paragraph
+bundle: contact
+mode: default
+content:
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

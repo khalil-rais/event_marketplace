@@ -1,0 +1,20 @@
+uuid: d684bd51-982e-4eb2-a1e4-4a296caed938
+langcode: en
+status: true
+dependencies:
+  theme:
+    - reunir
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: reunir_page_title
+theme: reunir
+region: top_header
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

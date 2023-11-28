@@ -1,0 +1,36 @@
+uuid: 965d1252-c7db-4b68-ac6c-723b815dba10
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.activite.field_image_mono
+    - taxonomy.vocabulary.activite
+  module:
+    - extra_image_field_classes
+    - text
+id: taxonomy_term.activite.default
+targetEntityType: taxonomy_term
+bundle: activite
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image_mono:
+    type: extra_image_field_classes
+    label: hidden
+    settings:
+      image_style: ''
+      image_link: ''
+      extra_image_field_classes: icon-blue
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

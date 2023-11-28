@@ -1,0 +1,10 @@
+uuid: 47da7d42-c7e2-4adc-8a69-4b1b258a149d
+langcode: en
+status: true
+dependencies: {  }
+id: contact
+label: Contact
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,22 @@
+uuid: fc4339d5-98ed-4ca5-aef3-3a62e32bf74f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - reunir
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: reunir_powered
+theme: reunir
+region: top_header
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

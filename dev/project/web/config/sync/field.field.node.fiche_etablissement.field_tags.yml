@@ -1,0 +1,29 @@
+uuid: c4f01476-b7c6-4808-b016-536197c126d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.fiche_etablissement
+    - taxonomy.vocabulary.service_installation
+id: node.fiche_etablissement.field_tags
+field_name: field_tags
+entity_type: node
+bundle: fiche_etablissement
+label: 'Services & installations'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      service_installation: service_installation
+    sort:
+      field: _none
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

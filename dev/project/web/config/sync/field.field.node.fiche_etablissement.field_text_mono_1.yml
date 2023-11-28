@@ -1,4 +1,4 @@
-uuid: 7bcc56ad-7d26-4a42-873a-ed1547864347
+uuid: 5d6825de-2509-4c01-8d1d-903c40eb96ad
 langcode: en
 status: true
 dependencies:
@@ -9,7 +9,7 @@ id: node.fiche_etablissement.field_text_mono_1
 field_name: field_text_mono_1
 entity_type: node
 bundle: fiche_etablissement
-label: Poste
+label: Catégorie
 description: ''
 required: false
 translatable: false

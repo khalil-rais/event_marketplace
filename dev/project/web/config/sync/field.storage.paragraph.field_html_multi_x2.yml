@@ -1,0 +1,19 @@
+uuid: be2c2ea1-0221-4b56-ac99-5c2aa45cf6bb
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_html_multi_x2
+field_name: field_html_multi_x2
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 2
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
