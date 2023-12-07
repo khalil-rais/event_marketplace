@@ -1,0 +1,100 @@
+uuid: c01a9960-2f50-47ec-8d0c-ccbdb3b08054
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_multi_4
+    - node.type.fiche_etablissement
+    - paragraphs.paragraphs_type.salle
+  module:
+    - entity_reference_revisions
+id: node.fiche_etablissement.field_paragraph_multi_4
+field_name: field_paragraph_multi_4
+entity_type: node
+bundle: fiche_etablissement
+label: Espaces
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      salle: salle
+    negate: 0
+    target_bundles_drag_drop:
+      acces:
+        weight: 26
+        enabled: false
+      bi_image:
+        weight: 27
+        enabled: false
+      bi_paragraphe:
+        weight: 28
+        enabled: false
+      carrousel:
+        weight: 29
+        enabled: false
+      carrousel_item:
+        weight: 30
+        enabled: false
+      carte_contact:
+        weight: 31
+        enabled: false
+      contact:
+        weight: 32
+        enabled: false
+      cta:
+        weight: 33
+        enabled: false
+      element_carrelage:
+        weight: 34
+        enabled: false
+      element_evenement:
+        weight: 35
+        enabled: false
+      evenement:
+        weight: 36
+        enabled: false
+      fiche_grille:
+        weight: 37
+        enabled: false
+      formulaire_integre:
+        weight: 38
+        enabled: false
+      hero_image:
+        weight: 39
+        enabled: false
+      iconographie:
+        weight: 40
+        enabled: false
+      image_carrelage:
+        weight: 41
+        enabled: false
+      mono_image:
+        weight: 42
+        enabled: false
+      mono_paragraphe:
+        weight: 43
+        enabled: false
+      partenaire:
+        weight: 44
+        enabled: false
+      salle:
+        weight: 25
+        enabled: true
+      single_image:
+        weight: 45
+        enabled: false
+      texte_image_fond:
+        weight: 46
+        enabled: false
+      texte_image_simple:
+        weight: 47
+        enabled: false
+      texte_libre:
+        weight: 48
+        enabled: false
+field_type: entity_reference_revisions

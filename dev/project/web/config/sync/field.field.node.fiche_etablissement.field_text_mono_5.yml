@@ -1,0 +1,19 @@
+uuid: 0c07aadb-03e1-4a44-a301-a9ee825d8935
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_mono_5
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_text_mono_5
+field_name: field_text_mono_5
+entity_type: node
+bundle: fiche_etablissement
+label: Latitude
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

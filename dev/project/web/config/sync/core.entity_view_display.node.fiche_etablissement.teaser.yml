@@ -16,11 +16,16 @@ dependencies:
     - field.field.node.fiche_etablissement.field_paragraph_multi_1
     - field.field.node.fiche_etablissement.field_paragraph_multi_2
     - field.field.node.fiche_etablissement.field_paragraph_multi_3
+    - field.field.node.fiche_etablissement.field_paragraph_multi_4
+    - field.field.node.fiche_etablissement.field_plaintext_mono_1
     - field.field.node.fiche_etablissement.field_tags
     - field.field.node.fiche_etablissement.field_taxo_multi_1
+    - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_text_mono_1
+    - field.field.node.fiche_etablissement.field_text_mono_2
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
+    - field.field.node.fiche_etablissement.field_text_mono_5
     - node.type.fiche_etablissement
   module:
     - text
@@ -63,8 +68,13 @@ hidden:
   field_paragraph_multi_1: true
   field_paragraph_multi_2: true
   field_paragraph_multi_3: true
+  field_paragraph_multi_4: true
+  field_plaintext_mono_1: true
   field_taxo_multi_1: true
+  field_taxo_multi_2: true
   field_text_mono_1: true
+  field_text_mono_2: true
   field_text_mono_3: true
   field_text_mono_4: true
+  field_text_mono_5: true
   search_api_excerpt: true

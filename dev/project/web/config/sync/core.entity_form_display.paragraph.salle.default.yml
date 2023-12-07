@@ -1,0 +1,50 @@
+uuid: ec16ff24-de33-457b-9c0e-3d564ffbad4d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.salle.field_text_mono_1
+    - field.field.paragraph.salle.field_text_mono_2
+    - field.field.paragraph.salle.field_text_mono_3
+    - field.field.paragraph.salle.field_text_mono_4
+    - paragraphs.paragraphs_type.salle
+id: paragraph.salle.default
+targetEntityType: paragraph
+bundle: salle
+mode: default
+content:
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_3:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_4:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

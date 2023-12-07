@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Theme override to display a formatted image field.
+ *
+ * Available variables:
+ * - image: A collection of image data.
+ * - image_style: An optional image style.
+ * - path: An optional array containing the link 'path' and link 'options'.
+ * - url: An optional URL the image can be linked to.
+ *
+ * @see template_preprocess_image_formatter()
+ */
+#}
+
+{#
+{% if url %}
+  <div class="carousel-item" data-interval="false">
+    <a href="{{ url }}">{{ image }}</a>
+  </div>
+{% else %}
+  <div class="carousel-item" data-interval="false">
+    {{ image }}
+  </div>
+{% endif %}
+#}
+
+{% if url %}
+  <div {{ attributes.addClass(image_style) }} data-interval="false">
+    <a href="{{ url }}">{{ image }}</a>
+  </div>
+{% else %}
+  <div {{ attributes.addClass(image_style) }} data-interval="false">
+    {{ image }}
+  </div>
+{% endif %}

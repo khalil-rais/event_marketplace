@@ -1,0 +1,10 @@
+uuid: 93c563e2-7de5-4e24-b194-5e72d0524cc8
+langcode: en
+status: true
+dependencies: {  }
+id: salle
+label: Salles
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

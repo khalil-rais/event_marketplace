@@ -8,6 +8,7 @@ core_version_requirement: ^8 || ^9 || ^10
 logo: images/logo.png
 libraries:
   - reunir/global
+  - reunir/custom
 regions:
   top_header: 'Top header'
   top_header_form: 'Top header form'

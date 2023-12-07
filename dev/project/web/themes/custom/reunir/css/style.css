@@ -7890,3 +7890,15 @@ main.custom-header {
 .actualities.actuality .actus-item .share {
   margin-top: 10px;
 }/*# sourceMappingURL=style.css.map */
+
+.node--type-fiche-etablissement .modal-body{
+  height: 295px;
+}
+
+.node--type-fiche-etablissement .modal-body #map-element{
+  height: 295px;
+}
+
+#map-element{
+  height: 295px;
+}

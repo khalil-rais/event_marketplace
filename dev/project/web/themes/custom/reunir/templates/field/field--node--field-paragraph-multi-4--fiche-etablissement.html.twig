@@ -1,0 +1,135 @@
+{#
+/**
+ * @file
+ * Theme override for a field.
+ *
+ * To override output, copy the "field.html.twig" from the templates directory
+ * to your theme's directory and customize it, just like customizing other
+ * Drupal templates such as page.html.twig or node.html.twig.
+ *
+ * Instead of overriding the theming for all fields, you can also just override
+ * theming for a subset of fields using
+ * @link themeable Theme hook suggestions. @endlink For example,
+ * here are some theme hook suggestions that can be used for a field_foo field
+ * on an article node type:
+ * - field--node--field-foo--article.html.twig
+ * - field--node--field-foo.html.twig
+ * - field--node--article.html.twig
+ * - field--field-foo.html.twig
+ * - field--text-with-summary.html.twig
+ * - field.html.twig
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the containing element.
+ * - label_hidden: Whether to show the field label or not.
+ * - title_attributes: HTML attributes for the title.
+ * - label: The label for the field.
+ * - multiple: TRUE if a field can contain multiple items.
+ * - items: List of all the field items. Each item contains:
+ *   - attributes: List of HTML attributes for each item.
+ *   - content: The field item's content.
+ * - entity_type: The entity type to which the field belongs.
+ * - field_name: The name of the field.
+ * - field_type: The type of the field.
+ * - label_display: The display settings for the label.
+ *
+ *
+ * @see template_preprocess_field()
+ */
+#}
+{#
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display,
+  ]
+%}
+{%
+  set title_classes = [
+    'field__label',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+
+{% if label_hidden %}
+  {% if multiple %}
+    <div{{ attributes.addClass(classes, 'field__items') }}>
+      {% for item in items %}
+        <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% for item in items %}
+      <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(classes) }}>
+    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% if multiple %}
+      <div class='field__items'>
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+    {% if multiple %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+#}
+
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display
+  ]
+%}
+
+<div class="lieu-row">
+  <table class="table-espace">
+    <thead>
+      <tr>
+        <th scope="col" class="first-td"></th>
+        <th scope="col">Espaces</th>
+        <th scope="col">Surfaces M2 </th>
+        <th scope="col">Places<small>, selon aménagement</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        {{ item.content }}
+    {% endfor %}
+{#
+      <tr>
+        <td data-label="Account" class="first-td">A</td>
+        <td data-label="Account">Provence 1</td>
+        <td data-label="Due Date">85</td>
+        <td data-label="Amount">25 - 80</td>
+      </tr>
+      <tr>
+        <td data-label="Account" class="first-td">B</td>
+        <td scope="row" data-label="Account">Provence 2</td>
+        <td data-label="Due Date">115</td>
+        <td data-label="Amount">25 - 80</td>
+      </tr>
+      <tr>
+        <td data-label="Account" class="first-td">C</td>
+        <td scope="row" data-label="Account">Provence 3</td>
+        <td data-label="Due Date">120</td>
+        <td data-label="Amount">25 - 80</td>
+      </tr>
+      <tr>
+        <td data-label="Account" class="first-td">D</td>
+        <td scope="row" data-label="Acount">Provence 4</td>
+        <td data-label="Due Date">125</td>
+        <td data-label="Amount">25 - 80</td>
+      </tr>
+#}      
+    </tbody>
+  </table>
+</div>

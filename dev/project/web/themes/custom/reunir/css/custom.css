@@ -56,7 +56,7 @@
 	letter-spacing: 0.6px;
 }
 
-.lieu-row .lieu-blc .composant-editorial p {
+.composant-editorial .lieu-row .lieu-blc p {
 	font-family: "Montserrat";
 	font-style: normal;
 	font-weight: 400;
@@ -72,3 +72,30 @@
   padding-left: 0px;
 }
 
+.table-espace th,
+.table-espace tr{
+	background-color: #fff;
+}
+
+.table-espace tr td:not(.first-td) {
+	border-bottom: 1px solid rgba(17, 86, 119, 0.5);
+}
+
+#exampleModal .modal-content{
+	height: 400px;
+}
+
+.location button.btn.btn-link{
+	text-decoration: none;
+	color: #343a40;
+}
+
+.view-etablissement{
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.view-etablissement .col-md-12{
+	padding-left: 0;
+	padding-right: 0;
+}

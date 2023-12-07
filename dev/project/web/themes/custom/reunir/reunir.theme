@@ -26,4 +26,49 @@ function ice_system_preprocess_node(&$variables) {
 
 }
 
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function reunir_theme_suggestions_image_formatter_alter(array &$suggestions, array $variables) {
+    /*kint("reunir_theme_suggestions_image_formatter_alter");
+    kint($suggestions);
+    kint($variables);*/    
+    $entity = $variables['item']->getEntity();
+    $field_name = $variables['item']->getParent()->getName();
+    $suggestions[] = 'image_formatter__' . $entity->getEntityTypeId() . '__' . $entity->bundle() . '__' . $field_name;
+}
 
+/**
+ * Implements hook_preprocess_image_formatter() for image-formatter.html.twig.
+ */
+function reunir_preprocess_image_formatter(&$variables) {
+    //kint("reunir_preprocess_image_formatter5");
+    //kint($variables);
+    //Drupal\file\Plugin\Field\FieldType\FileFieldItemList
+    if (isset($variables['item'])){
+        //$imageId = $variables['item']->get('target_id')->getValue()['target_id'];
+        $imageId = $variables['item']->get('target_id')->getValue();
+        //kint($imageId);
+        //kint($variables['item']->getValue());
+        //kint($variables['item']->get('parent'));
+        $node = $variables['item']->getEntity();
+        if( $node->hasField('field_image_multi_1')){
+            $imageIdActive = $node->get('field_image_multi_1')->getValue()[0]['target_id'];        
+            $variables['attributes']['class'][] = 'carousel-item';
+            if ($imageId == $imageIdActive){
+                $variables['attributes']['class'][] = 'active';
+            }
+        }
+        //kint($node->get('field_image_multi_1')->getValue()[0]['target_id']);
+        
+        //kint($variables['item']['#values']['target_id']);
+    }
+}
+
+/**
+ * Implements hook_preprocess_views_view_field()
+ */
+function reunir_preprocess_views_view_field__field_image_multi_1(&$variables) {
+    kint("reunir_preprocess_views_view_field__field_image_multi_1");
+    kint($variables);
+}
