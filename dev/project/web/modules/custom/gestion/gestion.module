@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @param $variables
+ */
+function gestion_preprocess_node(&$variables)
+{
+//  kint("Bonjour 4");
+  $longitude = $variables['node']->get('field_text_mono_2')->getValue();
+  $latitude = $variables['node']->get('field_text_mono_5')->getValue();
+  if (is_array($longitude) && isset($longitude[0]['value'])){
+    $variables['#attached']['drupalSettings']['gestion']['longitude'] = $longitude[0]['value'];
+  }
+  if (is_array($latitude) && isset($latitude[0]['value'])){
+    $variables['#attached']['drupalSettings']['gestion']['latitude'] = $latitude[0]['value'];
+  }
+  //kint($variables['node']->get('field_text_mono_2')->getValue());
+  /*
+  $color_body = 'red';
+  //Add a JS library
+  $variables['#attached']['library'][] = 'mymodule/mymodule-js';
+  // pass variable to Drupal.Settings
+  $variables['#attached']['drupalSettings']['mymodule']['color_body'] = $color_body;
+
+  */
+}
+
