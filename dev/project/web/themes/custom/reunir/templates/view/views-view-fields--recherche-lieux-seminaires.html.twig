@@ -32,32 +32,66 @@
  */
 #}
 
-{#{ dump() }#}
 
+
+  {%
+  set classes = [
+    'content',
+    'content-vertical',
+    field_boolean_mono_1 ? 'focused'
+  ]
+  %}
+  
+<div>
+  <div class="">
+    <div {{ attributes.addClass(classes)}}>
 
 
   {{ fields.field_image_multi_1.content }}
   <div class="card-out">
-    {{ fields.title.content }}
+    <h4>{{ fields.title.content }}</h4>
     <div class="icons">
-      <div class="stars-icons">
-        <a><i class="fa fa-star"></i></a>
-        <a><i class="fa fa-star"></i></a>
-        <a><i class="fa fa-star"></i></a>
-        <a><i class="fa fa-star"></i></a>
-        <span>(12)</span>
-      </div>
-      <div class="people-icons">
-        <a><img src="img/users-icon.svg" alt=""></a>
-        <span>10</span>
-      </div>
+      {{ fields.field_integer_mono_5.content }}
+      {{ fields.field_integer_mono_1.content }}
     </div>
-    <div class="sub-title">
-      A partir de <span>100€ HT</span> / pers.
-    </div>
+    {{ fields.field_integer_mono_4.content }}
     {{ fields.field_plaintext_mono_1.content }}
-    <div class="card-btm-option">
-      <a href="#" class="stars-0p"><img src="img/share-item.svg">Partager</a>
-      <a href="#" class=""><img src="img/star.svg">Favoris</a>
+    <a class="body-link" href="{{ node_link}}">{{ fields.body.content }}</a>
+    <a href="{{ node_link}}"><i class="fa fa-arrow-right"></i></a>
+    <div class="card-btm-option">      
+      {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}
+      <!-- AddToAny BEGIN -->
+
+
+      <button type="button" class="btn btn-link" data-toggle="modal" data-target="#socialLink"><img src="/themes/custom/reunir/images/share-item.svg">Partager</button>
+      <a href="#" class=""><img src="/themes/custom/reunir/images/star.svg">Favoris</a>      
+  
+      <!-- Modal -->
+      <div class="modal fade" id="socialLink" tabindex="-1" role="dialog" aria-labelledby="socialLink" aria-hidden="true">
+        <div class="modal-dialog modal-sm" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title" id="myLargeModalLabel">Partager sur les Réseaux Sociaux</h4>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>                  
+            <div class="modal-body a2a_kit a2a_kit_size_32 a2a_default_style"
+              data-a2a-url="{{ node_link}}" 
+              data-a2a-title="{{ fields.title.content | striptags }}" 
+              >
+                <a class="a2a_dd"></a>
+                <a class="a2a_button_facebook"></a>
+                <a class="a2a_button_linkedin"></a>
+                <a class="a2a_button_x"></a>
+
+            </div>
+          </div>
+        </div>
+      </div>            
+
     </div>
   </div>
+</div>        
+</div>      
+</div>

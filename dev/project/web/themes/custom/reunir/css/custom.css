@@ -99,3 +99,22 @@
 	padding-left: 0;
 	padding-right: 0;
 }
+
+.view-etablissement .view-recherche-lieux-seminaires .content .card{
+	border: none;
+}
+
+.view-etablissement .view-recherche-lieux-seminaires .content .fa-arrow-right{
+	color: var(--primary-bg-color);
+	font-size: 25px;
+}
+
+.view-etablissement .view-recherche-lieux-seminaires .content .body-link{
+	text-decoration: none;
+	color: #000000;
+}
+
+.view-etablissement .section.container{
+	padding-right: 0;
+	padding-left: 0;
+}

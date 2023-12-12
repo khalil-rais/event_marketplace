@@ -23,6 +23,9 @@
 
 	  $(document).ready(function(){
 
+	var map_element = L.map('map-element').setView([51.505, -0.09], 13);
+	console.log("gamma2");
+
 		  if($('.my-slider').length) {
 			  	$('.my-slider').slick({
 		  slidesToShow: 5,

@@ -69,6 +69,53 @@ function reunir_preprocess_image_formatter(&$variables) {
  * Implements hook_preprocess_views_view_field()
  */
 function reunir_preprocess_views_view_field__field_image_multi_1(&$variables) {
-    kint("reunir_preprocess_views_view_field__field_image_multi_1");
-    kint($variables);
+    //kint("reunir_preprocess_views_view_field__field_image_multi_1");
+    //kint($variables);
+}
+
+function reunir_preprocess_views_view_fields__recherche_lieux_seminaires(&$variables) {
+    //kint("reunir_preprocess_views_view_field__field_image_multi_1");
+    $node = $variables['row']->_entity;
+    //kint($node->toUrl()->toString());
+    //$host = \Drupal::request()->getHost();
+    //kint($host);
+    $host = \Drupal::request()->getSchemeAndHttpHost();
+    
+    $variables['node_link'] = $host . $node->toUrl()->toString();
+    // Flag to premium formatting.
+    $variables['field_boolean_mono_1'] = $node->get('field_boolean_mono_1')->getValue();
+    if(isset($variables['field_boolean_mono_1'][0])){
+        $variables['field_boolean_mono_1'] = true;
+    }
+    else{
+        $variables['field_boolean_mono_1'] = false;
+    }
+    //kint("field_boolean_mono_1");
+    //kint($variables['field_boolean_mono_1']);
+    //kint($variables);
+}
+
+
+function reunir_preprocess_views_view__recherche_lieux_seminaires(&$variables){
+    //kint($variables);
+    $variables['#attached']['library'][] =  'reunir/listing_etablissement';
+
+    //Load a block
+    //
+    $block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_1');
+    if (isset($block)){
+        //$variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block_content')->view($block);
+        $variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block')->view($block);
+        $variables['standard_search_block'] = \Drupal::service('renderer')->renderRoot($variables['standard_search_block']);
+    }
+    //
+}
+
+function reunir_preprocess_page__etablissement(&$variables){
+    $block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_2');
+    if (isset($block)){
+        //$variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block_content')->view($block);
+        $variables['advanced_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block')->view($block);
+        $variables['advanced_search_block'] = \Drupal::service('renderer')->renderRoot($variables['advanced_search_block']);
+    }   
 }

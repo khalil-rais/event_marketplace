@@ -153,7 +153,21 @@
               <main{{ content_attributes.addClass("view-etablissement") }}>
                 <section class="section container">                  
                   <div class="top-searching col-md-12 line-search-item">
-                    <div class="title">Ma recherche</div>  
+                    <div class="title">Ma recherche</div>
+                    <div id="myPopup" class="popup hide">
+                      <div class="popup-content">
+                        <div class="popup-header">
+                          <span class="close toggle" data-target="myPopup">close</span>
+                          <div class="popup-title-center">Filter</div>
+                        </div>
+                        <div class="popup-body">
+                          {{ advanced_search_block }}
+                        </div>
+                        <div class="popup-footer">
+                          <a class="toggle btn btn-primary-theme" data-target="myPopup">Voir les résultats</a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   
                   <div class="search-tags col-md-12 line-search-item">
@@ -166,7 +180,7 @@
                       <a href="#" class="btn btn-primary-theme blue-tag">Installations & équipements</a>
                       <a href="#" class="btn btn-primary-theme">+ de filtres</a>
                     </div>
-                    <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>
+                    <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>                    
                   </div>
                                                                     
                   <a href="#main-content" id="main-content" tabindex="-1"></a>

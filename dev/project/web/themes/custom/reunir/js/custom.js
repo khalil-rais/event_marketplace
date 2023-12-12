@@ -282,7 +282,7 @@ function checkboxDropdown(el) {
 
   $(document).ready(function() {
 
-	  $("a").on('click', function(event) {
+	  $("a.up").on('click', function(event) {
 
 		  if (this.hash !== "") {
 

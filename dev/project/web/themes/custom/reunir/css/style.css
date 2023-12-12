@@ -3446,7 +3446,7 @@ transition: .4s linear;
   -o-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
   -webkit-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
 }
-.searches .close {
+/*.searches .close {
   position: absolute;
   left: 20px;
   top: 40px;
@@ -3455,7 +3455,7 @@ transition: .4s linear;
   font-size: 0;
   cursor: pointer;
   opacity: 1;
-}
+}*/
 .searches .popup-title-center {
   font-family: "Montserrat";
   display: flex;
@@ -3470,7 +3470,8 @@ transition: .4s linear;
   line-height: normal;
   letter-spacing: 0.6px;
 }
-.searches .close:before, .searches .close:after {
+
+/*.searches .close:before, .searches .close:after {
   content: "";
   position: absolute;
   background: #10100F;
@@ -3485,7 +3486,7 @@ transition: .4s linear;
   -moz-transition: all 100ms ease-in;
   -webkit-transition: all 100ms ease-in;
   -o-transition: all 100ms ease-in;
-}
+}*/
 .searches .popup-top-title {
   display: flex;
   flex-direction: column;
@@ -3505,6 +3506,7 @@ transition: .4s linear;
   display: flex;
   flex-wrap: wrap;
 }
+/*
 .searches .search-item-popup .popup-checkboxes .popup-card {
   max-width: 100px;
   display: flex;
@@ -3519,7 +3521,7 @@ transition: .4s linear;
   font-size: 13px;
   line-height: 19px;
   color: rgba(16, 16, 15, 0.8);
-}
+}*/
 @media (max-width: 575.98px) {
   .searches .search-item-popup .popup-checkboxes .popup-card {
     margin-right: 4px;
@@ -3737,6 +3739,7 @@ transition: .4s linear;
   border: 10px solid #F48A69;
   box-shadow: 0px 4px 4px 0px #F48A69;
   padding: 8px;
+  border-radius: 10px;
 }
 .content-vertical.focused .carousel-item img {
   width: 420px !important;
@@ -3871,7 +3874,8 @@ transition: .4s linear;
 .content-vertical .card-btm-option img:first-child {
   margin-right: 8px;
 }
-.content-vertical .card-btm-option a {
+.content-vertical .card-btm-option a,
+.content-vertical .card-btm-option > button {
   color: rgba(17, 86, 119, 0.8);
   font-family: Montserrat;
   font-size: 14px;
@@ -3881,6 +3885,7 @@ transition: .4s linear;
   letter-spacing: 0.6px;
   display: flex;
   align-items: center;
+  text-decoration: none;
 }
 .content-vertical .card-btm-option a .fa-star:before {
   font-size: 39px !important;

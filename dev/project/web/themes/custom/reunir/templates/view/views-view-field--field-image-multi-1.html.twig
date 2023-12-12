@@ -25,7 +25,7 @@
 
 <div class="card">
     <div class="card-img-top">
-        <div id="carousel1" class="carousel slide" data-interval="false">
+        <div id="carousel{{ row.index }}" class="carousel slide" data-interval="false">
             <div class="carousel-inner">
                 {{ output -}}
                 {#
@@ -40,11 +40,11 @@
                 </div>
                 #}
             </div>
-            <a class="carousel-control-prev" href="#carousel1" role="button" data-slide="prev">
+            <a class="carousel-control-prev" href="#carousel{{ row.index }}" role="button" data-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="sr-only">Previous</span>
             </a>
-            <a class="carousel-control-next" href="#carousel1" role="button" data-slide="next">
+            <a class="carousel-control-next" href="#carousel{{ row.index }}" role="button" data-slide="next">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 <span class="sr-only">Next</span>
             </a>
