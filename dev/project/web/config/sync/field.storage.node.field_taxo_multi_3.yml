@@ -1,18 +1,19 @@
-uuid: 4c888079-3f6c-43b2-a438-b96702685354
+uuid: da0a38ce-7ff5-4f7c-90c6-f4398abc0f1e
 langcode: en
 status: true
 dependencies:
   module:
     - node
-id: node.field_plaintext_mono_1
-field_name: field_plaintext_mono_1
+    - taxonomy
+id: node.field_taxo_multi_3
+field_name: field_taxo_multi_3
 entity_type: node
-type: string_long
+type: entity_reference
 settings:
-  case_sensitive: false
+  target_type: taxonomy_term
 module: core
 locked: false
-cardinality: 1
+cardinality: -1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false

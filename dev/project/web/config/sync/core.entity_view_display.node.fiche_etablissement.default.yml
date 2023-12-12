@@ -5,21 +5,24 @@ dependencies:
   config:
     - field.field.node.fiche_etablissement.body
     - field.field.node.fiche_etablissement.field_address
+    - field.field.node.fiche_etablissement.field_boolean_mono_1
     - field.field.node.fiche_etablissement.field_email_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_integer_mono_1
     - field.field.node.fiche_etablissement.field_integer_mono_2
     - field.field.node.fiche_etablissement.field_integer_mono_3
+    - field.field.node.fiche_etablissement.field_integer_mono_4
+    - field.field.node.fiche_etablissement.field_integer_mono_5
     - field.field.node.fiche_etablissement.field_link_mono_1
     - field.field.node.fiche_etablissement.field_meta_tags
     - field.field.node.fiche_etablissement.field_paragraph_multi_1
     - field.field.node.fiche_etablissement.field_paragraph_multi_2
     - field.field.node.fiche_etablissement.field_paragraph_multi_3
     - field.field.node.fiche_etablissement.field_paragraph_multi_4
-    - field.field.node.fiche_etablissement.field_plaintext_mono_1
     - field.field.node.fiche_etablissement.field_tags
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
+    - field.field.node.fiche_etablissement.field_taxo_multi_3
     - field.field.node.fiche_etablissement.field_text_mono_1
     - field.field.node.fiche_etablissement.field_text_mono_2
     - field.field.node.fiche_etablissement.field_text_mono_3
@@ -52,6 +55,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 116
+    region: content
+  field_boolean_mono_1:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 112
     region: content
   field_email_mono_1:
     type: basic_string
@@ -101,6 +114,24 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 104
+    region: content
+  field_integer_mono_4:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 124
+    region: content
+  field_integer_mono_5:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 125
     region: content
   field_link_mono_1:
     type: link
@@ -157,13 +188,6 @@ content:
     third_party_settings: {  }
     weight: 120
     region: content
-  field_plaintext_mono_1:
-    type: basic_string
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 124
-    region: content
   field_tags:
     type: entity_reference_entity_view
     label: hidden
@@ -189,6 +213,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 123
+    region: content
+  field_taxo_multi_3:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 126
     region: content
   field_text_mono_1:
     type: string

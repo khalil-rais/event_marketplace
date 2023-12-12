@@ -1,0 +1,23 @@
+uuid: 9138e98a-1962-4e2a-b0d1-ea8d607f4c2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_4
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_4
+field_name: field_integer_mono_4
+entity_type: node
+bundle: fiche_etablissement
+label: 'Prix à partir de'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,23 @@
+uuid: 9698af71-6fd2-46d8-9fae-ad7eaf8ef68c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_5
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_5
+field_name: field_integer_mono_5
+entity_type: node
+bundle: fiche_etablissement
+label: "Nombre d'étoiles"
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

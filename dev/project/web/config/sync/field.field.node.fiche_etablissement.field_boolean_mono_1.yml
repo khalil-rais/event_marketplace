@@ -1,0 +1,21 @@
+uuid: 000d482b-d956-4767-a418-623fd77d6460
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boolean_mono_1
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: node
+bundle: fiche_etablissement
+label: Premium
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
