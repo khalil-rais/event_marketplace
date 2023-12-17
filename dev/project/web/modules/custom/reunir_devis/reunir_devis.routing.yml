@@ -1,0 +1,7 @@
+reunir_devis.devis_form:
+  path: '/form/devis'
+  defaults:
+    _form: 'Drupal\reunir_devis\Form\DevisForm'
+    _title: 'DevisForm'
+  requirements:
+    _permission: 'access content'

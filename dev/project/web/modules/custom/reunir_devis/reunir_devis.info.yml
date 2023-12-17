@@ -1,0 +1,6 @@
+name: Reunir Devis
+type: module
+description: Reunir Devis Module
+package: Custom
+core: 8.x
+core_version_requirement: ^9 || ^10
