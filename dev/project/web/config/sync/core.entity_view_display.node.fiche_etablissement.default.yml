@@ -20,6 +20,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_paragraph_multi_3
     - field.field.node.fiche_etablissement.field_paragraph_multi_4
     - field.field.node.fiche_etablissement.field_tags
+    - field.field.node.fiche_etablissement.field_taxo_mono_1
+    - field.field.node.fiche_etablissement.field_taxo_mono_2
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
@@ -196,6 +198,22 @@ content:
       link: true
     third_party_settings: {  }
     weight: 10
+    region: content
+  field_taxo_mono_1:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 127
+    region: content
+  field_taxo_mono_2:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 128
     region: content
   field_taxo_multi_1:
     type: entity_reference_entity_view

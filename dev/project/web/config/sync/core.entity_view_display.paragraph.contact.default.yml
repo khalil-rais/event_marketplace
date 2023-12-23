@@ -3,14 +3,23 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.contact.field_poste
     - field.field.paragraph.contact.field_text_mono_1
-    - field.field.paragraph.contact.field_text_mono_2
     - paragraphs.paragraphs_type.contact
+  module:
+    - options
 id: paragraph.contact.default
 targetEntityType: paragraph
 bundle: contact
 mode: default
 content:
+  field_poste:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
   field_text_mono_1:
     type: string
     label: hidden
@@ -18,14 +27,6 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 0
-    region: content
-  field_text_mono_2:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 2
     region: content
 hidden:
   search_api_excerpt: true

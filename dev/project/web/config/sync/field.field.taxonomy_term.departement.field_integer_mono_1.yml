@@ -1,0 +1,23 @@
+uuid: f0039af6-66a8-4258-b4fc-dc7f91e4fa41
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_integer_mono_1
+    - taxonomy.vocabulary.departement
+id: taxonomy_term.departement.field_integer_mono_1
+field_name: field_integer_mono_1
+entity_type: taxonomy_term
+bundle: departement
+label: 'Code Postal'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,47 @@
+uuid: d307e71e-48e7-450f-b2a0-c19b8a40d7a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.groupe.field_image
+    - field.field.node.groupe.field_text_mono_1
+    - image.style.wide
+    - node.type.groupe
+  module:
+    - svg_image
+    - user
+id: node.groupe.default
+targetEntityType: node
+bundle: groupe
+mode: default
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: wide
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  field_text_mono_1:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 119
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  search_api_excerpt: true

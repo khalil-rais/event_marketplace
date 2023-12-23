@@ -1,0 +1,31 @@
+uuid: ac500144-ee8d-4e26-bbcf-4e40a3501f08
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.ville.field_taxo_mono_1
+    - taxonomy.vocabulary.ville
+  module:
+    - text
+id: taxonomy_term.ville.default
+targetEntityType: taxonomy_term
+bundle: ville
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_taxo_mono_1:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true

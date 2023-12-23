@@ -20,6 +20,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_paragraph_multi_3
     - field.field.node.fiche_etablissement.field_paragraph_multi_4
     - field.field.node.fiche_etablissement.field_tags
+    - field.field.node.fiche_etablissement.field_taxo_mono_1
+    - field.field.node.fiche_etablissement.field_taxo_mono_2
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
@@ -121,6 +123,8 @@ third_party_settings:
         - field_paragraph_multi_3
         - field_paragraph_multi_1
         - field_address
+        - field_taxo_mono_1
+        - field_taxo_mono_2
         - field_text_mono_2
         - field_text_mono_5
         - field_link_mono_1
@@ -177,7 +181,7 @@ content:
     third_party_settings: {  }
   field_email_mono_1:
     type: email_default
-    weight: 35
+    weight: 37
     region: content
     settings:
       placeholder: ''
@@ -228,7 +232,7 @@ content:
     third_party_settings: {  }
   field_link_mono_1:
     type: link_default
-    weight: 33
+    weight: 35
     region: content
     settings:
       placeholder_url: ''
@@ -320,6 +324,26 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_taxo_mono_1:
+    type: entity_reference_autocomplete
+    weight: 31
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_taxo_mono_2:
+    type: entity_reference_autocomplete
+    weight: 32
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_taxo_multi_1:
     type: options_buttons
     weight: 12
@@ -348,7 +372,7 @@ content:
     third_party_settings: {  }
   field_text_mono_2:
     type: string_textfield
-    weight: 31
+    weight: 33
     region: content
     settings:
       size: 60
@@ -356,7 +380,7 @@ content:
     third_party_settings: {  }
   field_text_mono_3:
     type: string_textfield
-    weight: 34
+    weight: 36
     region: content
     settings:
       size: 60
@@ -364,7 +388,7 @@ content:
     third_party_settings: {  }
   field_text_mono_4:
     type: string_textfield
-    weight: 36
+    weight: 38
     region: content
     settings:
       size: 60
@@ -372,7 +396,7 @@ content:
     third_party_settings: {  }
   field_text_mono_5:
     type: string_textfield
-    weight: 32
+    weight: 34
     region: content
     settings:
       size: 60

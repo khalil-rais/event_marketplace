@@ -1,0 +1,8 @@
+uuid: 56e5996a-ab53-497c-9307-18a8aeabfe9a
+langcode: en
+status: true
+dependencies: {  }
+name: Région
+vid: region
+description: ''
+weight: 0

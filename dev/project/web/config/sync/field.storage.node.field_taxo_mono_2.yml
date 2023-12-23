@@ -1,0 +1,20 @@
+uuid: abc537bf-f37c-40bc-9e9c-c8f5a3f15870
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_taxo_mono_2
+field_name: field_taxo_mono_2
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

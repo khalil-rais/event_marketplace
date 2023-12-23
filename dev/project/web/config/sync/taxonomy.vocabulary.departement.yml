@@ -1,0 +1,8 @@
+uuid: 5d8649e6-a060-4b3e-ac39-5144f2af8187
+langcode: en
+status: true
+dependencies: {  }
+name: Département
+vid: departement
+description: ''
+weight: 0

@@ -1,0 +1,41 @@
+uuid: adb73d30-46c8-46fd-bf1b-442cfc0a1a9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.groupe.field_image
+    - field.field.node.groupe.field_text_mono_1
+    - image.style.medium
+    - node.type.groupe
+  module:
+    - svg_image
+    - user
+id: node.groupe.teaser
+targetEntityType: node
+bundle: groupe
+mode: teaser
+content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_text_mono_1: true
+  search_api_excerpt: true

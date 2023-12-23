@@ -1,0 +1,22 @@
+uuid: c27bc860-38ff-483f-88fb-648d40daa3a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.groupe
+id: node.groupe.promote
+field_name: promote
+entity_type: node
+bundle: groupe
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

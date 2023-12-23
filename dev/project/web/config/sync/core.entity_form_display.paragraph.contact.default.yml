@@ -3,25 +3,23 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.contact.field_poste
     - field.field.paragraph.contact.field_text_mono_1
-    - field.field.paragraph.contact.field_text_mono_2
     - paragraphs.paragraphs_type.contact
 id: paragraph.contact.default
 targetEntityType: paragraph
 bundle: contact
 mode: default
 content:
+  field_poste:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_text_mono_1:
     type: string_textfield
     weight: 0
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_text_mono_2:
-    type: string_textfield
-    weight: 2
     region: content
     settings:
       size: 60

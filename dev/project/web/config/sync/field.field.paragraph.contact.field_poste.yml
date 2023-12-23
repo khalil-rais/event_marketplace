@@ -1,12 +1,14 @@
-uuid: b63f6e9d-fb55-4deb-b89f-473617fd46cb
+uuid: e54973ce-76f0-4bb2-8a56-5c5a8d3fd036
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.paragraph.field_text_mono_2
+    - field.storage.paragraph.field_poste
     - paragraphs.paragraphs_type.contact
-id: paragraph.contact.field_text_mono_2
-field_name: field_text_mono_2
+  module:
+    - options
+id: paragraph.contact.field_poste
+field_name: field_poste
 entity_type: paragraph
 bundle: contact
 label: Poste
@@ -16,4 +18,4 @@ translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }
-field_type: string
+field_type: list_string

@@ -1,0 +1,29 @@
+uuid: 521c5b39-af56-4e42-9df2-6d4852e5b3b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_taxo_mono_1
+    - taxonomy.vocabulary.departement
+    - taxonomy.vocabulary.ville
+id: taxonomy_term.ville.field_taxo_mono_1
+field_name: field_taxo_mono_1
+entity_type: taxonomy_term
+bundle: ville
+label: Département
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      departement: departement
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: departement
+field_type: entity_reference

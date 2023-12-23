@@ -1,0 +1,345 @@
+uuid: 8ade70e7-9432-48ea-b026-bd54e1cfe764
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_poste
+field_name: field_poste
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '1'
+      label: Contact
+    -
+      value: '2'
+      label: 'Contact agence'
+    -
+      value: '3'
+      label: 'Contact commercial'
+    -
+      value: '4'
+      label: 'Contact direct'
+    -
+      value: '5'
+      label: "Contact location d'espaces"
+    -
+      value: '6'
+      label: Direction
+    -
+      value: '7'
+      label: Propriétaires
+    -
+      value: '8'
+      label: Contacts
+    -
+      value: '9'
+      label: Direction/contact
+    -
+      value: '10'
+      label: 'Contact à Paris'
+    -
+      value: '11'
+      label: 'Direction Commerciale'
+    -
+      value: '12'
+      label: Propriétaire
+    -
+      value: '13'
+      label: 'Direction Commerciale et Marketing'
+    -
+      value: '14'
+      label: 'Direction des ventes'
+    -
+      value: '15'
+      label: 'Contact régional'
+    -
+      value: '16'
+      label: 'Réservation Centrale'
+    -
+      value: '17'
+      label: 'Directeur Commercial'
+    -
+      value: '18'
+      label: Président
+    -
+      value: '19'
+      label: 'Direction Générale'
+    -
+      value: '20'
+      label: 'Directeur Général'
+    -
+      value: '21'
+      label: 'Contact en France'
+    -
+      value: '22'
+      label: 'Responsable Commerciale'
+    -
+      value: '23'
+      label: 'Réservation spectacles'
+    -
+      value: '24'
+      label: 'Directeur Général Adjoint'
+    -
+      value: '25'
+      label: 'Direction et contact'
+    -
+      value: '26'
+      label: 'Contact commercial à Paris'
+    -
+      value: '27'
+      label: Réservations
+    -
+      value: '28'
+      label: 'Directrice des opérations'
+    -
+      value: '29'
+      label: 'Président-Directeur Général'
+    -
+      value: '30'
+      label: 'Contact à Montreux'
+    -
+      value: '31'
+      label: 'Contact séminaires'
+    -
+      value: '32'
+      label: 'Direction Commerciale/contact'
+    -
+      value: '33'
+      label: Embarquement
+    -
+      value: '34'
+      label: Contact
+    -
+      value: '35'
+      label: Chapiteaux
+    -
+      value: '36'
+      label: Contact
+    -
+      value: '37'
+      label: Contact
+    -
+      value: '38'
+      label: 'B2C Contact'
+    -
+      value: '39'
+      label: 'B2C Contact'
+    -
+      value: '40'
+      label: 'Chef du Village'
+    -
+      value: '41'
+      label: 'Assistant Commercial'
+    -
+      value: '42'
+      label: 'Contact Events'
+    -
+      value: '43'
+      label: 'Contact sur place'
+    -
+      value: '44'
+      label: Gérante
+    -
+      value: '45'
+      label: "Directrice d'Exploitation"
+    -
+      value: '46'
+      label: 'Département Meetings & Events'
+    -
+      value: '47'
+      label: 'Direction Événements'
+    -
+      value: '48'
+      label: 'Contact Les Aiglons'
+    -
+      value: '49'
+      label: 'Contact Le Morgane'
+    -
+      value: '75'
+      label: 'Réservation Groupes Starwood Paris'
+    -
+      value: '76'
+      label: "Directeur d'Exploitation/Contact"
+    -
+      value: '77'
+      label: 'Responsable Promotion/Marketing'
+    -
+      value: '78'
+      label: 'Directrice Commerciale'
+    -
+      value: '79'
+      label: 'Responsable Commercial Groupes & Séminaires'
+    -
+      value: '80'
+      label: 'Chargée de Projets'
+    -
+      value: '81'
+      label: Directeur
+    -
+      value: '82'
+      label: "Directeur d'Exploitation"
+    -
+      value: '83'
+      label: 'Direction des Evénements'
+    -
+      value: '84'
+      label: 'Contact RexHotel'
+    -
+      value: '85'
+      label: 'Direction RexHotel'
+    -
+      value: '86'
+      label: 'Direction/Contact NexHotel : Emilie Murguiondo'
+    -
+      value: '87'
+      label: 'Direction/contact NexHotel'
+    -
+      value: '89'
+      label: Direction
+    -
+      value: '90'
+      label: Direction
+    -
+      value: '91'
+      label: Direction
+    -
+      value: '92'
+      label: Direction
+    -
+      value: '93'
+      label: Direction
+    -
+      value: '94'
+      label: 'Département Meetings & Events'
+    -
+      value: '95'
+      label: Direction
+    -
+      value: '96'
+      label: Direction
+    -
+      value: '97'
+      label: Direction
+    -
+      value: '98'
+      label: 'Contact - Groupe'
+    -
+      value: '99'
+      label: 'Directeur Général'
+    -
+      value: '100'
+      label: 'Directeur Général'
+    -
+      value: '101'
+      label: 'Directeur Général'
+    -
+      value: '102'
+      label: 'Directeur Général'
+    -
+      value: '103'
+      label: 'Directeur Général'
+    -
+      value: '104'
+      label: 'Directeur Général'
+    -
+      value: '105'
+      label: 'Directeur Général'
+    -
+      value: '106'
+      label: 'Directeur Général'
+    -
+      value: '107'
+      label: 'Directeur Général'
+    -
+      value: '108'
+      label: 'Directeur Général'
+    -
+      value: '109'
+      label: Direction
+    -
+      value: '110'
+      label: Direction
+    -
+      value: '111'
+      label: Direction
+    -
+      value: '112'
+      label: Direction
+    -
+      value: '113'
+      label: 'Contact groupes et séminaires'
+    -
+      value: '114'
+      label: 'Bureau Parisien'
+    -
+      value: '115'
+      label: 'Service commercial'
+    -
+      value: '116'
+      label: 'Service Commercial'
+    -
+      value: '117'
+      label: Gérant
+    -
+      value: '118'
+      label: 'Côtes d’Armor Développement'
+    -
+      value: '119'
+      label: 'Club Finistère Affaires'
+    -
+      value: '120'
+      label: 'Haute Bretagne Événements'
+    -
+      value: '121'
+      label: 'Comité Départemental du Tourisme du Morbihan'
+    -
+      value: '122'
+      label: "Côtes d'Armor Développement"
+    -
+      value: '123'
+      label: 'Contacts Chaîne'
+    -
+      value: '124'
+      label: 'Contacts REA'
+    -
+      value: '125'
+      label: 'Contact  commercial Entreprises'
+    -
+      value: '126'
+      label: 'Directeur du site'
+    -
+      value: '127'
+      label: 'Contact Chaîne'
+    -
+      value: '128'
+      label: 'Contact REA'
+    -
+      value: '129'
+      label: 'Direction du Revenu'
+    -
+      value: '130'
+      label: 'Contact Commercial'
+    -
+      value: '131'
+      label: Directrice
+    -
+      value: '132'
+      label: 'Direction MICE'
+    -
+      value: '133'
+      label: 'Chargée de clientèle'
+    -
+      value: '134'
+      label: 'Responsable Commercial Groupe'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false
