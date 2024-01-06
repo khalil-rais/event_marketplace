@@ -1,0 +1,102 @@
+uuid: 770baaca-db1e-4631-add2-dcbee90f3d00
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_paragraph_multi_5
+    - node.type.fiche_etablissement
+    - paragraphs.paragraphs_type.bi_paragraphe
+    - paragraphs.paragraphs_type.texte_libre
+  module:
+    - entity_reference_revisions
+id: node.fiche_etablissement.field_paragraph_multi_5
+field_name: field_paragraph_multi_5
+entity_type: node
+bundle: fiche_etablissement
+label: 'Description Finale'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      bi_paragraphe: bi_paragraphe
+      texte_libre: texte_libre
+    negate: 0
+    target_bundles_drag_drop:
+      acces:
+        weight: 25
+        enabled: false
+      bi_image:
+        weight: 26
+        enabled: false
+      bi_paragraphe:
+        weight: 27
+        enabled: true
+      carrousel:
+        weight: 28
+        enabled: false
+      carrousel_item:
+        weight: 29
+        enabled: false
+      carte_contact:
+        weight: 30
+        enabled: false
+      contact:
+        weight: 31
+        enabled: false
+      cta:
+        weight: 32
+        enabled: false
+      element_carrelage:
+        weight: 33
+        enabled: false
+      element_evenement:
+        weight: 34
+        enabled: false
+      evenement:
+        weight: 35
+        enabled: false
+      fiche_grille:
+        weight: 36
+        enabled: false
+      formulaire_integre:
+        weight: 37
+        enabled: false
+      hero_image:
+        weight: 38
+        enabled: false
+      iconographie:
+        weight: 39
+        enabled: false
+      image_carrelage:
+        weight: 40
+        enabled: false
+      mono_image:
+        weight: 41
+        enabled: false
+      mono_paragraphe:
+        weight: 42
+        enabled: false
+      partenaire:
+        weight: 43
+        enabled: false
+      salle:
+        weight: 44
+        enabled: false
+      single_image:
+        weight: 45
+        enabled: false
+      texte_image_fond:
+        weight: 46
+        enabled: false
+      texte_image_simple:
+        weight: 47
+        enabled: false
+      texte_libre:
+        weight: 48
+        enabled: true
+field_type: entity_reference_revisions

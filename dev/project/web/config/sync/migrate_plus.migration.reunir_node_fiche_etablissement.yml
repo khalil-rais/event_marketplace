@@ -15,6 +15,8 @@ source:
   constants:
     default_country: FR
     default_format: full_html
+    id: id
+    revision_id: revision_id
 process:
   title: nom
   uid:
@@ -55,20 +57,34 @@ process:
   field_text_mono_5: latitude
   body/value: texte
   body/format: constants/default_format
+  body/summary: summary
+  temporary_ids_access:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial_access
+    source: fiche_id
+  field_paragraph_multi_5/0/target_id:
+    plugin: if_condition
+    source: '@temporary_ids_access'
+    condition: 'not:empty'
+    do_get: '@temporary_ids_access/0'
+  field_paragraph_multi_5/0/target_revision_id:
+    plugin: if_condition
+    source: '@temporary_ids_access'
+    condition: 'not:empty'
+    do_get: '@temporary_ids_access/1'
   temporary_ids:
     plugin: migration_lookup
     migration: reunir_contenu_editorial
     source: fiche_id
-  field_paragraph_multi_2/0/target_id:
-    plugin: if_condition
-    source: '@temporary_ids'
-    condition: 'not:empty'
-    do_get: '@temporary_ids/0'
-  field_paragraph_multi_2/0/target_revision_id:
-    plugin: if_condition
-    source: '@temporary_ids'
-    condition: 'not:empty'
-    do_get: '@temporary_ids/1'
+  temporary_ids_large:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial_large
+    source: meeting_facilities_id
+  field_paragraph_multi_2:
+    plugin: extract_editor_entities
+    source:
+      - '@temporary_ids'
+      - '@temporary_ids_large'
   field_paragraph_multi_4:
     plugin: sub_process
     source: salle_infos
@@ -96,6 +112,7 @@ process:
         migration: reunir_managed_files
         source: value
   status: display
+  path/alias: slug
   field_type_de_lieu: type
   field_boolean_mono_3: surface
 destination:

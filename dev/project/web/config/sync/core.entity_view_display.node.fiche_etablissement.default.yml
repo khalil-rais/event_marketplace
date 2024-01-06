@@ -21,6 +21,7 @@ dependencies:
     - field.field.node.fiche_etablissement.field_paragraph_multi_2
     - field.field.node.fiche_etablissement.field_paragraph_multi_3
     - field.field.node.fiche_etablissement.field_paragraph_multi_4
+    - field.field.node.fiche_etablissement.field_paragraph_multi_5
     - field.field.node.fiche_etablissement.field_tags
     - field.field.node.fiche_etablissement.field_taxo_mono_1
     - field.field.node.fiche_etablissement.field_taxo_mono_2
@@ -104,7 +105,7 @@ content:
     region: content
   field_image_multi_1:
     type: image
-    label: above
+    label: hidden
     settings:
       image_link: ''
       image_style: ''
@@ -216,6 +217,15 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 120
+    region: content
+  field_paragraph_multi_5:
+    type: entity_reference_revisions_entity_view
+    label: inline
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 135
     region: content
   field_tags:
     type: entity_reference_entity_view

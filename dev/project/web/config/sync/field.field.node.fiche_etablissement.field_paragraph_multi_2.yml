@@ -6,7 +6,6 @@ dependencies:
     - field.storage.node.field_paragraph_multi_2
     - node.type.fiche_etablissement
     - paragraphs.paragraphs_type.bi_paragraphe
-    - paragraphs.paragraphs_type.fiche_grille
     - paragraphs.paragraphs_type.texte_libre
   module:
     - entity_reference_revisions
@@ -25,7 +24,6 @@ settings:
   handler_settings:
     target_bundles:
       bi_paragraphe: bi_paragraphe
-      fiche_grille: fiche_grille
       texte_libre: texte_libre
     negate: 0
     target_bundles_drag_drop:
@@ -64,7 +62,7 @@ settings:
         enabled: false
       fiche_grille:
         weight: 31
-        enabled: true
+        enabled: false
       formulaire_integre:
         weight: 32
         enabled: false
@@ -85,6 +83,9 @@ settings:
         enabled: false
       partenaire:
         weight: 38
+        enabled: false
+      salle:
+        weight: 44
         enabled: false
       single_image:
         weight: 39

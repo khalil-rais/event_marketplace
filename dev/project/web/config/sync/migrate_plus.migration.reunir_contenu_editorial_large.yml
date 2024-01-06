@@ -1,0 +1,22 @@
+uuid: a64c8d19-4b9c-418b-bf06-846a0bbc242f
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_contenu_editorial_large
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: 'Contenu Editoriel Migration'
+source:
+  plugin: reunir_contenu_editorial_large
+  constants:
+    default_format: full_html
+process:
+  field_html_mono_1/value: texte
+  field_html_mono_1/format: constants/default_format
+destination:
+  plugin: 'entity_reference_revisions:paragraph'
+  default_bundle: texte_libre
+migration_dependencies: {  }
