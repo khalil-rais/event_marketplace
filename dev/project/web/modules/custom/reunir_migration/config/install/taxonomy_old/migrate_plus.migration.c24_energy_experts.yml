@@ -1,0 +1,30 @@
+# Migration for category taxonomy
+id: c24_energy_experts
+label: Energy Experts Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: energy_experts
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: energy_experts
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: energy_experts
+  field_text_mono_1: field_nrg_expat_name
+  field_text_mono_2: field_nrg_expat_position
+  name: name
+  weight: weight
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

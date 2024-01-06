@@ -1,0 +1,24 @@
+# Migration for field image set collections
+id: c24_field_media_mod_item_video
+label: Field Media Module Item Video collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_media_mod_item_video
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: media_mod_item_video
+
+process:
+
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_video_player_presets
+      source: field_field_media_video_preset/0/target_id
+  field_media_video_type: field_media_video_type/0/value
+  field_text_mono_1: field_media_video_id
+
+migration_dependencies: { }

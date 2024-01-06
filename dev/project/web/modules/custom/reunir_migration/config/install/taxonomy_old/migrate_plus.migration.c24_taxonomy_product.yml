@@ -1,0 +1,50 @@
+# Migration for category taxonomy
+id: c24_taxonomy_product
+label: Product Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: product
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: product
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: product
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_text_mono_1: field_wf_app_content
+  field_text_mono_2: field_wf_app_alt_url_prefix
+  field_text_mono_3: field_wf_cl_phone
+  field_text_mono_4: field_wf_cl_phone_dial
+  field_integer_mono_1: field_product_id
+  field_text_mono_5: field_wf_cl_times_desktop
+  field_text_mono_6: field_wf_cl_times_mobile
+  # Only attempt to stub real (non-zero) parents.
+  parent_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: parent
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_product
+  parent:
+    plugin: default_value
+    default_value: 0
+    source: '@parent_id'
+
+  changed: timestamp
+
+migration_dependencies: { }

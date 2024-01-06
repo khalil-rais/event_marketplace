@@ -85,7 +85,13 @@ function reunir_preprocess_views_view_fields__recherche_lieux_seminaires(&$varia
     // Flag to premium formatting.
     $variables['field_boolean_mono_1'] = $node->get('field_boolean_mono_1')->getValue();
     if(isset($variables['field_boolean_mono_1'][0])){
-        $variables['field_boolean_mono_1'] = true;
+        if (isset($variables['field_boolean_mono_1'][0]['value']) &&
+        $variables['field_boolean_mono_1'][0]['value'] == '1'){
+            $variables['field_boolean_mono_1'] = true;
+        }
+        else{
+            $variables['field_boolean_mono_1'] = false;
+        }        
     }
     else{
         $variables['field_boolean_mono_1'] = false;

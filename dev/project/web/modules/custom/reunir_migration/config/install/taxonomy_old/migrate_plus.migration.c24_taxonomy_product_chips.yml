@@ -1,0 +1,38 @@
+# Migration for category taxonomy
+id: c24_taxonomy_product_chips
+label: Margin Styles Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: product_chips
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: product_chips
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: product_chips
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_text_mono_1: field_label
+  field_text_mono_2: field_xppset
+  field_text_mono_3: field_ppset
+  field_link_mono_1/uri: field_url/0/url
+  field_link_mono_1/options/attributes:
+    plugin: c24_unserialize_link
+    source: field_url/0/attributes
+
+
+  changed: timestamp
+
+migration_dependencies: { }

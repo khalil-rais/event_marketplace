@@ -1,0 +1,27 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_news_module
+label: News Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_news_module
+process:
+
+ info: label
+ field_integer_mono_1: field_news_count_desktop_value
+ field_integer_mono_2: field_news_count_mobile_value
+ field_news_type: field_news_type_value
+ field_formatted_long_mono_1/value: field_news_title_value
+ field_formatted_long_mono_1/format: field_news_title_format
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: news_module
+  no_stub: true

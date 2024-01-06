@@ -1,0 +1,54 @@
+# Migration for category taxonomy
+id: c24_taxonomy_image_sets_badge
+label: Image Sets Badge Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: image_sets_badge
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: image_sets_badge
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: image_sets_badge
+  field_boolean_mono_1: field_img_has_layer_text/0/value
+  field_formatted_long_mono_1/value: field_img_layer_text/0/value
+  field_formatted_long_mono_1/format: field_img_layer_text/0/format
+  field_img_layer_text_offset:
+    plugin: sub_process
+    source: field_img_layer_text_offset
+    process:
+      value: value
+  field_paragraph_multi_1:
+    plugin: sub_process
+    source: field_img_set
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration: c24_field_img_set
+        source: value
+      target_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 0
+      target_revision_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 1
+  name: name
+  weight: weight
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

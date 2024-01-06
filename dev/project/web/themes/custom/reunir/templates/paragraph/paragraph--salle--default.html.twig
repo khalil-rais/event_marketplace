@@ -55,10 +55,18 @@
   </div>
 {% endblock paragraph %}
 #}
+{#{ dump(content.field_text_mono_3 | render) }#}
 
-<tr>
-  <td data-label="Account" class="first-td">{{ content.field_text_mono_1 }}</td>
-  <td data-label="Account">{{ content.field_text_mono_2 }}</td>
-  <td data-label="Due Date">{{ content.field_text_mono_3 }}</td>
-  <td data-label="Amount">{{ content.field_text_mono_4 }}</td>
-</tr>
+{% if content.field_text_mono_3 | render == '' %}
+  <tr>
+    <td data-label="Account" class="first-td"></td>
+    <td  data-label="Account" colspan="3">{{ content.field_text_mono_2 }}</td>
+  </tr>  
+{% else %} 
+  <tr>
+    <td data-label="Account" class="first-td">{{ content.field_text_mono_1 }}</td>
+    <td data-label="Account">{{ content.field_text_mono_2 }}</td>
+    <td data-label="Due Date">{{ content.field_text_mono_3 }}</td>
+    <td data-label="Amount">{{ content.field_text_mono_4 }}</td>
+  </tr>   
+{% endif %}

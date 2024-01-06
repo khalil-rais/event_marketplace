@@ -1,0 +1,24 @@
+# Migration for category taxonomy
+id: reunir_pays
+label: Pays Taxonomy tags
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_pays
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: pays
+
+process:
+  vid:
+    plugin: default_value
+    default_value: pays
+  name: nom
+  weight: order
+  field_text_mono_1: iso1
+  field_text_mono_2: iso2
+  field_integer_mono_1: iso3
+  field_text_mono_4: synonymes
+
+migration_dependencies: { }

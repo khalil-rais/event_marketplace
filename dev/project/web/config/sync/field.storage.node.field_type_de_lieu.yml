@@ -1,0 +1,66 @@
+uuid: 537f436a-058a-480b-b5ee-c5184450cdf2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_type_de_lieu
+field_name: field_type_de_lieu
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: '0'
+      label: RAS
+    -
+      value: '1'
+      label: 'CAT A - Hôtel'
+    -
+      value: '2'
+      label: 'CAT P - Centre de congrès'
+    -
+      value: '3'
+      label: 'CAT E - Salles et salons'
+    -
+      value: '4'
+      label: 'CAT Y - Bateau'
+    -
+      value: '5'
+      label: Restaurant
+    -
+      value: '7'
+      label: 'Lieu atypique'
+    -
+      value: '8'
+      label: Destination
+    -
+      value: '9'
+      label: 'CAT J - Convention Bureau / OT National'
+    -
+      value: '10'
+      label: 'CAT K - Convention Bureau / OT Regional-Ville'
+    -
+      value: '11'
+      label: 'CAT D - International - DMC, Agence receptive'
+    -
+      value: '12'
+      label: 'CAT V - International - Compagnies aeriennes'
+    -
+      value: '13'
+      label: 'CAT N - International - Bureau de representation DMC'
+    -
+      value: '14'
+      label: 'CAT M - International - Bureau de representation, Chaines Hotelieres'
+    -
+      value: '15'
+      label: 'CAT F - A & P France'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

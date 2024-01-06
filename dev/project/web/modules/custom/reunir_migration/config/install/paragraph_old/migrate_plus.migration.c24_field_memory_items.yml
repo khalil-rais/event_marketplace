@@ -1,0 +1,26 @@
+# Migration for field image set collections
+id: c24_field_memory_items
+label: Field Memory Items collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_memory_items
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: memory_items
+
+process:
+  field_media_mono_1:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_dm_memory_active_icon
+      source: item_id
+  field_formatted_long_mono_1/value: field_dm_memory_active_title/0/value
+  field_formatted_long_mono_1/format: field_dm_memory_active_title/0/format
+  field_formatted_long_mono_2/value: field_dm_memory_hover_title/0/value
+  field_formatted_long_mono_2/format: field_dm_memory_hover_title/0/format
+
+
+migration_dependencies: { }

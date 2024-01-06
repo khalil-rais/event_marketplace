@@ -1,0 +1,21 @@
+# Migration for field image set collections
+id: reunir_salle
+label: Contenu Salle Migration
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_salle
+  constants:
+    default_format: 'full_html'
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: salle
+
+process:
+  field_text_mono_1: lettre
+  field_text_mono_2: nom
+  field_text_mono_3: surface
+  field_text_mono_4: capacite
+
+migration_dependencies: { }

@@ -1,0 +1,19 @@
+uuid: 2fae0904-4d58-4064-ba87-51fd39a44dd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_text_mono_1
+    - taxonomy.vocabulary.departement
+id: taxonomy_term.departement.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: taxonomy_term
+bundle: departement
+label: 'Code Postal'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

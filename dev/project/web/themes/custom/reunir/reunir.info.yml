@@ -6,6 +6,7 @@ package: Custom
 core: 8.x
 core_version_requirement: ^8 || ^9 || ^10
 logo: images/logo.png
+favicon: images/favicon-reunir.png
 libraries:
   - reunir/global
   - reunir/custom

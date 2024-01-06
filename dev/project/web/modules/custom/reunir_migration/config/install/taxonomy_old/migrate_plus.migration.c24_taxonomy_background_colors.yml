@@ -1,0 +1,31 @@
+# Migration for category taxonomy
+id: c24_taxonomy_background_colors
+label: Background Colors Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: background_colors
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: background_colors
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: background_colors
+  field_text_mono_1: field_bg_class_name
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

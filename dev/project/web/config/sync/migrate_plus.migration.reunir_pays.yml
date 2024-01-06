@@ -1,0 +1,27 @@
+uuid: 027e189d-4bb4-42c1-93c7-e759393e45a6
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_pays
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: 'Pays Taxonomy tags'
+source:
+  plugin: reunir_pays
+process:
+  vid:
+    plugin: default_value
+    default_value: pays
+  name: nom
+  weight: order
+  field_text_mono_1: iso1
+  field_text_mono_2: iso2
+  field_integer_mono_1: iso3
+  field_text_mono_4: synonymes
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: pays
+migration_dependencies: {  }

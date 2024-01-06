@@ -1,0 +1,33 @@
+# Migration for category taxonomy
+id: c24_taxonomy_module_container_classes
+label: Module-Container Classes Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: module_container_classes
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: module_container_classes
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: module_container_classes
+  field_text_mono_1: field_mc_style_container_class
+  field_text_mono_2: field_mc_style_module_class
+  field_mc_style_class_type: field_mc_style_class_type
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

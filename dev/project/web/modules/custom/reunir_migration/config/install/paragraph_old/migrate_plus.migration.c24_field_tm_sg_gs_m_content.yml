@@ -1,0 +1,24 @@
+# Migration for field image set collections
+id: c24_field_tm_sg_gs_m_content
+label: Multifield Mobile Content
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: c24_field_tm_sg_gs_m_content
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: teaser_content
+
+process:
+
+  field_formatted_long_mono_1/value: field_tm_sg_gs_m_content_field_tm_gs_title_value
+  field_formatted_long_mono_1/format: field_tm_sg_gs_m_content_field_tm_gs_title_format
+
+  field_formatted_long_mono_2/value: field_tm_sg_gs_m_content_field_tm_gs_subtitle_value
+  field_formatted_long_mono_2/format: field_tm_sg_gs_m_content_field_tm_gs_subtitle_format
+
+  field_formatted_long_mono_3/value: field_tm_sg_gs_m_content_field_tm_gs_content_value
+  field_formatted_long_mono_3/format: field_tm_sg_gs_m_content_field_tm_gs_content_format
+
+migration_dependencies: { }

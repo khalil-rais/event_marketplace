@@ -1,0 +1,63 @@
+id: c24_managed_files
+label: Migration des fichiers
+migration_group: c24_migrate_drupal_7
+source:
+  plugin: c24_managed_files
+  scheme:
+    -
+      private
+    -
+      public
+  constants:
+    # The tool configuring this migration must set source_base_path. It
+    # represents the fully qualified path relative to which URIs in the files
+    # table are specified, and must end with a /. See source_full_path
+    # configuration in this migration's process pipeline as an example.
+    # source_base_path: '/media/vhosts/d7.kgaut.net/www/sites/kgaut.net/files'
+    source_base_path: '/var/www/html/legacy-files'
+process:
+  # If you are using this file to build a custom migration consider removing
+  # the fid field to allow incremental migrations.
+  #fid: fid
+  filename: filename
+  source_full_path:
+    -
+      plugin: concat
+      delimiter: ""
+      source:
+        - constants/source_base_path
+        - filepath
+    -
+      plugin: urlencode
+  #dump_sourcevar2:
+  #  plugin: callback
+  #  callable: var_dump
+  #  source: '@source_full_path'
+  uri:
+    plugin: file_copy
+    source:
+      - '@source_full_path'
+      - uri
+  filemime: filemime
+  # No need to migrate filesize, it is computed when file entities are saved.
+  # filesize: filesize
+  status: status
+  # Drupal 7 didn't keep track of the file's creation or update time -- all it
+  # had was the vague "timestamp" column. So we'll use it for both.
+  created: timestamp
+  changed: timestamp
+  field_image_alt_text: field_file_image_alt_text_value
+  field_image_title_text: field_file_image_title_text_value
+  field_hide_file_in_lists: field_hide_file_in_lists_value
+  type: type
+  field_file_structure_tags:
+    -
+      plugin: migration_lookup
+      migration: c24_file_structure_tags
+      source: field_file_structure_tags_tid
+  uid:
+    plugin: migration_lookup
+    migration: c24_d7_user
+    source: 'uid'
+destination:
+  plugin: entity:file

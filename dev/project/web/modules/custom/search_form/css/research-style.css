@@ -1,0 +1,525 @@
+#search-form {
+    padding: 0px 24px;
+}
+
+
+#search-form .content .btn-send {
+    width: -moz-fit-content;
+    width: fit-content;
+}
+
+#search-form .checkboxes {
+    display: flex;
+    margin: 0px auto;
+}
+
+#search-form .btn-send {
+    margin-right: 24px;
+    margin-left: 10px;
+}
+
+#search-form .filter-elements div {
+    position: relative !important;
+    top: 0 !important;
+    width: 100%;
+}
+
+#search-form .btn.btn-primary-theme {
+    margin-left: -40px;
+}
+
+#search-form .btn-group,
+#search-form .btn-group-vertical {
+    width: 100%;
+}
+
+#search-form .align-content-center {
+    justify-content: center;
+    margin-top: 16px;
+    justify-content: space-between;
+}
+
+#search-form .btn-send a:hover path {
+    fill: var(--primary-bg-color);
+}
+
+#search-form .btn-send button:hover path {
+    fill: var(--primary-bg-color);
+}
+
+#search-form .custom-dpd .dropdown {
+    position: relative;
+    font-size: 14px;
+    color: #333;
+}
+
+#search-form .custom-dpd .dropdown .dropdown-list {
+    padding: 12px;
+    background: transparent;
+    /*position: absolute;*/
+    top: 30px;
+    left: 2px;
+    right: 2px;
+    transform-origin: 50% 0;
+    transform: scale(1, 0);
+    transition: transform 0.15s ease-in-out 0.15s;
+    max-height: 66vh;
+    /*overflow-y: scroll;*/
+}
+
+#search-form .custom-dpd .dropdown .dropdown-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    opacity: 0;
+    display: none;
+    transition: opacity 0.15s ease-in-out;
+}
+
+#search-form .custom-dpd .dropdown .dropdown-label {
+    display: block;
+    height: 30px;
+    background: #fff;
+    padding: 6px 12px;
+    line-height: 1;
+    cursor: pointer;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.6px;
+    color: rgba(19, 86, 119, 0.8);
+}
+
+#search-form .custom-dpd .dropdown .dropdown-label:before {
+    content: "▼";
+    float: right;
+    margin-right: 14px;
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 4px solid;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 1px;
+    text-indent: 624.9375rem;
+    transform: translateX(0px) rotate(-45deg);
+    margin-top: 10px;
+    color: #F48A69;
+}
+
+#search-form .custom-dpd .dropdown.on .dropdown-list {
+    transform: scale(1, 1);
+    transition-delay: 0s;
+}
+
+#search-form .custom-dpd .dropdown.on .dropdown-list .dropdown-option {
+    opacity: 1;
+    transition-delay: 0.2s;
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.6px;
+    color: rgba(16, 16, 15, 0.8);
+}
+
+#search-form .custom-dpd .dropdown.on .dropdown-label:before {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 4px solid;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 1px;
+    text-indent: 624.9375rem;
+    transform: translateY(-10px) rotate(135deg);
+    margin-top: 10px;
+    color: #F48A69;
+}
+
+#search-form .custom-dpd .dropdown [type=checkbox] {
+    position: relative;
+    top: -1px;
+    margin-right: 4px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 22px;
+    height: 22px;
+    transform: translateY(-0.075em);
+    display: grid;
+    place-content: center;
+    margin-right: 14px;
+    border: 4px solid #F48A69;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px hsla(0, 0%, 0%, 0.2);
+}
+
+#search-form .custom-dpd .dropdown [type=checkbox]:before {
+    content: "";
+    width: 0.65em;
+    height: 0.65em;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em var(--form-control-color);
+    background-color: #F48A69;
+    transform-origin: bottom left;
+    -webkit-clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+#search-form .custom-dpd .dropdown input[type=checkbox]:checked::before {
+    transform: scale(1);
+}
+
+#search-form .fixed-banner-search {
+    position: absolute;
+    z-index: 999999;
+    top: 60%;
+    position: absolute;
+    top: 45%;
+    left: 0;
+    width: inherit;
+    padding: 0px 140px;
+}
+
+@media (max-width: 1279.98px) {
+    #search-form .fixed-banner-search {
+        top: 40%;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    #search-form .fixed-banner-search {
+        display: none;
+    }
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu {
+    border-radius: 0px;
+    border: 0px solid #D9D9D9;
+    margin-bottom: 0;
+    width: 100%;
+}
+
+#search-form .filter-elements {
+    background: #FFFFFF;
+    padding-top: 10px;
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu>li>a.active {
+    color: #10100F;
+    text-decoration-line: none;
+    line-height: 50px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    color: #10100F;
+    font-family: Montserrat;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.4px;
+    width: 100%;
+}
+
+#search-form .content {
+    display: flex;
+    width: 100%;
+}
+
+#search-form .time input[type=text] {
+    display: block;
+    position: relative;
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+    font-family: monospace;
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-family: "Montserrat";
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    color: rgba(17, 86, 119, 0.9);
+    background: rgba(148, 175, 192, 0.1) url("../img/time.svg") left 1rem center no-repeat;
+    cursor: pointer;
+    width: 100%;
+}
+
+#search-form .time input[type=text]::-moz-placeholder {
+    color: rgba(17, 86, 119, 0.9);
+}
+
+#search-form .time input[type=text]::placeholder {
+    color: rgba(17, 86, 119, 0.9);
+}
+
+#search-form .content.align-content-center div {
+    width: auto;
+}
+
+#search-form .people input[type=text] {
+    display: block;
+    position: relative;
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+    font-family: monospace;
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-family: "Montserrat";
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    color: rgba(17, 86, 119, 0.9);
+    background: rgba(148, 175, 192, 0.1) url("/themes/custom/reunir/img/people-input.svg") left 1rem center no-repeat;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+#search-form input[type=text] {
+    display: block;
+    position: relative;
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+    font-family: monospace;
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-family: "Montserrat";
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    color: rgba(17, 86, 119, 0.9);
+    background: rgba(148, 175, 192, 0.1);
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+#search-form .people input[type=text]::-moz-placeholder {
+    color: rgba(17, 86, 119, 0.9);
+}
+
+#search-form .people input[type=text]::placeholder {
+    color: rgba(17, 86, 119, 0.9);
+}
+
+#search-form .search-box {
+    width: 360px;
+    position: relative;
+    display: flex;
+    bottom: 0;
+    left: 4px;
+    right: 0;
+}
+
+#search-form .calendar-box input[type=date] {
+    display: block;
+    position: relative;
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+    font-family: monospace;
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-family: "Montserrat";
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    color: rgba(17, 86, 119, 0.9);
+    background: rgba(148, 175, 192, 0.1) url("/themes/custom/reunir/img/calendar-icon.svg") left 1rem center no-repeat;
+    cursor: pointer;
+    width: 100%;
+}
+
+#search-form .calendar-box .time input[type=text] {
+    display: block;
+    position: relative;
+    padding: 1rem 3.5rem 1rem 3.5rem;
+    font-size: 1rem;
+    font-family: monospace;
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-family: "Montserrat";
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    color: rgba(17, 86, 119, 0.9);
+    background: rgba(148, 175, 192, 0.1) url("/themes/custom/reunir/img/time.svg") left 1rem center no-repeat;
+    cursor: pointer;
+}
+
+#search-form .calendar-box input[type=date]:focus {
+    outline: none;
+}
+
+#search-form .calendar-box ::-webkit-datetime-edit-text {
+    opacity: 0;
+}
+
+#search-form .calendar-box ::-webkit-clear-button,
+#search-form .calendar-box ::-webkit-inner-spin-button {
+    display: none;
+}
+
+#search-form .calendar-box ::-webkit-calendar-picker-indicator {
+    position: absolute;
+    width: 2.5rem;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#search-form .calendar-box input[type=date]:hover::-webkit-calendar-picker-indicator {
+    opacity: 0;
+}
+
+#search-form .calendar-box input[type=date]:hover::-webkit-calendar-picker-indicator:hover {
+    opacity: 0;
+}
+
+#search-form .search-input {
+    width: 100%;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    padding: 6px 15px 6px 64px;
+    background: rgba(148, 175, 192, 0.1);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    color: rgba(17, 86, 119, 0.9);
+    border: none;
+    color: rgba(17, 86, 119, 0.9);
+    font-family: Montserrat;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 37px;
+    letter-spacing: 0.6px;
+    transition: all 0.4s;
+    margin-right: 10px;
+}
+
+#search-form .search-input:focus {
+    border: none;
+    outline: none;
+    box-shadow: 0 1px 12px #b8c6db;
+    -moz-box-shadow: 0 1px 12px #b8c6db;
+    -webkit-box-shadow: 0 1px 12px #b8c6db;
+}
+
+#search-form .search-btn {
+    background-color: transparent;
+    font-size: 18px;
+    padding: 6px 9px;
+    margin-right: -54px;
+    border: none;
+    color: #6c6c6c;
+    transition: all 0.4s;
+    z-index: 10;
+    margin-top: -16px;
+}
+
+#search-form .search-btn:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+    color: black;
+}
+
+#search-form .search-btn:focus {
+    outline: none;
+    color: black;
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu>li>a {
+    font-family: "Montserrat";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 50px;
+    letter-spacing: 0.6px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    align-items: center;
+    color: #FFFDFD;
+    font-family: Montserrat;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.4px;
+    width: 100%;
+    text-wrap: nowrap;
+}
+
+@media (max-width: 1279.98px) {
+    #search-form .works .filter-list.filter-buttons .dropdown-menu>li>a {
+        font-size: 14px;
+    }
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu>li>a img {
+    max-width: 39px;
+    max-width: 39px;
+    height: 46px;
+    margin-bottom: 10px;
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu li {
+    width: 100%;
+    background: rgba(17, 86, 119, 0.75);
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu li:hover {
+    background: #FFFFFF;
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu li:hover a {
+    color: #10100F;
+}
+
+#search-form .works .filter-list.filter-buttons .dropdown-menu li:has(a.active) {
+    background: #FFFFFF;
+}
+
+
+/*
+    Overriding the admin theme
+*/
+
+
+#node-fiche-etablissement-edit-form.node-fiche-etablissement-edit-form.node-form div.layout-node-form{
+	display: flex;
+	flex-direction: column;
+}
+
+#node-fiche-etablissement-edit-form.node-fiche-etablissement-edit-form.node-form div.layout-node-form .layout-region--node-main{
+	margin-right: 0;
+	margin-left: 0;
+	width: 100%;
+}

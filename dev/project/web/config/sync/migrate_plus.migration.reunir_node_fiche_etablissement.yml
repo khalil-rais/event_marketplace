@@ -1,0 +1,104 @@
+uuid: ae214d39-1efc-417f-ad63-85663a2380bc
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_node_fiche_etablissement
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: 'Fiche Etablissement'
+source:
+  plugin: reunir_node_fiche_etablissement
+  key: migrate
+  constants:
+    default_country: FR
+    default_format: full_html
+process:
+  title: nom
+  uid:
+    plugin: assign_editor
+  field_taxo_mono_1/target_id:
+    plugin: migration_lookup
+    migration: reunir_region
+    source: region
+  field_taxo_mono_2/target_id:
+    plugin: migration_lookup
+    migration: reunir_departement
+    source: departement_id
+  field_address/postal_code: code_postal
+  field_address/address_line1: adresse_ligne1
+  field_address/address_line2: adresse_ligne2
+  field_address/locality: ville
+  field_address/country_code: iso1
+  field_taxo_mono_4:
+    plugin: migration_lookup
+    migration: reunir_ville
+    source: ville_id
+  field_taxo_mono_3:
+    plugin: migration_lookup
+    migration: reunir_pays
+    source: pays_id
+  field_email_mono_1: email
+  field_link_mono_1/uri: web
+  field_link_mono_1/title: nom
+  field_integer_mono_1: accomodation
+  field_integer_mono_2: nb_chambres
+  field_integer_mono_3: nb_salles
+  field_boolean_mono_2: en_ville
+  field_text_mono_6: video_youtube
+  field_text_mono_4: fax
+  field_text_mono_3: telephone
+  field_integer_mono_5: etoiles
+  field_text_mono_2: longitude
+  field_text_mono_5: latitude
+  body/value: texte
+  body/format: constants/default_format
+  temporary_ids:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial
+    source: fiche_id
+  field_paragraph_multi_2/0/target_id:
+    plugin: if_condition
+    source: '@temporary_ids'
+    condition: 'not:empty'
+    do_get: '@temporary_ids/0'
+  field_paragraph_multi_2/0/target_revision_id:
+    plugin: if_condition
+    source: '@temporary_ids'
+    condition: 'not:empty'
+    do_get: '@temporary_ids/1'
+  field_paragraph_multi_4:
+    plugin: sub_process
+    source: salle_infos
+    process:
+      temporary_ids4:
+        plugin: migration_lookup
+        migration: reunir_salle
+        source: value
+      target_id:
+        plugin: extract
+        source: '@temporary_ids4'
+        index:
+          - 0
+      target_revision_id:
+        plugin: extract
+        source: '@temporary_ids4'
+        index:
+          - 1
+  field_image_multi_1:
+    plugin: sub_process
+    source: list_images
+    process:
+      target_id:
+        plugin: migration_lookup
+        migration: reunir_managed_files
+        source: value
+  status: display
+  field_type_de_lieu: type
+  field_boolean_mono_3: surface
+destination:
+  plugin: 'entity:node'
+  default_bundle: fiche_etablissement
+migration_dependencies: null

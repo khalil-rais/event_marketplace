@@ -1,0 +1,43 @@
+id: c24_media_field_media_mod_item_img
+label: "C24 Media Field Image Seal Set - Image"
+migration_group: media
+migration_tags:
+  - Drupal 7
+  - media
+source:
+  plugin: c24_media_field_media_mod_item_img
+  scheme: public
+  constants:
+    # The tool configuring this migration must set source_base_path. It
+    # represents the fully qualified path relative to which URIs in the files
+    # table are specified, and must end with a /. See source_full_path
+    # configuration in this migration's process pipeline as an example.
+    # source_base_path: '/media/vhosts/d7.kgaut.net/www/sites/kgaut.net/files'
+    source_base_path: '/var/www/html/web/sites/default/files'
+process:
+  field_media_image/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_managed_files
+      source: field_media_mod_item_img_fid
+  field_media_image/alt: field_media_mod_item_img_alt
+  field_media_image/title: field_media_mod_item_img_title
+  name: field_media_mod_item_img_title
+  uid:
+    -
+      plugin: migration_lookup
+      migration: c24_d7_user
+      source: uid
+  status: status
+  # Drupal 7 didn't keep track of the file's creation or update time -- all it
+
+  # had was the vague "timestamp" column. So we'll use it for both.
+  created: timestamp
+  changed: timestamp
+destination:
+  plugin: entity:media
+  default_bundle: image
+migration_dependencies:
+  required:
+    - c24_managed_files
+    - c24_d7_user

@@ -1,0 +1,35 @@
+# Migration for field image set collections
+id: c24_field_tm_s_personalization
+label: Seals and Bubbles collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_tm_s_personalization
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: tm_s_personalization
+
+process:
+  field_boolean_mono_1: field_tm_sg_ps_d_last_comp/0/value
+  field_boolean_mono_2: field_tm_sg_ps_d_last_login_bar/0/value
+  field_boolean_mono_3: field_tm_sg_ps_d_greeting/0/value
+  field_boolean_mono_4: field_tm_sg_ps_d_hide_cons_bar/0/value
+  field_boolean_mono_5: field_tm_sg_ps_m_last_comp/0/value
+  field_boolean_mono_6: field_tm_sg_ps_m_last_login_bar/0/value
+  field_boolean_mono_7: field_tm_sg_ps_m_greeting/0/value
+  field_boolean_mono_8: field_tm_sg_ps_m_hide_cons_bar/0/value
+  field_tm_sg_ps_d_activities_view:
+    plugin: sub_process
+    source: field_tm_sg_ps_d_activities_view
+    process:
+      value: value
+  field_tm_sg_ps_m_activities_view:
+    plugin: sub_process
+    source: field_tm_sg_ps_m_activities_view
+    process:
+      value: value
+
+
+migration_dependencies: { }

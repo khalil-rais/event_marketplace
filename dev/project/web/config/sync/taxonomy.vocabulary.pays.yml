@@ -1,0 +1,8 @@
+uuid: 82f48482-7615-4655-aa0e-2bdbb4c40823
+langcode: en
+status: true
+dependencies: {  }
+name: Pays
+vid: pays
+description: ''
+weight: 0

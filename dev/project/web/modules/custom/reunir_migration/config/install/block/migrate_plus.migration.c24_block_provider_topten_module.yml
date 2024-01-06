@@ -1,0 +1,55 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_provider_topten_module
+label: Provider Top Ten Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_provider_topten_module
+process:
+
+ info: label
+
+ field_dm_provider_tt_type: field_dm_provider_tt_type_value
+ field_dm_provider_tt_eco: field_dm_provider_tt_eco_value
+ field_text_mono_1: field_dm_provider_tt_headline_value
+ field_text_mono_2: field_dm_provider_tt_helplabel_value
+ field_formatted_long_mono_2/value: field_dm_provider_tt_helptext_value
+ field_formatted_long_mono_2/format: field_dm_provider_tt_helptext_format
+ field_integer_mono_1: field_dm_provider_tt_mode_value
+ temporary_ids:
+   plugin: migration_lookup
+   migration: c24_field_dm_settings
+   source: field_dm_settings_value
+ field_paragraph_mono_1/target_id:
+   plugin: if_condition
+   source: '@temporary_ids'
+   condition: not:empty
+   do_get: '@temporary_ids/0'
+ field_paragraph_mono_1/target_revision_id:
+   plugin: if_condition
+   source: '@temporary_ids'
+   condition: not:empty
+   do_get: '@temporary_ids/1'
+ field_dm_provider_tt_month: field_dm_provider_tt_month_value
+ field_dm_provider_tt_product: field_dm_provider_tt_product_value
+ field_boolean_mono_1: field_dm_provider_tt_ss_value
+ field_boolean_mono_2: field_dm_provider_tt_sb_value
+ field_dm_provider_tt_spn: field_dm_provider_tt_spn_value
+ field_dm_provider_tt_sorting: field_dm_provider_tt_sorting_value
+ field_formatted_long_mono_1/value: field_dm_provider_tt_title_value
+ field_formatted_long_mono_1/format: field_dm_provider_tt_title_format
+ field_dm_provider_tt_year: field_dm_provider_tt_year_value
+
+
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: provider_topten_module
+  no_stub: true

@@ -1,0 +1,80 @@
+{#
+/**
+ * @file
+ * Theme override for the search form.
+ *
+ * Available variables:
+ * - form: A render array representing the form.
+ *
+ * @see template_preprocess()
+ * @see theme()
+ */
+#}
+
+<div id="search-form" class="full-width-box">
+
+
+<p> Hello Search Form here</p>
+
+
+
+<form class="fixed-banner-search">
+          <div class="full-width-box cm-padding-bottom-36 works">
+            <div class="portfolio">
+              <div class="btn-group filter-buttons filter-list">
+                <ul class="dropdown-menu" role="menu">
+                  <li><a href="#" data-filter=".reunion" class="active"><img src="/themes/custom/reunir/img/conseil.svg"/>{{ form.filter_buttons.reunion['#value'] }}</a></li>
+                  <li><a href="#" data-filter=".hebergement"><img src="/themes/custom/reunir/img/Confetti.svg"/>{{ form.filter_buttons.hebergement['#value'] }}</a></li>
+                  <li><a href="#" data-filter=".restauration"><img src="/themes/custom/reunir/img/plate.svg"/>{{ form.filter_buttons.restauration['#value'] }} </a></li>
+                  <li><a href="#" data-filter=".activites-animations"><img src="/themes/custom/reunir/img/rugby.svg"/>{{ form.filter_buttons.activites_animations['#value'] }}
+                    </a></li>
+                </ul>
+                <div class="clearfix"></div>
+              </div>
+              <div class="clearfix"></div>
+
+              <div class="filter-elements">
+
+                <div class="reunion">
+                  <div class="content">
+                    <div class="search-box">
+                      <button class="search-btn">
+                        <img src="/themes/custom/reunir/img/icon-search.svg" />
+                      </button>
+                      {{ form.filter_elements.reunion_search }}
+                    </div>
+
+                    <div class="people">
+                      {{ form.filter_elements.people }}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hebergement col-xs-12 col-sm-3 col-md-3 col-6">
+                  <div class="content">
+                    <div>
+                      {{ form.filter_elements.name }}
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="restauration col-xs-12 col-sm-3 col-md-3 col-6">
+                  <p>resto</p>
+                </div>
+
+                <div class="activites-animations col-xs-12 col-sm-3 col-md-3 col-6">
+                  <p>animation</p>
+                </div>
+
+            
+              </div>  
+                <div class="btn-send">
+                        {{ form.btn_send }}
+                      
+                    </div>
+            </div>
+          </div>
+        </form>
+
+  </div>

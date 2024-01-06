@@ -1,0 +1,42 @@
+# Migration for category taxonomy
+id: c24_taxonomy_product_promotion_products
+label: ProductPromotion-Products Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: product_promotion_products
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: product_promotion_products
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: product_promotion_products
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_long_text_mono_1: field_promo_product_label
+  field_media_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_promo_product_image
+      source: tid
+
+  field_promo_product_product_id: field_promo_product_product_id
+  field_boolean_mono_1: field_promo_product_power_is_eco/0/value
+  field_product_power_eco_type: field_promo_product_power_eco_type
+  field_boolean_mono_2: field_promo_product_gas_is_eco/0/value
+  field_promo_product_gas_eco_type: field_promo_product_gas_eco_type
+  field_boolean_mono_3: field_promo_product_heating_is_eco/0/value
+  changed: timestamp
+
+migration_dependencies: { }

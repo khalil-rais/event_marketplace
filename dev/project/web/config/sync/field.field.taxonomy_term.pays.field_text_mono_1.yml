@@ -1,0 +1,19 @@
+uuid: 6b564b7a-8493-430b-861c-e8ef97660467
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_text_mono_1
+    - taxonomy.vocabulary.pays
+id: taxonomy_term.pays.field_text_mono_1
+field_name: field_text_mono_1
+entity_type: taxonomy_term
+bundle: pays
+label: Iso1
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,55 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_memory_module
+label: Memory Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_memory_module
+  constants:
+    default_opacity: '1'
+process:
+
+ info: label
+ field_color_mono_1/0/color: field_active_color_rgb
+ field_color_mono_1/0/opacity:
+   plugin: if_condition
+   source: field_active_color_rgb
+   condition: not:empty
+   do_get: constants/default_opacity
+ field_color_mono_2/0/color: field_hover_color_rgb
+ field_color_mono_2/0/opacity:
+   plugin: if_condition
+   source: field_hover_color_rgb
+   condition: not:empty
+   do_get: constants/default_opacity
+
+ field_paragraph_multi_1:
+   plugin: sub_process
+   source: field_memory_items
+   process:
+     temporary_ids:
+       plugin: migration_lookup
+       migration: c24_field_memory_items
+       source: value
+     target_id:
+       plugin: extract
+       source: '@temporary_ids'
+       index:
+         - 0
+     target_revision_id:
+       plugin: extract
+       source: '@temporary_ids'
+       index:
+         - 1
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: memory_module
+  no_stub: true

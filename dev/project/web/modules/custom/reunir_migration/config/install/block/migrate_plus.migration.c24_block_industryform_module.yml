@@ -1,0 +1,28 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_industryform_module
+label: Industry form module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_industryform_module
+process:
+
+ info: label
+ field_taxo_mono_1:
+   target_id:
+     plugin: migration_lookup
+     migration: c24_taxonomy_product
+     source: field_dm_industryform_product_tid
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+
+destination:
+  plugin: entity:block_content
+  default_bundle: industryform_module
+  no_stub: true

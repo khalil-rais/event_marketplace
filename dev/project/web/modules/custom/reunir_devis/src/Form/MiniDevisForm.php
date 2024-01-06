@@ -7,40 +7,16 @@
     use Drupal\Core\Url;
     use Symfony\Component\HttpFoundation\RedirectResponse;
     
-    class DevisForm extends FormBase {
+    class MiniDevisForm extends FormBase {
     
         public function getFormId() {
-            return "devis_form";
+            return "mini_devis_form";
         }
         public function buildForm(array $form, FormStateInterface $form_state) {
-            $param = \Drupal::request()->query->all();
-            $session = \Drupal::request()->getSession();
-            $data = [
-                'titre' => $param['titre'] ?? $session->get('titre', ''),
-                'description' => $param['description'] ?? $session->get('description', ''),
-                'lastname' => $session->get('lastname', ''),
-                'email' => $session->get('email', ''),
-                'cpage' => $session->get('cpage', 1),
-            ];
-            if (isset($param['titre']) ) {
-                $session->set('titre', $param['titre']);
-            }
-            if (isset($param['description']) ) {
-                $session->set('description', $param['description']);
-            }
-            if (!$form_state->has("cpage")) {
-                $form_state->set("cpage", (int) $param['step'] ?? null);
-            }
-            if ($form_state->has("cpage") && $form_state->get("cpage") == 2) {
-                return $this->secondForm($form, $data, $form_state);
-            }
-            if ($form_state->has("cpage") && $form_state->get("cpage") == 3) {
-                return $this->thirdForm($form, $data, $form_state);
-            }
-            $form_state->set("cpage", 1);
-            $form['titre'] = [
+
+            $form['type_evt'] = [
                 '#type' => 'textfield',
-                '#title' => 'Titre',
+                '#title' => 'Type de votre événement',
                 '#default_value' => $data['titre'],
             ];
             $form['description'] = [

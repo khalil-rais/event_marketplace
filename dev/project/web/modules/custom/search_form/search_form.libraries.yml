@@ -1,0 +1,5 @@
+search_form:
+  version: 1.x
+  css:
+    theme:
+      css/research-style.css: {}

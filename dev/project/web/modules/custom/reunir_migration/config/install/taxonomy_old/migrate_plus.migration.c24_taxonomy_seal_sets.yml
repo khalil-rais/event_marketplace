@@ -1,0 +1,46 @@
+# Migration for category taxonomy
+id: c24_taxonomy_seal_sets
+label: Seal Sets Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: seal_sets
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: seal_sets
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: seal_sets
+  field_paragraph_multi_1:
+    plugin: sub_process
+    source: field_seal_set_seal
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration: c24_field_seal_set_seal
+        source: value
+      target_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 0
+      target_revision_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 1
+  name: name
+  weight: weight
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

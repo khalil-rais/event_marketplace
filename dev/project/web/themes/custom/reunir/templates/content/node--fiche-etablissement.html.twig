@@ -84,10 +84,12 @@
               <h1 class="title">{{ label }}</h1>
               {{ content.field_integer_mono_5 }}
             </div>
+            {% if (content.field_text_mono_5 | render != '') and
+            (content.field_text_mono_2 | render != '')
+            %}
             <div class="location">
-              <!-- Button trigger modal -->
-              <img src="/themes/custom/reunir/images/location.svg" alt="">
-              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal">Voir la carte</button>
+              <!-- Button trigger modal -->                            
+              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/location.svg" alt="Localisation Etablissement"> Voir la carte</button>
   
               <!-- Modal -->
               <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -106,7 +108,8 @@
                   </div>
                 </div>
               </div>            
-            </div>            
+            </div>                        
+            {% endif %}            
           </div>
           
           {#<div id="map-element"></div>#}
@@ -116,7 +119,8 @@
             
           <div class="lieu-row">
             <div class="lieu-img col-md-6">
-              {{ content.field_image_multi_1.0 }}
+              {#{ content.field_image_multi_1.0 }#}
+              {{ content.field_image_multi_1 }}
             </div>
 
             <div class="lieu-info col-md-6">
@@ -242,6 +246,10 @@
          {{ content.field_paragraph_multi_2 }}
         </div>
          {{ content.field_paragraph_multi_4 }}
+
+         <div class="composant-editorial">          
+          {{ content.field_paragraph_multi_5 }}
+         </div>
 
          <div class="lieu-row">
           <div class="contact col-md-12">

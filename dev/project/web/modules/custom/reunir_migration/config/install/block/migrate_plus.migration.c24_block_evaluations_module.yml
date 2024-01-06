@@ -1,0 +1,37 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_evaluations_module
+label: Evaluations Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_evaluations_module
+process:
+
+ info: label
+ field_boolean_mono_1: field_is_default_content_value
+ temporary_ids1:
+   plugin: migration_lookup
+   migration: c24_field_dm_settings
+   source: field_dm_settings_value
+ field_paragraph_mono_1/target_id:
+   plugin: if_condition
+   source: '@temporary_ids1'
+   condition: not:empty
+   do_get: '@temporary_ids1/0'
+
+
+ field_integer_mono_1: field_provider_id_value
+
+
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: evaluations_module
+  no_stub: true

@@ -1,0 +1,37 @@
+# Migration for field image set collections
+id: c24_field_pm_boxes
+label: Pm Boxes collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_pm_boxes
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: pm_boxes
+
+process:
+
+  field_boolean_mono_1: field_pm_box_linked/0/value
+  field_text_mono_1: field_pm_headline/0/value
+
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_promotion_icons
+      source: field_pm_icon/0/tid
+
+  field_pm_icon_type: field_pm_icon_type/0/value
+
+  field_link_mono_1/uri: field_pm_link/0/url
+  field_link_mono_1/title: field_pm_link/0/title
+  field_link_mono_1/options/attributes:
+    plugin: c24_unserialize_link
+    source: field_pm_link/0/attributes
+
+  field_formatted_long_mono_1/value: field_pm_subheadline/0/value
+  field_formatted_long_mono_1/format: field_pm_subheadline/0/format
+
+
+migration_dependencies: { }

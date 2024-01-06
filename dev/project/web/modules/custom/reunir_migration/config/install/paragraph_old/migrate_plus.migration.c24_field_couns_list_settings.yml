@@ -1,0 +1,19 @@
+# Migration for field image set collections
+id: c24_field_couns_list_settings
+label: Field counselor list settings collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_couns_list_settings
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: couns_list_settings
+
+process:
+  field_integer_mono_1: field_couns_list_count_d/0/value
+  field_integer_mono_2: field_couns_list_count_t/0/value
+  field_integer_mono_3: field_couns_list_count_m/0/value
+
+migration_dependencies: { }

@@ -3,6 +3,19 @@
   display: none;
 }
 
+.node--type-fiche-etablissement .postal-code,
+.node--type-fiche-etablissement .locality-code{
+	font-weight: 600;
+}
+
+.node--type-fiche-etablissement .container.article-container{
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.node--type-fiche-etablissement .node .field--type-image.carousel.slide{
+	margin-right: 0;
+}
 /*Adding additional margin to services icons*/
 .lieu-row .lieu-blc .icon-blue{
   margin-right: 8px;
@@ -42,6 +55,14 @@
 	max-width: 470px;
 }
 
+.lieu-row .lieu-blc .str-txt.blue-description {
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: normal;
+	letter-spacing: 0.6px;
+}
+
 .composant-editorial .lieu-row .lieu-blc h2 {
 	font-family: "Montserrat";
 	display: flex;
@@ -64,6 +85,12 @@
 	line-height: 30px;
 	letter-spacing: 0.6px;
 	color: #000000;
+}
+
+@media (min-width: 576px) {
+	.composant-editorial .card-columns {
+		column-count: 2;
+	}
 }
 
 .lieu-blc.col-md-12,
@@ -106,7 +133,7 @@
 
 .view-etablissement .view-recherche-lieux-seminaires .content .fa-arrow-right{
 	color: var(--primary-bg-color);
-	font-size: 25px;
+	font-size: 21px;
 }
 
 .view-etablissement .view-recherche-lieux-seminaires .content .body-link{

@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.departement.field_integer_mono_1
     - field.field.taxonomy_term.departement.field_taxo_mono_1
+    - field.field.taxonomy_term.departement.field_text_mono_1
     - taxonomy.vocabulary.departement
   module:
     - text
@@ -20,15 +20,6 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_integer_mono_1:
-    type: number_integer
-    label: above
-    settings:
-      thousand_separator: ''
-      prefix_suffix: true
-    third_party_settings: {  }
-    weight: 2
-    region: content
   field_taxo_mono_1:
     type: entity_reference_label
     label: above
@@ -36,6 +27,14 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden:
   search_api_excerpt: true

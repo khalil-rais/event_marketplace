@@ -1,0 +1,37 @@
+# Migration for field image set collections
+id: c24_field_img_set
+label: Field image set collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_img_set
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: image_set
+
+process:
+  field_img_props_img_style: field_img_props_img_style/0/image_style
+  field_text_mono_3: field_img_ht_async_url/0/value
+  field_img_ht_async_url_preset: field_img_ht_async_url_preset/0/value
+  field_formatted_long_mono_1/value: field_img_ht_text/0/value
+  field_formatted_long_mono_1/format: field_img_ht_text/0/format
+  field_img_ht_type: field_img_ht_type/0/value
+  field_media_mono_1:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_img_set_img
+      source: item_id
+  field_integer_mono_1: field_img_props_offset_right/0/value
+  field_boolean_mono_1: field_img_props_is_svg/0/value
+  field_integer_mono_5: field_img_ht_offset_top/0/value
+  field_integer_mono_6: field_img_ht_offset_left/0/value
+  field_img_ht_pos: field_img_ht_pos/0/value
+  field_integer_mono_3: field_img_props_svg_height/0/value
+  field_integer_mono_2: field_img_props_svg_width/0/value
+  field_text_mono_1: field_img_ht_ts_cat/0/value
+  field_text_mono_2: field_img_ht_ts_key/0/value
+  field_integer_mono_4: field_img_ht_width/0/value
+
+migration_dependencies: { }

@@ -1,0 +1,54 @@
+# Migration for field image set collections
+id: c24_field_dm_settings
+label: Field Dynamic Modules settings collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_dm_settings
+  constants:
+    default_opacity: '1'
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: dm_settings
+
+process:
+
+  field_color_mono_1/0/color: field_m_bg_vm_d_bgcp/0/rgb
+  field_color_mono_1/0/opacity:
+    plugin: if_condition
+    source: field_m_bg_vm_d_bgcp/0/rgb
+    condition: not:empty
+    do_get: constants/default_opacity
+
+  field_color_mono_2/0/color: field_m_bg_vm_m_bgcp/0/rgb
+  field_color_mono_2/0/opacity:
+    plugin: if_condition
+    source: field_m_bg_vm_m_bgcp/0/rgb
+    condition: not:empty
+    do_get: constants/default_opacity
+
+  field_taxo_mono_2/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_background_colors
+      source: field_m_bg_vm_d_bgc/0/tid
+
+  field_taxo_mono_3/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_dynamic_margin_styles
+      source: field_m_style_margin_bottom/0/tid
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_dynamic_styles
+      source: field_m_style_padding_d_left/0/tid
+  field_taxo_mono_4/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_dynamic_styles
+      source: field_m_style_padding_d_right/0/tid
+
+migration_dependencies: { }

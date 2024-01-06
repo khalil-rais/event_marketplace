@@ -1,0 +1,10 @@
+search_form.search_form:
+  path: '/form/search'
+  defaults:
+    _form: 'Drupal\search_form\Form\SearchForm'
+    _title: 'SearchForm'
+  requirements:
+    _permission: 'access content'
+
+
+  

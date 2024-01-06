@@ -1,0 +1,24 @@
+# Migration for category taxonomy
+id: reunir_ville
+label: Region Taxonomy tags
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_ville
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: ville
+
+process:
+  vid:
+    plugin: default_value
+    default_value: ville
+  name: name
+  weight: id
+  field_taxo_mono_1: 
+    plugin: migration_lookup
+    migration: reunir_departement
+    source: departementId
+
+migration_dependencies: { }

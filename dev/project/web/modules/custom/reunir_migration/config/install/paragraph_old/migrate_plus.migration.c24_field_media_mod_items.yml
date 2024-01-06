@@ -1,0 +1,46 @@
+# Migration for field image set collections
+id: c24_field_media_mod_items
+label: Field Media Module Items collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_media_mod_items
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: media_mod_items
+
+process:
+  field_media_mono_1:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_media_mod_item_img
+      source: item_id
+  field_link_mono_1/uri: field_media_mod_item_link_url
+  field_link_mono_1/title: field_media_mod_item_link_title
+  field_link_mono_1/options/attributes:
+    plugin: c24_unserialize_link
+    source: field_media_mod_item_link_attributes
+  field_media_mod_item_rt: field_media_mod_item_rt/0/value
+  field_media_mod_item_mt: field_media_mod_item_mt/0/value
+  field_boolean_mono_1: field_media_mod_hover_effect/0/value
+  field_text_mono_1: field_media_mod_lqp/0/value
+  field_formatted_long_mono_1/value: field_media_mod_item_text/0/value
+  field_formatted_long_mono_1/format: field_media_mod_item_text/0/format
+  temporary_ids:
+    plugin: migration_lookup
+    migration: c24_field_media_mod_item_video
+    source: field_media_mod_item_video/0/value
+  field_paragraph_mono_1/target_id:
+    plugin: if_condition
+    source: '@temporary_ids'
+    condition: not:empty
+    do_get: '@temporary_ids/0'
+  field_paragraph_mono_1/target_revision_id:
+    plugin: if_condition
+    source: '@temporary_ids'
+    condition: not:empty
+    do_get: '@temporary_ids/1'
+
+migration_dependencies: { }

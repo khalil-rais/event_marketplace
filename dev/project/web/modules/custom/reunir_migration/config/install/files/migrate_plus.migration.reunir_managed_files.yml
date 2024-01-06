@@ -1,0 +1,56 @@
+id: reunir_managed_files
+label: Migration des fichiers
+migration_group: reunir_migrate_drupal_7
+source:
+  plugin: reunir_managed_files
+  scheme:
+    -
+      private
+    -
+      public
+  constants:
+    # The tool configuring this migration must set source_base_path. It
+    # represents the fully qualified path relative to which URIs in the files
+    # table are specified, and must end with a /. See source_full_path
+    # configuration in this migration's process pipeline as an example.
+    # source_base_path: '/media/vhosts/d7.kgaut.net/www/sites/kgaut.net/files'
+    source_base_path: '/var/www/html/uploads/fiches'
+    status: 1
+    images_subpath: 'images'
+process:
+  # If you are using this file to build a custom migration consider removing
+  # the fid field to allow incremental migrations.
+  #fid: fid
+  filename: filename
+  source_full_path:
+    -
+      plugin: concat
+      delimiter: "/"
+      source:
+        - constants/source_base_path
+        - numDossier
+        - constants/images_subpath
+        - filename
+    -
+      plugin: urlencode
+
+  uri:
+    plugin: file_copy
+    source:
+      - '@source_full_path'
+      - nom
+  #filemime: filemime
+  # No need to migrate filesize, it is computed when file entities are saved.
+  # filesize: filesize
+  status: constants/status
+  # Drupal 7 didn't keep track of the file's creation or update time -- all it
+  # had was the vague "timestamp" column. So we'll use it for both.
+  #created: timestamp
+  #changed: timestamp
+  field_image_alt_text: credit
+  field_image_title_text: legende
+  #type: type
+  uid: 
+    plugin: assign_editor
+destination:
+  plugin: entity:file

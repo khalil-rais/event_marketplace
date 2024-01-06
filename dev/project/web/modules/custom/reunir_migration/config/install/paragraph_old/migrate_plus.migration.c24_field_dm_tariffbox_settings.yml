@@ -1,0 +1,63 @@
+# Migration for field image set collections
+id: c24_field_dm_tariffbox_settings
+label: Dynamic Module Tariffbox settings collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_dm_tariffbox_settings
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: dm_tariffbox_settings
+
+process:
+  field_boolean_mono_1: field_dm_tariffbox_g_show_flextariffs/0/value
+  field_boolean_mono_2: field_dm_tariffbox_g_rs/0/value
+  field_boolean_mono_3: field_dm_tariffbox_g_brand_logic/0/value
+  field_boolean_mono_4: field_dm_tariffbox_g_af_active/0/value
+  field_boolean_mono_5: field_dm_tariffbox_g_show_seals/0/value
+  field_integer_multi_1:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_pid_power
+    process:
+      value: value
+  field_integer_multi_2:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_pid_gas
+    process:
+      value: value
+  field_integer_multi_3:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_pid_pump
+    process:
+      value: value
+  field_integer_multi_4:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_pid_storage
+    process:
+      value: value
+  field_integer_multi_5:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_af_id
+    process:
+      value: value
+  field_text_mono_1: field_dm_tariffbox_g_title/0/value
+  field_text_mono_2: field_dm_tariffbox_g_provider_name/0/value
+  field_text_mono_3: field_dm_tariffbox_g_city/0/value
+  field_dm_tariffbox_g_ctf: field_dm_tariffbox_g_ctf/0/value
+  field_dm_tariffbox_g_type: field_dm_tariffbox_g_type/0/value
+  field_dm_tariffbox_g_c_products:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_c_products
+    process:
+      value: value
+  field_dm_tariffbox_g_p_products:
+    plugin: sub_process
+    source: field_dm_tariffbox_g_p_products
+    process:
+      value: value
+
+
+
+migration_dependencies: { }

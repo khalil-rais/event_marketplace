@@ -1,0 +1,21 @@
+uuid: 9dc738e2-1095-4a01-ac4e-c170b9f62e5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_type_de_lieu
+    - node.type.fiche_etablissement
+  module:
+    - options
+id: node.fiche_etablissement.field_type_de_lieu
+field_name: field_type_de_lieu
+entity_type: node
+bundle: fiche_etablissement
+label: 'Type de Lieu'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,25 @@
+# Migration for field image set collections
+id: reunir_contenu_editorial
+label: Contenu Editoriel Migration
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_contenu_editorial
+  constants:
+    default_format: 'full_html'
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: bi_paragraphe
+
+process:
+  field_html_multi_1:
+    plugin: sub_process
+    source: texte
+    process:
+      value: value
+      format: format
+
+
+
+migration_dependencies: { }

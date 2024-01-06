@@ -1,0 +1,59 @@
+uuid: 2de57c88-a401-463d-baca-55e6c99bfd2c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.pays.field_integer_mono_1
+    - field.field.taxonomy_term.pays.field_text_mono_1
+    - field.field.taxonomy_term.pays.field_text_mono_2
+    - field.field.taxonomy_term.pays.field_text_mono_4
+    - taxonomy.vocabulary.pays
+  module:
+    - text
+id: taxonomy_term.pays.default
+targetEntityType: taxonomy_term
+bundle: pays
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_integer_mono_1:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_text_mono_1:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text_mono_2:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_text_mono_4:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+hidden:
+  search_api_excerpt: true

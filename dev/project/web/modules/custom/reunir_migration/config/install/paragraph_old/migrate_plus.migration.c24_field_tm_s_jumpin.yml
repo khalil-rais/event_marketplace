@@ -1,0 +1,24 @@
+# Migration for field image set collections
+id: c24_field_tm_s_jumpin
+label: Jumpin collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_tm_s_jumpin
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: tm_s_jumpin
+
+process:
+  field_boolean_mono_1: field_tm_sg_jumpin_force_tid/0/value
+  field_boolean_mono_2: field_tm_sg_jumpin_wb/0/value
+  field_integer_mono_1: field_tm_sg_jumpin_pid/0/value
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_teaser_tid_4
+      source: field_tm_sg_jumpin_tid/0/target_id
+
+migration_dependencies: { }

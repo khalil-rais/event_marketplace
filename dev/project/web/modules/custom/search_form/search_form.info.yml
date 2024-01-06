@@ -1,0 +1,9 @@
+name: Search Form
+type: module
+description: Reunir Search Form Module
+package: Custom
+core: 8.x
+core_version_requirement: ^9 || ^10
+libraries:
+  - search_form/css
+  - search_form/img

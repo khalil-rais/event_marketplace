@@ -1,0 +1,19 @@
+uuid: 92775f57-5e77-41c2-9de9-706507792c1e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_text_mono_4
+    - taxonomy.vocabulary.pays
+id: taxonomy_term.pays.field_text_mono_4
+field_name: field_text_mono_4
+entity_type: taxonomy_term
+bundle: pays
+label: Synonymes
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

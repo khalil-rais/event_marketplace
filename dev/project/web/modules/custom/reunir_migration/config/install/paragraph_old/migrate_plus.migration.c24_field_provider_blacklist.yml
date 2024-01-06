@@ -1,0 +1,19 @@
+# Migration for field image set collections
+id: c24_field_provider_blacklist
+label: Providers Backlist collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_provider_blacklist
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: provider_blacklist
+
+process:
+  field_integer_mono_1: field_pl_bl_provider_id/0/value
+  field_text_mono_1: field_pl_bl_provider_name/0/value
+
+
+migration_dependencies: { }

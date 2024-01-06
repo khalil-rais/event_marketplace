@@ -1,0 +1,21 @@
+uuid: b2bdbd44-e3e6-4767-9d3c-14f9e6c93af3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boolean_mono_3
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_boolean_mono_3
+field_name: field_boolean_mono_3
+entity_type: node
+bundle: fiche_etablissement
+label: 'Surface Gratuite'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

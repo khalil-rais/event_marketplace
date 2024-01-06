@@ -1,0 +1,27 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_redirect
+label: Redirect Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_redirect
+process:
+
+ info: label
+ field_boolean_mono_1: field_redirect_active_value
+ field_text_mono_1: field_redirect_su_value
+ field_text_mono_2: field_redirect_tu_value
+
+
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: redirect
+  no_stub: true

@@ -1,0 +1,82 @@
+status: true
+id: pagearticle_node_drupal_7
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+- 'Drupal 7'
+- Content
+migration_group: syntec_migrate_drupal_7
+label: 'Ressource Doc Node'
+source:
+  plugin: d7_pagearticle_node_drupal_7
+  key: migrate
+process:
+  title: title
+  status: status
+  path/alias: alias
+  path/pathauto:
+    plugin: default_value
+    default_value: false
+  created: created
+  changed: changed 
+  uid: 
+    plugin: migration_lookup
+    migration: syntec_d7_user
+    source: 'uid'
+  field_image:
+    -
+      plugin: migration_lookup
+      migration: media_image
+      source: field_image_fid
+    #-
+    #  plugin: migration_lookup
+    #  migration: media_image
+
+  field_image_mobile:
+    -
+      plugin: migration_lookup
+      migration: media_image
+      source: field_image_fid
+    #-
+    #  plugin: migration_lookup
+    #  migration: media_image
+
+
+  field_blocks_pages:
+    plugin: sub_process
+    source: field_paragraphe_multi
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration:
+          - syntec_paragraph_p1_texte
+          - syntec_paragraph_2blocs_texte
+          - syntec_paragraph_p5_image
+          - syntec_paragraph_p2_texte_photo
+          - syntec_paragraph_p3_texte_citation
+          - syntec_paragraph_p4_citation
+          - syntec_paragraph_p6_video
+        source: field_paragraphe_multi
+      target_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 0
+      target_revision_id:
+        plugin: extract
+        source: '@temporary_ids'
+        index:
+          - 1 
+
+  field_tags:
+    plugin: associate_tags
+    source: field_tag_type
+
+  field_tags_content:
+    plugin: associate_tags
+    source: tags
+
+destination:
+  plugin: 'entity:node'
+  default_bundle: article

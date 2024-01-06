@@ -1,0 +1,21 @@
+# Migration for category taxonomy
+id: reunir_region
+label: Region Taxonomy tags
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_region
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: region
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: region
+  name: name
+  weight: id
+
+migration_dependencies: { }

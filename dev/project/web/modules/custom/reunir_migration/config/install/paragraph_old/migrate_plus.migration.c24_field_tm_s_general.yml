@@ -1,0 +1,90 @@
+# Migration for field image set collections
+id: c24_field_tm_s_general
+label: Teaser Module Settings General collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_tm_s_general
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: tm_s_general
+
+process:
+  field_integer_mono_1: field_tm_sg_gs_d_mfh/0/value
+  field_integer_mono_2: field_tm_sg_gs_m_mfh/0/value
+  field_boolean_mono_1: field_tm_sg_gs_d_show_bg_img/0/value
+  field_boolean_mono_2: field_tm_sg_gs_d_show_bg_img_tt/0/value
+  field_boolean_mono_3: field_tm_sg_gs_d_show_voucher/0/value
+  field_boolean_mono_4: field_tm_sg_gs_d_show_expanded/0/value
+  field_boolean_mono_5: field_tm_sg_gs_d_enable_sticky/0/value
+  field_boolean_mono_6: field_tm_sg_gs_d_show_more/0/value
+  field_boolean_mono_7: field_tm_sg_gs_m_show_bg_img/0/value
+  field_boolean_mono_8: field_tm_sg_gs_m_show_bg_img_tt/0/value
+  field_boolean_mono_9: field_tm_sg_gs_m_show_voucher/0/value
+  field_text_mono_1: field_tm_sg_gs_d_voucher_text/0/value
+  field_text_mono_2: field_tm_sg_gs_m_voucher_text/0/value
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_teaser_defaults
+      source: field_tm_sg_gs_d_filter_defaults/0/target_id
+  field_taxo_mono_2/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_teaser_defaults
+      source: field_tm_sg_gs_m_filter_defaults/0/target_id
+
+  field_paragraph_multi_1:
+    plugin: sub_process
+    source: field_tm_sg_gs_g_content
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration: c24_field_tm_sg_gs_g_content
+        source: id
+      target_id: '@temporary_ids/0'
+      target_revision_id: '@temporary_ids/1'
+
+  field_paragraph_multi_2:
+    plugin: sub_process
+    source: field_tm_sg_gs_d_content
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration: c24_field_tm_sg_gs_d_content
+        source: id
+      target_id: '@temporary_ids/0'
+      target_revision_id: '@temporary_ids/1'
+
+
+  field_paragraph_multi_3:
+    plugin: sub_process
+    source: field_tm_sg_gs_m_content
+    process:
+      temporary_ids:
+        plugin: migration_lookup
+        migration: c24_field_tm_sg_gs_m_content
+        source: id
+      target_id: '@temporary_ids/0'
+      target_revision_id: '@temporary_ids/1'
+
+
+  field_media_mono_1:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_tm_sg_gs_d_bg_img
+      source: item_id
+
+  field_media_mono_2:
+    -
+      plugin: migration_lookup
+      migration: c24_media_field_tm_sg_gs_m_bg_img
+      source: item_id
+
+  field_img_props_img_style: field_tm_sg_gs_m_bg_img_style/0/image_style
+
+
+
+migration_dependencies: { }

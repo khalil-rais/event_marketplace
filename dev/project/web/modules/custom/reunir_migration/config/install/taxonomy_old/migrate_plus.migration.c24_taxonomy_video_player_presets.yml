@@ -1,0 +1,37 @@
+# Migration for category taxonomy
+id: c24_taxonomy_video_player_presets
+label:  Video-Player Presets Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: video_player_presets
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: video_player_presets
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: video_player_presets
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_boolean_mono_3: field_video_fullscreen
+  field_boolean_mono_2: field_video_autoplay
+  field_video_preset_type: field_video_preset_type
+  field_video_relation: field_video_relation
+  field_boolean_mono_1: field_video_controls
+  field_integer_mono_3: field_video_end_pos
+  field_integer_mono_2: field_video_start_pos
+  field_integer_mono_1: field_video_width
+  changed: timestamp
+
+migration_dependencies: { }

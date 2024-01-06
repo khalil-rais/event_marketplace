@@ -6,6 +6,8 @@ dependencies:
     - field.field.node.fiche_etablissement.body
     - field.field.node.fiche_etablissement.field_address
     - field.field.node.fiche_etablissement.field_boolean_mono_1
+    - field.field.node.fiche_etablissement.field_boolean_mono_2
+    - field.field.node.fiche_etablissement.field_boolean_mono_3
     - field.field.node.fiche_etablissement.field_email_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_integer_mono_1
@@ -22,6 +24,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_tags
     - field.field.node.fiche_etablissement.field_taxo_mono_1
     - field.field.node.fiche_etablissement.field_taxo_mono_2
+    - field.field.node.fiche_etablissement.field_taxo_mono_3
+    - field.field.node.fiche_etablissement.field_taxo_mono_4
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
@@ -30,6 +34,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
     - field.field.node.fiche_etablissement.field_text_mono_5
+    - field.field.node.fiche_etablissement.field_text_mono_6
+    - field.field.node.fiche_etablissement.field_type_de_lieu
     - image.style.thumbnail
     - node.type.fiche_etablissement
   module:
@@ -49,6 +55,7 @@ third_party_settings:
         - group_caracteristiques
         - group_composant
         - group_contact
+        - group_divers
       label: Tabs
       region: content
       parent_name: ''
@@ -125,6 +132,8 @@ third_party_settings:
         - field_address
         - field_taxo_mono_1
         - field_taxo_mono_2
+        - field_taxo_mono_4
+        - field_taxo_mono_3
         - field_text_mono_2
         - field_text_mono_5
         - field_link_mono_1
@@ -145,6 +154,24 @@ third_party_settings:
         required_fields: true
         direction: vertical
         width_breakpoint: 640
+    group_divers:
+      children:
+        - field_boolean_mono_2
+        - field_text_mono_6
+        - field_type_de_lieu
+        - field_boolean_mono_3
+      label: Divers
+      region: content
+      parent_name: group_tabs
+      weight: 25
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        formatter: closed
+        description: ''
+        required_fields: true
 id: node.fiche_etablissement.default
 targetEntityType: node
 bundle: fiche_etablissement
@@ -179,9 +206,23 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
+  field_boolean_mono_2:
+    type: boolean_checkbox
+    weight: 37
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_boolean_mono_3:
+    type: boolean_checkbox
+    weight: 40
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_email_mono_1:
     type: email_default
-    weight: 37
+    weight: 40
     region: content
     settings:
       placeholder: ''
@@ -232,7 +273,7 @@ content:
     third_party_settings: {  }
   field_link_mono_1:
     type: link_default
-    weight: 35
+    weight: 38
     region: content
     settings:
       placeholder_url: ''
@@ -344,6 +385,26 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_taxo_mono_3:
+    type: entity_reference_autocomplete
+    weight: 34
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_taxo_mono_4:
+    type: entity_reference_autocomplete
+    weight: 33
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_taxo_multi_1:
     type: options_buttons
     weight: 12
@@ -372,7 +433,7 @@ content:
     third_party_settings: {  }
   field_text_mono_2:
     type: string_textfield
-    weight: 33
+    weight: 35
     region: content
     settings:
       size: 60
@@ -380,7 +441,7 @@ content:
     third_party_settings: {  }
   field_text_mono_3:
     type: string_textfield
-    weight: 36
+    weight: 39
     region: content
     settings:
       size: 60
@@ -388,7 +449,7 @@ content:
     third_party_settings: {  }
   field_text_mono_4:
     type: string_textfield
-    weight: 38
+    weight: 41
     region: content
     settings:
       size: 60
@@ -396,11 +457,25 @@ content:
     third_party_settings: {  }
   field_text_mono_5:
     type: string_textfield
-    weight: 34
+    weight: 36
     region: content
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_6:
+    type: string_textfield
+    weight: 38
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_type_de_lieu:
+    type: options_select
+    weight: 39
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

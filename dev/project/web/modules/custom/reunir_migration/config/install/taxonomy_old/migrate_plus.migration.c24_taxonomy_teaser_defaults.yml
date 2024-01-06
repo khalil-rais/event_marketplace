@@ -1,0 +1,30 @@
+# Migration for category taxonomy
+id: c24_taxonomy_teaser_defaults
+label: Teaser Defaults Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: teaser_defaults
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: teaser_defaults
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: teaser_defaults
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_text_mono_1: field_ts_td_settings_name
+  changed: timestamp
+
+migration_dependencies: { }

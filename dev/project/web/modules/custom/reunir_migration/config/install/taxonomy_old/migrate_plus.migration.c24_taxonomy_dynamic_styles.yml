@@ -1,0 +1,44 @@
+# Migration for category taxonomy
+id: c24_taxonomy_dynamic_styles
+label: Styles Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: dynamic_styles
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: dynamic_styles
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: dynamic_styles
+  name: name
+  weight: weight
+  path:
+    plugin: get_taxo_path
+
+  'description/value': description
+  'description/format': format
+  field_text_mono_1: field_style_class
+  # Only attempt to stub real (non-zero) parents.
+  parent_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: parent
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_dynamic_styles
+  parent:
+    plugin: default_value
+    default_value: 0
+    source: '@parent_id'
+
+  changed: timestamp
+
+migration_dependencies: { }

@@ -1,0 +1,33 @@
+# Migration for field image set collections
+id: c24_field_tm_s_seals_bubbles
+label: Seals and Bubbles collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_tm_s_seals_bubbles
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: tm_s_seals_bubbles
+
+process:
+  field_text_mono_1: field_tm_sg_sb_d_bubble_link/0/value
+  field_text_mono_2: field_tm_sg_sb_m_bubble_link/0/value
+  field_formatted_long_mono_1/value: field_tm_sg_sb_d_bubble_text/0/value
+  field_formatted_long_mono_1/format: field_tm_sg_sb_d_bubble_text/0/format
+
+  field_formatted_long_mono_2/value: field_tm_sg_sb_m_bubble_text/0/value
+  field_formatted_long_mono_2/format: field_tm_sg_sb_m_bubble_text/0/format
+
+  field_boolean_mono_1: field_tm_sg_sb_d_show_bubble/0/value
+  field_boolean_mono_2: field_tm_sg_sb_d_limit_savings/0/value
+  field_boolean_mono_3: field_tm_sg_sb_m_show_bubble/0/value
+  field_boolean_mono_4: field_tm_sg_sb_m_limit_savings/0/value
+  field_taxo_mono_1/target_id:
+    -
+      plugin: migration_lookup
+      migration: c24_taxonomy_seal_sets
+      source: field_tm_sg_sb_g_seals/0/target_id
+
+migration_dependencies: { }

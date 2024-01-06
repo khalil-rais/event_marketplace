@@ -1364,12 +1364,12 @@ h2.tp-caption.title.title-left {
     line-height: 40px;
   }
 }
-
+/*
 .card .card-body {
   position: absolute;
   bottom: 0px;
   left: 24px;
-}
+}*/
 @media (max-width: 575.98px) {
   .card .card-body {
     left: 0;
@@ -1383,7 +1383,6 @@ h2.tp-caption.title.title-left {
   font-size: 30px;
   line-height: 50px;
   letter-spacing: 0.6px;
-  color: #FFFFFF;
 }
 
 .card-out {

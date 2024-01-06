@@ -1,0 +1,20 @@
+<?php
+
+
+function search_form_page_attachments(array &$page)
+{
+    $page['#attached']['library'][] = 'search_form/search_form';
+}
+
+function search_form_theme($existing, $type, $theme, $path)
+{
+    return [
+        'form__search_form' => [
+            'render element' => 'form',
+            '#type' => 'form',
+        ],
+        'custom_search_form_button' => [
+            'variables' => ['element' => NULL],
+        ],
+    ];
+}

@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.bi_paragraphe.field_html_multi_x2
+    - field.field.paragraph.bi_paragraphe.field_html_multi_1
     - paragraphs.paragraphs_type.bi_paragraphe
   module:
     - text
@@ -12,7 +12,7 @@ targetEntityType: paragraph
 bundle: bi_paragraphe
 mode: default
 content:
-  field_html_multi_x2:
+  field_html_multi_1:
     type: text_textarea
     weight: 0
     region: content

@@ -1,0 +1,29 @@
+# Migration for category taxonomy
+id: c24_taxonomy_addon_types
+label: Add-on Types Taxonomy tags
+migration_group: c24_migrate_drupal_7
+deriver: Drupal\taxonomy\Plugin\migrate\D7TaxonomyTermDeriver
+
+source:
+  plugin: d7_taxonomy_term
+  bundle: addon_types
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: addon_types
+
+process:
+  #tid: tid
+  vid:
+    plugin: default_value
+    default_value: addon_types
+
+  name: name
+  weight: weight
+
+  'description/value': description
+  'description/format': format
+
+  changed: timestamp
+
+migration_dependencies: { }

@@ -1,0 +1,29 @@
+# cspell:ignore firstcolumn secondcolumn thirdcolumn fourthcolumn
+id: c24_block_product_promotion_module
+label: Product Promotion Module blocks
+audit: true
+migration_tags:
+  - Drupal 7
+  - Content
+source:
+  plugin: c24_block_product_promotion_module
+process:
+
+ info: label
+ field_taxo_multi_1:
+   target_id:
+     plugin: migration_lookup
+     migration: c24_taxonomy_product_promotion_products
+     source: field_product_promo_products_tid
+#     source: field_dm_pc_dyn_tid
+
+ uid:
+   plugin: migration_lookup
+   migration: c24_d7_user
+   source: 'uid'
+ created: created
+ changed: changed
+destination:
+  plugin: entity:block_content
+  default_bundle: product_promotion_module
+  no_stub: true

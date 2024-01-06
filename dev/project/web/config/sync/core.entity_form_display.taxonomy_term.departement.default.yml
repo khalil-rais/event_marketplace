@@ -3,8 +3,8 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.taxonomy_term.departement.field_integer_mono_1
     - field.field.taxonomy_term.departement.field_taxo_mono_1
+    - field.field.taxonomy_term.departement.field_text_mono_1
     - taxonomy.vocabulary.departement
   module:
     - path
@@ -22,13 +22,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_integer_mono_1:
-    type: number
-    weight: 102
-    region: content
-    settings:
-      placeholder: ''
-    third_party_settings: {  }
   field_taxo_mono_1:
     type: entity_reference_autocomplete
     weight: 101
@@ -36,6 +29,14 @@ content:
     settings:
       match_operator: CONTAINS
       match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 103
+    region: content
+    settings:
       size: 60
       placeholder: ''
     third_party_settings: {  }

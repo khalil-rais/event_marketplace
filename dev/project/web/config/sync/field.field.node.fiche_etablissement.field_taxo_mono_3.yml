@@ -1,0 +1,29 @@
+uuid: 55e53402-466c-48e4-956d-ab23d1e3c191
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_taxo_mono_3
+    - node.type.fiche_etablissement
+    - taxonomy.vocabulary.pays
+id: node.fiche_etablissement.field_taxo_mono_3
+field_name: field_taxo_mono_3
+entity_type: node
+bundle: fiche_etablissement
+label: Pays
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      pays: pays
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

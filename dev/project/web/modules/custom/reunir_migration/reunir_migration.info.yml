@@ -1,0 +1,5 @@
+name: REUNIR - Migration Module
+description: Migrates D7 Entities to D10 Entities
+core_version_requirement: ^10
+type: module
+package: REUNIR

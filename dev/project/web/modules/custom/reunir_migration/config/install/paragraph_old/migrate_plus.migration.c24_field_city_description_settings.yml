@@ -1,0 +1,23 @@
+# Migration for field image set collections
+id: c24_field_city_description_settings
+label: City Description Settings collections
+migration_group: c24_migrate_drupal_7
+
+source:
+  plugin: d7_field_collection_item
+  field_name: field_city_description_settings
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: city_description_settings
+
+process:
+  field_boolean_mono_1: field_desktop_accordion/0/value
+  field_boolean_mono_2: field_mobile_accordion/0/value
+  field_integer_mono_1: field_acc_desktop_max_height/0/value
+  field_integer_mono_2: field_acc_mobile_max_height/0/value
+
+
+
+
+migration_dependencies: { }

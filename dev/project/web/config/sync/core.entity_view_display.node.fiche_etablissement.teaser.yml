@@ -7,6 +7,8 @@ dependencies:
     - field.field.node.fiche_etablissement.body
     - field.field.node.fiche_etablissement.field_address
     - field.field.node.fiche_etablissement.field_boolean_mono_1
+    - field.field.node.fiche_etablissement.field_boolean_mono_2
+    - field.field.node.fiche_etablissement.field_boolean_mono_3
     - field.field.node.fiche_etablissement.field_email_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_integer_mono_1
@@ -23,6 +25,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_tags
     - field.field.node.fiche_etablissement.field_taxo_mono_1
     - field.field.node.fiche_etablissement.field_taxo_mono_2
+    - field.field.node.fiche_etablissement.field_taxo_mono_3
+    - field.field.node.fiche_etablissement.field_taxo_mono_4
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
@@ -31,6 +35,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
     - field.field.node.fiche_etablissement.field_text_mono_5
+    - field.field.node.fiche_etablissement.field_text_mono_6
+    - field.field.node.fiche_etablissement.field_type_de_lieu
     - node.type.fiche_etablissement
   module:
     - text
@@ -64,6 +70,8 @@ content:
 hidden:
   field_address: true
   field_boolean_mono_1: true
+  field_boolean_mono_2: true
+  field_boolean_mono_3: true
   field_email_mono_1: true
   field_image_multi_1: true
   field_integer_mono_1: true
@@ -79,6 +87,8 @@ hidden:
   field_paragraph_multi_4: true
   field_taxo_mono_1: true
   field_taxo_mono_2: true
+  field_taxo_mono_3: true
+  field_taxo_mono_4: true
   field_taxo_multi_1: true
   field_taxo_multi_2: true
   field_taxo_multi_3: true
@@ -87,4 +97,6 @@ hidden:
   field_text_mono_3: true
   field_text_mono_4: true
   field_text_mono_5: true
+  field_text_mono_6: true
+  field_type_de_lieu: true
   search_api_excerpt: true
