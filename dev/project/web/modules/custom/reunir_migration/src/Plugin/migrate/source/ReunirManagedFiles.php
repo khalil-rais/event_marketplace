@@ -42,7 +42,7 @@ class ReunirManagedFiles extends SqlBase {
     $query = $this->select('catalogue_picture', 'fm')
       ->fields('fm',['id', 'ranking_score', 'premiere_page', 'fiche_id',  'nom', 'filename', 'legende', 'credit', 'numDossier']);
     //$query->condition('fm.numDossier', ['15581', '15583'], 'IN');
-    $query->condition('fm.numDossier', ['15581'], 'IN');
+    //$query->condition('fm.numDossier', ['15581'], 'IN');
       
     ;
 /*

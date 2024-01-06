@@ -14,7 +14,7 @@ source:
     # table are specified, and must end with a /. See source_full_path
     # configuration in this migration's process pipeline as an example.
     # source_base_path: '/media/vhosts/d7.kgaut.net/www/sites/kgaut.net/files'
-    source_base_path: '/var/www/html/uploads/fiches'
+    source_base_path: '/var/www/html'
     status: 1
     images_subpath: 'images'
 process:
@@ -28,9 +28,7 @@ process:
       delimiter: "/"
       source:
         - constants/source_base_path
-        - numDossier
-        - constants/images_subpath
-        - filename
+        - nom
     -
       plugin: urlencode
 
