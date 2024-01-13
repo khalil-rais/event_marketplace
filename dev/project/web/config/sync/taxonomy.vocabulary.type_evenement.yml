@@ -1,0 +1,8 @@
+uuid: 683e51cc-0d8f-412e-831f-44bf5be0f5f4
+langcode: en
+status: true
+dependencies: {  }
+name: "Type d'évènement"
+vid: type_evenement
+description: ''
+weight: 0

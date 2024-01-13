@@ -1,5 +1,7 @@
 <?php
 
+use Drupal\file\Entity\File;
+
 /**
  * @file
  * Functions to support theming in the Ice System theme.
@@ -125,3 +127,68 @@ function reunir_preprocess_page__etablissement(&$variables){
         $variables['advanced_search_block'] = \Drupal::service('renderer')->renderRoot($variables['advanced_search_block']);
     }   
 }
+
+function reunir_preprocess_form_element__type_evt(&$variables){
+    // Extract Taxonomy Image
+    $properties = [];
+    if (!empty($variables['element']['#return_value'])) {     
+      $term = \Drupal::entityTypeManager()
+      ->getStorage('taxonomy_term')
+      ->load($variables['element']['#return_value']);
+      $field_image_mono = $term->get('field_image_mono')->getValue();
+      if (isset($field_image_mono[0]['target_id'])){
+        //$file = \Drupal\file\Entity\File::load($field_image_mono[0]['target_id']);
+        $file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_mono[0]['target_id']);        
+        //$absolute_path = \Drupal::service('file_system')->realpath($file->get('uri')->getValue()[0]['value']);
+        $absolute_path = $file->createFileUrl(TRUE);    
+        $variables['evt_icon'] = '<img src="' . $absolute_path . '" />';
+
+        //$url = $file->url();
+        //kint($file->get('uri')->getValue()[0]['value']);
+        //kint($absolute_path);
+      }
+
+
+      //$term = reset($terms);
+      //kint($term->get('field_image_mono'));
+      //kint($term->get('field_image_mono')->getValue());
+      /*
+$file = \Drupal\file\Entity\File::load($fid);
+// Get the URL.
+$url = \Drupal::service('file_url_generator')
+  ->generateAbsoluteString($file->getFileUri());
+
+      */
+      /*
+      $file = File::load($fid);
+
+$url = $file->url();
+*/
+
+    }
+    
+    
+      
+
+
+    //$variables['icon_path'] = '<img src="'.input_title.'.png">
+    //dpm($variables);
+}
+
+function reunir_theme_suggestions_form_element_alter(&$suggestions, array $variables) {    
+    if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'form_element__type_evt';
+    }
+    //"#name" => "type_evt"
+}
+
+function reunir_theme_suggestions_radios_alter(&$suggestions, array $variables) {    
+    if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'radios__type_evt';
+    }
+
+    /*if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'form_element__type_evt';
+    }*/
+}
+    

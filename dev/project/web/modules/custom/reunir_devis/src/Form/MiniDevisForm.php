@@ -14,140 +14,46 @@
         }
         public function buildForm(array $form, FormStateInterface $form_state) {
 
-            $form['type_evt'] = [
-                '#type' => 'textfield',
-                '#title' => 'Type de votre événement',
-                '#default_value' => $data['titre'],
-            ];
-            $form['description'] = [
-                '#type' => 'textarea',
-                '#title' => 'Description',
-                '#default_value' => $data['description'],
-            ];
-            $form['firstnext'] = [
-                '#type' => 'submit',
-                '#value' => 'Next',
-                '#submit' => ['::firstNext'],
-            ];
-            return $form;
-        }
-    
-        public function firstNext(array &$form, FormStateInterface $form_state) {
-            $session = \Drupal::request()->getSession();
-            $session->set("titre", $form_state->getValue('titre'));
-            $session->set("description", $form_state->getValue('description'));
-            $session->set("cpage", 2);
-            $form_state->set("cpage", 2);
-            $form_state->setRebuild(TRUE);
-        }
-    
-        public function secondForm(array $form, array $data, FormStateInterface $form_state) {
-            if (!$this->currentUser()->isAuthenticated()) {
-                $session = \Drupal::request()->getSession();
-                $login_url = Url::fromRoute('user.login', ['step' => 2], ['query' => [
-                    'destination' => '/form/devis?step=2' . '&titre=' . $session->get('titre'). '&description=' . $session->get('description')
-                ]]);
-                $response = new RedirectResponse($login_url->toString());
-                $response->send();
-            }
-    
-            $form['lastname'] = [
-                '#type' => 'textfield',
-                '#title' => 'Last Name',
-                '#default_value' => $data['lastname'] ?? '',
-            ];
-            $form['secondback'] = [
-                '#type' => 'submit',
-                '#value' => 'Back',
-                '#submit' => ['::secondBack'],
-            ];
-            $form['secondnext'] = [
-                '#type' => 'submit',
-                '#value' => 'Next',
-                '#submit' => ['::secondNext'],
-            ];
-            return $form;
-        }
-    
-        public function secondBack(array &$form, FormStateInterface $form_state) {
-            $session = \Drupal::request()->getSession();
-            $session->set("lastname", $form_state->getValue('lastname'));
-            
-            $form_state->set('titre', $session->get('titre'));
-            $form_state->set('description', $session->get('description'));
-            $form_state->set("cpage", 1);
-            $form_state->setRebuild(TRUE);
-        }
-    
-        public function secondNext(array &$form, FormStateInterface $form_state) {
-            $form_state->set("cpage", 3);
-            $session = \Drupal::request()->getSession();
-            $session->set("lastname", $form_state->getValue('lastname'));
-            $form_state->setRebuild(TRUE);
-        }
-    
-        public function thirdForm(array $form, array $data, FormStateInterface $form_state) {
-            $form['email'] = [
-                '#type' => 'textfield',
-                '#title' => 'Email ID',
-                '#default_value' => $data['email'] ?? '',
+            $form['type_evt'] = [              
+                '#type' => 'radios',
+                '#title' => 'Catégorie de votre événement',
+                '#options' => [
+                ],
             ];
 
-            $form['titre'] = [
+            $vid = 'type_evenement';
+            $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+            foreach ($terms as $term) {
+             $form['type_evt']['#options'][$term->tid] = $term->name;
+            }
+
+            $form['formule'] = [              
+                '#type' => 'checkboxes',
+                ////form-element--mini-devis-form--checkboxes.html.twig
+                '#title' => 'Sélectionner la Formule',
+                '#options' => [
+                  1 => 'Jusqu’à 25 personnes',
+                  2 => 'Jusqu’à 50 personnes',
+                  3 => 'Jusqu’à 100 personnes',
+                  4 => 'Plus de 100 personnes',
+                ],
+            ];
+            $form['participant'] = [
                 '#type' => 'textfield',
-                '#title' => 'Titre',
-                '#default_value' => $data['titre'],
-            ];
-            $form['description'] = [
-                '#type' => 'textarea',
-                '#title' => 'Description',
-                '#default_value' => $data['description'],
-            ];
-    
-            $form['lastname'] = [
-                '#type' => 'textfield',
-                '#title' => 'Last Name',
-                '#default_value' => $data['lastname'] ?? '',
-            ];
-            $form['thirdback'] = [
-                '#type' => 'submit',
-                '#value' => 'Back',
-                '#submit' => ['::thirdBack'],
+                //'#title' => 'Nombre de Participants',                
+                '#attributes' => [
+                    'placeholder' => 'Nombre de Participants'
+                ],
             ];
             $form['submit'] = [
                 '#type' => 'submit',
-                '#value' => 'Submit',
+                '#value' => 'Faire la Demande',
             ];
-    
             return $form;
         }
-    
-        public function thirdBack(array &$form, FormStateInterface $form_state) {
-            $session = \Drupal::request()->getSession();
-            $session->set("email", $form_state->getValue('email'));
-            $form_state->set("cpage", 2);
-            $form_state->setRebuild(TRUE);
-        }
-    
+
         public function submitForm(array &$form, FormStateInterface $form_state) {
-            if (isset($_SESSION['reunir_devis_destination'])) {
-                $destination = $_SESSION['reunir_devis_destination'];
-                unset($_SESSION['reunir_devis_destination']);
-    
-                $response = new RedirectResponse(Url::fromRoute('reunir_devis.devis_form', [], ['query' => $destination['query']])->toString());
-                $response->send();
-            }
-            $session = \Drupal::request()->getSession();
-            $mail = $session->get("email");
-            $titre = $session->get("titre");
-            $description = $session->get("description");
-            $lastname = $session->get("lastname");
-            $this->messenger()->addMessage($this->t("The form submitted successfully with Name: @titre, @description,  @last , Email: @mail", [
-                '@titre' => $titre,
-                '@description' => $description,
-                '@last' => $lastname,
-                '@mail' => $mail,
-            ]));
+            
         }
     }
     

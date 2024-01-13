@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "face9e9e695f7d455e68c55f2944ba89",
+    "content-hash": "ad34ed7d92c56ada8127c869b6ddb02b",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2684,6 +2684,64 @@
                 "source": "https://gitlab.com/drupalspoons/devel",
                 "issues": "https://gitlab.com/drupalspoons/devel/-/issues",
                 "slack": "https://drupal.slack.com/archives/C012WAW1MH6"
+            }
+        },
+        {
+            "name": "drupal/devel_debug_log",
+            "version": "2.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/devel_debug_log.git",
+                "reference": "2.0.2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/devel_debug_log-2.0.2.zip",
+                "reference": "2.0.2",
+                "shasum": "bd8006896a54bf53b667ab5e763448fa4f419769"
+            },
+            "require": {
+                "drupal/core": "^9 || ^10",
+                "drupal/devel": "^5.1"
+            },
+            "require-dev": {
+                "drupal/devel": "^5.1",
+                "kint-php/kint": "^4"
+            },
+            "suggest": {
+                "drupal/devel": "Some modules will be able to pretty-print PHP with this module."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.2",
+                    "datestamp": "1680163045",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "glekli",
+                    "homepage": "https://www.drupal.org/user/930940"
+                },
+                {
+                    "name": "vuil",
+                    "homepage": "https://www.drupal.org/user/3568458"
+                }
+            ],
+            "description": "Stores debug information for an easier AJAX debugging.",
+            "homepage": "https://www.drupal.org/project/devel_debug_log",
+            "support": {
+                "source": "http://cgit.drupalcode.org/devel_debug_log",
+                "issues": "https://www.drupal.org/project/issues/devel_debug_log",
+                "documentation": "https://www.drupal.org/project/devel_debug_log"
             }
         },
         {
