@@ -63,7 +63,8 @@ where numDossier in ('15581', '15583');
     $nom = $row->getSourceProperty('nom');
     $filename = $row->getSourceProperty('filename');
     if (!empty($nom) && !empty($filename)){
-      $row->setSourceProperty('nom','public://' . $nom);
+      $row->setSourceProperty('destination_nom','public://' . $nom);
+      $row->setDestinationProperty('destination_nom', $row->getSourceProperty('destination_nom'));
     }
 
     return parent::prepareRow($row);

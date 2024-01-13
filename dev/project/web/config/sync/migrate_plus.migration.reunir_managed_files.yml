@@ -15,7 +15,8 @@ source:
     - private
     - public
   constants:
-    source_base_path: /var/www/html/uploads/fiches
+    source_base_path: /var/www/html
+    test: test
     status: 1
     images_subpath: images
 process:
@@ -26,16 +27,14 @@ process:
       delimiter: /
       source:
         - constants/source_base_path
-        - numDossier
-        - constants/images_subpath
-        - filename
+        - nom
     -
       plugin: urlencode
   uri:
     plugin: file_copy
     source:
       - '@source_full_path'
-      - nom
+      - destination_nom
   status: constants/status
   field_image_alt_text: credit
   field_image_title_text: legende

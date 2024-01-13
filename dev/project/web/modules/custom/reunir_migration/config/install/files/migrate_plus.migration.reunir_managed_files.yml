@@ -15,6 +15,7 @@ source:
     # configuration in this migration's process pipeline as an example.
     # source_base_path: '/media/vhosts/d7.kgaut.net/www/sites/kgaut.net/files'
     source_base_path: '/var/www/html'
+    test: 'test'
     status: 1
     images_subpath: 'images'
 process:
@@ -36,7 +37,7 @@ process:
     plugin: file_copy
     source:
       - '@source_full_path'
-      - nom
+      - destination_nom
   #filemime: filemime
   # No need to migrate filesize, it is computed when file entities are saved.
   # filesize: filesize
