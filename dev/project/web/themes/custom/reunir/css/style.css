@@ -1259,6 +1259,7 @@ h2.tp-caption.title.title-left {
   border-radius: 10px;
   width: -moz-fit-content;
   width: fit-content;
+  height: 50px;
   padding: 14px 22px;
   font-family: "Montserrat";
   font-style: normal;
@@ -4257,13 +4258,14 @@ transition: .4s linear;
 .lieu-row .lieu-info .custom-dpd .dropdown input[type=checkbox]:checked::before {
   transform: scale(1);
 }
-.lieu-row .lieu-info input {
+.lieu-row .lieu-info input[type="text"] {
   background: rgba(17, 86, 119, 0.05);
   border-radius: 10px;
   width: 100%;
   padding: 16px 12px;
   border: 0px;
   margin-bottom: 24px;
+  height: 56px;
 }
 .lieu-row .lieu-info input::-moz-placeholder {
   font-family: "Montserrat";
@@ -5289,8 +5291,12 @@ transition: .4s linear;
   max-width: 320px;
   width: 100%;
   margin: 0;
-  margin-right: 20px;
+  margin-right: 10px;
 }
+.devis-form .form-content .detailed-devis-form .date-container label{
+  width: 60%;
+}
+
 @media (max-width: 575.98px) {
   .devis-form .form-content .form-container label {
     font-weight: 600;
@@ -7842,10 +7848,12 @@ main.custom-header {
 .login .btn-form-login {
   display: flex;
 }
-.login .btn-form-login a {
+.login .btn-form-login a,
+.login .btn-form-login input {
   padding: 16px 30px;
 }
-.login .btn-form-login a.cancel {
+.login .btn-form-login a.cancel,
+.login .btn-form-login input.cancel {
   border-radius: 10px;
   background: rgba(17, 86, 119, 0.3);
   color: #FFF;
@@ -7854,10 +7862,12 @@ main.custom-header {
   font-size: 18px;
   font-style: normal;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 7px;
   margin-right: 20px;
+  border-style: none;
 }
-.login .btn-form-login a.connect {
+.login .btn-form-login a.connect,
+.login .btn-form-login input.connect{
   border-radius: 10px;
   background: #F48A69;
   color: #FFF;
@@ -7866,7 +7876,8 @@ main.custom-header {
   font-size: 18px;
   font-style: normal;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 7px;
+  border-style: none;
 }
 
 #home .portfolio {

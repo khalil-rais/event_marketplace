@@ -1,0 +1,271 @@
+<?php
+
+    namespace Drupal\reunir_devis\Form;
+    
+    use Drupal\Core\Form\FormBase;
+    use Drupal\Core\Form\FormStateInterface;
+    use Drupal\Core\Url;
+    use Symfony\Component\HttpFoundation\RedirectResponse;
+    
+    class DetailedDevisForm extends FormBase {
+    
+        public function getFormId() {
+            return "detailed_devis_form";
+        }
+        public function buildForm(array $form, FormStateInterface $form_state) {
+            $session = \Drupal::request()->getSession();
+            $cpage = $session->get("cpage");            
+
+            if(isset($cpage) && $cpage == 1){
+                $data = $session->get("session_information");
+                return $this->firstForm($form, $data, $form_state);
+            }
+            elseif(isset($cpage) && $cpage == 2){
+                $data = $session->get('step_1_data');
+                return $this->secondForm($form, $data, $form_state);
+            }
+            return $form;
+        }
+        public function firstNext(array &$form, FormStateInterface $form_state) {
+            $session = \Drupal::request()->getSession();
+            $session->set("step_1_data", $form_state->getValues());
+            $session->set("cpage", 2);
+            $form_state->setRebuild(TRUE);
+        }
+
+        public function secondBack(array &$form, FormStateInterface $form_state) {
+            $session = \Drupal::request()->getSession();
+            $session->set("step_2_data", $form_state->getValues());
+            $session->set("cpage", 1);
+            $form_state->setRebuild(TRUE);
+        }
+    
+        public function firstForm(array $form, array $session_information, FormStateInterface $form_state) {    
+            $form_state->set("cpage", 1);
+            $form_state->setRebuild(TRUE);
+            
+            $form['nom_evt'] = [
+                '#type' => 'textfield',
+                '#title' => 'Nom de votre évènement',
+            ];
+            $form['type_evt'] = [
+                '#type' => 'select',
+                '#title' => 'Type de votre évènement',
+                '#options' => [],
+                '#empty_option' => 'Choisir',
+                '#empty_value' => 'aucun',
+                '#default_value' => isset($session_information['type_evt']) ? $session_information['type_evt'] : 'aucun',
+            ];
+            $vid = 'type_evenement';
+            $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
+            foreach ($terms as $term) {
+                $form['type_evt']['#options'][$term->tid] = $term->name;
+            }
+            $form['nombre_participant'] = [
+                '#type' => 'textfield',
+                '#title' => 'Nombre de Participants',
+                '#attributes' => ['class' => ['sm-input']],
+                '#default_value' => isset($session_information['number_of_participants']) ? $session_information['number_of_participants'] : '',
+            ];
+            
+            $form['fiche_infos'] = [
+                '#type' => 'hidden',
+                '#value' => isset($session_information['fiche_infos']) ? $session_information['fiche_infos'] : '',
+            ];
+
+            $form['destination_souhaitee'] = [
+                '#type' => 'textfield',
+                '#title' => 'Destination Souhaitée',
+            ];
+            $form['budget'] = [
+                '#type' => 'textfield',
+                '#title' => 'Budget',
+                '#attributes' => ['class' => ['sm-input']],
+            ];
+            $form['lieu_dernier_evt'] = [
+                '#type' => 'textfield',
+                '#title' => 'Lieu de votre dernier évènement',
+            ];
+            $form['date_evt'] = array(
+                '#type' => 'fieldset',
+                '#title' => "Date de l'évènement",
+                );
+            $form['date_evt']['date_debut'] = array(
+                '#type' => 'date',
+                '#title' => 'Date de Début',
+            );
+            $form['date_evt']['date_fin'] = array(
+                '#type' => 'date',
+                '#title' => 'Date de Fin',
+            );
+            $form['date_evt']['date_flexible'] = array(
+                '#type' => 'checkbox',
+                '#title' => 'Dates Flexibles',
+            );
+            $form['services_souhaites'] = array(
+                '#title' => 'Services Souhaités',
+                '#type' => 'checkboxes',
+                '#options' => [
+                    1 => 'Salle de Réunion', 
+                    2 => 'Hébgergement', 
+                    3 => 'Restauration', 
+                ],
+                '#default_value' => isset($session_information['formule']) ? $session_information['formule'] : [],
+                
+            );
+
+            $form['demandes_specifiques'] = array(
+                '#type' => 'textfield',
+                '#title' => 'Demandes Spécifiques',
+            );
+
+
+            $form['submit'] = [
+                '#type' => 'submit',
+                '#value' => 'Suivant',
+                '#submit' => ['::firstNext'],
+                '#attributes' => ['class' => [
+                    'btn',
+                    'btn-primary-theme'],
+                ],
+            ];
+            return $form;
+        }
+    
+        public function secondForm(array $form, array $data, FormStateInterface $form_state) {    
+            $form_state->set("cpage", 2);
+            $form_state->setRebuild(TRUE);
+            $form['customer_prenom'] = [
+                '#type' => 'textfield',
+                '#title' => 'Prénom',
+                '#default_value' => $data['prenom'] ?? '',
+            ];
+            $form['customer_nom'] = [
+                '#type' => 'textfield',
+                '#title' => 'Nom',
+                '#default_value' => $data['nom'] ?? '',
+            ];
+            $form['customer_societe'] = [
+                '#type' => 'textfield',
+                '#title' => 'Société',
+                '#default_value' => $data['societe'] ?? '',
+            ];
+            $form['customer_telephone'] = [
+                '#type' => 'textfield',
+                '#title' => 'Téléphone',
+                '#default_value' => $data['telephone'] ?? '',
+            ];
+            $form['customer_email'] = [
+                '#type' => 'email',
+                '#title' => 'E-mail',
+                '#default_value' => $data['email'] ?? '',
+            ];
+
+            $form['process_workflow'] = [
+                '#type' => 'fieldset',
+                //'#title' => "Date de l'évènement",
+            ];
+
+            $form['process_workflow']['secondback'] = [
+                '#type' => 'submit',
+                '#value' => 'Back',
+                '#submit' => ['::secondBack'],
+                '#attributes' => [
+                    'class' => [
+                        'cancel',
+                    ],
+                ],
+            ];
+            $form['process_workflow']['secondnext'] = [
+                '#type' => 'submit',
+                '#value' => 'Next',
+                '#attributes' => [
+                    'class' => [
+                        'connect',
+                    ],
+                ],
+            ];
+            return $form;
+        }
+
+        public function submitForm(array &$form, FormStateInterface $form_state) {
+            $session = \Drupal::request()->getSession();
+            $cpage = $session->get('cpage');
+            if($cpage == 2){
+                $step_1_data = $session->get('step_1_data');
+                $session->set('step_1_data',[]);
+                //$step_2_data = $session->get('step_2_data');
+                $step_2_data = $form_state->getValues();
+                //dpm($step_2_data);
+                //$session->set('step_2_data',[]);
+
+                $session->set("cpage", 3);
+                //$this->messenger()->addMessage('Votre Demande a été transmise avec succès. Nous vous contacterons par courriel ou par télphone dans la journée pour un premier retour.');
+
+                $form_state->setRebuild(TRUE);
+
+                // Sending e-mail notification.
+                $service_handling  = \Drupal ::service('reunir.email') ;
+                $destination = 'khalil.rais@prointernetsolutions.com';
+                $to_cc=null;
+
+                if(!empty($step_1_data["type_evt"])){
+                    $vid = 'type_evenement';
+                    $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);  
+                    $listEvt = [];
+                    foreach ($terms as $term) {
+                        $listEvt[$term->tid] = $term->name;
+                    }
+                    $step_1_data["type_evt"] = $listEvt[$step_1_data["type_evt"]];
+                }
+
+                if ($step_1_data["date_flexible"] == "1"){
+                    $step_1_data["date_flexible"] = "Oui";
+                }
+                else{
+                    $step_1_data["date_flexible"] = "Non";
+                }
+                $services_souhaites = [
+                    1 => 'Salle de Réunion', 
+                    2 => 'Hébgergement',
+                    3 => 'Restauration', 
+                ];
+                foreach($step_1_data["services_souhaites"] as $key => $value){
+                    if ($value){
+                        $step_1_data["services_souhaites"][$key] = $services_souhaites[$key];
+                    }
+                    else{
+                        unset($step_1_data["services_souhaites"][$key]);
+                    }
+                }
+                $step_1_data["services_souhaites"] = implode (', ', $step_1_data["services_souhaites"]);
+                $step_1_data["demandes_specifiques"] = "Mes Demandes Spécifiques";
+
+                $texte_html= '<p>Madame / Monsieur,</p>
+                <p>Nous accusons réception de votre demande de Devis dont voici le récapitulatif:</p>
+                <p><span><strong>Nom de votre évènement</strong>:</span>'. $step_1_data["nom_evt"] . ' </p>'.
+                '<p><span><strong>Type de votre évènement</strong>:</span>'. $step_1_data["type_evt"] . ' </p>'.
+                '<p><span><strong>Lieu sélectionné</strong>:</span>'. $step_1_data["fiche_infos"] . ' </p>'.
+                '<p><span><strong>Nombre de Participants</strong>:</span>'. $step_1_data["nombre_participant"] . ' </p>'.
+                '<p><span><strong>Destination Souhaitée</strong>:</span>'. $step_1_data["destination_souhaitee"] . ' </p>'.
+                '<p><span><strong>Budget</strong>:</span>'. $step_1_data["budget"] . ' </p>'.
+                '<p><span><strong>Lieu de votre dernier évènement</strong>:</span>'. $step_1_data["lieu_dernier_evt"] . ' </p>'.
+                '<p><span><strong>Date Début</strong>:</span>'. $step_1_data["date_debut"] . ' </p>'.
+                '<p><span><strong>Date Fin</strong>:</span>'. $step_1_data["date_fin"] . ' </p>'.
+                '<p><span><strong>Dates Flexibles</strong>:</span>'. $step_1_data["date_flexible"] . ' </p>'.
+                '<p><span><strong>Services Souhaités</strong>:</span>'. $step_1_data["services_souhaites"] . ' </p>'.
+                '<p><span><strong>Demandes Spécifiques</strong>:</span>'. $step_1_data["demandes_specifiques"] . ' </p>'.
+                
+                '<p><span><strong>Prénom</strong>:</span>'. $step_2_data["customer_prenom"] . ' </p>'.
+                '<p><span><strong>Nom</strong>:</span>'. $step_2_data["customer_nom"] . ' </p>'.
+                '<p><span><strong>Société</strong>:</span>'. $step_2_data["customer_societe"] . ' </p>'.
+                '<p><span><strong>Téléphone</strong>:</span>'. $step_2_data["customer_telephone"] . ' </p>'.
+                '<p><span><strong>E-Mail</strong>:</span>'. $step_2_data["customer_email"] . ' </p>'.
+
+                '<p>Nous vous remercions de votre demande et reviendrons vers vous dans les plus brefs délais.</p><p><em>Bien Cordialement,</em><br /></p>';
+                dpm($texte_html);
+                $titre_mail = 'Confirmation Devis';            
+                //$service_handling->_notification_mail_smtp ($destination,$to_cc,$texte_html,$titre_mail );
+            }
+        }
+    }

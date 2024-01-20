@@ -44,6 +44,7 @@
         "drupal/migrate_tools": "^6.0",
         "drupal/paragraphs": "^1.16",
         "drupal/pathauto": "^1.12",
+        "drupal/recaptcha": "^3.2",
         "drupal/search_api": "^1.30",
         "drupal/svg_image": "^3.0",
         "drupal/toolbar_menu": "^3.0",
@@ -53,7 +54,8 @@
         "drupal/views_show_more": "^2.0",
         "drupal/webform": "^6.2",
         "drupal/xmlsitemap": "^1.5",
-        "drush/drush": "^12.4"
+        "drush/drush": "^12.4",
+        "phpmailer/phpmailer": "^6.9"
     },
     "conflict": {
         "drupal/drupal": "*"

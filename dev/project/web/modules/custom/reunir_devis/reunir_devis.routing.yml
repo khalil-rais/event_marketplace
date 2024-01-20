@@ -5,10 +5,19 @@ reunir_devis.devis_form:
     _title: 'DevisForm'
   requirements:
     _permission: 'access content'
+
 reunir_devis.mini_devis_form:
   path: '/form/mini-devis-form'
   defaults:
     _form: 'Drupal\reunir_devis\Form\MiniDevisForm'
     _title: 'MiniDevisForm'
+  requirements:
+    _permission: 'access content'
+
+reunir_devis.detailed_devis_form:
+  path: '/form/detailed-devis-form'
+  defaults:
+    _form: 'Drupal\reunir_devis\Form\DetailedDevisForm'
+    _title: 'DetailedDevisForm'
   requirements:
     _permission: 'access content'

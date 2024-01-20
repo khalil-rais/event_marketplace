@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * Theme override for a select element.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the select tag.
+ * - options: The option element children.
+ *
+ * @see template_preprocess_select()
+ */
+#}
+{%
+  set classes = [
+    'form-select',
+  ]
+%}
+
+{#
+<div class="custom-dpd">
+  <div>
+    <div class="dropdown" data-control="checkbox-dropdown">
+      <label class="dropdown-label">-- Veuillez choisir --</label>      
+      <div class="dropdown-list">        
+        <label class="dropdown-option">
+          <input type="checkbox" name="dropdown-group" value="Selection 1">
+          Jusqu’à 25 personnes (927)
+        </label>        
+        <label class="dropdown-option">
+          <input type="checkbox" name="dropdown-group" value="Selection 2">
+          Jusqu’à 50 personnes (909) 
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+#}
+
+{% apply spaceless %}
+<div class="custom-dpd">
+  <div>
+    <div class="dropdown" data-control="checkbox-dropdown">
+      <select{{ attributes.addClass(classes) }}>
+        {% for option in options %}
+          {% if option.type == 'optgroup' %}
+            <optgroup label="{{ option.label }}">
+              {% for sub_option in option.options %}
+                <option value="{{ sub_option.value }}"{{ sub_option.selected ? ' selected="selected"' }}>{{ sub_option.label }}</option>
+              {% endfor %}
+            </optgroup>
+          {% elseif option.type == 'option' %}
+            <option value="{{ option.value }}"{{ option.selected ? ' selected="selected"' }}>{{ option.label }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+</div>
+{% endapply %}

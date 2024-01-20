@@ -13,6 +13,15 @@
             return "mini_devis_form";
         }
         public function buildForm(array $form, FormStateInterface $form_state) {
+            $session = \Drupal::request()->getSession();
+            $session->set("step_2_data",[]);
+            $session->set("step_2_data",[]);
+            $node = \Drupal::routeMatch()->getParameter('node');
+            $nodeLabel = '';
+            if ($node instanceof \Drupal\node\NodeInterface) {
+              // You can get nid and anything else you need from the node object.
+              $nodeLabel = $node->label();
+            }
 
             $form['type_evt'] = [              
                 '#type' => 'radios',
@@ -30,30 +39,40 @@
             $form['formule'] = [              
                 '#type' => 'checkboxes',
                 ////form-element--mini-devis-form--checkboxes.html.twig
-                '#title' => 'Sélectionner la Formule',
+                '#title' => 'Services Souhaités',
                 '#options' => [
-                  1 => 'Jusqu’à 25 personnes',
-                  2 => 'Jusqu’à 50 personnes',
-                  3 => 'Jusqu’à 100 personnes',
-                  4 => 'Plus de 100 personnes',
+                  1 => 'Salles de réunion',
+                  2 => 'Hébergement',
+                  3 => 'Restauration ',
                 ],
             ];
-            $form['participant'] = [
+            $form['number_of_participants'] = [
                 '#type' => 'textfield',
                 //'#title' => 'Nombre de Participants',                
                 '#attributes' => [
-                    'placeholder' => 'Nombre de Participants'
+                    'placeholder' => 'Nombre de Participants',
                 ],
             ];
+            $form['fiche_infos'] = [
+                '#type' => 'hidden',
+                '#value' => $nodeLabel,
+            ];
+
             $form['submit'] = [
                 '#type' => 'submit',
                 '#value' => 'Faire la Demande',
+                '#attributes' => [
+                    'class' => ['toggle', 'btn', 'btn-primary-theme', 'submit-devis'],
+                ],
             ];
             return $form;
         }
 
         public function submitForm(array &$form, FormStateInterface $form_state) {
-            
+            $session = \Drupal::request()->getSession();
+            $session->set('session_information', $form_state->getValues());
+            $session->set("cpage", 1);
+            $form_state->setRedirect('reunir_devis.detailed_devis_form');
         }
     }
     

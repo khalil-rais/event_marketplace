@@ -53,22 +53,13 @@
 
 {% if type == 'radio' %}
   {% set wrapperclass = checkbox_style != 'form-button' ? "form-check" %}
-  {% set labelclass = checkbox_style == 'form-button' ? 'btn btn-outline-primary' : "form-check-label"  %}
+  {% set labelclass = checkbox_style == 'form-button' ? 'btn btn-outline-primary card-title' : "form-check-label card-title"  %}
   {% set inputclass = checkbox_style == 'form-button' ? 'btn-check' : "form-check-input" %}
 {% endif %}
 
 {%
   set classes = [
-    'js-form-item',
-    'js-form-type-' ~ type|clean_class,
-    type in ['checkbox', 'radio'] ? type|clean_class : 'form-type-' ~ type|clean_class,
-    type in ['checkbox', 'radio'] ? wrapperclass,
-    checkbox_style == 'form-switch' ? 'form-switch' : '',
-    type in ['checkbox'] ? 'mb-3',
-    'js-form-item-' ~ name|clean_class,
-    'form-item-' ~ name|clean_class,
-    title_display not in ['after', 'before'] ? 'form-no-label',
-    disabled == 'disabled' ? 'disabled',
+    'form-container',
     errors ? 'has-error',
   ]
 %}
@@ -88,8 +79,28 @@
     description_display == 'invisible' ? 'visually-hidden',
   ]
 %}
+{#
+<div class="lieu-cards">
+    <div class="popup-card">
+      <a>
+        <img src="img/popup-card1.svg" alt="">
+        <div class="card-title">
+          Réunion, conférence
+        </div>
+      </a>
+    </div>
+    <div class="popup-card">
+      <a>
+        <img src="img/popup-card2.svg" alt="">
+        <div class="card-title">
+          Réunion, conférence
+        </div>
+      </a>
+    </div>
+</div>
+#}
 {% if type in ['checkbox', 'radio'] %}
-<li>
+<li class="popup-card">
   <div{{ attributes.addClass(classes) }}>
     {% if prefix is not empty %}
       <span class="field-prefix">{{ prefix }}</span>

@@ -1,0 +1,169 @@
+{#
+/**
+ * @file
+ * Theme override for a 'form' element.
+ *
+ * Available variables
+ * - attributes: A list of HTML attributes for the wrapper element.
+ * - children: The child elements of the form.
+ *
+ * @see template_preprocess_form()
+ */
+#}
+{{ attach_library('bootstrap_barrio/form') }}
+
+
+  {% if form_step == 1  %}
+    <section id="devis-form" class="full-width-box cm-padding-bottom-36 devis-form">
+      <div class="container">
+        <div class="title">Demande de devis</div>
+        <div class="form-content" style="height: 874px;">
+          <div class="subtitle">Etape {{ form_step }}/2 - Votre évènement</div>
+          <form{{ attributes }}>
+            {{ children }}
+          </form>
+        </div>
+      </div>
+    </section>
+  {% elseif form_step == 2 %}
+    <section id="login" class="full-width-box cm-padding-bottom-36 login">
+      <div class="container">
+        <div class="login-box">
+          <div class="title">Bienvenue sur Réunir !</div>
+          <p>Lorem ipsum dolor sit amet consectetur. Vestibulum at ac adipiscing pretium vitae aliquet. Ornare lacus montes tortor ullamcorper donec ut. Diam risus neque.Lorem ipsum dolor sit amet consectetur. Vestibulum at ac adipiscing pretium vitae aliquet. Ornare lacus montes tortor ullamcorper donec ut. Diam</p>
+        </div>
+        <form{{ attributes.removeClass('detailed-devis-form').addClass('connect-form') }}>
+          {{ children }}
+        </form>
+      </div>
+    </section>
+  {% endif %}
+
+
+
+
+
+{#
+<section id="devis-form" class="full-width-box cm-padding-bottom-36 devis-form">
+            <div class="container">
+              <div class="title">Demande de devis</div>
+              <div class="form-content" style="height: 874px;">
+                <div class="subtitle">Etape 1/2 - Votre évènement</div>
+                <form>
+                    <div class="form-container">
+                      <label>Nom de votre évènement (<span>*</span>)</label>
+                      <input type="text" placeholder="Ex : Séminaire de fin d’année / Formation commerciale / Convention / etc." class="">
+                    </div>
+
+                    <div class="form-container">
+                      <label>Type de votre évènement</label>
+                      <div class="custom-dpd">
+                        <div>
+                          <div class="dropdown" data-control="checkbox-dropdown">
+                            <label class="dropdown-label">-- Veuillez choisir --</label>
+                            
+                            <div class="dropdown-list">
+                              
+                              <label class="dropdown-option">
+                                <input type="checkbox" name="dropdown-group" value="Selection 1">
+                                Jusqu’à 25 personnes (927)
+                              </label>
+                              
+                              <label class="dropdown-option">
+                                <input type="checkbox" name="dropdown-group" value="Selection 2">
+                                Jusqu’à 50 personnes (909) 
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-container">
+                      <label>Nombre de participants (<span>*</span>)</label>
+                      <input type="text" placeholder="" class="sm-input">
+                    </div>
+
+                    <div class="form-container">
+                      <label>Destination souhaitée (<span>*</span>)</label>
+                      <input type="text" placeholder="" class="">
+                    </div>
+
+                    <div class="form-container">
+                      <label>Budget</label>
+                      <input type="text" placeholder="" class="sm-input">
+                      <span class="euro">€</span>
+                    </div>
+
+                    <div class="form-container">
+                      <label>Lieu de votre dernier évènement</label>
+                      <input type="text" placeholder="" class="">
+                    </div>
+
+                    <div class="form-container">
+                      <label>Date de l’évènement (<span>*</span>)</label>
+                     <div class="date-container">
+                      <label>Date de début</label>
+                      <input type="text" placeholder="JJ/MM/AAAA" class="">
+                     </div>
+                     <div class="date-container">
+                      <label>Date de fin</label>
+                      <input type="text" placeholder="JJ/MM/AAAA" class="">
+                     </div>
+                     <div class="date-container">
+                      <div class="form-group custom-checkbox">
+                        <input type="checkbox" id="date">
+                        <label for="html">Dates flexibles</label>
+                      </div>
+                     </div>
+                    </div>
+
+                    <div class="form-container">
+                      <div class="form-label">  
+                        <label>Services souhaités (<span>*</span>)</label>
+                        <span>
+                          Veuillez sélectionner les services désirés pour votre évènement, 
+                          définissez les quantités jour par jour à l’étape suivante.
+                        </span>
+                      </div>
+                      
+                      <div class="multiple-checkboxes">
+                        <div class="date-container">
+                          <div class="form-group custom-checkbox">
+                            <input type="checkbox" id="reunion">
+                            <label for="reunion">Salle(s) de réunion</label>
+                          </div>
+                         </div>
+
+                         <div class="date-container">
+                          <div class="form-group custom-checkbox">
+                            <input type="checkbox" id="hebergement">
+                            <label for="hebergement">Hébergement</label>
+                          </div>
+                         </div>
+
+                         <div class="date-container">
+                          <div class="form-group custom-checkbox">
+                            <input type="checkbox" id="restauration">
+                            <label for="restauration">Restauration</label>
+                          </div>
+                         </div>
+                      </div>
+                    
+                     </div>
+
+                     <div class="form-container">
+                      <label>Commentaires</label>
+                      <input type="text" placeholder="" class="">
+                    </div>
+                    
+                    </form></div>
+                    <span class="form-note">(*) champs obligatoires</span>
+                    <div class="form-btn">
+                      <a href="#" class="btn btn-primary-theme">Suivant</a>
+                    </div>
+                
+              </div>
+              
+            </section>  
+#}

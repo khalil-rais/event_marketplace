@@ -175,10 +175,118 @@ $url = $file->url();
     //dpm($variables);
 }
 
+function reunir_theme_suggestions_form_alter(&$suggestions, array $variables) {    
+    //dpm($variables);
+    //
+    if (isset($variables['element']['#id']) && $variables['element']['#id'] == 'detailed-devis-form'){
+        $suggestions[] = 'form__detailed_devis';
+
+    }
+    //"#name" => "type_evt"
+}
+
 function reunir_theme_suggestions_form_element_alter(&$suggestions, array $variables) {    
     if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
         $suggestions[] = 'form_element__type_evt';
     }
+    elseif (isset($variables['element']['#name']) && str_starts_with($variables['element']['#name'], 'formule')){
+        $suggestions[] = 'form_element__type_formule';
+    }
+    elseif (isset($variables['element']['#name']) && in_array($variables['element']['#name'],[
+        'nom_evt', 
+        'nombre_participant', 
+        'destination_souhaitee', 
+        'budget', 
+        'lieu_dernier_evt',
+        'date_debut',
+        'date_fin',
+        'date_flexible',
+        'demandes_specifiques',
+        'customer_prenom',
+        'customer_nom',
+        'customer_societe',
+        'customer_telephone',
+        'customer_email',
+    ]
+    )){
+        //"services_souhaites[1]"
+        //services_souhaites[2]
+        //services_souhaites[3]
+        $suggestions[] = 'form_element__' . $variables['element']['#name'];
+
+    }
+    elseif (isset($variables['element']['#name']) && str_starts_with($variables['element']['#name'], 'services_souhaites')){
+        $suggestions[] = 'form_element__services_souhaites';
+        
+        //
+    }
+    else{
+        //dpm($variables['element']['#name']);
+    }
+    //"#name" => "type_evt"
+}
+/*
+<div class="lieu-cards">
+    <div class="popup-card">
+        <a>
+            <img src="img/popup-card1.svg" alt="">
+            <div class="card-title">
+                Réunion, conférence
+            </div>
+        </a>
+    </div>
+    <div class="popup-card">
+        <a>
+            <img src="img/popup-card2.svg" alt="">
+            <div class="card-title">
+                Réunion, conférence
+            </div>
+        </a>
+    </div>
+</div>
+*/
+
+/*
+<div class="custom-dpd">
+    <div>
+        <div class="dropdown on" data-control="checkbox-dropdown">
+            <label class="dropdown-label">-- Sélectionner la formule  --</label>
+            <div class="dropdown-list">
+                <label class="dropdown-option">
+                    <input type="checkbox" name="dropdown-group" value="Selection 1">
+                    Jusqu’à 25 personnes (927)
+                </label>
+                <label class="dropdown-option">
+                    <input type="checkbox" name="dropdown-group" value="Selection 2">
+                    Jusqu’à 50 personnes (909) 
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+*/
+function reunir_theme_suggestions_fieldset_alter(&$suggestions, array $variables) {    
+    if(isset($variables['element']['#name']) && $variables['element']['#name'] == 'formule'){
+        $suggestions[] = 'fieldset__formule';
+    }
+    elseif(isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'fieldset__type_evt';
+    }
+    elseif(isset($variables['element']['#id']) && $variables['element']['#id'] == 'edit-date-evt'){
+        $suggestions[] = 'fieldset__date_evt';        
+    }
+    elseif(isset($variables['element']['#name']) && $variables['element']['#name'] == 'services_souhaites'){
+        $suggestions[] = 'fieldset__services_souhaites';
+        //
+    }
+    elseif(isset($variables['element']['secondback']) && isset($variables['element']['secondnext'])){
+        $suggestions[] = 'fieldset__process_workflow';
+        //
+    }
+    
+    /*if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'form_element__type_evt';
+    }*/
     //"#name" => "type_evt"
 }
 
@@ -186,9 +294,72 @@ function reunir_theme_suggestions_radios_alter(&$suggestions, array $variables) 
     if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
         $suggestions[] = 'radios__type_evt';
     }
+}
 
-    /*if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
-        $suggestions[] = 'form_element__type_evt';
-    }*/
+function reunir_theme_suggestions_select_alter(&$suggestions, array $variables) {    
+    if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
+        $suggestions[] = 'select__detailed_devis_type_evt';
+        
+    }
+    //dpm($variables);
+}
+
+function reunir_theme_suggestions_checkboxes_alter(&$suggestions, array $variables) {    
+    if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'services_souhaites'){
+        $suggestions[] = 'checkboxes__services_souhaites';
+        //checkboxes--services-souhaites
+        
+        
+    }
+    //dpm($variables);
+}
+
+function reunir_theme_suggestions_input_alter(&$suggestions, array $variables) {    
+    if (isset($variables['element']['#type']) && 
+    $variables['element']['#type'] == 'submit' && 
+    isset($variables['element']['#name']) && 
+    $variables['element']['#name'] == 'op'
+    ){
+        $suggestions[] = 'input__submit_devis';
+    }
+    elseif(isset($variables['element']['#name']) && in_array($variables['element']['#name'],
+    [
+        'customer_prenom',
+        'customer_nom',
+        'customer_societe',
+        'customer_telephone',
+        'customer_email',
+    ])){
+        //
+        $suggestions[] = 'input__customer_data';
+        //input--customer-data
+    }
 }
     
+
+function reunir_preprocess_node__fiche_etablissement (&$variables) {
+
+    $variables['mini_devis_form'] = \Drupal::formBuilder()->getForm('Drupal\reunir_devis\Form\MiniDevisForm');
+}
+
+function reunir_preprocess_form__detailed_devis (&$variables) {
+    $session = \Drupal::request()->getSession();
+    $cpage = $session->get("cpage");
+    if (isset($cpage)){
+        $variables['form_step'] = $cpage;
+    }
+    else{
+        $variables['form_step'] = 1;
+    }   
+}
+
+function reunir_preprocess_input__submit_devis (&$variables) {
+    $session = \Drupal::request()->getSession();
+    $cpage = $session->get("cpage");
+    if (isset($cpage)){
+        $variables['form_step'] = $cpage;
+    }
+    else{
+        $variables['form_step'] = 1;
+    }
+}
