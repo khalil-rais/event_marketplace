@@ -77,6 +77,83 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     //$query->orderBy('n.nid', 'DESC');
     //$query->range(0,100);
      // echo $query->__toString() . "\n";
+/*
+
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_etablissement.id,
+      catalogue_etablissement.region,
+      catalogue_etablissement.departement_id,
+      catalogue_etablissement.adresse_ligne1,
+      catalogue_etablissement.adresse_ligne2,
+      catalogue_etablissement.code_postal,
+      catalogue_etablissement.ville,
+      catalogue_etablissement.ville_id,
+      catalogue_etablissement.pays_id,
+      catalogue_etablissement.email,
+      catalogue_etablissement.web,
+      catalogue_etablissement.accomodation,
+      catalogue_etablissement.nb_chambres,
+      catalogue_etablissement.nb_salles,
+      catalogue_etablissement.en_ville,
+      catalogue_etablissement.video_youtube,
+      catalogue_etablissement.fax,
+      catalogue_etablissement.telephone,
+      catalogue_etablissement.etoiles,
+      catalogue_etablissement.longitude,
+      catalogue_etablissement.latitude,
+      catalogue_etablissement.fiche_id,
+      catalogue_etablissement.type,
+      geo_pays.iso1,
+      catalogue_contenueditorialtranslation.texte,
+      catalogue_fiche.surface,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      
+      where 
+      catalogue_contenueditorial.type = '1'
+      
+      limit 10
+
+      //////////////////////////////////////////
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      
+      where 
+      catalogue_contenueditorial.type = '1' and 
+      catalogue_fiche.display != '0' and 
+      catalogue_etablissement.nom = null
+      
+      limit 10
+
+
+*/
     return $query;
   }
 

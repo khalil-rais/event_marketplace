@@ -112,14 +112,12 @@
             {% endif %}            
           </div>
           
-          {#<div id="map-element"></div>#}
           <div class="custom-tag">
             {{ content.field_taxo_multi_2 }}
           </div>
             
           <div class="lieu-row">
             <div class="lieu-img col-md-6">
-              {#{ content.field_image_multi_1.0 }#}
               {{ content.field_image_multi_1 }}
             </div>
 
@@ -130,71 +128,7 @@
               <div class="subtitle">
                 Obtenez une estimation 
               </div>
-                <div class="lieu-cards">
-                  <div class="popup-card">
-                    <a>
-                      <img src="/themes/custom/reunir/images/popup-card1.svg" alt="">
-                    <div class="card-title">
-                      Réunion, conférence
-                    </div>
-                    </a>
-                  </div>
-                  <div class="popup-card">
-                    <a>
-                    <img src="/themes/custom/reunir/images/popup-card2.svg" alt="">
-                    <div class="card-title">
-                      Réunion, conférence
-                    </div>
-                  </a>
-                  </div>
-                  <div class="popup-card">
-                  <a>
-                    <img src="/themes/custom/reunir/images/popup-card3.svg" alt="">
-                    <div class="card-title">
-                      Réunion, conférence
-                    </div>
-                  </a>
-                  </div>
-                  <div class="popup-card">
-                  <a>
-                    <img src="/themes/custom/reunir/images/popup-card4.svg" alt="">
-                    <div class="card-title">
-                      Réunion, conférence
-                    </div>
-                  </a>
-                  </div>
-                  <div class="popup-card">
-                  <a>
-                    <img src="/themes/custom/reunir/images/popup-card5.svg" alt="">
-                    <div class="card-title">
-                      Réunion, conférence
-                    </div>
-                  </a>
-                  </div>
-                </div>
-
-                <div class="custom-dpd">
-                  <div>
-                    <div class="dropdown on" data-control="checkbox-dropdown">
-                      <label class="dropdown-label">-- Sélectionner la formule  --</label>
-                      
-                      <div class="dropdown-list">
-                        
-                        <label class="dropdown-option">
-                          <input type="checkbox" name="dropdown-group" value="Selection 1" />
-                          Jusqu’à 25 personnes (927)
-                        </label>
-                        
-                        <label class="dropdown-option">
-                          <input type="checkbox" name="dropdown-group" value="Selection 2" />
-                          Jusqu’à 50 personnes (909) 
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                  <input type="text" placeholder="Nombre participant " class="custom-input">
-                  <a href="#" class="toggle btn btn-primary-theme">Faire la demande</a>
+              {{ mini_devis_form }}
             </div>
           </div>
 

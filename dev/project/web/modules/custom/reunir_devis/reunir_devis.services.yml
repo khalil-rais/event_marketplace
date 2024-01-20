@@ -1,0 +1,5 @@
+services:
+  reunir.email:
+    class: Drupal\reunir_devis\Services\ReunirMailService
+    tags:
+      - { name: 'reunir_mail_service' }

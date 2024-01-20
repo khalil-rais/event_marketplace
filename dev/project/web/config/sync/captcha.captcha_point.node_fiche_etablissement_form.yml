@@ -1,0 +1,7 @@
+uuid: 59b800c6-bfc2-4af8-86e9-a275243f7f16
+langcode: en
+status: false
+dependencies: {  }
+formId: node_fiche_etablissement_form
+captchaType: default
+label: node_fiche_etablissement_form

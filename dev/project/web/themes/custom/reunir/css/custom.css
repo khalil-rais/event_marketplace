@@ -16,6 +16,33 @@
 .node--type-fiche-etablissement .node .field--type-image.carousel.slide{
 	margin-right: 0;
 }
+
+.node--type-fiche-etablissement .node .lieu-row .lieu-info input.btn-primary-theme[type="submit"] {
+	width: 100%;
+	height: 52px;
+}
+
+.node--type-fiche-etablissement .lieu-row .lieu-info input[type="text"]::placeholder {
+	color: #92b1c0;
+	/*color: #ff00ff;*/
+	opacity: 1; /* Firefox */
+	/*[type="text"]*/
+}
+
+.node--type-fiche-etablissement .lieu-row .lieu-info .mini-devis-form .popup-card .form-radio.form-check-input{
+	visibility: hidden;
+}
+.node--type-fiche-etablissement .lieu-row .lieu-info .mini-devis-form .popup-card .form-check{
+	padding: 8px;
+}
+.node--type-fiche-etablissement .lieu-row .lieu-info .lieu-cards {
+	padding-left: 0;
+	margin-bottom: 0;
+}
+.lieu-row .lieu-info .popup-card.hovered {
+	background: #115677;
+	color: #FFFFFF;
+}
 /*Adding additional margin to services icons*/
 .lieu-row .lieu-blc .icon-blue{
   margin-right: 8px;

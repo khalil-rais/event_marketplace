@@ -28,6 +28,7 @@
         "drupal/core-project-message": "^10.1",
         "drupal/core-recommended": "^10.1",
         "drupal/devel": "^5.1",
+        "drupal/devel_debug_log": "^2.0",
         "drupal/extra_image_field_classes": "^1.2",
         "drupal/field_group": "^3.4",
         "drupal/focal_point": "^2.0",
@@ -43,6 +44,7 @@
         "drupal/migrate_tools": "^6.0",
         "drupal/paragraphs": "^1.16",
         "drupal/pathauto": "^1.12",
+        "drupal/recaptcha": "^3.2",
         "drupal/search_api": "^1.30",
         "drupal/svg_image": "^3.0",
         "drupal/toolbar_menu": "^3.0",
@@ -52,7 +54,8 @@
         "drupal/views_show_more": "^2.0",
         "drupal/webform": "^6.2",
         "drupal/xmlsitemap": "^1.5",
-        "drush/drush": "^12.4"
+        "drush/drush": "^12.4",
+        "phpmailer/phpmailer": "^6.9"
     },
     "conflict": {
         "drupal/drupal": "*"

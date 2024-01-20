@@ -166,12 +166,12 @@
             $titre = $session->get("titre");
             $description = $session->get("description");
             $lastname = $session->get("lastname");
-            $this->messenger()->addMessage($this->t("The form submitted successfully with Name: @titre, @description,  @last , Email: @mail", [
+            /*$this->messenger()->addMessage($this->t("The form submitted successfully with Name: @titre, @description,  @last , Email: @mail", [
                 '@titre' => $titre,
                 '@description' => $description,
                 '@last' => $lastname,
                 '@mail' => $mail,
-            ]));
+            ]));*/
         }
     }
     

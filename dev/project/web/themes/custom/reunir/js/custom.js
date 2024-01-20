@@ -6,11 +6,44 @@
 		$(".custom-model-main").addClass('model-open');
 		$(".custom-model-main").css('left', $position.left - 100);
 		$(".custom-model-main").css('top', $position.top + 60);
-	  }); 
-	  $(".close-btn, .bg-overlay").click(function(){
-		$(".custom-model-main").removeClass('model-open');
-	  });
+	}); 
 
+	$(".close-btn, .bg-overlay").click(function(){
+		$(".custom-model-main").removeClass('model-open');
+	});
+
+	$(".popup-card, .popup-card *").click(function(){
+		console.log("Propagate 15");
+		$(this).find(".form-radio.form-check-input").click();
+		event.stopPropagation();
+	});
+
+	$(".mini-devis-form .popup-card .form-radio.form-check-input").click(function(event){
+		console.log("Propagate 25");
+		if($(this).parents('.popup-card').hasClass('hovered')){
+			console.log("Propagate 35");
+			$(this).parents('.popup-card').removeClass('hovered');			
+		}
+		else{
+			console.log("Propagate 45");
+			$(this).parents('.lieu-cards').find(".popup-card").removeClass('hovered');
+			$(this).parents('.popup-card').addClass('hovered');
+		}
+		event.stopPropagation();
+	});
+
+	$(".dropdown-list .checkbox .dropdown-option input.form-checkbox.form-check-input").click(function(event){		
+		var number_of_services = $(this).parents('.checkbox').find("input:checked").length;
+		if (number_of_services > 0){
+			$('#dialog_title_span').text("new dialog title");
+			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- " + number_of_services + " services sélectionnés --");
+		}
+		else{
+			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- Sélectionner les services  --");
+		}
+		console.log("Propagate 350:" + number_of_services);
+
+	});
 	  
 	  
 	$(document).on('click', '.toggle', function(event) {
