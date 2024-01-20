@@ -27,7 +27,7 @@ class ReunirContenuEditorialAccess extends SqlBase {
       'prgrph.model_id = catalogue_contenueditorial.id');
     $query->condition('catalogue_contenueditorial.type', ['3'], 'IN');
     $query->condition('prgrph.texte', '', '<>');    
-    $query->condition('catalogue_contenueditorial.fiche_id', ['9379'], 'IN');
+//    $query->condition('catalogue_contenueditorial.fiche_id', ['9379'], 'IN');
     $query->orderBy('catalogue_contenueditorial.type', 'ASC');
 
     $query->distinct();

@@ -30,7 +30,7 @@ class ReunirSalle extends SqlBase {
       'capacite_banquet',
       'capacite_cocktail',
     ]);
-    $query->condition('n.fiche_id', ['9379'], 'IN');
+    //$query->condition('n.fiche_id', ['9379'], 'IN');
     
     return $query;
   }
