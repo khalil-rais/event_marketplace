@@ -45,6 +45,7 @@
         "drupal/paragraphs": "^1.16",
         "drupal/pathauto": "^1.12",
         "drupal/recaptcha": "^3.2",
+        "drupal/recaptcha_v3": "^2.0",
         "drupal/search_api": "^1.30",
         "drupal/svg_image": "^3.0",
         "drupal/toolbar_menu": "^3.0",
