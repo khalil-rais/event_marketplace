@@ -3,9 +3,9 @@
 /**
  * @param $variables
  */
-function gestion_preprocess_node(&$variables)
+function gestion_preprocess_node__fiche_etablissement(&$variables)
 {
-//  kint("Bonjour 4");
+  //Transmit the longitude and latitude values to jquery.
   $longitude = $variables['node']->get('field_text_mono_2')->getValue();
   $latitude = $variables['node']->get('field_text_mono_5')->getValue();
   if (is_array($longitude) && isset($longitude[0]['value'])){
@@ -14,14 +14,43 @@ function gestion_preprocess_node(&$variables)
   if (is_array($latitude) && isset($latitude[0]['value'])){
     $variables['#attached']['drupalSettings']['gestion']['latitude'] = $latitude[0]['value'];
   }
-  //kint($variables['node']->get('field_text_mono_2')->getValue());
-  /*
-  $color_body = 'red';
-  //Add a JS library
-  $variables['#attached']['library'][] = 'mymodule/mymodule-js';
-  // pass variable to Drupal.Settings
-  $variables['#attached']['drupalSettings']['mymodule']['color_body'] = $color_body;
 
-  */
+  //Get the internal links from the content.
+  $field_paragraph_multi_2 = $variables['node']->get('field_paragraph_multi_2')->getValue();
+  $variables['field_paragraph_multi_2'] = getNodeInfos($field_paragraph_multi_2);
+  
+}
+
+function getNodeInfos($field_paragraph_multi_2) {
+  foreach($field_paragraph_multi_2 as $key => $value){
+    $output_list = [];
+    if (isset($value['target_id'])){
+      $contenu_editorial = \Drupal::entityTypeManager()->getStorage('paragraph')->load($value['target_id']);
+      if(isset($contenu_editorial)){
+        if($contenu_editorial->bundle() == 'bi_paragraphe'){
+          foreach ($contenu_editorial->get('field_html_multi_1')->getValue() as $field_html_multi_1){
+            if(isset($field_html_multi_1['value'])){
+              $output = getTextBetweenTags($field_html_multi_1['value'], ['h2','h3']);
+              if(!empty($output)){
+                $output_list [] = $output;
+              }
+            }
+          }
+        }
+      }
+    }
+    return $output_list;
+  }
+}
+
+function getTextBetweenTags($string, $tagnames) {
+  foreach($tagnames as $tagname){
+    $pattern = "/<$tagname ?.*>(.*)<\/$tagname>/";
+    preg_match($pattern, $string, $matches);
+    if(isset($matches[1])){
+      return $matches[1];
+    }
+  }
+  return '';
 }
 
