@@ -6,3 +6,17 @@ reunir_gestion.debug:
     _permission: 'access content'
   options:
     no_cache: 'TRUE'
+custom_modal.modal:
+  path: 'modal-example/modal'
+  defaults:
+    _title: 'Modal'
+    _controller: '\Drupal\gestion\Controller\CustomModalController::modal'
+  requirements:
+    _permission: 'access content'
+#reunir_gestion.recherche_etablissement:
+#  path: 'etablissement/lieu-seminaire-hotel'
+#  defaults:
+#    _title: 'Modal'
+#    _controller: '\Drupal\gestion\Controller\ReunirGestionController::etablissement'
+#  requirements:
+#    _permission: 'access content'
