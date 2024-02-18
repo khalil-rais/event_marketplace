@@ -47,6 +47,8 @@ process:
   field_integer_mono_5: etoiles
   field_text_mono_2: longitude
   field_text_mono_5: latitude
+  field_text_mono_7: fiche_id
+  field_text_mono_8: num_dossier_id
   body/value: texte
   body/format: constants/default_format
   body/summary: summary
