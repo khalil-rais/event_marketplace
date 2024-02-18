@@ -393,6 +393,7 @@ function accordions() {
 }
 
 //Tabs
+/*
 function tabs() {
 	var tab = $('.nav-tabs');
 
@@ -474,7 +475,7 @@ function tabs() {
 		}
 	});
 }
-
+*/
 //Footer structure (max-width < 768)
 function footerStructure() {
 	var footer = $('#footer .footer-bottom');

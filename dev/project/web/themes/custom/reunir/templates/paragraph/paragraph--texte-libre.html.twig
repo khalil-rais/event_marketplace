@@ -49,7 +49,7 @@
   ]
 %}
 {% block paragraph %}
-  <div{{ attributes.addClass(classes) }}>
+  <div{{ attributes.addClass(classes).setAttribute('id', 'paragraph-' ~ paragraph.id.value) }}>
     {% block content %}
       {{ content }}
     {% endblock %}

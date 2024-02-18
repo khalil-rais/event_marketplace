@@ -113,7 +113,13 @@
           </div>
           
           <div class="custom-tag">
-            {{ content.field_taxo_multi_2 }}
+            {#{ content.field_taxo_multi_2 }#}
+            {% set i = 1 %}
+            {% for paragraph_item in field_paragraph_multi_2 %}
+              <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
+              {% set i = i + 1 %}
+            {% endfor %}            
+            {#{ dump(field_paragraph_multi_2) }#}
           </div>
             
           <div class="lieu-row">
@@ -133,10 +139,13 @@
           </div>
 
           <div class="lieu-row">
-
             <div class="lieu-blc  col-md-6">
-              <div class="title">Informations sur le lieu</div>
-              {{ content.field_address }}
+              {% if content.field_boolean_mono_3['#items'].value != '1' %}
+                <div class="title">Informations sur le lieu</div>
+                {{ content.field_address }}
+              {% else %}
+                {{ content.field_paragraph_multi_3 }}
+              {% endif %}
             </div>
             <div class="lieu-blc  col-md-6">
               {{ content.field_text_mono_1 }}
@@ -170,42 +179,61 @@
           </div>
 
           <div class="lieu-blc  col-md-6">
-            {{ content.field_paragraph_multi_3 }}
+            {% if content.field_boolean_mono_3['#items'].value != '1' %}
+              {{ content.field_paragraph_multi_3 }}
+            {% endif %}
           </div>
          </div>
          <div class="composant-editorial">
           <div class="lieu-row">
             {{ content.body }}
           </div>
-         {{ content.field_paragraph_multi_2 }}
+          {% if content.field_boolean_mono_3['#items'].value != '1' %}
+            {{ content.field_paragraph_multi_2 }}
+          {% endif %}
         </div>
-         {{ content.field_paragraph_multi_4 }}
 
-         <div class="composant-editorial">          
-          {{ content.field_paragraph_multi_5 }}
-         </div>
+        {% if content.field_boolean_mono_3['#items'].value != '1' %}
+          {{ content.field_paragraph_multi_4 }}
 
+          <div class="composant-editorial">          
+            {{ content.field_paragraph_multi_5 }}
+          </div>
+        {% endif %}
          <div class="lieu-row">
           <div class="contact col-md-12">
-            {{ content.field_paragraph_multi_1 }}
-
-            <div class="col-md-6">
-              <div class="contact-item">
-                {{ content.field_text_mono_3 }}
-                {{ content.field_text_mono_4 }}
-{#
-                <div class="contact-info contact-items"><span>Téléphone :</span> 04 94 55 45 05</div>
-                <div class="contact-info"><span>Fax : </span> 04 94 43 80 48</div>
-#}
+            {% if content.field_boolean_mono_3['#items'].value != '1' %}
+              {{ content.field_paragraph_multi_1 }}
+            {% else %}
+              <div class="col-md-6">
+                <div class="contact-info contact-items st-btm-20">
+                  <div class="contact-info contact-items st-btm-20">
+                    <div class="title">Service Commercial</div>
+                    <div class="field field--name-field-text-mono-1 field--type-string field--label-hidden field__item">
+                      Salima Jouahi
+                    </div>
+                  </div>
+                </div>
               </div>
-
+            {% endif %}            
+              <div class="col-md-6">
               <div class="contact-item">
-                {{ content.field_email_mono_1 }}
-                {{ content.field_link_mono_1 }}
-{#
-                <div class="contact-info contact-items"><span>Email :</span> Commercial1.max@mileade.com</div>
-                <div class="contact-info contact-items"><span>Web : </span>http://www.hotel-lesjardins.fr</div>
-#}                
+                {% if content.field_boolean_mono_3['#items'].value != '1' %}
+                  {{ content.field_text_mono_3 }}
+                  {{ content.field_text_mono_4 }}
+                {% else %}
+                  <div class="contact-info contact-items"><span>Téléphone :</span> 01 53 60 61 87</div> 
+                {% endif %}
+              </div>
+              <div class="contact-item">
+                {% if content.field_boolean_mono_3['#items'].value != '1' %}
+                  {{ content.field_email_mono_1 }}
+                  {{ content.field_link_mono_1 }}
+                {% else %}
+                  <div class="contact-info contact-items">
+                    <span>Email :</span>projetseminaire@reunir.com
+                  </div>
+                {% endif %}
               </div>
             </div>
           </div>

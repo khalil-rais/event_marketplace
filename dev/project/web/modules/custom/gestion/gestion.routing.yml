@@ -1,0 +1,8 @@
+reunir_gestion.debug:
+  path: '/debug/{name}'
+  defaults:
+    _controller: '\Drupal\gestion\Controller\ReunirGestionController::debug'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'

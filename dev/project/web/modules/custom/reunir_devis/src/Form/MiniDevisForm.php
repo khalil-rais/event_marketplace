@@ -65,6 +65,7 @@
                     'class' => ['toggle', 'btn', 'btn-primary-theme', 'submit-devis'],
                 ],
             ];
+            $form['#cache'] = ['max-age' => 0];
             return $form;
         }
 

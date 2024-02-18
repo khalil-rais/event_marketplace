@@ -56,10 +56,11 @@
 {% endblock paragraph %}
 #}
 
-
+<div{{ attributes.setAttribute('id', 'paragraph-' ~ paragraph.id.value) }}>
   <div class="lieu-tag-title col-md-3">
     <sapn class="point-acces">{{ content.field_text_mono_1 }}</sapn>
   </div>
   <div class="lieu-acces">
     <sapn class="point-acces-label">{{ content.field_text_mono_2 }}</span>
   </div>             
+</div>

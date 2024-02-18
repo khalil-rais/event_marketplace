@@ -34,9 +34,11 @@
 
 	$(".dropdown-list .checkbox .dropdown-option input.form-checkbox.form-check-input").click(function(event){		
 		var number_of_services = $(this).parents('.checkbox').find("input:checked").length;
-		if (number_of_services > 0){
-			$('#dialog_title_span').text("new dialog title");
+		if (number_of_services > 1){
 			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- " + number_of_services + " services sélectionnés --");
+		}
+		else if(number_of_services == 1){
+			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- " + number_of_services + " service sélectionné --");
 		}
 		else{
 			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- Sélectionner les services  --");

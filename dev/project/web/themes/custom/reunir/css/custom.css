@@ -39,9 +39,14 @@
 	padding-left: 0;
 	margin-bottom: 0;
 }
-.lieu-row .lieu-info .popup-card.hovered {
+.lieu-row .lieu-info .popup-card.hovered{
 	background: #115677;
 	color: #FFFFFF;
+}
+.custom-tag a:hover{
+	background: #115677;
+	color: #FFFFFF;
+	text-decoration: none;
 }
 /*Adding additional margin to services icons*/
 .lieu-row .lieu-blc .icon-blue{

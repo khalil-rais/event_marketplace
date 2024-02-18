@@ -129,6 +129,7 @@
                     'btn-primary-theme'],
                 ],
             ];
+            $form['#cache'] = ['max-age' => 0];
             return $form;
         }
     
@@ -185,6 +186,7 @@
                     ],
                 ],
             ];
+            $form['#cache'] = ['max-age' => 0];
             return $form;
         }
 
@@ -200,13 +202,12 @@
                 //$session->set('step_2_data',[]);
 
                 $session->set("cpage", 3);
-                //$this->messenger()->addMessage('Votre Demande a été transmise avec succès. Nous vous contacterons par courriel ou par télphone dans la journée pour un premier retour.');
+                $this->messenger()->addMessage('Votre Demande a été transmise avec succès. Nous vous contacterons par courriel ou par télphone dans la journée pour un premier retour.');
 
                 $form_state->setRebuild(TRUE);
 
                 // Sending e-mail notification.
                 $service_handling  = \Drupal ::service('reunir.email') ;
-                $destination = 'khalil.rais@prointernetsolutions.com';
                 $to_cc=null;
 
                 if(!empty($step_1_data["type_evt"])){
@@ -263,9 +264,10 @@
                 '<p><span><strong>E-Mail</strong>:</span>'. $step_2_data["customer_email"] . ' </p>'.
 
                 '<p>Nous vous remercions de votre demande et reviendrons vers vous dans les plus brefs délais.</p><p><em>Bien Cordialement,</em><br /></p>';
-                dpm($texte_html);
-                $titre_mail = 'Confirmation Devis';            
-                //$service_handling->_notification_mail_smtp ($destination,$to_cc,$texte_html,$titre_mail );
+                $titre_mail = 'Confirmation Devis';
+                if(!empty($step_2_data["customer_email"])){
+                    $service_handling->_notification_mail_smtp ($step_2_data["customer_email"],$to_cc,$texte_html,$titre_mail );
+                }
             }
         }
     }
