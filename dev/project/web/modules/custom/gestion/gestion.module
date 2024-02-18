@@ -1,5 +1,8 @@
 <?php
 
+use \Drupal\Core\Breadcrumb\Breadcrumb ;
+use \Drupal\Core\Routing\RouteMatchInterface;
+
 /**
  * @param $variables
  */
@@ -18,7 +21,7 @@ function gestion_preprocess_node__fiche_etablissement(&$variables)
   //Get the internal links from the content.
   $field_paragraph_multi_2 = $variables['node']->get('field_paragraph_multi_2')->getValue();
   $variables['field_paragraph_multi_2'] = getNodeInfos($field_paragraph_multi_2);
-  
+
 }
 
 function getNodeInfos($field_paragraph_multi_2) {
@@ -54,3 +57,138 @@ function getTextBetweenTags($string, $tagnames) {
   return '';
 }
 
+/**
+ * Implements hook_system_breadcrumb_alter().
+ */
+function _gestion_system_breadcrumb_alter(Breadcrumb &$breadcrumb, RouteMatchInterface $route_match, array $context) {
+ // dpm("Alter Trigger");
+  /*
+  // Add new link
+  $breadcrumb->addLink($link);
+  // Saving the original links and caching
+  $original_links = $breadcrumb->getLinks();
+  $cacheability = CacheableMetadata::createFromObject($breadcrumb);
+  // Remove the old value of the array.
+  array_shift($original_links);
+  $home_link = array_pop($original_links);
+  array_unshift($original_links, $home_link);
+  // Finally generating the new link.
+  $breadcrumb = new Breadcrumb();
+  $breadcrumb->setLinks($original_links);
+  $breadcrumb->addCacheableDependency($cacheability);
+  */
+}
+
+function _gestion_form_alter (&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id){  
+  //dpm("gestion_form_alter");
+//  var_dump("Kazzouza");
+//  \Drupal::logger('gestion')->notice("Kazzouza");
+  //views-exposed-form-recherche-lieux-seminaires-page-1
+  //dpm("gestion_form_alter");
+  //dpm($form_id);  
+}
+
+/**
+ * Implements hook__preprocess_HOOK().
+ */
+function gestion_system_breadcrumb_alter(\Drupal\Core\Breadcrumb\Breadcrumb &$breadcrumb, \Drupal\Core\Routing\RouteMatchInterface $route_match, array $context) {
+  // Removing the last element of the breadcrumb
+    //ddl($variables['breadcrumb'],'gestion_preprocess_breadcrumb');
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if ($node instanceof \Drupal\node\NodeInterface) {
+      // You can get nid and anything else you need from the node object.
+      $field_taxo_mono_1 = $node->get('field_taxo_mono_1');
+      if(isset($field_taxo_mono_1)){
+        $field_taxo_mono_1 = $field_taxo_mono_1->getValue();
+        if(isset($field_taxo_mono_1[0]['target_id'])){
+          $term_name = \Drupal\taxonomy\Entity\Term::load($field_taxo_mono_1[0]['target_id'])->get('name')->value;
+          if(isset($term_name)){
+            $breadcrumb
+    ->addLink(\Drupal\Core\Link::createFromRoute(
+      t($term_name), 
+      'view.recherche_lieux_seminaires.page_1',
+    ['field_taxo_mono_1_target_id' => $field_taxo_mono_1[0]['target_id']]));    
+          }
+        }
+      }
+
+      // Extract Departement
+      $field_taxo_mono_2 = $node->get('field_taxo_mono_2');
+      if(isset($field_taxo_mono_2)){
+        $field_taxo_mono_2 = $field_taxo_mono_2->getValue();
+        if(isset($field_taxo_mono_2[0]['target_id'])){
+          $term_name = \Drupal\taxonomy\Entity\Term::load($field_taxo_mono_2[0]['target_id'])->get('name')->value;
+          if(isset($term_name)){
+            $breadcrumb
+    ->addLink(\Drupal\Core\Link::createFromRoute(
+      t($term_name),
+      'view.recherche_lieux_seminaires.page_1',
+    ['field_taxo_mono_2_target_id[]' => $field_taxo_mono_2[0]['target_id']]));
+          }
+        }
+      }
+
+      // Extract Ville
+      $field_taxo_mono_4 = $node->get('field_taxo_mono_4');
+      if(isset($field_taxo_mono_4)){
+        $field_taxo_mono_4 = $field_taxo_mono_4->getValue();
+        if(isset($field_taxo_mono_4[0]['target_id'])){
+          $term_name = \Drupal\taxonomy\Entity\Term::load($field_taxo_mono_4[0]['target_id'])->get('name')->value;
+          if(isset($term_name)){
+            $breadcrumb
+    ->addLink(\Drupal\Core\Link::createFromRoute(
+      t($term_name),       
+      'view.recherche_lieux_seminaires.page_1',
+    ['field_taxo_mono_4_target_id[]' => $field_taxo_mono_4[0]['target_id']]));
+          }
+        }
+      }
+    }
+}
+
+
+function gestion_views_pre_view(\Drupal\views\ViewExecutable $view, $display_id, array &$args) {
+  // Collecting the page query.
+  $requestParameters = $view->getRequest()->query->all();
+  // Preparing the Migration Lookup service.
+  $lookup = \Drupal::service('migrate.lookup');
+  // Getting the current filters.
+  $filters = $view->display_handler->getOption('filters');
+  
+  // Cas d'une ville.
+  if (isset($requestParameters['ville_id'])){
+    $lookupOuput = $lookup->lookup('reunir_ville', [$requestParameters['ville_id']]);
+    if(isset($lookupOuput[0]['tid'])){
+      $filters['field_taxo_mono_4_target_id']['value'][] = $lookupOuput[0]['tid'];
+    }    
+  }
+
+  // Cas d'un département
+  if (isset($requestParameters['departement_id'])){
+    $lookupOuput = $lookup->lookup('reunir_departement', [$requestParameters['departement_id']]);
+    if(isset($lookupOuput[0]['tid'])){
+      $filters['field_taxo_mono_2_target_id']['value'][] = $lookupOuput[0]['tid'];
+    }    
+  }
+
+  // Cas d'une région
+  if (isset($requestParameters['region_id'])){
+    $lookupOuput = $lookup->lookup('reunir_region', [$requestParameters['region_id']]);
+    if(isset($lookupOuput[0]['tid'])){
+      $filters['field_taxo_mono_1_target_id']['value'][] = $lookupOuput[0]['tid'];
+    }    
+  }
+
+  // Cas d'une capacité
+  if (isset($requestParameters['capacite'])){
+    $filters['field_integer_mono_1_value']['value'] = ['value' => $requestParameters['capacite']];
+  }
+
+  // Cas d'un standing
+  if (isset($requestParameters['standing'])){
+    $filters['field_integer_mono_5_value']['value'] = ['value' => $requestParameters['standing']];
+  }
+
+  // Setting the modified options.
+  $view->display_handler->setOption('filters',$filters);
+}
