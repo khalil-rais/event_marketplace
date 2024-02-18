@@ -7,7 +7,7 @@
  //(function (Drupal) {
   (function($, Drupal, drupalSettings, once) {  
   "use strict";
-  Drupal.behaviors.iceSystem = {
+  Drupal.behaviors.mapSystem = {
     attach: function (context, settings) {
 
         console.log("Initialization");
@@ -45,8 +45,7 @@
           }           
         });
     }
-  };
-
+  };  
   Drupal.behaviors.maps = {
     attach:function (context, settings) {
       //leaflet
