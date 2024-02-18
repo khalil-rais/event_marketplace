@@ -161,7 +161,7 @@
                           <div class="popup-title-center">Filter</div>
                         </div>
                         <div class="popup-body">
-                          {{ advanced_search_block }}
+                          {#{ advanced_search_block }#}
                         </div>
                         <div class="popup-footer">
                           <a class="toggle btn btn-primary-theme" data-target="myPopup">Voir les résultats</a>
@@ -169,7 +169,12 @@
                       </div>
                     </div>
                   </div>
-                  
+                  {#{ advanced_search_block }#}
+                  {#{ modal_link }#}
+                  {#<a href="/node/add/article" class="use-ajax" data-dialog-type="modal">
+                    Create Node
+                  </a>#}
+                  {#
                   <div class="search-tags col-md-12 line-search-item">
                     <div>
                       <a href="#" class="btn btn-primary-theme">Région</a>
@@ -180,9 +185,9 @@
                       <a href="#" class="btn btn-primary-theme blue-tag">Installations & équipements</a>
                       <a href="#" class="btn btn-primary-theme">+ de filtres</a>
                     </div>
-                    <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>                    
+                    <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>
                   </div>
-                                                                    
+                  #}                                                
                   <a href="#main-content" id="main-content" tabindex="-1"></a>
                   {{ page.content }}
                 </section>
