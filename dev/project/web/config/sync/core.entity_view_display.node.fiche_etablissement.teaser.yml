@@ -37,6 +37,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_4
     - field.field.node.fiche_etablissement.field_text_mono_5
     - field.field.node.fiche_etablissement.field_text_mono_6
+    - field.field.node.fiche_etablissement.field_text_mono_7
+    - field.field.node.fiche_etablissement.field_text_mono_8
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - node.type.fiche_etablissement
   module:
@@ -100,5 +102,7 @@ hidden:
   field_text_mono_4: true
   field_text_mono_5: true
   field_text_mono_6: true
+  field_text_mono_7: true
+  field_text_mono_8: true
   field_type_de_lieu: true
   search_api_excerpt: true

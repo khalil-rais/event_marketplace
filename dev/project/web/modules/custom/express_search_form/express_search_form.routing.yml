@@ -1,0 +1,16 @@
+express_search_form.express_search_form:
+  path: '/form/express-search'
+  defaults:
+    _form: 'Drupal\express_search_form\Form\ExpressSearchForm'
+    _title: 'ExpressSearchForm'
+  requirements:
+    _permission: 'access content'
+
+express_search_form.autocomplete.items:
+  path: '/express-search-form/autocomplete/items'
+  defaults:
+    _controller: '\Drupal\express_search_form\Controller\ItemAutoCompleteController::handleAutocomplete'
+    _format: json
+  requirements:
+    _permission: 'access content'
+  

@@ -36,6 +36,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_4
     - field.field.node.fiche_etablissement.field_text_mono_5
     - field.field.node.fiche_etablissement.field_text_mono_6
+    - field.field.node.fiche_etablissement.field_text_mono_7
+    - field.field.node.fiche_etablissement.field_text_mono_8
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - image.style.thumbnail
     - node.type.fiche_etablissement
@@ -160,6 +162,8 @@ third_party_settings:
         - field_text_mono_6
         - field_type_de_lieu
         - field_boolean_mono_3
+        - field_text_mono_7
+        - field_text_mono_8
       label: Divers
       region: content
       parent_name: group_tabs
@@ -545,6 +549,22 @@ content:
   field_text_mono_6:
     type: string_textfield
     weight: 38
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_7:
+    type: string_textfield
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_8:
+    type: string_textfield
+    weight: 42
     region: content
     settings:
       size: 60

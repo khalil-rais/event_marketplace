@@ -47,7 +47,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     ]);
     $query->fields('geo_pays',['iso1']);
     $query->fields('catalogue_contenueditorialtranslation',['texte']);
-    $query->fields('catalogue_fiche',['surface','display','slug']);
+    $query->fields('catalogue_fiche',['surface','display','slug','num_dossier_id']);
     $query->fields('catalogue_dossier',['num_dossier']);
     
     

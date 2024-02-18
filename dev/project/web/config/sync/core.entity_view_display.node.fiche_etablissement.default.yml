@@ -36,6 +36,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_4
     - field.field.node.fiche_etablissement.field_text_mono_5
     - field.field.node.fiche_etablissement.field_text_mono_6
+    - field.field.node.fiche_etablissement.field_text_mono_7
+    - field.field.node.fiche_etablissement.field_text_mono_8
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - node.type.fiche_etablissement
   module:
@@ -340,6 +342,22 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 132
+    region: content
+  field_text_mono_7:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 136
+    region: content
+  field_text_mono_8:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 137
     region: content
   field_type_de_lieu:
     type: list_default

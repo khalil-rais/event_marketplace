@@ -1,0 +1,25 @@
+<?php
+
+
+function express_search_form_page_attachments(array &$page)
+{
+    $page['#attached']['library'][] = 'express_search_form/express_search_form';
+}
+
+function express_search_form_theme($existing, $type, $theme, $path)
+{
+    return [
+        'form__express_search_form' => [
+            'render element' => 'form',
+            '#type' => 'form',
+        ],
+        'custom_express_search_form_button' => [
+            'variables' => ['element' => NULL],
+        ],
+    ];
+}
+
+function express_search_form_preprocess_page(&$variables)
+{
+    $variables['custom_form'] = \Drupal::formBuilder()->getForm('Drupal\express_search_form\Form\ExpressSearchForm');
+}

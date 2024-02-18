@@ -19,6 +19,30 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function debug($name)
   {
+    $lookup = \Drupal::service('migrate.lookup');
+    $lookupOuput = $lookup->lookup('reunir_ville', [16]);
+    ddl($lookupOuput,"ReunirGestionController:debug");
+/*
+array:1 [▼
+  0 => array:1 [▼
+    "tid" => "623"
+  ]
+]
+*/
+    return [
+      '#type' => 'markup',
+      '#markup' => $this->t('Hello @name .', array('@name' => $name)),
+    ];
+  }
+
+
+  /**
+   * @param $name
+   * @return array
+   */
+  //public function content($name)
+  public function debug2($name)
+  {
     $entity = \Drupal::entityTypeManager()->getStorage('node')->load(98);
     $field_paragraph_multi_2 = $entity->get('field_paragraph_multi_2')->getValue();
     foreach($field_paragraph_multi_2 as $key => $value){
@@ -82,5 +106,15 @@ class ReunirGestionController extends ControllerBase {
       }
     }
     return '';
+  }
+
+
+  public function etablissement()
+  {
+    $name = "karamba";
+    return [
+      '#type' => 'markup',
+      '#markup' => $this->t('Hello @name .', array('@name' => $name)),
+    ];
   }
 }
