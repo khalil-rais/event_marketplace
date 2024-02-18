@@ -3228,6 +3228,9 @@ transition: .4s linear;
 .searches .search-content-page .left-side .custom-dpd {
   margin-bottom: 40px;
 }
+.searches .search-content-page .left-side #edit-field-type-de-lieu-value--wrapper .custom-dpd {
+  margin-bottom: 0px;
+}
 .searches .title {
   font-family: "Montserrat";
   color: #000000;
