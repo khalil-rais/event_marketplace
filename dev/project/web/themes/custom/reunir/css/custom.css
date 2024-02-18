@@ -168,7 +168,8 @@
 	font-size: 21px;
 }
 
-.view-etablissement .view-recherche-lieux-seminaires .content .body-link{
+.view-etablissement .view-recherche-lieux-seminaires .content .body-link,
+.view-etablissement .view-recherche-lieux-seminaires .content .card-out h4 a{
 	text-decoration: none;
 	color: #000000;
 }
@@ -176,4 +177,65 @@
 .view-etablissement .section.container{
 	padding-right: 0;
 	padding-left: 0;
+}
+
+/* Stars icons*/
+.view-etablissement .icon{
+	/*float: right;*/
+	/*background: url(http://localhost/modules/custom/gestion/star_gray.svg) no-repeat;*/
+	background: url(../images/star_gray.svg) no-repeat;	
+	width: 20px;
+	height: 19px;
+	border: none;
+	display:inline-block;
+}
+.view-etablissement .iconFavorite_hover, 
+.view-etablissement .icon_hover_perm{
+	/*float: right;*/
+	/*background: url(http://www.custom52.com/Images/star_icon.gif) no-repeat;*/                
+	/*background: url(http://localhost/modules/custom/gestion/star.svg) no-repeat;*/
+	background: url(../images/star_orange.svg) no-repeat;
+	width: 20px;
+	height: 19px;
+	border: none;
+	display:inline-block;
+}
+.view-etablissement #edit-field-type-de-lieu-value--wrapper{
+	width: 100%;
+}
+
+.searches .view-etablissement  .custom-dpd .dropdown .dropdown-list {
+	overflow-y: scroll;
+}
+
+.searches .view-etablissement .view-recherche-lieux-seminaires .views-exposed-form .filter-btn
+ {
+	border: 2px solid #10100F;
+	filter: drop-shadow(0px 9.07936px 9.07936px rgba(0, 0, 0, 0.25));
+	border-radius: 22.6984px;
+	font-family: "Montserrat";
+	font-style: normal;
+	font-weight: 700;
+	font-size: 18px;
+	line-height: 22px;
+	display: flex;
+	align-items: center;
+	letter-spacing: 0.907937px;
+	color: #10100F;
+	padding: 10px 24px;
+	font-size: 18px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: normal;
+	letter-spacing: 0.6px;
+	margin-right: 8px;
+	margin-bottom: 10px;
+	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+	height: 46px;
+	background-color: transparent;
+}
+
+.searches .view-etablissement .view-recherche-lieux-seminaires .views-exposed-form .filter-btn:hover {
+	color: var(--primary-bg-color);
+	border: 2px solid #94AFC0;
 }
