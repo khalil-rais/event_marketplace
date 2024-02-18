@@ -1,0 +1,21 @@
+uuid: da04311c-8716-4645-a8c6-8388b1f5a46a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_text_mono_8
+field_name: field_text_mono_8
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -11,8 +11,8 @@ dependencies:
     - reunir
 id: reunir_exposedformrecherche_lieux_seminairespage_1
 theme: reunir
-region: content
-weight: 0
+region: highlighted
+weight: -4
 provider: null
 plugin: 'views_exposed_filter_block:recherche_lieux_seminaires-page_1'
 settings:

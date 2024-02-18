@@ -1,0 +1,19 @@
+uuid: 741044da-8177-4d5d-a2bf-ce02d7e6b478
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_mono_7
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_text_mono_7
+field_name: field_text_mono_7
+entity_type: node
+bundle: fiche_etablissement
+label: 'Num Fiche'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
