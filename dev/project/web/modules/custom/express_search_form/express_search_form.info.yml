@@ -1,0 +1,9 @@
+name: Express Search Form
+type: module
+description: Reunir Express Search Form Module
+package: Custom
+core: 8.x
+core_version_requirement: ^9 || ^10
+libraries:
+  - express_search_form/css
+  - express_search_form/img

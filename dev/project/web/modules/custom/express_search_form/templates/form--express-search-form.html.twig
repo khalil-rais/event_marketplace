@@ -1,0 +1,78 @@
+{#
+/**
+ * @file
+ * Theme override for the search form.
+ *
+ * Available variables:
+ * - form: A render array representing the form.
+ *
+ * @see template_preprocess()
+ * @see theme()
+ */
+#}
+{#{ dump () }#}
+
+
+<div id="express-search-form-container" class="full-width-box visibility-hidden">
+  <form class="fixed-banner-search">
+    <div class="full-width-box cm-padding-bottom-36 works">
+      <div class="portfolio">
+        <div class="btn-group filter-buttons filter-list">
+          
+          <ul class="dropdown-menu" role="menu">
+            <li><a href="#" data-filter=".reunion" class="active"><img src="/modules/custom/express_search_form/img/conseil.svg"/>{{ form.filter_buttons.reunion['#value'] }}</a></li>
+            <li><a href="#" data-filter=".hebergement"><img src="/modules/custom/express_search_form/img/Confetti.svg"/>{{ form.filter_buttons.hebergement['#value'] }}</a></li>
+            <li><a href="#" data-filter=".restauration"><img src="/modules/custom/express_search_form/img/plate.svg"/>{{ form.filter_buttons.restauration['#value'] }} </a></li>
+            <li><a href="#" data-filter=".activites-animations"><img src="/modules/custom/express_search_form/img/rugby.svg"/>{{ form.filter_buttons.activites_animations['#value'] }}
+              </a></li>
+          </ul>
+          <div class="clearfix"></div>
+        </div>
+        <div class="content">
+          <div class="filter-elements">
+            <div class="reunion">
+              <div class="content">
+                <div class="search-box">
+                  {#
+                  <button class="search-btn">
+                    <img src="/modules/custom/express_search_form/img/icon-search.svg" />
+                  </button>
+                  #}
+                  {{ form.filter_elements.reunion_search_location }}
+                </div>
+                <div class="reunion_search_people">
+                  {{ form.filter_elements.reunion_search_people }}
+                </div>
+                <div class="reunion_search_place">
+                  {{ form.filter_elements.reunion_search_place }}
+                </div>              
+              </div>
+            </div>
+
+            <div class="hebergement col-xs-12 col-sm-3 col-md-3 col-6">
+              <div class="content">
+                <div>
+                  {{ form.filter_elements.name }}
+                </div>
+              </div>
+            </div>
+
+
+            <div class="restauration col-xs-12 col-sm-3 col-md-3 col-6">
+              <p>resto</p>
+            </div>
+
+            <div class="activites-animations col-xs-12 col-sm-3 col-md-3 col-6">
+              <p>animation</p>
+            </div>                
+          </div>
+          <div class="btn-send">
+            {{ form.btn_send }}                        
+          </div>
+        </div>
+      </div>
+    </div>
+    {{ form|without('filter_elements', 'btn_send', 'filter_buttons') }}
+  </form>  
+</div>
+

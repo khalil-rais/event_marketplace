@@ -1,0 +1,7 @@
+express_search_form:
+  version: 1.x
+  css:
+    theme:
+      css/research-style.css: {}
+  js:
+    js/express_search_form.js: {}
