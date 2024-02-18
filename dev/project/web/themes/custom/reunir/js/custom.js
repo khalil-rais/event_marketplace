@@ -53,118 +53,114 @@
 		
 		var target = $(this).data('target');
 		$('#' + target).toggleClass('hide');
-	  });
+	});
 
-
-	  $(document).ready(function(){
-
-		  if($('.my-slider').length) {
-			  	$('.my-slider').slick({
-		  slidesToShow: 5,
-		  slidesToScroll: 1,
-		  arrows: true,
-		  infinite: true,
-		  autoplay: false,
-		  responsive: [
-		{
-		  breakpoint: 991,
-		  settings: {
-			slidesToShow: 3,
-			slidesToScroll: 1,
-		  }
-		},
-		{
-		  breakpoint: 767,
-		  settings: {
-			slidesToShow: 2,
-			slidesToScroll: 1,
-		  }
-		},
-		{
-			breakpoint: 576,
-			settings: {
-			  slidesToShow: 2,
-			  slidesToScroll: 1,
-			}
-		  }
-	  ]
-		});
-		  }
-	
-		  if ($('.my-slider-v3').length) {
-			  $('.my-slider-v3').slick({
-			slidesToShow: 3,
-			slidesToScroll: 1,
-			arrows: true,
-			infinite: true,
-			autoplay: false,
-			responsive: [
-		  {
-			breakpoint: 991,
-			settings: {
-			  slidesToShow: 3,
-			  slidesToScroll: 1,
-			}
-				},
-		  {
-			breakpoint: 958,
-			settings: {
-			  slidesToShow: 3,
-			  slidesToScroll: 1,
-			}
-		  },
-		  {
-			breakpoint: 767,
-			settings: {
-			  slidesToShow: 2,
-			  slidesToScroll: 1,
-			}
-		  },
-		  {
-			  breakpoint: 576,
-			  settings: {
-				slidesToShow: 2,
+	$(document).ready(function(){
+		if($('.my-slider').length) {
+			$('.my-slider').slick({
+				slidesToShow: 5,
 				slidesToScroll: 1,
-			  }
-			}
-		]
-		  });
-		   }
-		
-		  if ($('..my-slider-v4').length) {
-			    $('.my-slider-v4').slick({
-			slidesToShow: 4,
-			slidesToScroll: 1,
-			arrows: true,
-			infinite: true,
-			autoplay: false,
-			responsive: [
-		  {
-			breakpoint: 991,
-			settings: {
-			  slidesToShow: 3,
-			  slidesToScroll: 1,
-			}
-		  },
-		  {
-			breakpoint: 767,
-			settings: {
-			  slidesToShow: 2,
-			  slidesToScroll: 1,
-			}
-		  },
-		  {
-			  breakpoint: 576,
-			  settings: {
-				slidesToShow: 2,
+				arrows: true,
+				infinite: true,
+				autoplay: false,
+				responsive: [
+					{
+						breakpoint: 991,
+						settings: {
+						slidesToShow: 3,
+						slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+						slidesToShow: 2,
+						slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 576,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1,
+						}
+					}
+				]
+			});
+		}
+
+		if ($('.my-slider-v3').length) {
+			$('.my-slider-v3').slick({
+				slidesToShow: 3,
 				slidesToScroll: 1,
-			  }
-			}
-		]
-		  });
-		   }
-		 
-	  });
+				arrows: true,
+				infinite: true,
+				autoplay: false,
+				responsive: [
+					{
+						breakpoint: 991,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 958,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 576,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1,
+						}
+					}
+				]
+			});
+		}	
+		if ($('.my-slider-v4').length) {
+			$('.my-slider-v4').slick({
+				slidesToShow: 4,
+				slidesToScroll: 1,
+				arrows: true,
+				infinite: true,
+				autoplay: false,
+				responsive: [
+					{
+						breakpoint: 991,
+						settings: {
+							slidesToShow: 3,
+							slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 767,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1,
+						}
+					},
+					{
+						breakpoint: 576,
+						settings: {
+							slidesToShow: 2,
+							slidesToScroll: 1,
+						}
+					}
+				]
+			});
+		}
+	});
 	  
   var $ = jQuery;
   var hash = window.location.hash;
@@ -251,9 +247,9 @@ function checkboxDropdown(el) {
 		});
 	  }
 	  
-	  $label.on('click', ()=> {
+	  /*$label.on('click', ()=> {
 		$(this).toggleClass('open');
-	  });
+	  });*/
   
 	  $checkAll.on('change', function() {
 		var checked = $(this).is(':checked');
