@@ -1,7 +1,7 @@
 # Main theme library.
 global:
   js:
-    js/jquery-3.0.0.min.js: {}    
+#    js/jquery-3.0.0.min.js: {}    
     //cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js: {}
     js/slick-min.js: {}
     js/bootstrap.js: {}
