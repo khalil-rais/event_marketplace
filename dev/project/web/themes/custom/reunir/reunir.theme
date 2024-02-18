@@ -1,6 +1,9 @@
 <?php
 
 use Drupal\file\Entity\File;
+use Drupal\Core\Url;
+use Drupal\Core\Link;
+use Drupal\Component\Serialization\Json;
 
 /**
  * @file
@@ -125,6 +128,23 @@ function reunir_preprocess_page__etablissement(&$variables){
         //$variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block_content')->view($block);
         $variables['advanced_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block')->view($block);
         $variables['advanced_search_block'] = \Drupal::service('renderer')->renderRoot($variables['advanced_search_block']);
+
+        $link_url = Url::fromRoute('custom_modal.modal');
+        $link_url->setOptions([
+          'attributes' => [
+            'class' => ['use-ajax', 'button', 'button--small'],
+            'data-dialog-type' => 'modal',
+            'data-dialog-options' => Json::encode(['width' => 400]),
+          ]
+        ]);
+    
+        $modal_link = array(
+          '#type' => 'markup',
+          '#markup' => Link::fromTextAndUrl(t('Open modal'), $link_url)->toString(),
+          '#attached' => ['library' => ['core/drupal.dialog.ajax']]
+        );
+        $variables['modal_link'] = \Drupal::service('renderer')->renderRoot($modal_link);
+
     }   
 }
 
@@ -220,8 +240,29 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
         
         //
     }
-    else{
-        //dpm($variables['element']['#name']);
+    elseif (isset($variables['element']['#name']) && $variables['element']['#name'] == 'field_integer_mono_5_value'){
+        $route_name = \Drupal::routeMatch()->getRouteName();        
+        //if($route_name == 'view.recherche_lieux_seminaires.page_1'){
+        if(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+            
+            $suggestions[] = 'form_element__standing';
+        }
+    }
+    elseif (isset($variables['element']['#name']) && str_starts_with($variables['element']['#name'], 'field_type_de_lieu_value')){
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        //if($route_name == 'view.recherche_lieux_seminaires.page_1'){
+        if(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+            $suggestions[] = 'form_element__type_de_lieu';
+        }
+    }
+    elseif (isset($variables['element']['#name']) && 
+    (str_starts_with($variables['element']['#name'], 'reunion_search_location')
+    ||
+    str_starts_with($variables['element']['#name'], 'reunion_search_people')
+    )
+    ){
+        $suggestions[] = 'form_element__express_search';
+        //form-element--express-search
     }
     //"#name" => "type_evt"
 }
@@ -265,7 +306,7 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
     </div>
 </div>
 */
-function reunir_theme_suggestions_fieldset_alter(&$suggestions, array $variables) {    
+function reunir_theme_suggestions_fieldset_alter(&$suggestions, array $variables) {            
     if(isset($variables['element']['#name']) && $variables['element']['#name'] == 'formule'){
         $suggestions[] = 'fieldset__formule';
     }
@@ -282,6 +323,9 @@ function reunir_theme_suggestions_fieldset_alter(&$suggestions, array $variables
     elseif(isset($variables['element']['secondback']) && isset($variables['element']['secondnext'])){
         $suggestions[] = 'fieldset__process_workflow';
         //
+    }
+    elseif(isset($variables['element']['#name']) && $variables['element']['#name'] == 'field_type_de_lieu_value'){
+        $suggestions[] = 'fieldset__type_de_lieu';
     }
     
     /*if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
@@ -334,6 +378,21 @@ function reunir_theme_suggestions_input_alter(&$suggestions, array $variables) {
         $suggestions[] = 'input__customer_data';
         //input--customer-data
     }
+
+    if (isset($variables['element']['#type']) && 
+    $variables['element']['#type'] == 'submit' 
+    ){
+        if(isset($variables['element']['#theme']) && 
+        $variables['element']['#theme'] == 'custom_express_search_form_button'){
+            //ddl($variables,'reunir_theme_suggestions_input_alter');
+            $suggestions[] = 'input__express_search_fiche';
+            //input--express-search-fiche
+        }
+        else{
+            $suggestions[] = 'input__search_fiche';
+        }       
+    }
+
 }
     
 
