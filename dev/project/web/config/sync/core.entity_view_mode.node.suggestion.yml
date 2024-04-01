@@ -1,0 +1,10 @@
+uuid: c7af6c8a-ed05-4b74-bc75-87540d4f40d2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.suggestion
+label: Suggestion
+targetEntityType: node
+cache: true

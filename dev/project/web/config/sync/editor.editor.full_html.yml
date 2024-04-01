@@ -33,6 +33,7 @@ settings:
       - heading
       - codeBlock
       - '|'
+      - template
       - sourceEditing
   plugins:
     ckeditor5_codeBlock:
@@ -93,6 +94,10 @@ settings:
       startIndex: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    ckeditor5_template_template:
+      file_path: /modules/contrib/ckeditor5_template/template/ckeditor5_template.json
+      custom_toolbar_text: Template
+      show_toolbar_text: 1
 image_upload:
   status: true
   scheme: public
