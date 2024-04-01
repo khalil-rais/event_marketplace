@@ -30,6 +30,7 @@ process:
     plugin: migration_lookup
     migration: reunir_ville
     source: ville_id
+    no_stub: true
   field_taxo_mono_3: 
     plugin: migration_lookup
     migration: reunir_pays
