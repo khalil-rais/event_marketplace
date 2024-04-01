@@ -3,7 +3,7 @@
 
 function express_search_form_page_attachments(array &$page)
 {
-    $page['#attached']['library'][] = 'express_search_form/express_search_form';
+    
 }
 
 function express_search_form_theme($existing, $type, $theme, $path)
