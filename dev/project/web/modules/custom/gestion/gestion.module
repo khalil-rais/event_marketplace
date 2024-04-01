@@ -22,6 +22,15 @@ function gestion_preprocess_node__fiche_etablissement(&$variables)
   $field_paragraph_multi_2 = $variables['node']->get('field_paragraph_multi_2')->getValue();
   $variables['field_paragraph_multi_2'] = getNodeInfos($field_paragraph_multi_2);
 
+  // Extract Ville
+  $field_taxo_mono_4 = $variables['node']->get('field_taxo_mono_4');
+  if(isset($field_taxo_mono_4)){
+    $field_taxo_mono_4 = $field_taxo_mono_4->getValue();
+    if(isset($field_taxo_mono_4[0]['target_id'])){
+      $variables['same_city_fiches'] = getSameCityFiches($variables['node']->id(), $field_taxo_mono_4[0]['target_id']);
+      ddl($variables['same_city_fiches'],'same_city_fiches');
+    }
+  }
 }
 
 function getNodeInfos($field_paragraph_multi_2) {
@@ -57,35 +66,11 @@ function getTextBetweenTags($string, $tagnames) {
   return '';
 }
 
-/**
- * Implements hook_system_breadcrumb_alter().
- */
-function _gestion_system_breadcrumb_alter(Breadcrumb &$breadcrumb, RouteMatchInterface $route_match, array $context) {
- // dpm("Alter Trigger");
-  /*
-  // Add new link
-  $breadcrumb->addLink($link);
-  // Saving the original links and caching
-  $original_links = $breadcrumb->getLinks();
-  $cacheability = CacheableMetadata::createFromObject($breadcrumb);
-  // Remove the old value of the array.
-  array_shift($original_links);
-  $home_link = array_pop($original_links);
-  array_unshift($original_links, $home_link);
-  // Finally generating the new link.
-  $breadcrumb = new Breadcrumb();
-  $breadcrumb->setLinks($original_links);
-  $breadcrumb->addCacheableDependency($cacheability);
-  */
-}
 
-function _gestion_form_alter (&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id){  
-  //dpm("gestion_form_alter");
-//  var_dump("Kazzouza");
-//  \Drupal::logger('gestion')->notice("Kazzouza");
-  //views-exposed-form-recherche-lieux-seminaires-page-1
-  //dpm("gestion_form_alter");
-  //dpm($form_id);  
+function gestion_form_alter (&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id){
+  if( $form_id == 'express_search_form'){
+    $form['#attached']['library'][] = 'express_search_form/express_search_form';
+  }
 }
 
 /**
@@ -95,7 +80,9 @@ function gestion_system_breadcrumb_alter(\Drupal\Core\Breadcrumb\Breadcrumb &$br
   // Removing the last element of the breadcrumb
     //ddl($variables['breadcrumb'],'gestion_preprocess_breadcrumb');
     $node = \Drupal::routeMatch()->getParameter('node');
-    if ($node instanceof \Drupal\node\NodeInterface) {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    $route_param = \Drupal::routeMatch()->getRouteName();
+    if ($node instanceof \Drupal\node\NodeInterface && $node->bundle() == 'fiche_etablissement') {
       // You can get nid and anything else you need from the node object.
       $field_taxo_mono_1 = $node->get('field_taxo_mono_1');
       if(isset($field_taxo_mono_1)){
@@ -144,6 +131,20 @@ function gestion_system_breadcrumb_alter(\Drupal\Core\Breadcrumb\Breadcrumb &$br
         }
       }
     }
+    // Add Breadcrumb to the Devis Page.
+    elseif($route_name == 'reunir_devis.detailed_devis_form'){
+      // Extract Node from the session.
+      $session = \Drupal::request()->getSession();
+      $node_ref = \Drupal::routeMatch()->getParameter('node_ref');
+      $breadcrumb
+        ->addLink(
+          \Drupal\Core\Link::createFromRoute(
+            $session->get('fiche_infos'),
+            'entity.node.canonical',
+            ['node' => $node_ref]
+          )
+        );
+    }
 }
 
 
@@ -191,4 +192,95 @@ function gestion_views_pre_view(\Drupal\views\ViewExecutable $view, $display_id,
 
   // Setting the modified options.
   $view->display_handler->setOption('filters',$filters);
+}
+
+/**
+ * Implements hook_theme().
+ */
+function gestion_base_theme( $existing, $type, $theme, $path ) {
+  $themes['gestion'] = [
+    'render element' => 'elements',
+    'block__reunir_pushallfichesrow' => [
+      'base hook' => 'gestion',
+    ],
+  ];
+
+return $themes;
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * @param array<String> $suggestions
+ */
+function gestion_theme_suggestions_block_alter(array &$suggestions):void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof \Drupal\node\Entity\Node) {
+
+    //$content_type = $node->bundle();
+    $suggestions[] = 'block__reunir_pushallfichesrow';
+    //block--reunir-pushallfichesrow.html.twig
+  }
+}
+
+function getSameCityFiches($nodeId, $villeId){
+
+  // Searching the nodes having the same ville paramter.
+  // Do not consider the reference node.
+  $query = \Drupal::entityQuery('node')
+  ->condition('type', 'fiche_etablissement')
+  ->condition('field_taxo_mono_4', $villeId)
+  ->condition('nid', $nodeId, '<>')
+  ->accessCheck(TRUE);
+  $results = $query->execute();
+  $output = [];
+
+  foreach($results as $value){
+    // Extract the node.
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($value);
+    $field_image_multi_1 = '';
+    $field_tags_image = [];
+    // Load the first image of the node.
+    if(!empty($node->get('field_image_multi_1')->getValue())){
+      $field_image_multi_1 = $node->get('field_image_multi_1')->getValue();
+      if(!empty($field_image_multi_1)){
+        $field_image_multi_1 = $field_image_multi_1[0]['target_id'];
+        $field_image_multi_1 = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_multi_1);
+        if(!empty($field_image_multi_1)){
+          $field_image_multi_1 = $field_image_multi_1->getFileUri();
+        }
+      }
+    }
+    // Load the icons of the field_tags.
+    if(!empty($node->get('field_tags')->getValue())){
+      $field_tags = $node->get('field_tags')->getValue();
+      if(!empty($field_tags)){
+        foreach($field_tags as $field_tags_value){
+          if(isset($field_tags_value['target_id'])){
+            $taxo = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($field_tags_value['target_id']);
+            $field_image_mono = $taxo->get('field_image_mono')->getValue();
+            if(!empty($field_image_mono)){
+              $field_image_mono = $field_image_mono[0]['target_id'];
+              $field_image_mono_file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_mono);
+              if(!empty($field_image_mono_file)){
+                $field_tags_image[$field_image_mono] = $field_image_mono_file->getFileUri();
+              }
+            }
+          }
+        }
+      }
+    }
+    // Adding an element in the Carrousel items.
+    $output[$node->id()] = [
+      'alias' => \Drupal::service('path_alias.manager')->getAliasByPath('/node/'.$node->id()),
+      'title' => $node->label(),
+      'fiche_image' => $field_image_multi_1,
+      'field_tags_image' => $field_tags_image,
+    ];
+  }
+  return $output;
+}
+
+function gestion_preprocess_breadcrumb(&$variables) {
+  $variables['#cache']['contexts'][] = 'url';
 }
