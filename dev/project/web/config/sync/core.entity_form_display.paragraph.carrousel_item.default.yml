@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.carrousel_item.field_image_mono_1
     - field.field.paragraph.carrousel_item.field_text_alignement
-    - field.field.paragraph.carrousel_item.field_text_mono_1
+    - field.field.paragraph.carrousel_item.field_text_long_mono_1
     - image.style.thumbnail
     - paragraphs.paragraphs_type.carrousel_item
   module:
@@ -29,12 +29,12 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  field_text_mono_1:
-    type: string_textfield
+  field_text_long_mono_1:
+    type: string_textarea
     weight: 0
     region: content
     settings:
-      size: 60
+      rows: 5
       placeholder: ''
     third_party_settings: {  }
 hidden:

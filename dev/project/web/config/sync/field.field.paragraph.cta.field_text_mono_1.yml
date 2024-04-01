@@ -9,7 +9,7 @@ id: paragraph.cta.field_text_mono_1
 field_name: field_text_mono_1
 entity_type: paragraph
 bundle: cta
-label: 'Titre bouton'
+label: Titre
 description: ''
 required: false
 translatable: false

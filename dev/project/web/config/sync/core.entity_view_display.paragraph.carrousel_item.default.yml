@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.carrousel_item.field_image_mono_1
     - field.field.paragraph.carrousel_item.field_text_alignement
-    - field.field.paragraph.carrousel_item.field_text_mono_1
+    - field.field.paragraph.carrousel_item.field_text_long_mono_1
     - paragraphs.paragraphs_type.carrousel_item
   module:
     - options
@@ -17,7 +17,7 @@ mode: default
 content:
   field_image_mono_1:
     type: image
-    label: above
+    label: hidden
     settings:
       image_link: ''
       image_style: ''
@@ -32,18 +32,17 @@ content:
     region: content
   field_text_alignement:
     type: list_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 2
     region: content
-  field_text_mono_1:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
+  field_text_long_mono_1:
+    type: basic_string
+    label: hidden
+    settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 3
     region: content
 hidden:
   search_api_excerpt: true

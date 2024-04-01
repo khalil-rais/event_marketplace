@@ -42,6 +42,7 @@ dependencies:
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - node.type.fiche_etablissement
   module:
+    - svg_image
     - text
     - user
 id: node.fiche_etablissement.teaser
@@ -55,7 +56,22 @@ content:
     settings:
       trim_length: 600
     third_party_settings: {  }
-    weight: 101
+    weight: 1
+    region: content
+  field_image_multi_1:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 2
     region: content
   field_tags:
     type: entity_reference_label
@@ -63,12 +79,15 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 10
+    weight: 0
     region: content
-  links:
-    settings: {  }
+  field_taxo_multi_1:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
     third_party_settings: {  }
-    weight: 100
+    weight: 3
     region: content
 hidden:
   field_address: true
@@ -76,7 +95,6 @@ hidden:
   field_boolean_mono_2: true
   field_boolean_mono_3: true
   field_email_mono_1: true
-  field_image_multi_1: true
   field_integer_mono_1: true
   field_integer_mono_2: true
   field_integer_mono_3: true
@@ -93,7 +111,6 @@ hidden:
   field_taxo_mono_2: true
   field_taxo_mono_3: true
   field_taxo_mono_4: true
-  field_taxo_multi_1: true
   field_taxo_multi_2: true
   field_taxo_multi_3: true
   field_text_mono_1: true
@@ -105,4 +122,5 @@ hidden:
   field_text_mono_7: true
   field_text_mono_8: true
   field_type_de_lieu: true
+  links: true
   search_api_excerpt: true

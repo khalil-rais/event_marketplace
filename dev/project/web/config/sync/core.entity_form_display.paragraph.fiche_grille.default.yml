@@ -4,7 +4,12 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.fiche_grille.field_content_multi_1
+    - field.field.paragraph.fiche_grille.field_image_mono_1
+    - field.field.paragraph.fiche_grille.field_text_mono_1
+    - image.style.thumbnail
     - paragraphs.paragraphs_type.fiche_grille
+  module:
+    - svg_image
 id: paragraph.fiche_grille.default
 targetEntityType: paragraph
 bundle: fiche_grille
@@ -12,11 +17,27 @@ mode: default
 content:
   field_content_multi_1:
     type: entity_reference_autocomplete
-    weight: 0
+    weight: 2
     region: content
     settings:
       match_operator: CONTAINS
       match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_image_mono_1:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_text_mono_1:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
       size: 60
       placeholder: ''
     third_party_settings: {  }

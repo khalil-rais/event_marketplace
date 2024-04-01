@@ -4,7 +4,11 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.fiche_grille.field_content_multi_1
+    - field.field.paragraph.fiche_grille.field_image_mono_1
+    - field.field.paragraph.fiche_grille.field_text_mono_1
     - paragraphs.paragraphs_type.fiche_grille
+  module:
+    - svg_image
 id: paragraph.fiche_grille.default
 targetEntityType: paragraph
 bundle: fiche_grille
@@ -12,9 +16,32 @@ mode: default
 content:
   field_content_multi_1:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_image_mono_1:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_text_mono_1:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content

@@ -2,11 +2,8 @@ uuid: ae498cec-ca37-404a-b2aa-76f77b248063
 langcode: en
 status: false
 dependencies:
-  config:
-    - views.view.recherche_lieux_seminaires
   module:
     - system
-    - views
   theme:
     - reunir
 id: reunir_exposedformrecherche_lieux_seminairespage_1
