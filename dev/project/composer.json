@@ -23,6 +23,7 @@
         "drupal/better_exposed_filters": "^6.0",
         "drupal/bootstrap_barrio": "^5.5",
         "drupal/chosen": "^4.0",
+        "drupal/ckeditor5_template": "^1.0",
         "drupal/color_field": "^3.0",
         "drupal/core-composer-scaffold": "^10.1",
         "drupal/core-project-message": "^10.1",
