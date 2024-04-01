@@ -26,11 +26,16 @@ process:
   field_address/address_line2: adresse_ligne2
   field_address/locality: ville
   field_address/country_code: iso1
-  field_taxo_mono_4: 
+  temporary_ids1:
     plugin: migration_lookup
     migration: reunir_ville
     source: ville_id
     no_stub: true
+  field_taxo_mono_4:
+    plugin: if_condition
+    source: '@temporary_ids1'
+    condition: not:empty
+    do_get: '@temporary_ids1'
   field_taxo_mono_3: 
     plugin: migration_lookup
     migration: reunir_pays

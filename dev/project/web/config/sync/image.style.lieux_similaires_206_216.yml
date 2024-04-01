@@ -1,0 +1,15 @@
+uuid: 0773799e-69bd-40a0-8a74-0bb3dba04d83
+langcode: en
+status: true
+dependencies: {  }
+name: lieux_similaires_206_216
+label: 'Lieux Similaires 206 216'
+effects:
+  19a9c309-5486-4868-a0d5-8afd866a309f:
+    uuid: 19a9c309-5486-4868-a0d5-8afd866a309f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 206
+      height: 216
+      anchor: center-center

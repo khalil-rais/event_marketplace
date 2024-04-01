@@ -9,7 +9,7 @@ id: paragraph.texte_image_fond.field_text_mono_2
 field_name: field_text_mono_2
 entity_type: paragraph
 bundle: texte_image_fond
-label: 'Titre fin'
+label: 'Sous Titre'
 description: ''
 required: false
 translatable: false

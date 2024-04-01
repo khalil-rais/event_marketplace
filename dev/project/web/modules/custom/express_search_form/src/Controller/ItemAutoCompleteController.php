@@ -63,54 +63,16 @@ class ItemAutoCompleteController extends ControllerBase {
 
     $input = Xss::filter($input);
 
-    $query = $this->nodeStorage->getQuery()
-      ->condition('type', 'fiche_etablissement')
-      ->accessCheck(TRUE)
-      ->condition('title', $input, 'CONTAINS')
-      ->groupBy('nid')
-      ->sort('title', 'ASC')
-      ->range(0, 10);
-
-    $ids = $query->execute();
-    $nodes = $ids ? $this->nodeStorage->loadMultiple($ids) : [];
-
-    foreach ($nodes as $node) {
-      switch ($node->isPublished()) {
-        case TRUE:
-          $availability = '✅';
-          break;
-
-        case FALSE:
-        default:
-          $availability = '🚫';
-          break;
-      }
-
-      /*$label = [
-        $node->getTitle(),
-        '<small>(' . $node->id() . ')</small>',
-        $availability,
-      ];*/
-
-      $label = [
-        $node->getTitle()
-      ];
-
-      $results[] = [
-        'value' => EntityAutocomplete::getEntityLabels([$node]),
-        //'label' => '<strong>' . implode(' ', $label) . '</strong>',
-        'label' => '🏢 ' . implode(' ', $label),
-      ];
-    }
-
     // Extract cities
+    $vid_lists = ['ville', 'departement', 'region'];
     $query = $this->taxonomyStorage->getQuery()
-    ->condition('vid', 'ville')
+    ->condition('vid', $vid_lists, 'IN')
     ->accessCheck(TRUE)
     ->condition('name', $input, 'CONTAINS')
     ->groupBy('tid')
     ->sort('name', 'ASC')
     ->range(0, 10);
+
     $ids = $query->execute();
     $taxos = $ids ? $this->taxonomyStorage->loadMultiple($ids) : [];
 
@@ -124,6 +86,34 @@ class ItemAutoCompleteController extends ControllerBase {
         'label' => '📌 ' . implode(' ', $label),
       ];
     }
+    // End of Extract cities.
+
+    // Extract the establishments list
+    $query = $this->nodeStorage->getQuery()
+      ->condition('type', 'fiche_etablissement')
+      ->accessCheck(TRUE)
+      ->condition('title', $input, 'CONTAINS')
+      ->condition('status', 1)
+      ->groupBy('nid')
+      ->sort('title', 'ASC')
+      ->range(0, 10);
+
+    $ids = $query->execute();
+    $nodes = $ids ? $this->nodeStorage->loadMultiple($ids) : [];
+
+    foreach ($nodes as $node) {
+      $label = [
+        $node->getTitle()
+      ];
+
+      $results[] = [
+        'value' => EntityAutocomplete::getEntityLabels([$node]),
+        //'label' => '<strong>' . implode(' ', $label) . '</strong>',
+        'label' => '🏢 ' . implode(' ', $label),
+      ];
+    }
+    // End of Extract the establishments list
+
 
     return new JsonResponse($results);
   }

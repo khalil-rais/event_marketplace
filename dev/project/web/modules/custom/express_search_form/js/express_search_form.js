@@ -48,7 +48,7 @@
   /**
    * Add custom select handler.
    */
-
+/*
   let autocomplete = Drupal.autocomplete.options;
   autocomplete.originalValues = [];
   autocomplete.labelValues = [];
@@ -68,17 +68,17 @@
     event.target.value = autocomplete.labelValues.join(', ');
 
     return false;
-  }
+  }*/
 
   Drupal.behaviors.iceSystem = {
     attach: function (context, settings) {
         $(once('mystar', '.view-id-recherche_lieux_seminaires .form-item-field-integer-mono-5-value', context)).each(function () {
-          console.log("Ahna Jina");
+          //console.log("Ahna Jina");
           var status = 0;
           //var star = $(this).val();
           var star = $('[name="field_integer_mono_5_value"]').val();
           if($.isNumeric( star ) && star >= 1 && star <= 5){
-              console.log(star + " is numeric")
+              //console.log(star + " is numeric")
               $('#star' + star ).addClass('iconFavorite_hover');
               $('#star' + star ).prevAll('.icon').addClass('iconFavorite_hover');
               $('#star' + star ).nextAll('.icon').removeClass('iconFavorite_hover');

@@ -145,70 +145,72 @@
         </div>
       {% endblock %}
     {% endif %}
-    
+    <div id="main-wrapper" class="layout-main-wrapper clearfix">
       {% block content %}
-        <div id="main">
-          {{ page.breadcrumb }}
-          <div class="row row-offcanvas row-offcanvas-left clearfix searches">
-              <main{{ content_attributes.addClass("view-etablissement") }}>
-                <section class="section container">                  
-                  <div class="top-searching col-md-12 line-search-item">
-                    <div class="title">Ma recherche</div>
-                    <div id="myPopup" class="popup hide">
-                      <div class="popup-content">
-                        <div class="popup-header">
-                          <span class="close toggle" data-target="myPopup">close</span>
-                          <div class="popup-title-center">Filter</div>
-                        </div>
-                        <div class="popup-body">
-                          {#{ advanced_search_block }#}
-                        </div>
-                        <div class="popup-footer">
-                          <a class="toggle btn btn-primary-theme" data-target="myPopup">Voir les résultats</a>
-                        </div>
+      <div id="main">
+        {{ page.breadcrumb }}
+        <div class="row row-offcanvas row-offcanvas-left clearfix searches">
+            <main{{ content_attributes.addClass("view-etablissement") }}>
+              <section class="section container">                  
+                <div class="top-searching col-md-12 line-search-item">
+                  <div class="title">Ma recherche</div>
+                  <div id="myPopup" class="popup hide">
+                    <div class="popup-content">
+                      <div class="popup-header">
+                        <span class="close toggle" data-target="myPopup">close</span>
+                        <div class="popup-title-center">Filter</div>
+                      </div>
+                      <div class="popup-body">
+                        {#{ advanced_search_block }#}
+                      </div>
+                      <div class="popup-footer">
+                        <a class="toggle btn btn-primary-theme" data-target="myPopup">Voir les résultats</a>
                       </div>
                     </div>
                   </div>
-                  {#{ advanced_search_block }#}
-                  {#{ modal_link }#}
-                  {#<a href="/node/add/article" class="use-ajax" data-dialog-type="modal">
-                    Create Node
-                  </a>#}
-                  {#
-                  <div class="search-tags col-md-12 line-search-item">
-                    <div>
-                      <a href="#" class="btn btn-primary-theme">Région</a>
-                      <a href="#" class="btn btn-primary-theme">10 pers.</a>
-                      <a href="#" class="btn btn-primary-theme">Demi-journée</a>
-                      <a href="#" class="btn btn-primary-theme blue-tag">Prix> 200€</a>
-                      <a href="#" class="btn btn-primary-theme blue-tag">Configuration salle</a>
-                      <a href="#" class="btn btn-primary-theme blue-tag">Installations & équipements</a>
-                      <a href="#" class="btn btn-primary-theme">+ de filtres</a>
-                    </div>
-                    <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>
+                </div>
+                {#{ advanced_search_block }#}
+                {#{ modal_link }#}
+                {#<a href="/node/add/article" class="use-ajax" data-dialog-type="modal">
+                  Create Node
+                </a>#}
+                {#
+                <div class="search-tags col-md-12 line-search-item">
+                  <div>
+                    <a href="#" class="btn btn-primary-theme">Région</a>
+                    <a href="#" class="btn btn-primary-theme">10 pers.</a>
+                    <a href="#" class="btn btn-primary-theme">Demi-journée</a>
+                    <a href="#" class="btn btn-primary-theme blue-tag">Prix> 200€</a>
+                    <a href="#" class="btn btn-primary-theme blue-tag">Configuration salle</a>
+                    <a href="#" class="btn btn-primary-theme blue-tag">Installations & équipements</a>
+                    <a href="#" class="btn btn-primary-theme">+ de filtres</a>
                   </div>
-                  #}                                                
-                  <a href="#main-content" id="main-content" tabindex="-1"></a>
-                  {{ page.content }}
-                </section>
-              </main>
-            {% if sidebar_first_exists %}
-              <div{{ sidebar_first_attributes }}>
-                <aside class="section" role="complementary">
-                  {{ page.sidebar_first }}
-                </aside>
-              </div>
-            {% endif %}
-            {% if sidebar_second_exists %}
-              <div{{ sidebar_second_attributes }}>
-                <aside class="section" role="complementary">
-                  {{ page.sidebar_second }}
-                </aside>
-              </div>
-            {% endif %}
-          </div>
+                  <a href="#" class="filter-btn toggle button" data-target="myPopup">Filter</a>
+                </div>
+                #}                                                
+                <a href="#main-content" id="main-content" tabindex="-1"></a>
+                {{ page.content }}
+              </section>
+            </main>
+          {% if sidebar_first_exists %}
+            <div{{ sidebar_first_attributes }}>
+              <aside class="section" role="complementary">
+                {{ page.sidebar_first }}
+              </aside>
+            </div>
+          {% endif %}
+          {% if sidebar_second_exists %}
+            <div{{ sidebar_second_attributes }}>
+              <aside class="section" role="complementary">
+                {{ page.sidebar_second }}
+              </aside>
+            </div>
+          {% endif %}
         </div>
-      {% endblock %}
+      </div>
+    {% endblock %}
+    </div>    
+      
     
     {% if page.featured_bottom_first or page.featured_bottom_second or page.featured_bottom_third %}
       <div class="featured-bottom">

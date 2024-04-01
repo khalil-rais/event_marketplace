@@ -215,6 +215,12 @@
     width: 100%;
 }
 
+#express-search-form .form-filter-wrapper {
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+}
+
 #express-search-form .filter-elements {
     background: #FFFFFF;
     max-width: 90%;

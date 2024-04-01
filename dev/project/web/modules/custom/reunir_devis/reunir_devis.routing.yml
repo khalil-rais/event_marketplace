@@ -15,7 +15,7 @@ reunir_devis.mini_devis_form:
     _permission: 'access content'
 
 reunir_devis.detailed_devis_form:
-  path: '/form/detailed-devis-form'
+  path: '/form/detailed-devis-form/{node_ref}'
   defaults:
     _form: 'Drupal\reunir_devis\Form\DetailedDevisForm'
     _title: 'DetailedDevisForm'

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "257fa2410df3a472f05abfb39fcd8ff4",
+    "content-hash": "e5d2cfa4fc1cde60d6e88963153fcfa8",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2178,6 +2178,54 @@
             "homepage": "https://www.drupal.org/project/chosen",
             "support": {
                 "source": "https://git.drupalcode.org/project/chosen"
+            }
+        },
+        {
+            "name": "drupal/ckeditor5_template",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ckeditor5_template.git",
+                "reference": "1.0.4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ckeditor5_template-1.0.4.zip",
+                "reference": "1.0.4",
+                "shasum": "51cb5b0989ca6dc32388c016cd12b482bb26a56a"
+            },
+            "require": {
+                "drupal/core": "^9 || ^10"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.4",
+                    "datestamp": "1696613866",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "dbielke1986",
+                    "homepage": "https://www.drupal.org/user/3426903"
+                },
+                {
+                    "name": "vincent.hoehn",
+                    "homepage": "https://www.drupal.org/user/3687967"
+                }
+            ],
+            "description": "Integrates the CKEditor 5 templates plugin.",
+            "homepage": "https://www.drupal.org/project/ckeditor5_template",
+            "support": {
+                "source": "https://git.drupalcode.org/project/ckeditor5_template"
             }
         },
         {

@@ -1,0 +1,19 @@
+uuid: 2a78f230-cff3-4444-8a79-e1d3739ba55c
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_text_long_mono_1
+field_name: field_text_long_mono_1
+entity_type: paragraph
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

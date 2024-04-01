@@ -19,9 +19,46 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function debug($name)
   {
+    $query = \Drupal::entityQuery('node')
+      ->condition('type', 'fiche_etablissement')
+      ->condition('field_taxo_mono_4', 887)
+      //->condition('nid', '98', '<>')      
+      ->accessCheck(TRUE);
+    $results = $query->execute();
+    //ddl(count($results), "count result");
+    // Loading the nodes info
+    foreach($results as $value){
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($value);
+      ddl($node->id(), 'node id2');
+      if(!empty($node->get('field_image_multi_1')->getValue())){
+        $field_image_multi_1 = $node->get('field_image_multi_1')->getValue()[0]['target_id'];
+        //$file = \Drupal\file\Entity\File::load($fid);
+        $file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_multi_1);
+        $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/'.$node->id());
+        //ddl($file->getFileUri(), 'file presentation');
+      }
+      if(!empty($node->get('field_tags')->getValue())){
+        $field_tags = $node->get('field_tags')->getValue();
+        if(!empty($field_tags)){
+          foreach($field_tags as $field_tags_value){
+            if(isset($field_tags_value['target_id'])){
+              $taxo = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($field_tags_value['target_id']);
+              if(!empty($taxo->get('field_image_mono')->getValue())){
+                ddl($taxo->get('field_image_mono')->getValue(),"field_image_mono");
+              }
+            }
+          }
+        }        
+      }
+      //ddl($node->get('field_image_multi_1')->getValue(),'field_image_multi_1');
+      //ddl($node->get('field_tags')->getValue(),'field_tags');      
+    }
+    //ddl($results,"fiche_etablissement 2");
+
+    /*
     $lookup = \Drupal::service('migrate.lookup');
     $lookupOuput = $lookup->lookup('reunir_ville', [16]);
-    ddl($lookupOuput,"ReunirGestionController:debug");
+    ddl($lookupOuput,"ReunirGestionController:debug");*/
 /*
 array:1 [▼
   0 => array:1 [▼

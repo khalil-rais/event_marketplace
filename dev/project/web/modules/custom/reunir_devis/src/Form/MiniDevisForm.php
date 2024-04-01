@@ -21,6 +21,9 @@
             if ($node instanceof \Drupal\node\NodeInterface) {
               // You can get nid and anything else you need from the node object.
               $nodeLabel = $node->label();
+              $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/'.$node->id());
+              $session->set("node_path",$alias);
+              $session->set("node_id",$node->id());
             }
 
             $form['type_evt'] = [              
@@ -70,10 +73,17 @@
         }
 
         public function submitForm(array &$form, FormStateInterface $form_state) {
-            $session = \Drupal::request()->getSession();
+            $session = \Drupal::request()->getSession();            
             $session->set('session_information', $form_state->getValues());
+            $session->set('formule', $form_state->getValue(['formule']));
+            $session->set('type_evt', $form_state->getValue(['type_evt']));
+            $session->set('fiche_infos', $form_state->getValue(['fiche_infos']));
+            $session->set('nombre_participant', $form_state->getValue(['number_of_participants']));            
             $session->set("cpage", 1);
-            $form_state->setRedirect('reunir_devis.detailed_devis_form');
+            //$url = Url::fromRoute('reunir_devis.detailed_devis_form',['node' => $session->get("node_id")]);
+            //$form_state->setRedirect('reunir_devis.detailed_devis_form');
+            //$form_state->setRedirectUrl($url);
+            $form_state->setRedirectUrl(Url::fromUri('internal:' . '/form/detailed-devis-form/' . $session->get("node_id")));
         }
     }
     

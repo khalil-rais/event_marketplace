@@ -17,7 +17,7 @@ mode: default
 content:
   field_link_mono_1:
     type: link_default
-    weight: 1
+    weight: 2
     region: content
     settings:
       placeholder_url: ''
@@ -39,7 +39,7 @@ content:
     third_party_settings: {  }
   field_text_mono_2:
     type: string_textfield
-    weight: 2
+    weight: 1
     region: content
     settings:
       size: 60

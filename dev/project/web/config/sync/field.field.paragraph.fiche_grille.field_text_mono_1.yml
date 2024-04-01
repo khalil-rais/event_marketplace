@@ -1,14 +1,14 @@
-uuid: 93dd1b48-14f2-46a7-8c61-7f27a52a08a3
+uuid: 445d410d-3d3d-4666-adc4-ce45c4390d9c
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_text_mono_1
-    - paragraphs.paragraphs_type.carrousel_item
-id: paragraph.carrousel_item.field_text_mono_1
+    - paragraphs.paragraphs_type.fiche_grille
+id: paragraph.fiche_grille.field_text_mono_1
 field_name: field_text_mono_1
 entity_type: paragraph
-bundle: carrousel_item
+bundle: fiche_grille
 label: Titre
 description: ''
 required: false

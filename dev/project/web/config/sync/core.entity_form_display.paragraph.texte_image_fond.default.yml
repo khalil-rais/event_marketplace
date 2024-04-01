@@ -5,11 +5,14 @@ dependencies:
   config:
     - field.field.paragraph.texte_image_fond.field_html_mono_1
     - field.field.paragraph.texte_image_fond.field_image_fond
+    - field.field.paragraph.texte_image_fond.field_image_mono_1
     - field.field.paragraph.texte_image_fond.field_mode_rectangle
     - field.field.paragraph.texte_image_fond.field_text_mono_1
     - field.field.paragraph.texte_image_fond.field_text_mono_2
+    - image.style.thumbnail
     - paragraphs.paragraphs_type.texte_image_fond
   module:
+    - svg_image
     - text
 id: paragraph.texte_image_fond.default
 targetEntityType: paragraph
@@ -26,13 +29,21 @@ content:
     third_party_settings: {  }
   field_image_fond:
     type: options_select
-    weight: 0
+    weight: 4
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_image_mono_1:
+    type: image_image
+    weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
   field_mode_rectangle:
     type: options_select
-    weight: 4
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -46,7 +57,7 @@ content:
     third_party_settings: {  }
   field_text_mono_2:
     type: string_textfield
-    weight: 2
+    weight: 1
     region: content
     settings:
       size: 60
