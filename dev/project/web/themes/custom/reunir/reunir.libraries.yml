@@ -1,4 +1,8 @@
 # Main theme library.
+fiche_etablissement:
+  js:
+    //stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js: {}
+    //unpkg.com/leaflet@1.9.4/dist/leaflet.js: {}
 global:
   js:
 #    js/jquery-3.0.0.min.js: {}    
@@ -35,9 +39,6 @@ global:
     js/revolution/extensions/revolution.extension.slideanims.min.js: {}
     js/revolution/extensions/revolution.extension.video.min.js: {}
     js/main.js: {}
-    //cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js: {}
-    //stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js: {}
-    //unpkg.com/leaflet@1.9.4/dist/leaflet.js: {}
   css:
     component:
       css/bootstrap.min.css: {}

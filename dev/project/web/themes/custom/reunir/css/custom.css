@@ -39,6 +39,10 @@
 	padding-left: 0;
 	margin-bottom: 0;
 }
+.node--type-fiche-etablissement .my-slider{
+	max-width: 100vw;
+	width: 100%;	
+}
 .lieu-row .lieu-info .popup-card.hovered{
 	background: #115677;
 	color: #FFFFFF;

@@ -31,17 +31,92 @@ function ice_system_preprocess_node(&$variables) {
 
 }
 
+//function reunir_theme_suggestions_paragraph_alter(array &$suggestions, array $variables) {
+function reunir_preprocess_paragraph__cta(&$variables){    
+    $field_text_mono_1 = $variables['elements']['#paragraph']->get('field_text_mono_1')->getValue();
+    ddl($field_text_mono_1, 'reunir_preprocess_paragraph__cta 1');
+    if(empty($field_text_mono_1[0]['value'])){
+        $field_link_mono_1 = $variables['elements']['#paragraph']->get('field_link_mono_1')->getValue();
+        if(isset($field_link_mono_1[0]['title'])){
+            //$variables['elements']['link_title'] = $variables['elements']['#paragraph']->get('field_link_mono_1');
+            $variables['elements']['link_title'] = $variables['elements']['#paragraph']->get('field_link_mono_1')->first()->getUrl();
+            //->first()->getUrl();
+        }
+        //ddl($field_link_mono_1, 'reunir_preprocess_paragraph__cta');
+    }
+    /*if(isset($variables['elements']['#paragraph'])){
+        if($variables['elements']['#paragraph']->getType() == 'cta'){
+            
+            $field_text_mono_1 = $variables['elements']['#paragraph']->get('field_text_mono_1')->getValue();
+            if(isset($field_text_mono_1[0]['value'])){
+
+            }
+            //$variables['elements']['#paragraph']->label();
+            ddl($variables['elements']['#paragraph']->get(), 'reunir_theme_suggestions_paragraph 3');
+        }
+    } */   
+}
+
 /**
  * Implements hook_theme_suggestions_HOOK_alter().
  */
 function reunir_theme_suggestions_image_formatter_alter(array &$suggestions, array $variables) {
-    /*kint("reunir_theme_suggestions_image_formatter_alter");
-    kint($suggestions);
-    kint($variables);*/    
     $entity = $variables['item']->getEntity();
     $field_name = $variables['item']->getParent()->getName();
     $suggestions[] = 'image_formatter__' . $entity->getEntityTypeId() . '__' . $entity->bundle() . '__' . $field_name;
+    
+    if($entity->hasField('field_mode')){
+        $field_mode = $entity->get('field_mode')->getValue();
+        if(isset($field_mode[0]['value'])){
+            $suggestions[] = 'image_formatter__' . $entity->getEntityTypeId() . '__' . $entity->bundle() . '__' . $field_name . '__mode' . $field_mode[0]['value'] ;
+        }
+        //ddl($entity->get('field_mode'),'reunir_theme_suggestions_image_formatter_alter 2');        
+    }
+
 }
+
+function reunir_preprocess_paragraph__iconographie(&$variables){
+    if(isset($variables['elements']['#paragraph'])){
+        //ddl($variables['elements']['#paragraph'].get('field_mode').getValue(),"reunir_preprocess_paragraph__iconographie 2");
+        //ddl($variables['elements']['#paragraph']->get('field_mode')->getValue(),"reunir_preprocess_paragraph__iconographie 2");
+        $variables['elements']['field_mode'] = $variables['elements']['#paragraph']->get('field_mode')->getValue();
+    }    
+}
+
+function reunir_preprocess_paragraph__texte_image_fond(&$variables){
+    if(isset($variables['elements']['#paragraph'])){
+        $field_mode_rectangle = $variables['elements']['#paragraph']->get('field_mode_rectangle')->getValue();
+        if(!empty($field_mode_rectangle[0]['value'])){
+            $variables['elements']['field_mode_rectangle'] = $field_mode_rectangle[0]['value'];
+        }
+    }
+    if(isset($variables['elements']['field_image_mono_1'][0]['#item'])){
+        $file = \Drupal::entityTypeManager()
+                ->getStorage('file')
+                ->load($variables['elements']['field_image_mono_1'][0]['#item']->get('target_id')->getValue());
+        $variables['elements']['file_uri'] = $file->getFileUri();
+    }
+}
+
+//doGetUploadLocation
+//field--paragraph--field-image-mono-1--texte-image-fond.html.twig' 
+//
+function reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond(&$variables){
+    ddl($variables,'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 0');
+    if(isset($variables['element']['#object'])){
+        ddl($variables['element']['#object']->get('field_image_mono_1'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 6');
+        //ddl($variables['element']['#object']->get('field_image_mono_1')->get('list'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 8');
+        //ddl($variables['element']['#object']->get('field_image_mono_1')->__get('list'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 8');
+        //ddl($variables['element']['#object']->get('field_image_mono_1')->first(),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 9');
+        //getUploadLocation
+        //ddl($variables['element']['#object']->get('field_image_mono_1')->first()->getUploadLocation(),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 10');
+        $variables['element']['field_image_mono_1'] = $variables['element']['#object']->get('field_image_mono_1')->first()->getUploadLocation();
+        ddl($variables['element'],'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 11');
+        
+        
+        //getEntity
+    }    
+}    
 
 /**
  * Implements hook_preprocess_image_formatter() for image-formatter.html.twig.
@@ -146,6 +221,27 @@ function reunir_preprocess_page__etablissement(&$variables){
         $variables['modal_link'] = \Drupal::service('renderer')->renderRoot($modal_link);
 
     }   
+}
+
+function reunir_theme_suggestions_image_alter(&$suggestions, array $variables) {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            ddl($variables, 'reunir_theme_suggestions_image_alter');
+            // image-formatter--node--fiche-etablissement-suggestion--field-image-multi-1
+            $suggestions[] = 'image_formatter__node__fiche_etablissement_suggestion__field_image_multi_1';
+        }
+    }    
+}
+
+function reunir_preprocess_field__node__field_tags__fiche_etablissement__suggestion (&$variables){
+    if(isset($variables['element']['#object'])){
+        $variables['element']['node_link'] = $variables['element']['#object']->toUrl()->toString();
+    }
+    else{
+        $variables['element']['node_link'] = '/';
+    }
 }
 
 function reunir_preprocess_form_element__type_evt(&$variables){
@@ -393,12 +489,18 @@ function reunir_theme_suggestions_input_alter(&$suggestions, array $variables) {
         }       
     }
 
-}
-    
+}   
+
+function reunir_preprocess_field__node__field_paragraph_multi_1__home (&$variables) {
+    $variables['express_search_form'] = \Drupal::formBuilder()->getForm('Drupal\express_search_form\Form\ExpressSearchForm');
+    $variables['#attached']['library'][] =  'express_search_form/express_search_form';
+}   
 
 function reunir_preprocess_node__fiche_etablissement (&$variables) {
 
     $variables['mini_devis_form'] = \Drupal::formBuilder()->getForm('Drupal\reunir_devis\Form\MiniDevisForm');
+    $variables['#attached']['library'][] =  'reunir/fiche_etablissement';
+    $variables['#attached']['library'][] =  'reunir/custom';
 }
 
 function reunir_preprocess_form__detailed_devis (&$variables) {
@@ -421,4 +523,22 @@ function reunir_preprocess_input__submit_devis (&$variables) {
     else{
         $variables['form_step'] = 1;
     }
+}
+
+function reunir_theme_suggestions_field_alter (&$suggestions, array $variables) {    
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            if(in_array('field__node__field_tags__fiche_etablissement',$suggestions)){
+                if(isset($variables['element']['#field_name']) && $variables['element']['#field_name'] == 'field_tags'){
+                    $suggestions[] = 'field__node__field_tags__fiche_etablissement__suggestion';
+                    //ddl($variables, "reunir_theme_suggestions_field_alter 3");
+                }                
+            }
+        }
+    }
+    
+
+    // $suggestions[] = 'input__search_fiche';
 }

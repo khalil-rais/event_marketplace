@@ -1711,9 +1711,6 @@ $(document).ready(function(){
 	if( isTouchDevice )
 		$('body').addClass('touch-device');
 
-	//Bootstrap Elements
-	$('[data-toggle="tooltip"], .tooltip-link').tooltip();
-
 	$("a[data-toggle=popover]")
 		.popover()
 		.click(function(e) {

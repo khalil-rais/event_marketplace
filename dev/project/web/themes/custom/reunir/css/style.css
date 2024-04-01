@@ -728,7 +728,7 @@ h2.tp-caption.title {
   font-size: 14px;
   letter-spacing: 0.6px;
   color: rgba(17, 86, 119, 0.9);
-  background: rgba(148, 175, 192, 0.1) url("../img/people-input.svg") left 1rem center no-repeat;
+  background: rgba(148, 175, 192, 0.1) url("/sites/default/files/module-assets/img/people-input.svg") left 1rem center no-repeat;
   cursor: pointer;
   width: 100%;
   height: 100%;
@@ -1260,7 +1260,7 @@ h2.tp-caption.title.title-left {
   width: -moz-fit-content;
   width: fit-content;
   height: 50px;
-  padding: 14px 22px;
+  padding: 10px 22px;
   font-family: "Montserrat";
   font-style: normal;
   font-weight: 600;
@@ -4170,7 +4170,7 @@ transition: .4s linear;
   }
 }
 .lieu-row .lieu-info .custom-dpd .dropdown .dropdown-label:before {
-  content: "▼";
+  content: "";
   float: right;
   position: absolute;
   right: 0;
@@ -4182,7 +4182,6 @@ transition: .4s linear;
   border-bottom: 0;
   border-left: 0;
   border-radius: 1px;
-  text-indent: 624.9375rem;
   transform: translateX(0px) rotate(-45deg);
   margin-top: 10px;
   color: #F48A69;
@@ -4650,6 +4649,7 @@ transition: .4s linear;
 
 .card-scroll .card-img-top img {
   height: 216px;
+  border-radius: 10px;
 }
 .card-scroll .card .card-img-top {
   max-width: 300px;
@@ -7256,7 +7256,7 @@ transition: .4s linear;
   font-size: 14px;
   letter-spacing: 0.6px;
   color: rgba(17, 86, 119, 0.9);
-  background: rgba(148, 175, 192, 0.1) url("../img/people-input.svg") left 1rem center no-repeat;
+  background: rgba(148, 175, 192, 0.1) url("/sites/default/files/module-assets/img/people-input.svg") left 1rem center no-repeat;
   cursor: pointer;
   width: 100%;
 }
@@ -7502,31 +7502,31 @@ main.custom-header {
 }
 
 @media (max-width: 575.98px) {
-  #contact .btn.btn-simple-theme {
+  .contact-class .btn.btn-simple-theme {
     margin-top: 16px;
   }
 }
 
-#contact {
+.contact-class {
   margin-top: 80px;
 }
 @media (max-width: 575.98px) {
-  #contact {
+  .contact-class {
     margin-top: 40px;
   }
 }
-#contact .top-content {
+.contact-class .top-content {
   display: flex;
   align-items: center;
   flex-direction: column;
   margin-bottom: 60px;
 }
 @media (max-width: 575.98px) {
-  #contact .top-content {
+  .contact-class .top-content {
     margin-top: 30px;
   }
 }
-#contact .title {
+.contact-class .title {
   color: #10100F;
   font-family: Montserrat;
   font-size: 24px;
@@ -7537,11 +7537,11 @@ main.custom-header {
   margin-bottom: 10px;
 }
 @media (max-width: 575.98px) {
-  #contact .title {
+  .contact-class .title {
     font-size: 20px;
   }
 }
-#contact .sub-title {
+.contact-class .sub-title {
   color: #10100F;
   font-family: Montserrat;
   font-size: 22px;
@@ -7551,7 +7551,7 @@ main.custom-header {
   letter-spacing: 0.6px;
 }
 @media (max-width: 575.98px) {
-  #contact .sub-title {
+  .contact-class .sub-title {
     font-size: 18px;
   }
 }
@@ -7919,4 +7919,18 @@ main.custom-header {
 
 #map-element{
   height: 295px;
+}
+
+.node--type-home .card.node--type-fiche-etablissement-suggestion .card-out{
+  margin: 14px 5px;
+}
+
+.node--type-home .card.node--type-fiche-etablissement-suggestion .card-out .read-more {
+  right: 10px;
+  position: absolute;
+}
+
+.node--type-home .card.node--type-fiche-etablissement-suggestion .card-out .read-more a{
+    color: var(--primary-bg-color);
+    font-size: 21px;
 }
