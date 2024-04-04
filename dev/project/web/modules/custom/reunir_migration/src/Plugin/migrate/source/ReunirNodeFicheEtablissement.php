@@ -66,7 +66,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     //$query->condition('n.id', ['8891885','8889302','403'], 'IN');
     //$query->condition('n.id', ['8891885'], 'IN');
     $query->condition('catalogue_contenueditorial.type', '1');
-    $query->condition('status', 1);
+    $query->condition('display', 1);
     
     
     //$query->condition('n.language', 'fr');
