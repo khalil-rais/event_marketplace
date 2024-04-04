@@ -138,6 +138,7 @@ class ReunirMailService
 		// 2 = messages only
 		$mail->Username   = "khalil.rais@reunir.com";     // SMTP server username
 		$mail->Password   = settings::get('reunir_mail_pwd');            // SMTP server password
+		$mail->Password   = '10.03.15Rk';            // SMTP server password
 
 		$mail->SMTPSecure   = "ssl"; // option
 		//$mail->IsSendmail();  // tell the class to use Sendmail		

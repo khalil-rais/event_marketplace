@@ -20,5 +20,6 @@ process:
     plugin: migration_lookup
     migration: reunir_departement
     source: departementId
+    no_stub: true
 
 migration_dependencies: { }

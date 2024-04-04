@@ -38,7 +38,7 @@ class ReunirContenuEditorial extends SqlBase {
 
     $query->leftJoin('catalogue_contenueditorialtranslation', 'catalogue_contenueditorialtranslation', 'n.id = catalogue_contenueditorialtranslation.model_id');
     $query->leftJoin('catalogue_etablissement', 'catalogue_etablissement', 'n.fiche_id = catalogue_etablissement.fiche_id');
-    $query->condition('n.fiche_id', ['9379'], 'IN');
+    //$query->condition('n.fiche_id', ['9379'], 'IN');
     $query->condition('n.type', '1', '<>');
     //$query->condition('catalogue_etablissement.type', ['4', '5'], 'NOT IN');
     $query->distinct();
