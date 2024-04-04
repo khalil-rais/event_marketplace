@@ -53,3 +53,4 @@ process:
     plugin: assign_editor
 destination:
   plugin: entity:file
+  no_stub: true

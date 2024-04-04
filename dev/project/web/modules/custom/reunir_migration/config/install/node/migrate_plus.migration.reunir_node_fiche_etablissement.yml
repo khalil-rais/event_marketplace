@@ -17,10 +17,12 @@ process:
     plugin: migration_lookup
     migration: reunir_region
     source: region
+    no_stub: true
   field_taxo_mono_2/target_id: 
     plugin: migration_lookup
     migration: reunir_departement
     source: departement_id
+    no_stub: true
   field_address/postal_code: code_postal
   field_address/address_line1: adresse_ligne1
   field_address/address_line2: adresse_ligne2
@@ -225,3 +227,4 @@ process:
 destination:
   plugin: 'entity:node'
   default_bundle: fiche_etablissement
+  no_stub: true
