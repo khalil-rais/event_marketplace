@@ -137,26 +137,24 @@ class ExpressSearchForm extends FormBase
                 }
             }
             else{
+                $termFieldMapping = [
+                    'ville' => 'field_taxo_mono_4_target_id',
+                    'departement' => 'field_taxo_mono_2_target_id',
+                    'region' => 'field_taxo_mono_1_target_id',
+                ];
                 $reunion_search_location = str_replace("📌 ", "", $reunion_search_location);
                 $query = \Drupal::entityQuery('taxonomy_term'); 
+                //$query->condition('name', $reunion_search_location, 'CONTAINS'); //searching the title for a search term
                 $query->condition('name', $reunion_search_location); //searching the title for a search term
+
+                //$query->condition('name', $reunion_search_location); //searching the title for a search term
+                $query->condition('vid', ['ville', 'departement', 'region'], 'IN'); //searching the title for a search term
                 $query->accessCheck(TRUE);
                 $term_ids = $query->execute();
                 $terms = \Drupal\taxonomy\Entity\Term::loadMultiple($term_ids);  //process the nodes however is desired
                 $result = [];
                 foreach($terms as $term){
-                    $result[] = $term->id();
-                }
-                
-                if(count($result)>0){
-                    $route_arguments['field_taxo_mono_4_target_id[]'] = $result[0];
-                    /*$form_state->setRedirect(
-                        'view.recherche_lieux_seminaires.page_1',
-                        [
-                            //'field_integer_mono_1_value' => 25,
-                            'field_taxo_mono_4_target_id[]' => $result[0],
-                        ],
-                    );*/
+                    $route_arguments[$termFieldMapping[$term->bundle()]][] = $term->id();
                 }
             }
         }
