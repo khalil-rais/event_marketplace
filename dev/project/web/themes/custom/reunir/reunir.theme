@@ -219,6 +219,8 @@ function reunir_preprocess_page__etablissement(&$variables){
           '#attached' => ['library' => ['core/drupal.dialog.ajax']]
         );
         $variables['modal_link'] = \Drupal::service('renderer')->renderRoot($modal_link);
+        // Library to handle the star field.
+        $variables['#attached']['library'][] =  'reunir/five_star_family';
 
     }   
 }

@@ -69,3 +69,7 @@ custom:
 listing_etablissement:
   js:
     https://static.addtoany.com/menu/page.js: {}
+
+five_star_family:
+  js:
+    js/five_star_family.js: {}
