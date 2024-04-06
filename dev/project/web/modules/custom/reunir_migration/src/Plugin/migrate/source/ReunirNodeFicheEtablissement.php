@@ -61,6 +61,8 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     'catalogue_fiche.id = n.fiche_id');
     $query->leftJoin('catalogue_dossier', 'catalogue_dossier',
     'catalogue_fiche.num_dossier_id = catalogue_dossier.id');
+    $query->leftJoin('catalogue_millesime', 'catalogue_millesime',
+    'catalogue_millesime.id = catalogue_fiche.millesime_id');
 
 
     //$query->condition('n.id', ['8891885','8889302','403'], 'IN');
