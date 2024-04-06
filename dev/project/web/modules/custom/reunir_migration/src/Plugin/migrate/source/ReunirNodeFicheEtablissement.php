@@ -272,6 +272,10 @@ class ReunirNodeFicheEtablissement extends SqlBase {
           }
           ksort($tags_ordered);
         }
+        // Cancel the insertion as there are no images.
+        else{
+          return false;
+        }
         $row->setSourceProperty('list_images', $tags_ordered);
         $row->setDestinationProperty('list_images', $row->getSourceProperty('list_images'));
     }
