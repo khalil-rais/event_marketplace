@@ -525,6 +525,9 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
     $params = $variables['view']->getRequest()->getPayload()->all();
     ddl($variables['view']->getCurrentPage(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 2");
     ddl($variables['view']->getRequest(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 30");
+    //
+    ddl($variables['view']->getRequest()->query->get('field_taxo_mono_2_target_id'),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 35");
+    ddl($variables['view']->getRequest()->query->all(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 40");
 
     // If this is the first page
     // Initialize the list of establishments that are on top
