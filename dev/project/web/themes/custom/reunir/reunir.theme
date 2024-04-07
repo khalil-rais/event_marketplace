@@ -230,7 +230,6 @@ function reunir_theme_suggestions_image_alter(&$suggestions, array $variables) {
     if($route_name=='entity.node.canonical'){
         $node = \Drupal::routeMatch()->getParameter('node');
         if ($node->getType() == 'home') {
-            ddl($variables, 'reunir_theme_suggestions_image_alter');
             // image-formatter--node--fiche-etablissement-suggestion--field-image-multi-1
             $suggestions[] = 'image_formatter__node__fiche_etablissement_suggestion__field_image_multi_1';
         }
