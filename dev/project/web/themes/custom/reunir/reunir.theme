@@ -522,9 +522,9 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
     
     $variables['#cache']['contexts'][] = 'url.path';
     $variables['#cache']['contexts'][] = 'url.query_args';
-    $params = $variables['view']->getRequest()->request->all();
+    $params = $variables['view']->getRequest()->getPayload()->all();
     ddl($variables['view']->getCurrentPage(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 2");
-    ddl($params,"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 3");
+    ddl($params,"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 30");
 
     // If this is the first page
     // Initialize the list of establishments that are on top
