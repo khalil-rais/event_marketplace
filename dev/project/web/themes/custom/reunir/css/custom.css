@@ -243,3 +243,23 @@
 	color: var(--primary-bg-color);
 	border: 2px solid #94AFC0;
 }
+
+.searches .view-etablissement .view-recherche-lieux-seminaires .page-item .page-link{
+	height: 80px;
+	padding: 0px 16px;
+	line-height: 80px;
+}
+
+.searches .view-etablissement .view-recherche-lieux-seminaires .page-item.active .page-link
+{
+	height: 80px;
+	padding: 0px 16px;
+	line-height: 80px;
+	font-weight: 700;
+	background-color: #115677;
+	border-color: #115677;
+}
+
+.searches .view-etablissement .view-recherche-lieux-seminaires  input#edit-field-integer-mono-5-value{
+	display: none;
+}
