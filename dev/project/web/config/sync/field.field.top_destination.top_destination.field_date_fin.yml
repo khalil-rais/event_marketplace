@@ -1,0 +1,21 @@
+uuid: 2c09dcb2-a67a-44af-bd1d-c3961a30685b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_date_fin
+  module:
+    - datetime
+    - top_destination
+id: top_destination.top_destination.field_date_fin
+field_name: field_date_fin
+entity_type: top_destination
+bundle: top_destination
+label: 'Date Fin'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

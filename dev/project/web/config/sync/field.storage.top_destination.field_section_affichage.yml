@@ -1,0 +1,27 @@
+uuid: e6e41b07-a980-4baf-b83b-15a636c4c791
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - top_destination
+id: top_destination.field_section_affichage
+field_name: field_section_affichage
+entity_type: top_destination
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: top_five
+      label: 'Top five'
+    -
+      value: first_page
+      label: 'Première page'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,20 @@
+uuid: 2d1f0902-305b-4255-b75e-a6b783ee365d
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+    - top_destination
+id: top_destination.field_lieu
+field_name: field_lieu
+entity_type: top_destination
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,13 @@
+uuid: f89a82a1-0f9c-43e0-9328-f72691b4a9ff
+langcode: en
+status: true
+dependencies:
+  module:
+    - top_destination
+_core:
+  default_config_hash: qsXHMzyht585wg2_BV47ktNdz3BmZyY2fgf6K_XF6mM
+id: top_destination_save_action
+label: 'Save top destinations'
+type: top_destination
+plugin: 'entity:save_action:top_destination'
+configuration: {  }

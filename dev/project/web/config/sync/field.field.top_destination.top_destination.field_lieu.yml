@@ -1,0 +1,34 @@
+uuid: a478cdb0-8d9f-4d00-88ae-081562cafbfc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_lieu
+    - taxonomy.vocabulary.departement
+    - taxonomy.vocabulary.region
+    - taxonomy.vocabulary.ville
+  module:
+    - top_destination
+id: top_destination.top_destination.field_lieu
+field_name: field_lieu
+entity_type: top_destination
+bundle: top_destination
+label: Lieu
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      departement: departement
+      region: region
+      ville: ville
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: departement
+field_type: entity_reference

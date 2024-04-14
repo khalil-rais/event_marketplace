@@ -1,0 +1,13 @@
+uuid: 32f2ee8f-733a-4294-bc90-3becbedd9d23
+langcode: en
+status: true
+dependencies:
+  module:
+    - top_destination
+_core:
+  default_config_hash: FTSnMytb8FjvXdnP2uscCAUR61KTWrvy4VbAig3Yh3Q
+id: top_destination_delete_action
+label: 'Delete top destinations'
+type: top_destination
+plugin: 'entity:delete_action:top_destination'
+configuration: {  }

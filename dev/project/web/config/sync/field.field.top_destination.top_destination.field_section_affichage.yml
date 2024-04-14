@@ -1,0 +1,21 @@
+uuid: 12abdcce-1f7b-45f6-927c-327d50287942
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_section_affichage
+  module:
+    - options
+    - top_destination
+id: top_destination.top_destination.field_section_affichage
+field_name: field_section_affichage
+entity_type: top_destination
+bundle: top_destination
+label: "Section d'Affichage"
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

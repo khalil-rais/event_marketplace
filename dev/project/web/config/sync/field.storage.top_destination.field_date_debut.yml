@@ -1,0 +1,20 @@
+uuid: 1f01e862-4f9c-4a4c-9704-65a9a3779a84
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - top_destination
+id: top_destination.field_date_debut
+field_name: field_date_debut
+entity_type: top_destination
+type: datetime
+settings:
+  datetime_type: datetime
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

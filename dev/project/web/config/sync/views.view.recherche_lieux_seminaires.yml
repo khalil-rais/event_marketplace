@@ -1521,7 +1521,7 @@ display:
           exposed: true
           expose:
             operator_id: field_text_mono_8_value_op
-            label: 'Num Dossier (field_text_mono_8)'
+            label: 'N° Dossier'
             description: ''
             use_operator: false
             operator: field_text_mono_8_value_op
@@ -1563,7 +1563,7 @@ display:
           exposed: true
           expose:
             operator_id: field_text_mono_7_value_op
-            label: 'Num Fiche (field_text_mono_7)'
+            label: 'N° Fiche'
             description: ''
             use_operator: false
             operator: field_text_mono_7_value_op

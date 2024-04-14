@@ -1,0 +1,20 @@
+uuid: 3f125c0b-5708-48dc-89c5-9bfd4234dc36
+langcode: en
+status: true
+dependencies:
+  module:
+    - top_destination
+id: top_destination.field_capacite
+field_name: field_capacite
+entity_type: top_destination
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

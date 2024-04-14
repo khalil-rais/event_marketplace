@@ -1,0 +1,21 @@
+uuid: f51bb502-c619-47cb-b240-91679418283f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_date_debut
+  module:
+    - datetime
+    - top_destination
+id: top_destination.top_destination.field_date_debut
+field_name: field_date_debut
+entity_type: top_destination
+bundle: top_destination
+label: 'Date Début'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

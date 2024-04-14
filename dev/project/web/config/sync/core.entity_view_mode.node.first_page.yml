@@ -1,0 +1,10 @@
+uuid: 6c25e6ef-ec5a-4d63-9a71-3ac6aa5ed4de
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.first_page
+label: 'First page'
+targetEntityType: node
+cache: true

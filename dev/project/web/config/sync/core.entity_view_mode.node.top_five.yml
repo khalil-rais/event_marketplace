@@ -1,0 +1,10 @@
+uuid: 025e0788-1115-439d-a130-9d7155cf4a73
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.top_five
+label: 'Top five'
+targetEntityType: node
+cache: true

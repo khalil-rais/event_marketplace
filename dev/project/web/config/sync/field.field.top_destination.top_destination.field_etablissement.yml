@@ -1,0 +1,30 @@
+uuid: 5116b570-3297-4a9e-989c-0ee66061ae00
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_etablissement
+    - node.type.fiche_etablissement
+  module:
+    - top_destination
+id: top_destination.top_destination.field_etablissement
+field_name: field_etablissement
+entity_type: top_destination
+bundle: top_destination
+label: Établissement
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      fiche_etablissement: fiche_etablissement
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

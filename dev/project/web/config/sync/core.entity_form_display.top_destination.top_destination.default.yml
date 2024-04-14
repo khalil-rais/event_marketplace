@@ -1,0 +1,83 @@
+uuid: 3de2d934-fb27-4b00-94f6-db3005837ce8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.top_destination.top_destination.field_capacite
+    - field.field.top_destination.top_destination.field_date_debut
+    - field.field.top_destination.top_destination.field_date_fin
+    - field.field.top_destination.top_destination.field_etablissement
+    - field.field.top_destination.top_destination.field_lieu
+    - field.field.top_destination.top_destination.field_section_affichage
+  module:
+    - datetime
+    - top_destination
+id: top_destination.top_destination.default
+targetEntityType: top_destination
+bundle: top_destination
+mode: default
+content:
+  field_capacite:
+    type: number
+    weight: 5
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_date_debut:
+    type: datetime_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_date_fin:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_etablissement:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_lieu:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_section_affichage:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  description: true
+  uid: true

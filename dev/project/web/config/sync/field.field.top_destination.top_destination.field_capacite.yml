@@ -1,0 +1,24 @@
+uuid: 3855502b-728b-4011-af3f-81f3bb39bac8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_capacite
+  module:
+    - top_destination
+id: top_destination.top_destination.field_capacite
+field_name: field_capacite
+entity_type: top_destination
+bundle: top_destination
+label: Capacité
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
