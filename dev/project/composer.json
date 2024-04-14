@@ -30,6 +30,7 @@
         "drupal/core-recommended": "^10.1",
         "drupal/devel": "^5.1",
         "drupal/devel_debug_log": "^2.0",
+        "drupal/drush_language": "^1.0@RC",
         "drupal/extra_image_field_classes": "^1.2",
         "drupal/field_group": "^3.4",
         "drupal/focal_point": "^2.0",
