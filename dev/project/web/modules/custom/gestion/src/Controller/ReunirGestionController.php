@@ -19,6 +19,23 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function debug($name)
   {
+    //Extracting the taxonomy having specific names
+    /*
+    $query = \Drupal::entityQuery('taxonomy_term');
+    $query->condition('name', 'Paris', 'CONTAINS'); //searching the title for a search term
+    $query->condition('vid', ['ville', 'departement', 'region'], 'IN'); //searching the title for a search term
+    $query->accessCheck(TRUE);
+    $term_ids = $query->execute();
+    $terms = \Drupal\taxonomy\Entity\Term::loadMultiple($term_ids);  //process the nodes however is desired
+    $result = [];
+    foreach($terms as $term){
+        //$result[] = $term->id();
+        $result[] = $term->bundle();
+    }
+    ddl($result, "Debug 2 ");
+    */
+
+    /*
     $query = \Drupal::entityQuery('node')
       ->condition('type', 'fiche_etablissement')
       ->condition('field_taxo_mono_4', 887)
@@ -54,6 +71,7 @@ class ReunirGestionController extends ControllerBase {
       //ddl($node->get('field_tags')->getValue(),'field_tags');      
     }
     //ddl($results,"fiche_etablissement 2");
+    */
 
     /*
     $lookup = \Drupal::service('migrate.lookup');

@@ -1,0 +1,7 @@
+entity.top_destination.settings:
+  path: 'admin/structure/top-destination'
+  defaults:
+    _form: '\Drupal\top_destination\Form\TopDestinationSettingsForm'
+    _title: 'Top destination'
+  requirements:
+    _permission: 'administer top_destination'

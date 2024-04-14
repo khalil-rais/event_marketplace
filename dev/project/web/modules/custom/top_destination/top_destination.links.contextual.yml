@@ -1,0 +1,10 @@
+entity.top_destination.edit_form:
+  route_name: entity.top_destination.edit_form
+  group: top_destination
+  title: 'Edit'
+
+entity.top_destination.delete_form:
+  route_name: entity.top_destination.delete_form
+  group: top_destination
+  title: 'Delete'
+  weight: 10

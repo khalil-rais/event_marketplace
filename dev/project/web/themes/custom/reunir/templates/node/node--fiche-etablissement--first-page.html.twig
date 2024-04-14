@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Default view template to display all the fields in a row.
+ *
+ * Available variables:
+ * - view: The view in use.
+ * - fields: A list of fields, each one contains:
+ *   - content: The output of the field.
+ *   - raw: The raw data for the field, if it exists. This is NOT output safe.
+ *   - class: The safe class ID to use.
+ *   - handler: The Views field handler controlling this field.
+ *   - inline: Whether or not the field should be inline.
+ *   - wrapper_element: An HTML element for a wrapper.
+ *   - wrapper_attributes: List of attributes for wrapper element.
+ *   - separator: An optional separator that may appear before a field.
+ *   - label: The field's label text.
+ *   - label_element: An HTML element for a label wrapper.
+ *   - label_attributes: List of attributes for label wrapper.
+ *   - label_suffix: Colon after the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ *   - has_label_colon: A boolean indicating whether to display a colon after
+ *     the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ * - row: The raw result from the query, with all data it fetched.
+ *
+ * @see template_preprocess_views_view_fields()
+ *
+ * @ingroup themeable
+ */
+#}
+
+
+
+{%
+  set classes = [
+    'content',
+    'content-vertical'
+  ]
+  %}
+<div class="line-search-item">
+  <div>
+    <div class="">
+      <div {{ attributes.addClass(classes)}}>
+        {{ content.field_image_multi_1 }}
+        <div class="card-out">
+          <h4>{{ label }}</h4>
+          <div class="icons">
+            {{ content.field_integer_mono_5 }}
+            {{ content.field_integer_mono_1 }}
+          </div>
+          {{ content.field_integer_mono_4 }}
+          <a class="body-link" href="{{ url }}">{{ node.body.summary }} <i class="fa fa-arrow-right"></i></a>
+          {#<a href="{{ url }}"></a>#}
+          <div class="card-btm-option">      
+            {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}
+            <!-- AddToAny BEGIN -->
+          
+          
+            <button type="button" class="btn btn-link" data-toggle="modal" data-target="#socialLink"><img src="/themes/custom/reunir/images/share-item.svg">Partager</button>
+            <a href="{{ url }}" class=""><img src="/themes/custom/reunir/images/star.svg">Découvrir</a>
+          
+            <!-- Modal -->
+            <div class="modal fade" id="socialLink" tabindex="-1" role="dialog" aria-labelledby="socialLink" aria-hidden="true">
+              <div class="modal-dialog modal-sm" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h4 class="modal-title" id="myLargeModalLabel">Partager sur les Réseaux Sociaux</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>                  
+                  <div class="modal-body a2a_kit a2a_kit_size_32 a2a_default_style"
+                    data-a2a-url="{{ url }}" 
+                    data-a2a-title="{{ label }}" 
+                    >
+                      <a class="a2a_dd"></a>
+                      <a class="a2a_button_facebook"></a>
+                      <a class="a2a_button_linkedin"></a>
+                      <a class="a2a_button_x"></a>              
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

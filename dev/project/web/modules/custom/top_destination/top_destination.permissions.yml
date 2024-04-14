@@ -1,0 +1,3 @@
+administer top_destination:
+  title: 'Administer top destinations'
+  restrict access: true

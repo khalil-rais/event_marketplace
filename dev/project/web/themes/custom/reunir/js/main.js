@@ -1163,6 +1163,9 @@ function tabs() {
 		
 			buttonBox.find('a').on('click', function(e){
 				var selector = $(this).attr('data-filter');
+				var myrank = $(this).attr('data-rank');
+				// Set the current tab when the user clicks on the form tabs.
+				$('[name=current_tab]').val(myrank);
 				e.preventDefault();
 
 				if (!$(this).hasClass('active')) {

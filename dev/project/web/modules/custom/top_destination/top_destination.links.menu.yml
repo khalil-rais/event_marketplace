@@ -1,0 +1,11 @@
+entity.top_destination.settings:
+  title: 'Top destination'
+  description: 'Configure a Top destination entity type.'
+  route_name:  entity.top_destination.settings
+  parent: system.admin_structure
+
+entity.top_destination.collection:
+  title: 'Top destinations'
+  description: 'List of top destinations.'
+  route_name: entity.top_destination.collection
+  parent: system.admin_content

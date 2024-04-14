@@ -2,6 +2,8 @@
 
 use \Drupal\Core\Breadcrumb\Breadcrumb ;
 use \Drupal\Core\Routing\RouteMatchInterface;
+use \Drupal\views\ViewExecutable;
+use \Drupal\views\Plugin\views\query\QueryPluginBase;
 
 /**
  * @param $variables
@@ -64,12 +66,6 @@ function getTextBetweenTags($string, $tagnames) {
     }
   }
   return '';
-}
-
-function gestion_form_views_exposed_form_alter (&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id){
-  if($form['#id']=='views-exposed-form-recherche-lieux-seminaires-page-1'){
-    $form['#attached']['library'][] = 'express_search_form/express_search_form';
-  }
 }
 
 /**

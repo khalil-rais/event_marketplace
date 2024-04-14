@@ -1,0 +1,5 @@
+top_destination.add_form:
+  title: 'Add top destination'
+  route_name: entity.top_destination.add_form
+  appears_on:
+    - entity.top_destination.collection

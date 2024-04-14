@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - top_destination
+id: top_destination_save_action
+label: 'Save top destinations'
+type: top_destination
+plugin: entity:save_action:top_destination
+configuration: {  }

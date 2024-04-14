@@ -4,6 +4,8 @@ use Drupal\file\Entity\File;
 use Drupal\Core\Url;
 use Drupal\Core\Link;
 use Drupal\Component\Serialization\Json;
+use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
+use Drupal\Core\Datetime\DrupalDateTime;
 
 /**
  * @file
@@ -181,7 +183,6 @@ function reunir_preprocess_views_view_fields__recherche_lieux_seminaires(&$varia
     //kint($variables);
 }
 
-
 function reunir_preprocess_views_view__recherche_lieux_seminaires(&$variables){
     //kint($variables);
     $variables['#attached']['library'][] =  'reunir/listing_etablissement';
@@ -197,6 +198,65 @@ function reunir_preprocess_views_view__recherche_lieux_seminaires(&$variables){
     //
 }
 
+function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$variables){
+
+    // Get the page number
+    $variables['#cache']['contexts'][] = 'url.path';
+    $variables['#cache']['contexts'][] = 'url.query_args';
+    $params = $variables['view']->getRequest()->query->all();
+
+    if(!isset($params['page']) || $params['page'] == '0' ){
+        // Get the page parameters
+        // Query the top-destination entity
+        $location_parameters = [
+            'field_taxo_mono_1_target_id',
+            'field_taxo_mono_2_target_id',
+            'field_taxo_mono_4_target_id'
+        ];
+        $reunion_search_location = [];
+        foreach ($location_parameters as $location_parameters_value){
+            if (isset($params[$location_parameters_value]) && is_array($params[$location_parameters_value])){
+                foreach($params[$location_parameters_value] as $location_target){
+                    $reunion_search_location[] = $location_target;
+                }
+            }
+        }
+
+        $query = \Drupal::entityQuery('top_destination');
+        if (!empty($reunion_search_location)){
+            $query->condition('field_lieu', $reunion_search_location, 'IN');
+        }
+        if (isset($params['field_integer_mono_1_value'])){
+            // Fetching destinations whose capacity is smaller than the criteria.
+            $query->condition('field_capacite', $params['field_integer_mono_1_value'],'>=');
+        }
+        // Comparing the dates
+        $now = new DrupalDateTime('now');
+        $query->condition('field_date_debut', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '<=');
+        $query->condition('field_date_fin', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=');
+        $query->accessCheck(TRUE);
+        $destination_ids = $query->execute();
+        $destinations = \Drupal::entityTypeManager()->getStorage('top_destination')->loadMultiple($destination_ids); //process the nodes however is desired
+        $result = [];
+        // Extracting the destinations.
+        foreach($destinations as $destination){
+            $field_etablissement_id = $destination->get('field_etablissement')->getValue();
+            $field_section_affichage = $destination->get('field_section_affichage')->getValue();
+            if(isset($field_etablissement_id[0]['target_id']) &&
+            isset($field_etablissement_id[0]['value'])
+            ){
+                // Setting the top_five and first_page blocks.
+                $entity_type = 'node';
+                $entity_id = $field_etablissement_id[0]['target_id'];
+                $view_mode = $field_etablissement_id[0]['value'];
+                $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
+                $view_builder = \Drupal::entityTypeManager()->getViewBuilder($entity_type);
+                $pre_render = $view_builder->view($entity, $view_mode);
+                $variables[$field_etablissement_id[0]['value']][] = $pre_render;
+            }
+        }
+    }
+}
 function reunir_preprocess_page__etablissement(&$variables){
     $block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_2');
     if (isset($block)){
@@ -490,7 +550,7 @@ function reunir_theme_suggestions_input_alter(&$suggestions, array $variables) {
         }       
     }
 
-}   
+}
 
 function reunir_preprocess_field__node__field_paragraph_multi_1__home (&$variables) {
     $variables['express_search_form'] = \Drupal::formBuilder()->getForm('Drupal\express_search_form\Form\ExpressSearchForm');
@@ -515,44 +575,6 @@ function reunir_preprocess_form__detailed_devis (&$variables) {
     }   
 }
 
-function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$variables) {
-    // Get the page number
-    //ddl($variables,"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires");
-    //ddl($variables['view']->getRequest(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 1");
-    
-    $variables['#cache']['contexts'][] = 'url.path';
-    $variables['#cache']['contexts'][] = 'url.query_args';
-    $params = $variables['view']->getRequest()->getPayload()->all();
-    ddl($variables['view']->getCurrentPage(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 2");
-    ddl($variables['view']->getRequest(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 30");
-    //
-    //ddl($variables['view']->getRequest()->query->get('field_taxo_mono_2_target_id'),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 35");
-    ddl($variables['view']->getRequest()->query->all(),"reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires 40");
-
-    // If this is the first page
-    // Initialize the list of establishments that are on top
-        // Company id
-        // Ville
-        // Region
-        // Departement
-        // Date début
-        // Date fin
-    // Get the url arguments
-    // Get from the list the related companies
-    // Extract and render these nodes
-        /*
-            $entity_type = 'node';
-            $entity_id = '1';
-            $view_mode = 'full';
-            $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
-            $view_builder = \Drupal::entityTypeManager()->getViewBuilder($entity_type);
-            $pre_render = $view_builder->view($entity, $view_mode);
-            $build[] = $pre_render;
-        */
-
-
-}
-
 function reunir_preprocess_input__submit_devis (&$variables) {
     $session = \Drupal::request()->getSession();
     $cpage = $session->get("cpage");
@@ -572,12 +594,24 @@ function reunir_theme_suggestions_field_alter (&$suggestions, array $variables) 
             if(in_array('field__node__field_tags__fiche_etablissement',$suggestions)){
                 if(isset($variables['element']['#field_name']) && $variables['element']['#field_name'] == 'field_tags'){
                     $suggestions[] = 'field__node__field_tags__fiche_etablissement__suggestion';
-                    //ddl($variables, "reunir_theme_suggestions_field_alter 3");
                 }                
             }
         }
     }
     
+    elseif(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+        // Adding the top_five and first_page display modes.
+        if(in_array('field__node__field_integer_mono_1__fiche_etablissement',$suggestions)){
+            if(isset($variables['element']['#view_mode']) ){
+                $suggestions[] = 'field__node__field_integer_mono_1__fiche_etablissement_' . $variables['element']['#view_mode'];
+            }
+        }
+        elseif(in_array('field__node__field_integer_mono_4__fiche_etablissement',$suggestions)){
+            if(isset($variables['element']['#view_mode']) ){
+                $suggestions[] = 'field__node__field_integer_mono_4__fiche_etablissement_' . $variables['element']['#view_mode'];
+            }
+        }
+    }
 
     // $suggestions[] = 'input__search_fiche';
 }

@@ -20,10 +20,10 @@
         <div class="btn-group filter-buttons filter-list">
           
           <ul class="dropdown-menu" role="menu">
-            <li><a href="#" data-filter=".reunion" class="active"><img src="/modules/custom/express_search_form/img/conseil.svg"/>{{ form.filter_buttons.reunion['#value'] }}</a></li>
-            <li><a href="#" data-filter=".hebergement"><img src="/modules/custom/express_search_form/img/Confetti.svg"/>{{ form.filter_buttons.hebergement['#value'] }}</a></li>
-            <li><a href="#" data-filter=".restauration"><img src="/modules/custom/express_search_form/img/plate.svg"/>{{ form.filter_buttons.restauration['#value'] }} </a></li>
-            <li><a href="#" data-filter=".activites-animations"><img src="/modules/custom/express_search_form/img/rugby.svg"/>{{ form.filter_buttons.activites_animations['#value'] }}
+            <li><a href="#" data-rank="1" data-filter=".reunion" class="active"><img src="/modules/custom/express_search_form/img/conseil.svg"/>{{ form.filter_buttons.reunion['#value'] }}</a></li>
+            <li><a href="#" data-rank="2" data-filter=".hebergement"><img src="/modules/custom/express_search_form/img/Confetti.svg"/>{{ form.filter_buttons.hebergement['#value'] }}</a></li>
+            <li><a href="#" data-rank="3" data-filter=".restauration"><img src="/modules/custom/express_search_form/img/plate.svg"/>{{ form.filter_buttons.restauration['#value'] }} </a></li>
+            {#<li><a href="#" data-filter=".activites-animations"><img src="/modules/custom/express_search_form/img/rugby.svg"/>{{ form.filter_buttons.activites_animations['#value'] }}#}
               </a></li>
           </ul>
           <div class="clearfix"></div>
@@ -43,31 +43,44 @@
                 <div class="reunion_search_people">
                   {{ form.filter_elements.reunion_search_people }}
                 </div>
+                {#
                 <div class="reunion_search_place">
                   {{ form.filter_elements.reunion_search_place }}
-                </div>              
+                </div>
+                #}
               </div>
             </div>
-
-            <div class="hebergement col-xs-12 col-sm-3 col-md-3 col-6">
+            {#Tab 2#}
+            <div class="hebergement col-xs-12 col-sm-3 col-md-12 col-6">
               <div class="content">
-                <div>
-                  {{ form.filter_elements.name }}
+                <div class="search-box">
+                  {{ form.filter_elements.reunion_search_location_2 }}
+                </div>
+                <div class="reunion_search_people">
+                  {{ form.filter_elements.reunion_search_people_2 }}
                 </div>
               </div>
             </div>
-
-
-            <div class="restauration col-xs-12 col-sm-3 col-md-3 col-6">
-              <p>resto</p>
+            {#Tab 3#}
+            <div class="restauration col-xs-12 col-sm-3 col-md-12 col-6">
+              <div class="content">
+                <div class="search-box">
+                  {{ form.filter_elements.reunion_search_location_3 }}
+                </div>
+                <div class="reunion_search_people">
+                  {{ form.filter_elements.reunion_search_people_3 }}
+                </div>
+              </div>
             </div>
-
+            {#Tab 4#}
+            {#
             <div class="activites-animations col-xs-12 col-sm-3 col-md-3 col-6">
               <p>animation</p>
-            </div>                
+            </div>
+            #}
           </div>
           <div class="btn-send">
-            {{ form.btn_send }}                        
+            {{ form.btn_send }}
           </div>
         </div>
       </div>

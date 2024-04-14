@@ -18,6 +18,9 @@
 {% if title %}
   <h3>{{ title }}</h3>
 {% endif %}
+
+{{ top_five }}
+{{ first_page }}
 {% for row in rows %}
   {%
     set row_classes = [

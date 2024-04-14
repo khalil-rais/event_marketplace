@@ -95,16 +95,16 @@
 {% if type in ['checkbox', 'radio'] %}
 {% else %}
 
-  <div id="star1" class="icon"></div>
-  <div id="star2" class="icon"></div>
-  <div id="star3" class="icon"></div>
-  <div id="star4" class="icon"></div>
-  <div id="star5" class="icon"></div>
 
   <div{{ attributes.addClass(classes, 'mb-3', float_label ? 'form-floating') }}>
     {% if label_display in ['before', 'invisible'] %}
       {{ label }}
     {% endif %}
+    <div id="star1" class="icon"></div>
+    <div id="star2" class="icon"></div>
+    <div id="star3" class="icon"></div>
+    <div id="star4" class="icon"></div>
+    <div id="star5" class="icon"></div>
     {% if (prefix is not empty) or (suffix is not empty) %}
       <div class="input-group{{ errors ? ' is-invalid' : '' }}">
     {% endif %}

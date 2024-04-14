@@ -1,0 +1,83 @@
+<?php declare(strict_types = 1);
+
+/**
+ * @file
+ * Provides a top destination entity type.
+ */
+
+use Drupal\Core\Render\Element;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function top_destination_theme(): array {
+  return [
+    'top_destination' => ['render element' => 'elements'],
+  ];
+}
+
+/**
+ * Prepares variables for top destination templates.
+ *
+ * Default template: top-destination.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - elements: An associative array containing the top destination information and any
+ *     fields attached to the entity.
+ *   - attributes: HTML attributes for the containing element.
+ */
+function template_preprocess_top_destination(array &$variables): void {
+  $variables['view_mode'] = $variables['elements']['#view_mode'];
+  foreach (Element::children($variables['elements']) as $key) {
+    $variables['content'][$key] = $variables['elements'][$key];
+  }
+}
+
+/**
+ * Implements hook_user_cancel().
+ */
+function top_destination_user_cancel($edit, UserInterface $account, $method): void {
+  switch ($method) {
+    case 'user_cancel_block_unpublish':
+      // Unpublish top destinations.
+      $storage = \Drupal::entityTypeManager()->getStorage('top_destination');
+      $top_destination_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->condition('status', 1)
+        ->accessCheck(FALSE)
+        ->execute();
+      foreach ($storage->loadMultiple($top_destination_ids) as $top_destination) {
+        $top_destination->set('status', FALSE)->save();
+      }
+      break;
+
+    case 'user_cancel_reassign':
+      // Anonymize top destinations.
+      $storage = \Drupal::entityTypeManager()->getStorage('top_destination');
+      $top_destination_ids = $storage->getQuery()
+        ->condition('uid', $account->id())
+        ->accessCheck(FALSE)
+        ->execute();
+      foreach ($storage->loadMultiple($top_destination_ids) as $top_destination) {
+        $top_destination->setOwnerId(0)->save();
+      }
+      break;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_predelete() for user entities.
+ */
+function top_destination_user_predelete(UserInterface $account): void {
+  // Delete top destinations that belong to this account.
+  $storage = \Drupal::entityTypeManager()->getStorage('top_destination');
+  $top_destination_ids = $storage->getQuery()
+    ->condition('uid', $account->id())
+    ->accessCheck(FALSE)
+    ->execute();
+  $storage->delete(
+    $storage->loadMultiple($top_destination_ids)
+  );
+}

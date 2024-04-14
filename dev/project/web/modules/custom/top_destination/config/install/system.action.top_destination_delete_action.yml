@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - top_destination
+id: top_destination_delete_action
+label: 'Delete top destinations'
+type: top_destination
+plugin: entity:delete_action:top_destination
+configuration: {  }
