@@ -9,6 +9,7 @@ source:
     default_format: 'full_html'
     id: 'id'
     revision_id: 'revision_id'
+    is_published: true
 process:
   title: nom
   uid: 
@@ -218,7 +219,7 @@ process:
        migration: reunir_managed_files
        source: value
 
-  status: display
+  status: constants/is_published
   path/alias: slug
   field_type_de_lieu: type
   field_boolean_mono_3: surface
