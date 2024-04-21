@@ -4039,6 +4039,8 @@ transition: .4s linear;
 }
 .lieu-row .lieu-img {
   padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 .lieu-row .lieu-img img {
   border-radius: 10px;
@@ -4046,6 +4048,13 @@ transition: .4s linear;
 }
 .lieu-row .lieu-info {
   padding-left: 32px;
+}
+.lieu-row .lieu-img .logo-group{
+  display: flex;
+  justify-content: space-evenly;
+}
+.lieu-row .lieu-img .logo-group .logo-group-item img{
+  width: auto;
 }
 @media (max-width: 575.98px) {
   .lieu-row .lieu-info {

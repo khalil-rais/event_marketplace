@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.fiche_etablissement.field_boolean_mono_3
     - field.field.node.fiche_etablissement.field_email_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
+    - field.field.node.fiche_etablissement.field_image_multi_2
     - field.field.node.fiche_etablissement.field_integer_mono_1
     - field.field.node.fiche_etablissement.field_integer_mono_2
     - field.field.node.fiche_etablissement.field_integer_mono_3
@@ -72,6 +73,7 @@ third_party_settings:
         width_breakpoint: 640
     group_caracteristiques:
       children:
+        - field_image_multi_2
         - field_integer_mono_1
         - field_taxo_multi_3
         - field_boolean_mono_1
@@ -266,7 +268,7 @@ content:
     third_party_settings: {  }
   field_boolean_mono_1:
     type: boolean_checkbox
-    weight: 5
+    weight: 46
     region: content
     settings:
       display_label: true
@@ -301,37 +303,45 @@ content:
       progress_indicator: throbber
       preview_image_style: thumbnail
     third_party_settings: {  }
+  field_image_multi_2:
+    type: image_image
+    weight: 43
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
   field_integer_mono_1:
     type: number
-    weight: 3
+    weight: 44
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_2:
     type: number
-    weight: 10
+    weight: 51
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_3:
     type: number
-    weight: 9
+    weight: 50
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_4:
     type: number
-    weight: 8
+    weight: 49
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_5:
     type: number
-    weight: 7
+    weight: 48
     region: content
     settings:
       placeholder: ''
@@ -444,7 +454,7 @@ content:
     third_party_settings: {  }
   field_tags:
     type: options_buttons
-    weight: 11
+    weight: 52
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -490,7 +500,7 @@ content:
     third_party_settings: {  }
   field_taxo_multi_1:
     type: options_buttons
-    weight: 12
+    weight: 53
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -502,13 +512,13 @@ content:
     third_party_settings: {  }
   field_taxo_multi_3:
     type: options_buttons
-    weight: 4
+    weight: 45
     region: content
     settings: {  }
     third_party_settings: {  }
   field_text_mono_1:
     type: string_textfield
-    weight: 6
+    weight: 47
     region: content
     settings:
       size: 20
@@ -575,6 +585,13 @@ content:
     weight: 39
     region: content
     settings: {  }
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
     third_party_settings: {  }
   path:
     type: path

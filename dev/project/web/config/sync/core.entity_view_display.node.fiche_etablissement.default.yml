@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.fiche_etablissement.field_boolean_mono_3
     - field.field.node.fiche_etablissement.field_email_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
+    - field.field.node.fiche_etablissement.field_image_multi_2
     - field.field.node.fiche_etablissement.field_integer_mono_1
     - field.field.node.fiche_etablissement.field_integer_mono_2
     - field.field.node.fiche_etablissement.field_integer_mono_3
@@ -119,6 +120,21 @@ content:
       svg_render_as_image: true
     third_party_settings: {  }
     weight: 115
+    region: content
+  field_image_multi_2:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 138
     region: content
   field_integer_mono_1:
     type: number_integer
@@ -372,4 +388,5 @@ content:
     weight: 100
     region: content
 hidden:
+  langcode: true
   search_api_excerpt: true

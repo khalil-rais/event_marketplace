@@ -219,6 +219,15 @@ process:
        migration: reunir_managed_files
        source: value
 
+  field_image_multi_2:
+   plugin: sub_process
+   source: list_images_logo
+   process:
+     target_id:
+       plugin: migration_lookup
+       migration: reunir_managed_files
+       source: value
+
   status: constants/is_published
   path/alias: slug
   field_type_de_lieu: type
