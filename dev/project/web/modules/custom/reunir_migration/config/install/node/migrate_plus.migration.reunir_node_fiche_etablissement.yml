@@ -10,6 +10,8 @@ source:
     id: 'id'
     revision_id: 'revision_id'
     is_published: true
+#    file_source: '/var/www/html/uploads/logos/thumb_L9104_30h.png'
+#    file_source: '/uploads/logos/thumb_L9104_30h.png'
 process:
   title: nom
   uid: 
@@ -220,13 +222,9 @@ process:
        source: value
 
   field_image_multi_2:
-   plugin: sub_process
-   source: list_images_logo
-   process:
-     target_id:
-       plugin: migration_lookup
-       migration: reunir_managed_files
-       source: value
+   plugin: file_import
+#   source: constants/file_source
+   source: file_source
 
   status: constants/is_published
   path/alias: slug

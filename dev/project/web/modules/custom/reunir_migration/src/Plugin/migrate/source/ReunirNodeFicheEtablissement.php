@@ -18,7 +18,11 @@ class ReunirNodeFicheEtablissement extends SqlBase {
    */
   public function query() {
     $query = $this->select('catalogue_etablissement', 'n')->distinct();
+/*
 
+
+
+*/
     $query->fields('n', [        
       'nom',
       'id',
@@ -43,19 +47,24 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'longitude',
       'latitude',
       'fiche_id',
-      'type',      
+      'type',
+      '__id',
+      'logo',
+      'logo1',
+      'logo2'
     ]);
     $query->fields('geo_pays',['iso1']);
     $query->fields('catalogue_contenueditorialtranslation',['texte']);
     $query->fields('catalogue_fiche',['surface','display','slug','num_dossier_id']);
     $query->addField('catalogue_fiche','id','catalogue_fiche_id');
+    //$query->addField('catalogue_fiche','__id','chika');
     $query->fields('catalogue_dossier',['num_dossier']);
+    //$query->addExpression('MAX(chika)');
+
     
     
-    $query->leftJoin('geo_pays', 'geo_pays',
-    'n.pays_id = geo_pays.id');
-    $query->leftJoin('catalogue_contenueditorial', 'catalogue_contenueditorial',
-    'n.fiche_id = catalogue_contenueditorial.fiche_id');
+    $query->leftJoin('geo_pays', 'geo_pays','n.pays_id = geo_pays.id');
+    $query->leftJoin('catalogue_contenueditorial', 'catalogue_contenueditorial','n.fiche_id = catalogue_contenueditorial.fiche_id');
     $query->leftJoin('catalogue_contenueditorialtranslation', 'catalogue_contenueditorialtranslation',
     'catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id');
     $query->leftJoin('catalogue_fiche', 'catalogue_fiche',
@@ -64,11 +73,15 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     'catalogue_fiche.num_dossier_id = catalogue_dossier.id');
     $query->leftJoin('catalogue_millesime', 'catalogue_millesime',
     'catalogue_millesime.id = catalogue_fiche.millesime_id');
+    //$query->addExpression('MAX(chika)');
+
+    //$query->groupBy('__id');
 
 
     //$query->condition('n.id', ['8891885','8889302','403'], 'IN');
-    //$query->condition('n.id', ['8891885'], 'IN');
-    $query->isNotNull('n.nom');
+    $query->condition('n.id', ['8891885'], 'IN');
+    $query->condition('catalogue_contenueditorial.type', '1');
+    //$query->isNotNull('n.nom');
     //$query->condition('catalogue_contenueditorial.type', '1');
     //$query->condition('display', 1);
     //$query->condition('catalogue_contenueditorialtranslation.language_id', 1);
@@ -171,6 +184,13 @@ class ReunirNodeFicheEtablissement extends SqlBase {
    * {@inheritdoc}
    */
   public function prepareRow(Row $row) {
+
+    // Remove entries whose title is empty.
+    $nom = $row->getSourceProperty('nom');
+    if(empty($nom)){
+      return false;
+    }
+
     $etoiles = $row->getSourceProperty('etoiles');
     if ($etoiles == 0){
       $row->setSourceProperty('etoiles','');
@@ -319,16 +339,40 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       }
     }
 
+
     //Extracting the group logos
+    //$row->setSourceProperty('file_source', '/var/www/html/uploads/logos/thumb_L9104_30h.png');
+    $file_source = [];
+    $logos = [
+      'logo',
+      'logo1',
+      'logo2'
+    ];
+    foreach ($logos as $logosValue){
+      if(!empty($row->getSourceProperty($logosValue))){
+        $file_source[] = $row->getSourceProperty($logosValue);
+      }
+    }
+    $row->setSourceProperty('file_source', $file_source);
+    //$row->setDestinationProperty('file_source', '/var/www/html/uploads/logos/thumb_L9104_30h.png');
+    /*
     $catalogue_fiche_id = $row->getSourceProperty('catalogue_fiche_id');
     if(!empty($catalogue_fiche_id)){
+//var_dump($catalogue_fiche_id);
 
-      $query = $this->select('catalogue_image', 'fm')
-      ->fields('fm',['nom']);
-      $query->condition('fm.fiche_id', $fiche_id);
+       $query = $this->select('catalogue_image', 'fm')->fields('fm',['nom']);
+//$query = $this->select('catalogue_salle', 'fm')->fields('fm',['id']);
+//$query = $this->select('catalogue_image', 'ci')->fields('fm',['nom']);
+      $query->condition('parent_fiche_id', $catalogue_fiche_id);
+//$query->condition('nom', '10');
       $tags = $query->execute()->fetchAll();
+
       $tags_ordered = [];
       if(count($tags) > 0){
+echo "logo is found";
+var_dump ($row->getSourceProperty('logo'));
+var_dump ($row->getSourceProperty('logo1'));
+var_dump ($row->getSourceProperty('logo2'));
         foreach ($tags as $values){
           if(isset($values['nom'])){
             $tags_ordered[] = [
@@ -337,9 +381,12 @@ class ReunirNodeFicheEtablissement extends SqlBase {
           }
         }
       }
+else{
+echo "logo not found";
+}
       $row->setSourceProperty('catalogue_image_nom', $tags_ordered);
       $row->setDestinationProperty('list_images_logo', $row->getSourceProperty('catalogue_image_nom'));
-  }
+  }*/
     return parent::prepareRow($row);
   }
 
@@ -582,7 +629,7 @@ fiche_id = 8989
       left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
       
       where 
-      num_dossier = 1148
+      num_dossier = 15581
       and 
       display = 1
       and
@@ -621,5 +668,214 @@ fiche_id = 8989
 |   1223 |       1 |  NULL |             324 |             1 |        0 |   0 |  NULL | uploads/fiches/images/02236b.png                    | NULL    |      NULL |      NULL |                 1 |        |  0 |  82 | 90 | 30 | fiches/2236/images/print/charmhotel-la-lauzetane-loisir-piscine-exterieure.png                  |       2236 | 68e76150ce5b3c5e73f3fe0ad0da2863 |        1 |
 |   1222 |       1 |  NULL |             324 |             1 |        0 |   0 |  NULL | uploads/fiches/images/02236c.png                    | NULL    |      NULL |      NULL |                 1 |        |  0 | 114 | 90 | 48 | fiches/2236/images/print/charmhotel-la-lauzetane-restauration-en-salle.png                      |       2236 | d583bb56c314524b770058a64afade10 |        1 |
 |   1221 |       1 |  NULL |             324 |             1 |        0 |   0 |  NULL | uploads/fiches/images/02236d.png                    | NULL    |      NULL |      NULL |                 1 |        |  0 | 164 | 90 | 59 | fiches/2236/images/print/charmhotel-la-lauzetane-en-hiver.png                
+
+*/
+
+/**
+
+SELECT COUNT(*) AS "expression"
+FROM
+(
+  SELECT "n.nom" AS "nom", 
+  "n.id" AS "id", 
+  "n.region" AS "region", 
+  "n.departement_id" AS "departement_id", 
+  "n.adresse_ligne1" AS "adresse_ligne1", 
+  "n.adresse_ligne2" AS "adresse_ligne2", 
+  "n.code_postal" AS "code_postal", 
+  "n.ville" AS "ville", 
+  "n.ville_id" AS "ville_id", 
+  "n.pays_id" AS "pays_id", 
+  "n.email" AS "email", 
+  "n.web" AS "web", 
+  "n.accomodation" AS "accomodation", 
+  "n.nb_chambres" AS "nb_chambres", 
+  "n.nb_salles" AS "nb_salles", 
+  "n.en_ville" AS "en_ville", 
+  "n.video_youtube" AS "video_youtube", 
+  "n.fax" AS "fax",
+  "n.telephone" AS "telephone", 
+  "n.etoiles" AS "etoiles", 
+  "n.longitude" AS "longitude", 
+  "n.latitude" AS "latitude", 
+  "n.fiche_id" AS "fiche_id", 
+  "n.type" AS "type", 
+  "n.__id" AS "__id", 
+  "geo_pays.iso1" AS "iso1", 
+  "catalogue_contenueditorialtranslation.texte" AS "texte", 
+  "catalogue_fiche.surface" AS "surface", 
+  "catalogue_fiche.display" AS "display", 
+  "catalogue_fiche.slug" AS "slug", 
+  "catalogue_fiche.num_dossier_id" AS "num_dossier_id", 
+  "catalogue_fiche.id" AS "catalogue_fiche_id", 
+  "catalogue_fiche.__id" AS "chika", 
+  "catalogue_dossier.num_dossier" AS "num_dossier", 
+  MAX(chika) AS "expression", 
+  1 AS "expression_2"
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+GROUP BY "__id"
+
+
+
+) "subquery"; 
+
+Array
+(
+)
+
+
+ */
+
+ /*
+
+SELECT "n.nom" AS "nom", 
+  "n.id" AS "id", 
+  "n.region" AS "region", 
+  "n.departement_id" AS "departement_id", 
+  "n.adresse_ligne1" AS "adresse_ligne1", 
+  "n.adresse_ligne2" AS "adresse_ligne2", 
+  "n.code_postal" AS "code_postal", 
+  "n.ville" AS "ville", 
+  "n.ville_id" AS "ville_id", 
+  "n.pays_id" AS "pays_id", 
+  "n.email" AS "email", 
+  "n.web" AS "web", 
+  "n.accomodation" AS "accomodation", 
+  "n.nb_chambres" AS "nb_chambres", 
+  "n.nb_salles" AS "nb_salles", 
+  "n.en_ville" AS "en_ville", 
+  "n.video_youtube" AS "video_youtube", 
+  "n.fax" AS "fax",
+  "n.telephone" AS "telephone", 
+  "n.etoiles" AS "etoiles", 
+  "n.longitude" AS "longitude", 
+  "n.latitude" AS "latitude", 
+  "n.fiche_id" AS "fiche_id", 
+  "n.type" AS "type", 
+  "n.__id" AS "__id", 
+  "geo_pays.iso1" AS "iso1", 
+  "catalogue_contenueditorialtranslation.texte" AS "texte", 
+  "catalogue_fiche.surface" AS "surface", 
+  "catalogue_fiche.display" AS "display", 
+  "catalogue_fiche.slug" AS "slug", 
+  "catalogue_fiche.num_dossier_id" AS "num_dossier_id", 
+  "catalogue_fiche.id" AS "catalogue_fiche_id", 
+  "catalogue_dossier.num_dossier" AS "num_dossier", 
+  MAX(catalogue_fiche.__id) AS "expression"
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+GROUP BY "__id"
+
+
+ */
+
+ /*
+
+
+SELECT n.nom AS "nom", 
+  n.id AS "id", 
+  n.region AS "region", 
+  n.departement_id AS "departement_id", 
+  n.adresse_ligne1 AS "adresse_ligne1", 
+  n.adresse_ligne2 AS "adresse_ligne2", 
+  n.code_postal AS "code_postal", 
+  n.ville AS "ville", 
+  n.ville_id AS "ville_id", 
+  n.pays_id AS "pays_id", 
+  n.email AS "email", 
+  n.web AS "web", 
+  n.accomodation AS "accomodation", 
+  n.nb_chambres AS "nb_chambres", 
+  n.nb_salles AS "nb_salles", 
+  n.en_ville AS "en_ville", 
+  n.video_youtube AS "video_youtube",
+  n.fiche_id AS "fiche_id", 
+  n.type AS "type", 
+  n.__id AS "__id", 
+  catalogue_contenueditorialtranslation.texte AS "texte", 
+  catalogue_fiche.surface AS "surface", 
+  catalogue_fiche.display AS "display", 
+  catalogue_fiche.slug AS "slug", 
+  catalogue_fiche.num_dossier_id AS "num_dossier_id", 
+  catalogue_fiche.id AS "catalogue_fiche_id", 
+  catalogue_dossier.num_dossier AS "num_dossier", 
+  MAX(catalogue_fiche.__id) AS "expression"
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+GROUP BY "__id"
+limit 20
+
+
+ */
+
+ /*
+
+SELECT 
+  n.__id AS "__id", 
+  MAX(catalogue_fiche.__id) AS "expression"
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+GROUP BY "__id"
+limit 20
+
+
+ */
+
+
+ /*
+SELECT 
+  n.__id AS "__id",
+  catalogue_fiche.__id,
+  catalogue_contenueditorial.*
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+
+limit 20
+
+
+ */
+
+
+/*
++------------------------------------------+---------+--------+------+---------+---------+-----------------------------------------+-------------+------+----------------------------------------+-------+-------+
+| nom                                      | id      | region | iso1 | surface | display | slug                                    | num_dossier | type | logo                                   | logo1 | logo2 |
++------------------------------------------+---------+--------+------+---------+---------+-----------------------------------------+-------------+------+----------------------------------------+-------+-------+
+| Hôtel Radisson Blu Marseille Vieux-Port  |     482 |     10 | FR   |       2 |       0 | hotel-radisson-blu-marseille-vieux-port | 2682        |    1 | uploads/logos/etablissements/L9104.jpg |       |       |
+| Hôtel Radisson Blu Marseille Vieux-Port  |    3794 |     10 | FR   |       2 |       0 | hotel-radisson-blu-marseille-vieux-port | 2682        |    1 | NULL                                   | NULL  | NULL  |
+| Hôtel Radisson Blu Marseille Vieux-Port  | 8889497 |     10 | FR   |       2 |       0 | hotel-radisson-blu-marseille-vieux-port | 2682        |    1 | NULL                                   | NULL  | NULL  |
+| Hôtel Radisson Blu Marseille Vieux-Port  | 8890228 |     10 | FR   |       2 |       0 | hotel-radisson-blu-marseille-vieux-port | 2682        |    1 | NULL                                   | NULL  | NULL  |
+| Hôtel Radisson Blu Marseille Vieux-Port  | 8891038 |     10 | FR   |       7 |       1 | hotel-radisson-blu-marseille-vieux-port | 2682        |    1 | NULL                                   | NULL  | NULL  |
++------------------------------------------+---------+--------+------+---------+---------+-----------------------------------------+-------------+------+----------------------------------------+-------+-------+
 
 */
