@@ -18,11 +18,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
    */
   public function query() {
     $query = $this->select('catalogue_etablissement', 'n')->distinct();
-/*
 
-
-
-*/
     $query->fields('n', [        
       'nom',
       'id',
@@ -48,41 +44,32 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'latitude',
       'fiche_id',
       'type',
-      '__id',
       'logo',
       'logo1',
-      'logo2'
+      'logo2',
     ]);
     $query->fields('geo_pays',['iso1']);
     $query->fields('catalogue_contenueditorialtranslation',['texte']);
     $query->fields('catalogue_fiche',['surface','display','slug','num_dossier_id']);
     $query->addField('catalogue_fiche','id','catalogue_fiche_id');
-    //$query->addField('catalogue_fiche','__id','chika');
     $query->fields('catalogue_dossier',['num_dossier']);
-    //$query->addExpression('MAX(chika)');
-
-    
     
     $query->leftJoin('geo_pays', 'geo_pays','n.pays_id = geo_pays.id');
     $query->leftJoin('catalogue_contenueditorial', 'catalogue_contenueditorial','n.fiche_id = catalogue_contenueditorial.fiche_id');
-    $query->leftJoin('catalogue_contenueditorialtranslation', 'catalogue_contenueditorialtranslation',
-    'catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id');
-    $query->leftJoin('catalogue_fiche', 'catalogue_fiche',
-    'catalogue_fiche.id = n.fiche_id');
-    $query->leftJoin('catalogue_dossier', 'catalogue_dossier',
-    'catalogue_fiche.num_dossier_id = catalogue_dossier.id');
-    $query->leftJoin('catalogue_millesime', 'catalogue_millesime',
-    'catalogue_millesime.id = catalogue_fiche.millesime_id');
-    //$query->addExpression('MAX(chika)');
+    $query->leftJoin('catalogue_contenueditorialtranslation', 'catalogue_contenueditorialtranslation','catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id');
+    $query->leftJoin('catalogue_fiche', 'catalogue_fiche','catalogue_fiche.id = n.fiche_id');
+    $query->leftJoin('catalogue_dossier', 'catalogue_dossier','catalogue_fiche.num_dossier_id = catalogue_dossier.id');
 
-    //$query->groupBy('__id');
+    //$query->leftJoin('catalogue_millesime', 'catalogue_millesime',
+    //'catalogue_millesime.id = catalogue_fiche.millesime_id');
 
 
     //$query->condition('n.id', ['8891885','8889302','403'], 'IN');
-    $query->condition('n.id', ['8891885'], 'IN');
+    //$query->condition('n.id', ['8891885'], 'IN');
+    $query->condition('num_dossier', ['2682'], 'IN');
+    $query->isNotNull('n.nom');
     $query->condition('catalogue_contenueditorial.type', '1');
-    //$query->isNotNull('n.nom');
-    //$query->condition('catalogue_contenueditorial.type', '1');
+
     //$query->condition('display', 1);
     //$query->condition('catalogue_contenueditorialtranslation.language_id', 1);
     //$Group = $query->orConditionGroup()
@@ -301,6 +288,9 @@ class ReunirNodeFicheEtablissement extends SqlBase {
         $row->setSourceProperty('list_images', $tags_ordered);
         $row->setDestinationProperty('list_images', $row->getSourceProperty('list_images'));
     }
+    else{
+      return false;
+    }
 
     //Extracting the Meeting Facilities meeting_facilities_id
     $fiche_id = $row->getSourceProperty('fiche_id');
@@ -339,7 +329,6 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       }
     }
 
-
     //Extracting the group logos
     //$row->setSourceProperty('file_source', '/var/www/html/uploads/logos/thumb_L9104_30h.png');
     $file_source = [];
@@ -354,39 +343,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       }
     }
     $row->setSourceProperty('file_source', $file_source);
-    //$row->setDestinationProperty('file_source', '/var/www/html/uploads/logos/thumb_L9104_30h.png');
-    /*
-    $catalogue_fiche_id = $row->getSourceProperty('catalogue_fiche_id');
-    if(!empty($catalogue_fiche_id)){
-//var_dump($catalogue_fiche_id);
 
-       $query = $this->select('catalogue_image', 'fm')->fields('fm',['nom']);
-//$query = $this->select('catalogue_salle', 'fm')->fields('fm',['id']);
-//$query = $this->select('catalogue_image', 'ci')->fields('fm',['nom']);
-      $query->condition('parent_fiche_id', $catalogue_fiche_id);
-//$query->condition('nom', '10');
-      $tags = $query->execute()->fetchAll();
-
-      $tags_ordered = [];
-      if(count($tags) > 0){
-echo "logo is found";
-var_dump ($row->getSourceProperty('logo'));
-var_dump ($row->getSourceProperty('logo1'));
-var_dump ($row->getSourceProperty('logo2'));
-        foreach ($tags as $values){
-          if(isset($values['nom'])){
-            $tags_ordered[] = [
-              'value' => $values['nom']
-            ];
-          }
-        }
-      }
-else{
-echo "logo not found";
-}
-      $row->setSourceProperty('catalogue_image_nom', $tags_ordered);
-      $row->setDestinationProperty('list_images_logo', $row->getSourceProperty('catalogue_image_nom'));
-  }*/
     return parent::prepareRow($row);
   }
 
@@ -629,7 +586,7 @@ fiche_id = 8989
       left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
       
       where 
-      num_dossier = 15581
+      num_dossier = 1148
       and 
       display = 1
       and
@@ -703,7 +660,7 @@ FROM
   "n.__id" AS "__id", 
   "geo_pays.iso1" AS "iso1", 
   "catalogue_contenueditorialtranslation.texte" AS "texte", 
-  "catalogue_fiche.surface" AS "surface", 
+  "catalogue_fiche.surface" AS "surface",
   "catalogue_fiche.display" AS "display", 
   "catalogue_fiche.slug" AS "slug", 
   "catalogue_fiche.num_dossier_id" AS "num_dossier_id", 
@@ -738,7 +695,7 @@ Array
 SELECT "n.nom" AS "nom", 
   "n.id" AS "id", 
   "n.region" AS "region", 
-  "n.departement_id" AS "departement_id", 
+  "n.departement_id" AS "departement_id",
   "n.adresse_ligne1" AS "adresse_ligne1", 
   "n.adresse_ligne2" AS "adresse_ligne2", 
   "n.code_postal" AS "code_postal", 
