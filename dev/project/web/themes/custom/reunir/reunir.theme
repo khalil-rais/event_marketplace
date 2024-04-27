@@ -215,9 +215,14 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
         ];
         $reunion_search_location = [];
         foreach ($location_parameters as $location_parameters_value){
-            if (isset($params[$location_parameters_value]) && is_array($params[$location_parameters_value])){
-                foreach($params[$location_parameters_value] as $location_target){
-                    $reunion_search_location[] = $location_target;
+            if (isset($params[$location_parameters_value])){
+                if(is_array($params[$location_parameters_value])){
+                    foreach($params[$location_parameters_value] as $location_target){
+                        $reunion_search_location[] = $location_target;
+                    }
+                }
+                elseif(is_string($params[$location_parameters_value])){
+                    $reunion_search_location[] = $params[$location_parameters_value];
                 }
             }
         }
@@ -243,16 +248,16 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
             $field_etablissement_id = $destination->get('field_etablissement')->getValue();
             $field_section_affichage = $destination->get('field_section_affichage')->getValue();
             if(isset($field_etablissement_id[0]['target_id']) &&
-            isset($field_etablissement_id[0]['value'])
+            isset($field_section_affichage[0]['value'])
             ){
                 // Setting the top_five and first_page blocks.
                 $entity_type = 'node';
                 $entity_id = $field_etablissement_id[0]['target_id'];
-                $view_mode = $field_etablissement_id[0]['value'];
+                $view_mode = $field_section_affichage[0]['value'];
                 $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
                 $view_builder = \Drupal::entityTypeManager()->getViewBuilder($entity_type);
                 $pre_render = $view_builder->view($entity, $view_mode);
-                $variables[$field_etablissement_id[0]['value']][] = $pre_render;
+                $variables[$field_section_affichage[0]['value']][] = $pre_render;
             }
         }
     }
