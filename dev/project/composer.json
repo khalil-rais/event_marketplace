@@ -34,6 +34,7 @@
         "drupal/extra_image_field_classes": "^1.2",
         "drupal/field_group": "^3.4",
         "drupal/focal_point": "^2.0",
+        "drupal/google_analytics": "^4.0",
         "drupal/image_effects": "^3.4",
         "drupal/inline_entity_form": "^2.0@RC",
         "drupal/jquery_ui_autocomplete": "^2.0",
