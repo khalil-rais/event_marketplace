@@ -1,0 +1,26 @@
+{% if elements["image_mono_1"] is not empty %}
+  <div class="col-md-6 item-history" style="background: url({{file_url(elements["image_mono_1"])}});">
+    {% if content.field_text_mono_1.value is not empty %}
+      <div class="title">{{ content.field_text_mono_1 }}</div>
+    {% endif %}
+    <div class="item-logo">
+      <img  src="{{file_url(elements["image_mono_2"])}}" alt=""/>
+    </div>
+    <div class="description-mt0">
+      {{ content.field_html_mono_1 }}
+    </div>
+  </div>
+{% else %}
+  <div class="col-md-6 item-history">
+    {% if content.field_text_mono_1.value is not empty %}
+      <div class="title toutou">{{ content.field_text_mono_1 }}</div>
+    {% endif %}
+    <div class="item-logo">
+      <img  src="{{file_url(elements["image_mono_2"])}}" alt=""/>
+    </div>
+    <div class="description">
+      {{ content.field_html_mono_1 }}
+    </div>
+  </div>
+{% endif %}
+

@@ -2401,7 +2401,8 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
 }
 
-.content-md {
+.content-md,
+.row .content-md {
   max-width: 830px;
   display: flex;
   width: 100%;
@@ -7942,4 +7943,80 @@ main.custom-header {
 .node--type-home .card.node--type-fiche-etablissement-suggestion .card-out .read-more a{
     color: var(--primary-bg-color);
     font-size: 21px;
+}
+
+/* Article image type */
+.node--type-article .article-hero-image{
+  height: 800px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+}
+
+.node--type-article .article-hero-image .hero-image-container {
+	background-color: rgba(0, 0, 0, 0);
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center top;
+	width: 100%;
+	height: 100%;
+	opacity: 1;
+	visibility: inherit;
+}
+
+.node--type-article .article-hero-image .hero-image-container .hero-image-text{
+  position: absolute;
+  left: 20%;
+  top: 200px;
+}
+
+.node--type-article .article-hero-image .hero-image-container .hero-image-text .hero-title{
+  line-height: 50px; 
+  border-width: 0px; 
+  letter-spacing: 0px; 
+  font-weight: 700; 
+  font-size: 32px; 
+  white-space: nowrap; 
+  min-height: 0px; 
+  min-width: 0px; 
+  max-height: none; 
+  max-width: none; 
+  color: #fff;
+}
+
+.node--type-article .history-contents .container,
+.node--type-article .container.article-title{
+  display: flex;
+  justify-content: center;
+}
+.node--type-article .history-contents .item-history h3,
+.node--type-article .history-contents .item-history.description h3{
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 24px;
+  letter-spacing: 0.6px;
+  color: #10100F;
+  margin: 40px 0px;
+}
+
+.express-search-form .portfolio {
+	max-width: 1008px;
+	margin: 0px auto;
+}
+
+.express-search-form .filter-elements {
+	background: #FFFFFF;
+	padding-top: 10px;
+}
+
+.node--type-article .fixed-banner-search {
+	position: absolute;
+	z-index: 99;
+	top: 60%;
+	margin: 0px auto;
+	width: auto;
+  left: auto;
 }

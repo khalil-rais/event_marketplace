@@ -6,6 +6,7 @@ dependencies:
     - field.storage.node.field_paragraph_multi_1
     - node.type.article
     - paragraphs.paragraphs_type.bi_image
+    - paragraphs.paragraphs_type.bi_paragraphe
     - paragraphs.paragraphs_type.carte_contact
     - paragraphs.paragraphs_type.cta
     - paragraphs.paragraphs_type.evenement
@@ -32,6 +33,7 @@ settings:
   handler_settings:
     target_bundles:
       bi_image: bi_image
+      bi_paragraphe: bi_paragraphe
       carte_contact: carte_contact
       cta: cta
       evenement: evenement
@@ -43,12 +45,15 @@ settings:
       texte_libre: texte_libre
     negate: 0
     target_bundles_drag_drop:
+      acces:
+        weight: 25
+        enabled: false
       bi_image:
         weight: 22
         enabled: true
       bi_paragraphe:
         weight: 23
-        enabled: false
+        enabled: true
       carrousel:
         weight: 24
         enabled: false
@@ -58,6 +63,9 @@ settings:
       carte_contact:
         weight: 26
         enabled: true
+      contact:
+        weight: 31
+        enabled: false
       cta:
         weight: 27
         enabled: true
@@ -94,6 +102,9 @@ settings:
       partenaire:
         weight: 38
         enabled: true
+      salle:
+        weight: 44
+        enabled: false
       single_image:
         weight: 39
         enabled: false

@@ -38,49 +38,8 @@
  * @ingroup themeable
  */
 #}
-{#
-{%
-  set classes = [
-    'paragraph',
-    'paragraph--type--' ~ paragraph.bundle|clean_class,
-    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
-    not paragraph.isPublished() ? 'paragraph--unpublished'
-  ]
-%}
-{% block paragraph %}
-  <div{{ attributes.addClass(classes) }}>
-    {% block content %}
-      {{ content }}
-    {% endblock %}
-  </div>
-{% endblock paragraph %}
-#}
-{#
-<div{{ attributes.setAttribute('id', 'paragraph-' ~ paragraph.id.value) }}>
-  <div class="lieu-tag-title col-md-3">
-    <sapn class="point-acces">{{ content.field_text_mono_1 }}</sapn>
-  </div>
-  <div class="lieu-acces">
-    <sapn class="point-acces-label">{{ content.field_text_mono_2 }}</span>
-  </div>             
-</div>
-#}
-{#
-<div class="container">
-  <div class="row">
-      <div class="col-md-12">
-          <div class="site-heading text-center">
-              {{ content.field_text_mono_1 }}
-          </div>
-      </div>
-  </div>
-  <div class="row our-offer-items less-carousel">
-    {{ content.field_image_multi_1 }}
-  </div>
-</div>
-#}
 
-{% if elements["field_mode_rectangle"] == "1" %}  
+{% if elements["field_image_fond"] == "1" %}
   <section id="assistant" class="full-width-box">
     <div class="container">
       <div class="title">{{ content.field_text_mono_1 }}</div>
@@ -93,37 +52,54 @@
       </div>          
     </div>
   </section>
-{% elseif elements["field_mode_rectangle"] == "2" %}
+{% elseif elements["field_image_fond"] == "2" %}
   <div id="main">
     <section id="splitters" class="splitters">
       <div class="container">
         <div class="row">
           <div class="col-md-12">            
             {% if elements["field_image_mono_1"] %}
-            {#{dump(elements["file_uri"])}#}
-            {#{dump(file_url(elements["file_uri"]))}#}
-            
-              {#<div class="splitter-image" style="background-image: url('/sites/default/files/module-assets/img/splitter.png');">#}
-              {#<div class="splitter-image"               
-              style="{{ file_url(elements["field_image_mono_1"]) }};">#}
               <div class="splitter-image" style="background-image: url({{file_url(elements["file_uri"])}});">
-                <div class="splitter-title">
-                  {{ content.field_text_mono_1 }}
-                  <br>
-                  {{ content.field_text_mono_2 }}
-                  {#Nos derniers événements<br>
-                  dans vos villes #}
-                </div>
+                {% if elements["field_mode_rectangle"] == "2" %}
+                  <div class="splitter-content-bg"></div>
+                {% endif %}
+                {% if content.field_text_mono_1 is not empty %}
+                  <div class="splitter-title">
+                    {{ content.field_text_mono_1 }}
+                    <br>
+                    {{ content.field_text_mono_2 }}
+                  </div>
+                {% endif %}
                 <div class="splitter-content">
                   {{ content.field_html_mono_1 }}
-                  {#
-                  <div class="splitter-desc">
-                    Salons, séminaires,<br>
-                    workshop, expositions,<br> 
-                    reportages photos...
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+{% elseif elements["field_image_fond"] == "3" %}
+  <div id="main">
+    <section id="splitters-full" class="splitters">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            {% if elements["field_image_mono_1"] %}
+              <div class="splitter-image" style="background-image: url({{file_url(elements["file_uri"])}});">
+                {% if elements["field_mode_rectangle"] == "2" %}
+                  <div class="splitter-content-bg"></div>
+                {% endif %}
+                <div class="splitter-content">
+                  <div class="splitter-title">
+                    {{ content.field_text_mono_1 }}
+                    <br>
+                    {{ content.field_text_mono_2 }}
                   </div>
-                  <a href="#" class="btn btn-simple-theme">voir les actualités</a>
-                  #}
+                  <div class="splitter-desc">
+                    {{ content.field_html_mono_1 }}
+                  </div>
                 </div>
               </div>
             {% endif %}

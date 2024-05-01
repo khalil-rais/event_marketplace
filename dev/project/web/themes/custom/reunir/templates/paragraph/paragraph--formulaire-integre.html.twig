@@ -1,0 +1,134 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a paragraph.
+ *
+ * Available variables:
+ * - paragraph: Full paragraph entity.
+ *   Only method names starting with "get", "has", or "is" and a few common
+ *   methods such as "id", "label", and "bundle" are available. For example:
+ *   - paragraph.getCreatedTime() will return the paragraph creation timestamp.
+ *   - paragraph.id(): The paragraph ID.
+ *   - paragraph.bundle(): The type of the paragraph, for example, "image" or "text".
+ *   - paragraph.getOwnerId(): The user ID of the paragraph author.
+ *   See Drupal\paragraphs\Entity\Paragraph for a full list of public properties
+ *   and methods for the paragraph object.
+ * - content: All paragraph items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - paragraphs: The current template type (also known as a "theming hook").
+ *   - paragraphs--type-[type]: The current paragraphs type. For example, if the paragraph is an
+ *     "Image" it would result in "paragraphs--type--image". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - paragraphs--view-mode--[view_mode]: The View Mode of the paragraph; for example, a
+ *     preview would result in: "paragraphs--view-mode--preview", and
+ *     default: "paragraphs--view-mode--default".
+ * - view_mode: View mode; for example, "preview" or "full".
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_paragraph()
+ *
+ * @ingroup themeable
+ */
+#}
+{#
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+{% block paragraph %}
+  <div{{ attributes.addClass(classes) }}>
+    {% block content %}
+      {{ content }}
+    {% endblock %}
+  </div>
+{% endblock paragraph %}
+#}
+{#
+<div{{ attributes.setAttribute('id', 'paragraph-' ~ paragraph.id.value) }}>
+  <div class="lieu-tag-title col-md-3">
+    <sapn class="point-acces">{{ content.field_text_mono_1 }}</sapn>
+  </div>
+  <div class="lieu-acces">
+    <sapn class="point-acces-label">{{ content.field_text_mono_2 }}</span>
+  </div>             
+</div>
+#}
+<div class="fixed-banner-search-section">
+  <div class="container">
+    <div class="title">
+      {{ content.field_text_mono_1 }}
+    </div>
+    {{ elements["express_search_form"] }}
+    {#
+    <div class="full-width-box cm-padding-bottom-36 works">
+      <div class="portfolio">
+        <div class="btn-group filter-buttons filter-list">
+        <ul class="dropdown-menu" role="menu">
+          <li><a href="#" data-filter=".reunion" class="active"><img src="img/conseil.svg">Réunion, conférence</a></li>
+          <li><a href="#" data-filter=".hebergement"><img src="img/seminaires.svg">Séminaire, congrès</a></li>
+          <li><a href="#" data-filter=".restauration"><img src="img/soiree.svg">Restauration </a></li>
+          <li><a href="#" data-filter=".activites-animations"><img src="img/conseil.svg">Activités &amp; Animations </a></li>
+        </ul>
+        <div class="clearfix"></div>
+        </div>
+      <div class="clearfix"></div>
+    
+      <div class="filter-elements" style="position: relative; height: 121px;">
+
+        <div class="reunion" style="position: absolute; left: 24px; top: 32px;">
+          <div class="content">
+            <div class="search-box">
+              <button class="search-btn"><img src="img/icon-search.svg"></button>
+              <input class="search-input" type="text" placeholder="Paris, 75, ile-de-france...">
+            </div>
+            <div class="calendar-box">
+               <input type="date" value="2017-01-01" min="2005-01-01" max="2019-01-01">
+            </div>
+            <div class="time">
+              <input type="text" placeholder="Demi-journée, 2 jours...">
+           </div>
+           <div class="people">
+            <input type="text" placeholder="10 personnes... ">
+         </div>
+         <div class="btn-send">
+          <a href="#" class="btn btn-primary-theme">
+            <svg width="28" height="25" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.9892 1.95684L13.3311 0.735486C13.8992 0.218337 14.818 0.218337 15.3801 0.735486L27.1304 11.4251C27.6986 11.9422 27.6986 12.7785 27.1304 13.2901L15.3801 23.9852C14.8119 24.5023 13.8932 24.5023 13.3311 23.9852L11.9892 22.7638C11.415 22.2412 11.4271 21.3884 12.0134 20.8768L19.2969 14.561L1.92527 14.561C1.12136 14.561 0.474609 13.9723 0.474609 13.2406L0.474609 11.4801C0.474609 10.7484 1.12136 10.1597 1.92527 10.1597L19.2969 10.1597L12.0134 3.84388C11.421 3.33223 11.4089 2.47949 11.9892 1.95684Z" fill="white"></path>
+              </svg>
+          </a>
+        </div>
+          </div>
+        </div>
+
+        <div class="hebergement col-xs-12 col-sm-3 col-md-3 col-6" style="position: absolute; display: none;">
+          <p>hebergement</p>
+        </div>
+
+
+        <div class="restauration col-xs-12 col-sm-3 col-md-3 col-6" style="position: absolute; display: none;">
+          <p>resto</p>
+        </div>
+
+        <div class="activites-animations col-xs-12 col-sm-3 col-md-3 col-6" style="position: absolute; display: none;">
+          <p>animation</p>
+        </div>
+
+      </div>
+      </div>
+    </div>
+    #}
+    <div class="subtitle">{{ content.field_text_mono_2 }}</div>
+  </div>
+</div>

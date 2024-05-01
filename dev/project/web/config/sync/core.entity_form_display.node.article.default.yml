@@ -1,5 +1,5 @@
 uuid: 320f2047-cacb-4d17-ab81-b528e26f5f0e
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -134,6 +134,13 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
     third_party_settings: {  }
   path:
     type: path

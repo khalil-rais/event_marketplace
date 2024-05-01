@@ -1,5 +1,5 @@
 uuid: 5674006b-4f3a-4bb4-93c4-fe768e3ab020
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -32,4 +32,5 @@ hidden:
   field_paragraph_mono_1: true
   field_paragraph_multi_1: true
   field_tags: true
+  langcode: true
   search_api_excerpt: true

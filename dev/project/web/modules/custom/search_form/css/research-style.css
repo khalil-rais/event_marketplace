@@ -513,13 +513,32 @@
 */
 
 
-#node-fiche-etablissement-edit-form.node-fiche-etablissement-edit-form.node-form div.layout-node-form{
+.node-fiche-etablissement-edit-form .layout-node-form,
+.node-fiche-etablissement-form .layout-node-form,
+
+.node-article-edit-form .layout-node-form,
+.node-article-form .layout-node-form,
+
+.node-home-edit-form .layout-node-form,
+.node-home-form .layout-node-form
+{
 	display: flex;
 	flex-direction: column;
 }
 
-#node-fiche-etablissement-edit-form.node-fiche-etablissement-edit-form.node-form div.layout-node-form .layout-region--node-main{
+.node-fiche-etablissement-edit-form .layout-region--node-main,
+.node-fiche-etablissement-form .layout-region--node-main,
+
+.node-article-edit-form .layout-region--node-main,
+.node-article-form  .layout-region--node-main,
+
+.node-home-edit-form .layout-region--node-main,
+.node-home-form .layout-region--node-main{
 	margin-right: 0;
 	margin-left: 0;
 	width: 100%;
+}
+
+.field--name-field-paragraph-multi-1 table#field-paragraph-multi-1-values tbody tr.odd {
+    background-color: #eee;
 }

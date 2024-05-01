@@ -1,5 +1,5 @@
 uuid: fa1d1e6e-159e-4a18-aa3e-951bdbe65951
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -13,7 +13,7 @@ id: node.article.comment
 field_name: comment
 entity_type: node
 bundle: article
-label: Comments
+label: Commentaires
 description: ''
 required: false
 translatable: true

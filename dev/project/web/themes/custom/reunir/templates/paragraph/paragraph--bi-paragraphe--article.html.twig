@@ -1,0 +1,21 @@
+
+{%
+  set classes = [
+    'paragraph',
+    'paragraph--type--' ~ paragraph.bundle|clean_class,
+    view_mode ? 'paragraph--view-mode--' ~ view_mode|clean_class,
+    not paragraph.isPublished() ? 'paragraph--unpublished'
+  ]
+%}
+
+<section class="history-contents">
+  <div class="container">
+    <div class="row content-md">
+      {% block paragraph %}
+        {% block content %}
+          {{ content }}
+        {% endblock %}
+      {% endblock paragraph %}
+    </div>
+  </div>      
+</section>

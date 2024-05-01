@@ -1,9 +1,8 @@
 uuid: e6be8c3b-3ce3-4d39-89ee-f25f3dd45a3d
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
-    - core.entity_view_display.comment.comment.default
     - field.field.node.article.body
     - field.field.node.article.comment
     - field.field.node.article.field_boolean_mono_1
@@ -14,7 +13,6 @@ dependencies:
     - image.style.wide
     - node.type.article
   module:
-    - comment
     - entity_reference_revisions
     - svg_image
     - text
@@ -36,26 +34,17 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 0
-    region: content
-  comment:
-    type: comment_default
-    label: above
-    settings:
-      view_mode: default
-      pager_id: 0
-    third_party_settings: {  }
-    weight: 110
+    weight: 1
     region: content
   field_boolean_mono_1:
     type: boolean
-    label: above
+    label: hidden
     settings:
       format: default
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 112
+    weight: 6
     region: content
   field_image:
     type: image
@@ -65,39 +54,45 @@ content:
       image_style: wide
       image_loading:
         attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
     third_party_settings: {  }
-    weight: -1
+    weight: 0
     region: content
   field_paragraph_mono_1:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 111
+    weight: 4
     region: content
   field_paragraph_multi_1:
     type: entity_reference_revisions_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: default
       link: ''
     third_party_settings: {  }
-    weight: 111
+    weight: 5
     region: content
   field_tags:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
-    weight: 10
+    weight: 2
     region: content
   links:
     settings: {  }
     third_party_settings: {  }
-    weight: 100
+    weight: 3
     region: content
 hidden:
+  comment: true
+  langcode: true
   search_api_excerpt: true
