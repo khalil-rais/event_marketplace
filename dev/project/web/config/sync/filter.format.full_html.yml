@@ -1,12 +1,12 @@
 uuid: d737a3e5-237f-4875-b4fa-33392941ee4e
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
     - editor
 _core:
   default_config_hash: HvAE4vD_4-nvhwLobIN3k5rTE9zq9AQG8UScfnwuKQo
-name: 'Full HTML'
+name: 'HTML complet'
 format: full_html
 weight: -10
 filters:

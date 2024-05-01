@@ -1,5 +1,5 @@
 uuid: 6041b8af-3fef-4e6b-92d0-4debac690bd2
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: ziWv9xVss1UBnP_R38EqduZOprwOAifpxjXhyOPzmys
 id: state_province_codes
-label: 'State/Province codes'
-category: Geographic
+label: 'Codes des États et provinces'
+category: Géographique
 likert: false
 options: |
   AL: Alabama

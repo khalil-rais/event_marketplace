@@ -1,11 +1,11 @@
 uuid: 81a7a159-0cc3-4fb2-b7e5-e47fbd25fe54
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: 35CefWbnzaiytcg3acexxz_GTvuwIjYd_ZTcmmR-tXA
 id: zxx
-label: 'Not applicable'
+label: 'Non applicable'
 direction: ltr
 weight: 3
 locked: true

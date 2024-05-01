@@ -1,5 +1,5 @@
 uuid: d6797d20-ac7e-40d2-8f8d-8bd62093483c
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: pIPgrAC82wE2GAk1mOv2UvMYv71YQe4VT8667QIYdvI
 id: ethnicity
-label: Ethnicity
-category: Demographic
+label: Ethnicité
+category: Démographique
 likert: false
 options: |
   Caucasian: Caucasian

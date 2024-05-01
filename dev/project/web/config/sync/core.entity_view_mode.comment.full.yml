@@ -1,5 +1,5 @@
 uuid: bff37326-c99f-4256-8f28-9fdcfb3fdb3a
-langcode: en
+langcode: fr
 status: false
 dependencies:
   module:
@@ -7,6 +7,6 @@ dependencies:
 _core:
   default_config_hash: K7eNlfU7NEUajz01wItywZklr2oaPgL6s1_97fmDXLA
 id: comment.full
-label: 'Full comment'
+label: 'Commentaire complet'
 targetEntityType: comment
 cache: true

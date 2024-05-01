@@ -1,5 +1,6 @@
 _core:
   default_config_hash: R4IF-ClDHXxblLcG0L7MgsLvfBIMAvi_skumNFQwkDc
+langcode: fr
 module:
   address: 0
   admin_toolbar: 0
@@ -40,6 +41,7 @@ module:
   filter: 0
   focal_point: 0
   gestion: 0
+  google_analytics: 0
   help: 0
   history: 0
   image: 0
@@ -62,6 +64,7 @@ module:
   migrate: 0
   migrate_conditions: 0
   migrate_devel: 0
+  migrate_file: 0
   migrate_plus: 0
   migrate_tools: 0
   mysql: 0

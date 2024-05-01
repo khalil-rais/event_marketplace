@@ -1,5 +1,5 @@
 uuid: 7deb5fa7-f8ff-4ebd-8d5c-d7fd39dc565b
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -36,7 +36,7 @@ tips:
   search-api-index-processors-settings:
     id: search-api-index-processors-settings
     plugin: text
-    label: 'Processor settings'
+    label: 'Paramètres du processeur'
     weight: 4
     selector: .form-type--vertical-tabs
     body: 'Some processors have additional configuration available, which you are able to change here.'

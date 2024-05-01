@@ -17,6 +17,9 @@ settings:
     -
       value: '2'
       label: 'Image Libre'
+    -
+      value: '3'
+      label: 'Hauteur Minimale'
   allowed_values_function: ''
 module: options
 locked: false

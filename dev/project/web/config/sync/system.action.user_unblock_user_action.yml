@@ -1,5 +1,5 @@
 uuid: b8eb56c3-dc75-4945-9814-18e3bc2aa2ec
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: SPsUXsR3Rc8d1y3gewzaAKWa1ncea_ywXX3f7LTn7k0
 id: user_unblock_user_action
-label: 'Unblock the selected user(s)'
+label: 'Débloquer le(s) utilisateur(s) sélectionné(s)'
 type: user
 plugin: user_unblock_user_action
 configuration: {  }

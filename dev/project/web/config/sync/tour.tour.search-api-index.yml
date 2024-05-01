@@ -1,5 +1,5 @@
 uuid: d0cced9a-317c-428d-a8f0-a9161aaea1e1
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -22,14 +22,14 @@ tips:
   search-api-index-index-status:
     id: search-api-index-index-status
     plugin: text
-    label: 'Index status'
+    label: "Statut de l'index"
     weight: 2
     selector: .search-api-index-status
     body: 'This gives a summary about how many items are known for this index, and how many have been indexed in their latest version. Items that are not indexed yet cannot be found by searches.'
   search-api-index-status:
     id: search-api-index-status
     plugin: text
-    label: Status
+    label: État
     weight: 3
     selector: .search-api-index-summary--status
     body: 'Shows whether the index is currently enabled or disabled.'
@@ -43,35 +43,35 @@ tips:
   search-api-index-tracker:
     id: search-api-index-tracker
     plugin: text
-    label: Tracker
+    label: Suivi
     weight: 5
     selector: .search-api-index-summary--tracker
     body: 'The tracker used by the index. Only one ("Default") is available by default.'
   search-api-index-server:
     id: search-api-index-server
     plugin: text
-    label: Server
+    label: Serveur
     weight: 6
     selector: .search-api-index-summary--server
     body: 'If the index is attached to a server, this server is listed here.'
   search-api-index-server-index-status:
     id: search-api-index-server-index-status
     plugin: text
-    label: 'Server index status'
+    label: "État du serveur d'indexation"
     weight: 7
     selector: .search-api-index-summary--server-index-status
     body: 'For enabled indexes, the number of items that can actually be retrieved from the server is listed here. For reasons why this number might differ from the number under "Index status", <a href="https://www.drupal.org/docs/8/modules/search-api/getting-started/frequently-asked-questions#server-index-status">see the module''s documentation</a>.'
   search-api-index-cron-batch-size:
     id: search-api-index-cron-batch-size
     plugin: text
-    label: 'Cron batch size'
+    label: 'Taille des lots de la tâche planifiée (cron)'
     weight: 8
     selector: .search-api-index-summary--cron-batch-size
     body: 'The number of items that will be indexed at once during cron runs.'
   search-api-index-index-now:
     id: search-api-index-remove
     plugin: text
-    label: 'Start indexing now'
+    label: "Démarrer l'indexation immédiatement"
     weight: 9
     selector: '#edit-index'
     body: 'The "Start indexing now" form allows indexing items manually right away, with a batch process. Otherwise, items are only indexed during cron runs. The form might be disabled if indexing is currently not possible for some reason, or not necessary.'
@@ -85,14 +85,14 @@ tips:
   search-api-index-reindex:
     id: search-api-index-reindex
     plugin: text
-    label: 'Queue all items for reindexing'
+    label: "Mettre tous les éléments en file d'attente pour réindexation"
     weight: 11
     selector: .edit-reindex
-    body: 'This will queue all items on this index for reindexing. Previously indexed data will remain on the search server, so searches on this index will continue to yield results.'
+    body: "Cela mettra en file d'attente tous les éléments de cet index pour réindexation. Les données précédemment indexées resteront sur le serveur de recherche, de sorte que les recherches sur cet index continueront à renvoyer des résultats."
   search-api-index-clear:
     id: search-api-index-clear
     plugin: text
-    label: 'Clear all indexed data'
+    label: 'Purger toutes les données indexées'
     weight: 12
     selector: '#edit-clear'
     body: 'This will remove all indexed content for this index from the search server and queue it for reindexing. Searches on this index will not return any results until items are reindexed.'

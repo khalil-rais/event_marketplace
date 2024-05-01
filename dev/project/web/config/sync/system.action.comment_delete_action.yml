@@ -1,5 +1,5 @@
 uuid: e95cf86e-7fbc-4774-83ab-53d4e625f91c
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: vpBH8OmL4sdesCdeZLsW8KOutB5gkbreWJbfjhfFKaQ
 id: comment_delete_action
-label: 'Delete comment'
+label: 'Supprimer le commentaire'
 type: comment
 plugin: 'entity:delete_action:comment'
 configuration: {  }

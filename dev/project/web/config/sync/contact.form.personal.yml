@@ -1,13 +1,13 @@
 uuid: 13f672f8-095f-43f2-be38-f765e9e51d0b
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: jonvgt3CkUM2eMLTFwWfHileWWDC4YtXCuIlCahTk_I
 id: personal
-label: 'Personal contact form'
+label: 'Formulaire de contact personnel'
 recipients: {  }
 reply: ''
 weight: 0
-message: 'Your message has been sent.'
+message: 'Votre message a été envoyé.'
 redirect: ''

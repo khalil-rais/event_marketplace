@@ -1,5 +1,5 @@
 uuid: 515b6dc3-4c97-4ef6-b0ae-abb5e0224d0e
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -39,7 +39,7 @@ settings:
     ckeditor5_codeBlock:
       languages:
         -
-          label: 'Plain text'
+          label: 'Texte brut'
           language: plaintext
         -
           label: C

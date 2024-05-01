@@ -1,5 +1,5 @@
 uuid: 4ae38bc1-e9c5-4b8f-8705-da32c78e8ad3
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -30,6 +30,13 @@ content:
     weight: 10
     region: content
     settings: {  }
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
     third_party_settings: {  }
   path:
     type: path

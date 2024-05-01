@@ -9,7 +9,7 @@ id: paragraph.formulaire_integre.field_text_mono_1
 field_name: field_text_mono_1
 entity_type: paragraph
 bundle: formulaire_integre
-label: 'Sous Titre'
+label: Titre
 description: ''
 required: false
 translatable: false

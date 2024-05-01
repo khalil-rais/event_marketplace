@@ -1,5 +1,5 @@
 uuid: 8e0eca8d-24e4-4b7a-a0c3-b8992d1eb792
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,14 +8,7 @@ dependencies:
 _core:
   default_config_hash: YNrKbYrWWjeubUUM8AsQ19KnX7cU1elACR14CZJHmdg
 id: days
-label: Days
-category: 'Date and time'
+label: Jours
+category: 'Date et heure'
 likert: false
-options: |
-  Sunday: Sunday
-  Monday: Monday
-  Tuesday: Tuesday
-  Wednesday: Wednesday
-  Thursday: Thursday
-  Friday: Friday
-  Saturday: Saturday
+options: "Sunday: Dimanche\r\nMonday: Lundi\r\nTuesday: Mardi\r\nWednesday: Mercredi\r\nThursday: Jeudi\r\nFriday: Vendredi\r\nSaturday: Samedi\n"

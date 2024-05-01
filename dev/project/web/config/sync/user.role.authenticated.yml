@@ -1,5 +1,5 @@
 uuid: a3a9711b-d9d9-4d54-af01-fb4f3fe77405
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -10,13 +10,14 @@ dependencies:
     - contact
     - file
     - filter
+    - google_analytics
     - search
     - shortcut
     - system
 _core:
   default_config_hash: cFrlqjtkTfvY3RGccjJkPf1SGIfJ942IrxTLWAO4mgA
 id: authenticated
-label: 'Authenticated user'
+label: 'Utilisateur authentifié'
 weight: 1
 is_admin: false
 permissions:
@@ -25,6 +26,7 @@ permissions:
   - 'access shortcuts'
   - 'access site-wide contact form'
   - 'delete own files'
+  - 'opt-in or out of google analytics tracking'
   - 'post comments'
   - 'search content'
   - 'skip comment approval'

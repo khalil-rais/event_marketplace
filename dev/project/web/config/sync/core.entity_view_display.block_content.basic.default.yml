@@ -1,5 +1,5 @@
 uuid: 9100a081-02a0-4e58-9bd9-954fb08e45af
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -22,4 +22,5 @@ content:
     weight: 0
     region: content
 hidden:
+  langcode: true
   search_api_excerpt: true

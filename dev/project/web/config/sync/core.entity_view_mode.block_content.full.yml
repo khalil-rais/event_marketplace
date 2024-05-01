@@ -1,5 +1,5 @@
 uuid: a3b30527-0d51-43a6-9d6b-c654048f67e2
-langcode: en
+langcode: fr
 status: false
 dependencies:
   module:
@@ -7,6 +7,6 @@ dependencies:
 _core:
   default_config_hash: 4tedlMuvQjDOdvHdw86_e-2Rt78aR7TGFMfOK8Ejppg
 id: block_content.full
-label: Full
+label: Complet
 targetEntityType: block_content
 cache: true

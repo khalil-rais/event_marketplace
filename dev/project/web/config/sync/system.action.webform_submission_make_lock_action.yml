@@ -1,5 +1,5 @@
 uuid: 7d0a002d-f640-4d34-86d1-128d0ae5529c
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: MKmZlPRk3OJKNcYdYxSeZGQUh7LMah6MRShfkzch4bk
 id: webform_submission_make_lock_action
-label: 'Lock submission'
+label: 'Verrouiller la soumission'
 type: webform_submission
 plugin: webform_submission_make_lock_action
 configuration: {  }

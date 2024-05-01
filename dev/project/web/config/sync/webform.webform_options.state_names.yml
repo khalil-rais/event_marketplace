@@ -1,5 +1,5 @@
 uuid: b7a6ce22-fd33-4dc9-a3f9-ed712e69202d
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: KfYqMSrFJ5iGtDzvy_rGUeRUJ4KyM7Xt-tWtYx9WjiM
 id: state_names
-label: 'State names'
-category: Geographic
+label: 'Noms des États'
+category: Géographique
 likert: false
 options: |
   Alabama: Alabama

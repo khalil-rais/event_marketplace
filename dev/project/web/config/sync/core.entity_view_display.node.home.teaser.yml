@@ -32,4 +32,5 @@ content:
 hidden:
   field_paragraph_multi_1: true
   field_paragraph_multi_2: true
+  langcode: true
   search_api_excerpt: true

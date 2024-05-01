@@ -1,7 +1,7 @@
-uuid: af71cb17-47cf-4c7f-9810-955e3fb685a3
+uuid: 4e51f472-ccbf-42f8-9a8c-4b0c59c42e5c
 langcode: en
 status: true
 dependencies: {  }
 formId: detailed_devis_form
-captchaType: recaptcha_v3/my_recaptcha
+captchaType: recaptcha/reCAPTCHA
 label: detailed_devis_form

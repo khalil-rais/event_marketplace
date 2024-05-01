@@ -1,5 +1,5 @@
 uuid: 01bc61ad-f316-483e-939c-4c588f288bc0
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,6 +8,6 @@ dependencies:
 _core:
   default_config_hash: 3V-l1uuTcyirYOGLPZV5HWaDfr02uEbWZJIwc8Byz-c
 id: devel
-label: Development
-description: 'Links related to Devel module.'
+label: Développement
+description: 'Liens associés au module Devel.'
 locked: true

@@ -1,5 +1,5 @@
 uuid: c499908b-39c1-4362-af2b-a45f6d39303c
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: WRpxpwYpfcO_i0so7BV4QXxXlbPiSVppYmAV6DAz4c0
 id: sex
-label: Sex
-category: Demographic
+label: Sexe
+category: Démographique
 likert: false
 options: |
   Male: Male

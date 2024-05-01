@@ -1,5 +1,5 @@
 uuid: 66793a01-ffb0-44dc-a84b-491df0e660b6
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: AK83C-dOZEPruvi6GbkuhihWLnO4VtrbesqSC6izf4o
 id: webform_open_action
-label: 'Open webform'
+label: 'Ouvrir le webform'
 type: webform
 plugin: webform_open_action
 configuration: {  }

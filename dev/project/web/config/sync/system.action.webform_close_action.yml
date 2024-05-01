@@ -1,5 +1,5 @@
 uuid: d1a3da21-05b5-4796-ae3e-c93a8196225e
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,7 +7,7 @@ dependencies:
 _core:
   default_config_hash: Dl-1T9PDkraB7MyMUjTJAioPEx6UNvIB9gqmnB1CRkk
 id: webform_close_action
-label: 'Close webform'
+label: 'Fermer le webform'
 type: webform
 plugin: webform_close_action
 configuration: {  }

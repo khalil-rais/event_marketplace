@@ -1,5 +1,5 @@
 uuid: 7865c8f5-efe8-48c7-9b4b-c6160428d9a1
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -9,6 +9,6 @@ _core:
   default_config_hash: zsfFP124dAM-sJkuEfnwaA7DN6o3-IsaXLgdNmObbYg
 id: country_names
 label: 'Country names'
-category: Geographic
+category: Géographique
 likert: false
 options: ''

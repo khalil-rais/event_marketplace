@@ -1,5 +1,5 @@
 uuid: cbdec91b-9c00-4f4d-9911-30444f108819
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -33,4 +33,5 @@ content:
     weight: 101
     region: content
 hidden:
+  langcode: true
   search_api_excerpt: true

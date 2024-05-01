@@ -1,10 +1,10 @@
 uuid: e2601eb2-6254-4a9c-b377-4623abb92f82
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: oz6NyPDAB4HB6N9hgH2LwNVtCd-sXbMG1fbn5KsRIDI
-name: 'Restricted HTML'
+name: 'HTML restreint'
 format: restricted_html
 weight: -8
 filters:

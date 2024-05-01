@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.formulaire_integre.field_mode_formulaire
     - field.field.paragraph.formulaire_integre.field_mode_image
     - field.field.paragraph.formulaire_integre.field_text_mono_1
+    - field.field.paragraph.formulaire_integre.field_text_mono_2
     - paragraphs.paragraphs_type.formulaire_integre
   module:
     - options
@@ -16,25 +17,33 @@ mode: default
 content:
   field_mode_formulaire:
     type: list_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 0
     region: content
   field_mode_image:
     type: list_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 4
     region: content
   field_text_mono_1:
     type: string
-    label: above
+    label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_text_mono_2:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   search_api_excerpt: true

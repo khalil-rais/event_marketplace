@@ -17,6 +17,7 @@ source:
     default_format: full_html
     id: id
     revision_id: revision_id
+    is_published: true
 process:
   title: nom
   uid:
@@ -25,19 +26,27 @@ process:
     plugin: migration_lookup
     migration: reunir_region
     source: region
+    no_stub: true
   field_taxo_mono_2/target_id:
     plugin: migration_lookup
     migration: reunir_departement
     source: departement_id
+    no_stub: true
   field_address/postal_code: code_postal
   field_address/address_line1: adresse_ligne1
   field_address/address_line2: adresse_ligne2
   field_address/locality: ville
   field_address/country_code: iso1
-  field_taxo_mono_4:
+  temporary_ids1:
     plugin: migration_lookup
     migration: reunir_ville
     source: ville_id
+    no_stub: true
+  field_taxo_mono_4:
+    plugin: if_condition
+    source: '@temporary_ids1'
+    condition: 'not:empty'
+    do_get: '@temporary_ids1'
   field_taxo_mono_3:
     plugin: migration_lookup
     migration: reunir_pays
@@ -55,6 +64,8 @@ process:
   field_integer_mono_5: etoiles
   field_text_mono_2: longitude
   field_text_mono_5: latitude
+  field_text_mono_7: fiche_id
+  field_text_mono_8: num_dossier_id
   body/value: texte
   body/format: constants/default_format
   body/summary: summary
@@ -111,11 +122,15 @@ process:
         plugin: migration_lookup
         migration: reunir_managed_files
         source: value
-  status: display
+  field_image_multi_2:
+    plugin: file_import
+    source: file_source
+  status: constants/is_published
   path/alias: slug
   field_type_de_lieu: type
   field_boolean_mono_3: surface
 destination:
   plugin: 'entity:node'
   default_bundle: fiche_etablissement
+  no_stub: true
 migration_dependencies: null

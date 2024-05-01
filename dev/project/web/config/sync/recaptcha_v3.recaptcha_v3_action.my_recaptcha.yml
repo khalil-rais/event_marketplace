@@ -1,8 +1,0 @@
-uuid: 5a38b870-d490-492f-9af5-f7010411c977
-langcode: en
-status: true
-dependencies: {  }
-id: my_recaptcha
-label: 'My reCaptcha'
-threshold: 0.5
-challenge: recaptcha/reCAPTCHA

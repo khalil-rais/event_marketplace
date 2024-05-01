@@ -1,5 +1,5 @@
 uuid: 50ed9681-5d0c-43bf-a7a6-a6bc8e37f3ae
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -31,4 +31,5 @@ content:
     weight: 101
     region: content
 hidden:
+  langcode: true
   search_api_excerpt: true

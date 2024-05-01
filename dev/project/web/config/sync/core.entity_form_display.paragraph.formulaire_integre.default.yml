@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.formulaire_integre.field_mode_formulaire
     - field.field.paragraph.formulaire_integre.field_mode_image
     - field.field.paragraph.formulaire_integre.field_text_mono_1
+    - field.field.paragraph.formulaire_integre.field_text_mono_2
     - paragraphs.paragraphs_type.formulaire_integre
 id: paragraph.formulaire_integre.default
 targetEntityType: paragraph
@@ -14,19 +15,27 @@ mode: default
 content:
   field_mode_formulaire:
     type: options_select
-    weight: 0
+    weight: 2
     region: content
     settings: {  }
     third_party_settings: {  }
   field_mode_image:
     type: options_select
-    weight: 4
+    weight: 3
     region: content
     settings: {  }
     third_party_settings: {  }
   field_text_mono_1:
     type: string_textfield
     weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 1
     region: content
     settings:
       size: 60

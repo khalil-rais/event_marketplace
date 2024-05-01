@@ -1,10 +1,10 @@
 uuid: 506bc3de-71e4-40fb-baf1-416d9d04880a
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: og8sWXhBuHbLMw3CoiBEZjgqSyhFBFmcbUW_wLcfNbo
 id: long
-label: 'Default long date'
+label: 'Date longue par défaut'
 locked: false
-pattern: 'l, F j, Y - H:i'
+pattern: 'l j F Y - H:i'

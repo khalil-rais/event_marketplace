@@ -1,10 +1,10 @@
 uuid: 2f5c85d4-a787-4ea6-adc4-8ed63c7b8640
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: zglzjmYxi0G0ag9MZ02y0LSJOdpWRwJxyP_OvFojFyo
 id: basic
-label: 'Basic block'
+label: 'Bloc simple'
 revision: 0
-description: 'A basic block contains a title and a body.'
+description: 'Un bloc simple contient un titre et un corps.'

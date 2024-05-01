@@ -1,5 +1,5 @@
 uuid: 71c4a1fe-33de-46a7-afd1-47e7fe945c7f
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -7,6 +7,6 @@ dependencies:
 _core:
   default_config_hash: flXhTcp55yLcyy7ZLOhPGKGZobZQJdkAFVWV3LseiuI
 id: user.register
-label: Register
+label: "S'inscrire"
 targetEntityType: user
 cache: true

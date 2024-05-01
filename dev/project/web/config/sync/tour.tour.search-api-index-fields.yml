@@ -1,5 +1,5 @@
 uuid: 708de1f9-2a75-4741-8b7e-9210bbf2ffab
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -22,21 +22,21 @@ tips:
   search-api-index-fields-add:
     id: search-api-index-fields-add
     plugin: text
-    label: 'Add fields'
+    label: 'Ajouter des champs'
     weight: 2
     selector: '.button-action[data-drupal-selector="edit-add-field"]'
     body: 'With the "Add fields" button you can add additional fields to this index.'
   search-api-index-fields-label:
     id: search-api-index-fields-label
     plugin: text
-    label: Label
+    label: Libellé
     weight: 3
     selector: '.details-wrapper table thead th:nth-child(1)'
     body: 'A label for the field that will be used to refer to the field in most places in the user interface.'
   search-api-index-fields-machine-name:
     id: search-api-index-fields-machine-name
     plugin: text
-    label: 'Machine name'
+    label: 'Nom système'
     weight: 4
     selector: '.details-wrapper table thead th:nth-child(2)'
     body: "The internal ID to use for this field. Can safely be ignored by inexperienced users in most cases. Changing a field's machine name requires reindexing of the index."
@@ -64,28 +64,28 @@ tips:
   search-api-index-fields-edit:
     id: search-api-index-fields-edit
     plugin: text
-    label: 'Edit field'
+    label: 'Modifier le champ'
     weight: 8
     selector: '.details-wrapper table tbody td:nth-child(6) a'
     body: 'Some fields have additional configuration available, in which case an "Edit" link is displayed in the "Operations" column.'
   search-api-index-fields-remove:
     id: search-api-index-fields-remove
     plugin: text
-    label: 'Remove field'
+    label: 'Retirer le champ'
     weight: 9
     selector: '.details-wrapper table tbody td:nth-child(7) a'
     body: 'Removes a field from the index again. (Note: Sometimes, a field is required (for example, by a processor) and cannot be removed.)'
   search-api-index-fields-submit:
     id: search-api-index-fields-submit
     plugin: text
-    label: 'Save changes'
+    label: 'Enregistrer les modifications'
     weight: 10
     selector: '#edit-actions-submit'
     body: 'This saves all changes made to the fields for this index. Until this button is pressed, all added, changed or removed fields will only be stored temporarily and not effect the actual index used in the rest of the site.'
   search-api-index-fields-cancel:
     id: search-api-index-fields-cancel
     plugin: text
-    label: 'Cancel changes'
+    label: 'Annuler les modifications'
     weight: 10
     selector: '#edit-actions-cancel'
     body: 'If you have made changes to the index''s fields but not yet saved them, the "Cancel" link lets you discard those changes.'

@@ -1,5 +1,5 @@
 uuid: 10682286-7671-4ea4-899d-99759668a456
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -18,32 +18,32 @@ tips:
     plugin: text
     label: 'Information about a server'
     weight: 1
-    body: 'This page shows a summary of a search server.'
+    body: "Cette page affiche le résumé d'un serveur de recherche."
   search-api-server-status:
     id: search-api-server-status
     plugin: text
-    label: Status
+    label: État
     weight: 2
     selector: .search-api-server-summary--status
-    body: 'Shows whether the server is currently enabled or disabled.'
+    body: 'Indique si le serveur est actuellement activé ou désactivé.'
   search-api-server-backend:
     id: search-api-server-backend
     plugin: text
-    label: 'Backend class'
+    label: 'Type de backend'
     weight: 3
     selector: .search-api-server-summary--backend
-    body: 'The backend plugin used for this server. The backend plugin determines how items are indexed and searched – for example, using the database or an Apache Solr server.'
+    body: 'Le plugin de backend utilisé pour ce serveur. Le plugin de backend détermine comment les éléments sont indexés et recherchés — par exemple, en utilisant la base de données ou un serveur Apache Solr.'
   search-api-server-indexes:
     id: search-api-server-indexes
     plugin: text
-    label: 'Search indexes'
+    label: 'Indexes de recherche'
     weight: 4
     selector: .search-api-server-summary--indexes
-    body: 'Lists all search indexes that are attached to this server.'
+    body: 'Répertorie tous les index de recherche qui sont rattachés à ce serveur.'
   search-api-server-clear:
     id: search-api-server-clear
     plugin: text
-    label: 'Delete all indexed data'
+    label: 'Supprimer toutes les données indexées'
     weight: 5
     selector: '#edit-clear'
-    body: "This will permanently remove all data currently indexed on this server for indexes that aren't read-only. Items are queued for reindexing. Until reindexing occurs, searches for the affected indexes will not return any results."
+    body: "Ceci retirera définitivement toutes les données actuellement indexées sur ce serveur pour les index qui ne sont pas en lecture seule. Les éléments sont mis en attente pour la réindexation. Jusqu'à ce que la réindexation se produise, les recherches pour les index concernés ne renverront aucun résultat."

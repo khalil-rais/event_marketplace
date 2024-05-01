@@ -1,5 +1,5 @@
 uuid: 82d7b850-a40d-4832-b4d1-614fe1351db6
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,7 +8,7 @@ dependencies:
 _core:
   default_config_hash: 8rVcRXLnTAEoWs7zl8du-7RIUnayqUcGYnvb3JT21-o
 id: time_zones
-label: 'Time zones'
-category: 'Date and time'
+label: 'Fuseaux horaires'
+category: 'Date et heure'
 likert: false
 options: ''

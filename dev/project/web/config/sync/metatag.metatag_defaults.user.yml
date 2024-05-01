@@ -1,11 +1,11 @@
 uuid: 36d3e807-db69-4bcb-8580-862b00b1951e
-langcode: en
+langcode: fr
 status: true
 dependencies: {  }
 _core:
   default_config_hash: MvQPTbQx0Vxwy0ordSHyixdZmLCMpvMdLD69dlwkrKc
 id: user
-label: User
+label: Utilisateur
 tags:
   canonical_url: '[user:url]'
   description: '[site:name]'

@@ -1,5 +1,5 @@
 uuid: a33d09a7-3fe0-415b-a370-53114d75443e
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: PEUoedWrfYEX7oZ8CcOukfBTVxar1cPSROX8534esuU
 id: titles
-label: Titles
-category: Demographic
+label: Titres
+category: Démographique
 likert: false
 options: |
   Miss: Miss

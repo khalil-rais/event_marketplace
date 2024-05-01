@@ -1,5 +1,5 @@
 uuid: 3a6e9890-8c06-418b-9337-ff819927d615
-langcode: en
+langcode: fr
 status: true
 dependencies:
   module:
@@ -16,7 +16,7 @@ provider: null
 plugin: search_form_block
 settings:
   id: search_form_block
-  label: 'Search form (narrow)'
+  label: 'Formulaire de recherche (étroit)'
   label_display: '0'
   provider: search
   page_id: ''

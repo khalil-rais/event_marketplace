@@ -1,5 +1,5 @@
 uuid: 9de16666-49a7-46d9-a587-47238c61cdfb
-langcode: en
+langcode: fr
 status: true
 dependencies:
   enforced:
@@ -8,8 +8,8 @@ dependencies:
 _core:
   default_config_hash: mII4acOv33s-j8PINywrCag4OITbeJGxdPO373dnHHw
 id: education
-label: Education
-category: Demographic
+label: Éducation
+category: Démographique
 likert: false
 options: |
   High School: High School
