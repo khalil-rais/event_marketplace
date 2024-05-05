@@ -224,18 +224,21 @@
                 '#title' => 'Société',
                 //'#default_value' => $data['societe'] ?? '',
                 '#default_value' => $session->get('customer_societe'),
+                '#required' => true,
             ];
             $form['customer_telephone'] = [
                 '#type' => 'textfield',
                 '#title' => 'Téléphone',
                 //'#default_value' => $data['telephone'] ?? '',
                 '#default_value' => $session->get('customer_telephone'),
+                '#required' => true,
             ];
             $form['customer_email'] = [
                 '#type' => 'email',
                 '#title' => 'E-mail',
                 //'#default_value' => $data['email'] ?? '',
                 '#default_value' => $session->get('customer_email'),
+                '#required' => true,
             ];
 
             $form['process_workflow'] = [
@@ -303,8 +306,8 @@
                     $step_1_data["date_flexible"] = "Non";
                 }
                 $services_souhaites = [
-                    1 => 'Salle de Réunion', 
-                    2 => 'Hébgergement',
+                    1 => 'Salle de R&eacute;union', 
+                    2 => 'H&eacute;bgergement',
                     3 => 'Restauration', 
                 ];
                 foreach($step_1_data["services_souhaites"] as $key => $value){
@@ -316,34 +319,38 @@
                     }
                 }
                 $step_1_data["services_souhaites"] = implode (', ', $step_1_data["services_souhaites"]);
-                $step_1_data["demandes_specifiques"] = "Mes Demandes Spécifiques";
+                $step_1_data["demandes_specifiques"] = "Mes Demandes Sp&eacute;cifiques";
 
-                $texte_html= '<p>Madame / Monsieur,</p>
-                <p>Nous accusons réception de votre demande de Devis dont voici le récapitulatif:</p>
-                <p><span><strong>Nom de votre évènement</strong>:</span>'. $step_1_data["nom_evt"] . ' </p>'.
-                '<p><span><strong>Type de votre évènement</strong>:</span>'. $step_1_data["type_evt"] . ' </p>'.
-                '<p><span><strong>Lieu sélectionné</strong>:</span>'. $step_1_data["fiche_infos"] . ' </p>'.
-                '<p><span><strong>Nombre de Participants</strong>:</span>'. $step_1_data["nombre_participant"] . ' </p>'.
-                '<p><span><strong>Destination Souhaitée</strong>:</span>'. $step_1_data["destination_souhaitee"] . ' </p>'.
-                '<p><span><strong>Budget</strong>:</span>'. $step_1_data["budget"] . ' </p>'.
-                '<p><span><strong>Lieu de votre dernier évènement</strong>:</span>'. $step_1_data["lieu_dernier_evt"] . ' </p>'.
-                '<p><span><strong>Date Début</strong>:</span>'. $step_1_data["date_debut"] . ' </p>'.
-                '<p><span><strong>Date Fin</strong>:</span>'. $step_1_data["date_fin"] . ' </p>'.
-                '<p><span><strong>Dates Flexibles</strong>:</span>'. $step_1_data["date_flexible"] . ' </p>'.
-                '<p><span><strong>Services Souhaités</strong>:</span>'. $step_1_data["services_souhaites"] . ' </p>'.
-                '<p><span><strong>Demandes Spécifiques</strong>:</span>'. $step_1_data["demandes_specifiques"] . ' </p>'.
+                $texte_html= '
+                <p>R&eacute;ception de demande de Devis:</p>
+                <p><span><strong>Nom de votre &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["nom_evt"]) . ' </p>'.
+                '<p><span><strong>Type de votre &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["type_evt"]) . ' </p>'.
+                '<p><span><strong>Lieu s&eacute;lectionn&eacute;</strong>:</span>'. htmlspecialchars($step_1_data["fiche_infos"]) . ' </p>'.
+                '<p><span><strong>Nombre de Participants</strong>:</span>'. htmlspecialchars($step_1_data["nombre_participant"]) . ' </p>'.
+                '<p><span><strong>Destination Souhait&eacute;e</strong>:</span>'. htmlspecialchars($step_1_data["destination_souhaitee"]) . ' </p>'.
+                '<p><span><strong>Budget</strong>:</span>'. htmlspecialchars($step_1_data["budget"]) . ' </p>'.
+                '<p><span><strong>Lieu de votre dernier &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["lieu_dernier_evt"]) . ' </p>'.
+                '<p><span><strong>Date D&eacute;but</strong>:</span>'. htmlspecialchars($step_1_data["date_debut"]) . ' </p>'.
+                '<p><span><strong>Date Fin</strong>:</span>'. htmlspecialchars($step_1_data["date_fin"]) . ' </p>'.
+                '<p><span><strong>Dates Flexibles</strong>:</span>'. htmlspecialchars($step_1_data["date_flexible"]) . ' </p>'.
+                '<p><span><strong>Services Souhait&eacute;s</strong>:</span>'. htmlspecialchars($step_1_data["services_souhaites"]) . ' </p>'.
+                '<p><span><strong>Demandes Sp&eacute;cifiques</strong>:</span>'. htmlspecialchars($step_1_data["demandes_specifiques"]) . ' </p>'.
                 
-                '<p><span><strong>Prénom</strong>:</span>'. $step_2_data["customer_prenom"] . ' </p>'.
-                '<p><span><strong>Nom</strong>:</span>'. $step_2_data["customer_nom"] . ' </p>'.
-                '<p><span><strong>Société</strong>:</span>'. $step_2_data["customer_societe"] . ' </p>'.
-                '<p><span><strong>Téléphone</strong>:</span>'. $step_2_data["customer_telephone"] . ' </p>'.
-                '<p><span><strong>E-Mail</strong>:</span>'. $step_2_data["customer_email"] . ' </p>'.
-
-                '<p>Nous vous remercions de votre demande et reviendrons vers vous dans les plus brefs délais.</p><p><em>Bien Cordialement,</em><br /></p>';
+                '<p><span><strong>Pr&eacute;nom</strong>:</span>'. htmlspecialchars($step_2_data["customer_prenom"]) . ' </p>'.
+                '<p><span><strong>Nom</strong>:</span>'. htmlspecialchars($step_2_data["customer_nom"]) . ' </p>'.
+                '<p><span><strong>Soci&eacute;t&eacute;</strong>:</span>'. htmlspecialchars($step_2_data["customer_societe"]) . ' </p>'.
+                '<p><span><strong>T&eacute;l&eacute;phone</strong>:</span>'. htmlspecialchars($step_2_data["customer_telephone"]) . ' </p>'.
+                '<p><span><strong>E-Mail</strong>:</span>'. htmlspecialchars($step_2_data["customer_email"]) . ' </p>';
                 $titre_mail = 'Confirmation Devis';
-                if(!empty($step_2_data["customer_email"])){
-                    $service_handling->_notification_mail_smtp ($step_2_data["customer_email"],$to_cc,$texte_html,$titre_mail );
+
+                $sending_result = $service_handling->_notification_mail_smtp ($step_2_data["customer_email"],$to_cc,$texte_html,$titre_mail );
+                if($sending_result == 0){
+                    $this->messenger()->addMessage('Votre demande de devis a été envoyée avec succès. Nous revenons vers vous par e-mail ou par téléphone concernant l\'offre.');
                 }
+                else{
+                    $this->messenger()->addMessage('Erreur lors de l\'envoi du Devis. Veuillez refaire votre saisie.', 'error');
+                }
+
             }
         }
     }

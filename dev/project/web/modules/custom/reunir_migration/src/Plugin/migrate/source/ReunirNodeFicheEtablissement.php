@@ -175,6 +175,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     // Remove entries whose title is empty.
     $nom = $row->getSourceProperty('nom');
     if(empty($nom)){
+      var_dump ("Degage 1");
       return false;
     }
 
@@ -337,12 +338,37 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'logo1',
       'logo2'
     ];
-    foreach ($logos as $logosValue){
-      if(!empty($row->getSourceProperty($logosValue))){
-        $file_source[] = $row->getSourceProperty($logosValue);
+    $prefix = '/home/reunirse/www/dev/reunir/dev/';
+    $query = $this->select('catalogue_etablissement', 'n')
+    ->fields('n',['logo','logo1','logo2']);
+    $query->leftJoin(
+    'catalogue_fiche', 
+    'catalogue_fiche', 
+    'catalogue_fiche.id = n.fiche_id');
+    $query->leftJoin(
+    'catalogue_dossier', 
+    'catalogue_dossier', 
+    'catalogue_dossier.id = catalogue_fiche.num_dossier_id');
+
+    
+    $query->condition('catalogue_dossier.num_dossier', $num_dossier);
+    $tags = $query->execute()->fetchAll();
+
+  $tags_ordered = [];    
+  if(count($tags) > 0){
+    foreach ($tags as $values){
+      foreach ($logos as $logosValue){
+        if(!empty($values[$logosValue])){
+          $file_source[$logosValue] = $prefix . $values[$logosValue];
+        }
       }
     }
+  }
+  if(!empty($file_source)){
     $row->setSourceProperty('file_source', $file_source);
+  }
+
+    
 
     return parent::prepareRow($row);
   }
@@ -808,16 +834,20 @@ limit 20
 SELECT 
   n.__id AS "__id",
   catalogue_fiche.__id,
-  catalogue_contenueditorial.*
+  catalogue_contenueditorial.*,
+  n.logo
 FROM
 catalogue_etablissement n
-LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
-LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
-LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
-LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
-LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+LEFT JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
 
+where num_dossier = 2682
+and 
+catalogue_contenueditorial.type = 1
 limit 20
 
 
@@ -836,3 +866,61 @@ limit 20
 +------------------------------------------+---------+--------+------+---------+---------+-----------------------------------------+-------------+------+----------------------------------------+-------+-------+
 
 */
+
+/*
+SELECT logo, logo1, logo2 
+FROM catalogue_etablissement 
+where num_dossier = 2682
+
+*/
+
+
+
+ /*
+SELECT 
+  n.logo, 
+  n.logo1, 
+  n.logo2 
+
+FROM
+catalogue_etablissement n
+LEFT JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+
+where num_dossier = 2682
+
+limit 20
+
+
+ */
+
+ /*
+      $query = $this->select('catalogue_etablissement', 'n')
+      ->fields('n',['logo','logo1','logo2']);
+      $query->leftJoin(
+      'catalogue_fiche', 
+      'catalogue_fiche', 
+      'catalogue_fiche.id = n.fiche_id');
+      $query->leftJoin(
+      'catalogue_dossier', 
+      'catalogue_dossier', 
+      'catalogue_dossier.id = catalogue_fiche.num_dossier_id');
+
+      
+      $query->condition('catalogue_dossier.num_dossier', $num_dossier);
+      $tags = $query->execute()->fetchAll();
+
+    $tags_ordered = [];    
+    if(count($tags) > 0){
+      foreach ($tags as $values){
+        if(isset($values['logo'])){
+          $tags_ordered[$values['index']] = [
+            'value' => $values['id']
+          ];
+        }
+      }
+      ksort($tags_ordered);
+    }
+
+
+ */
