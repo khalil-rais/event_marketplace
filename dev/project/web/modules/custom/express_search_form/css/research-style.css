@@ -25,10 +25,6 @@
 
 }
 
-.express-search-form .btn.btn-primary-theme {
-    margin-left: -40px;
-}
-
 .express-search-form .btn-group,
 .express-search-form .btn-group-vertical {
     width: 100%;
@@ -302,7 +298,8 @@
     height: 69px;
 }
 
-.express-search-form .search-box input[type=text] {
+.express-search-form .search-box input[type=text],
+#home .express-search-form .search-box .form-item-reunion-search-location input.search-input {
     display: block;
     position: relative;
     padding: 1rem 3.5rem 1rem 3.5rem;
