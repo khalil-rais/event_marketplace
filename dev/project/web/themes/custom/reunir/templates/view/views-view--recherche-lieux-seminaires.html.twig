@@ -37,6 +37,7 @@
     'view-id-' ~ id,
     'view-display-id-' ~ display_id,
     dom_id ? 'js-view-dom-id-' ~ dom_id,
+    user.hasPermission('administer nodes') ? 'admin-user',
   ]
 %}
 <div{{ attributes.addClass(classes) }}>
