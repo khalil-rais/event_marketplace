@@ -1,0 +1,17 @@
+# Migration for contact persons
+id: reunir_contact
+label: Contact person
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_contact
+
+destination:
+  plugin: entity_reference_revisions:paragraph
+  default_bundle: contact
+
+process:
+  field_text_mono_1: nom_prenom
+  field_poste: catalogue_typecontact_id
+
+migration_dependencies: { }
