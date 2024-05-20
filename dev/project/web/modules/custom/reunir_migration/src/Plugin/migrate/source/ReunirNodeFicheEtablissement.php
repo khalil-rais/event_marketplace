@@ -44,13 +44,11 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'latitude',
       'fiche_id',
       'type',
-      'logo',
-      'logo1',
-      'logo2',
     ]);
+
     $query->fields('geo_pays',['iso1']);
     $query->fields('catalogue_contenueditorialtranslation',['texte']);
-    $query->fields('catalogue_fiche',['surface','display','slug','num_dossier_id']);
+    $query->fields('catalogue_fiche',['pdf','surface','display','slug','num_dossier_id']);
     $query->addField('catalogue_fiche','id','catalogue_fiche_id');
     $query->fields('catalogue_dossier',['num_dossier']);
     
@@ -64,13 +62,12 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     //'catalogue_millesime.id = catalogue_fiche.millesime_id');
 
 
-    //$query->condition('n.id', ['8891885','8889302','403'], 'IN');
     //$query->condition('n.id', ['8891885'], 'IN');
-    $query->condition('num_dossier', ['2682'], 'IN');
+    //$query->condition('num_dossier', ['336','1229'], 'IN');
     $query->isNotNull('n.nom');
     $query->condition('catalogue_contenueditorial.type', '1');
 
-    //$query->condition('display', 1);
+    //$query->condition('catalogue_fiche.display', 1);
     //$query->condition('catalogue_contenueditorialtranslation.language_id', 1);
     //$Group = $query->orConditionGroup()
     //->condition('catalogue_millesime.contentType', 'web')
@@ -173,12 +170,43 @@ class ReunirNodeFicheEtablissement extends SqlBase {
   public function prepareRow(Row $row) {
 
     // Remove entries whose title is empty.
+    //var_dump("prepareRow 1");
     $nom = $row->getSourceProperty('nom');
     if(empty($nom)){
-      var_dump ("Degage 1");
+      //var_dump("Empty name");
       return false;
     }
 
+
+    // Check if the id is the max of the list
+    //var_dump("prepareRow 2");
+    if(empty($row->getSourceProperty('num_dossier'))){
+      //var_dump("Empty num dossier");
+      return false;
+    }
+    $query = $this->select('catalogue_etablissement', 'catalogue_etablissement');
+    $query->fields('catalogue_dossier',['num_dossier']);
+    $query->addExpression('MAX([catalogue_etablissement].[id])', 'id');
+
+    $query->leftJoin('catalogue_fiche', 'catalogue_fiche','catalogue_fiche.id = catalogue_etablissement.fiche_id');
+    $query->leftJoin('catalogue_dossier', 'catalogue_dossier','catalogue_dossier.id = catalogue_fiche.num_dossier_id');
+    $query->leftJoin('catalogue_contenueditorial', 'catalogue_contenueditorial','catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id');
+
+    $query->condition('catalogue_dossier.num_dossier', [$row->getSourceProperty('num_dossier')], 'IN');
+    $query->condition('catalogue_contenueditorial.type', '1');
+
+    $tags = $query->execute()->fetchAll();
+    if(isset($tags[0]['id'])){
+      if($tags[0]['id'] != $row->getSourceProperty('id')){
+        //This is not the max so we will reject it
+        //var_dump($row->getSourceProperty('id') . " is False.");
+        return false;
+      }
+    }
+    //var_dump($row->getSourceProperty('id') . " is Max for: " . $row->getSourceProperty('num_dossier'));
+
+    // Extracting the number of stars.
+    //var_dump("prepareRow 3");
     $etoiles = $row->getSourceProperty('etoiles');
     if ($etoiles == 0){
       $row->setSourceProperty('etoiles','');
@@ -205,6 +233,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       $row->setSourceProperty('texte',$body);
 
       //Extract the summary
+      //var_dump("prepareRow 4");
       $array_of_words = explode(" ", trim(preg_replace('!\s+!', ' ', strip_tags($summary))));
       $number_of_letters = 0;
       $word_index = 0;
@@ -235,6 +264,16 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     }
 
     $surface = $row->getSourceProperty('surface');
+    /*
+      1: Double page
+      2: Page
+      3: Demi-page
+      4: Quart de page
+      5: Light
+      6: Web
+      7: Gratuit
+      8: Indéfini
+    */
     if(!empty($surface) && $surface == 7){
       $row->setSourceProperty('surface',true);
     }
@@ -243,6 +282,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     }
 
     // Extraction des informations sur la salle.
+    //var_dump("prepareRow 5");
     $query = $this->select('catalogue_salle', 'prgrph')
       ->fields('prgrph',['id','index']);
     $query->condition('prgrph.fiche_id', $row->getSourceProperty('fiche_id'));
@@ -264,32 +304,43 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     $row->setDestinationProperty('salle_infos', $row->getSourceProperty('salle_infos'));
 
     // Extraction des images Carroussel.
+    //var_dump("prepareRow 6");
     $fiche_id = $row->getSourceProperty('fiche_id');
-    if(!empty($fiche_id)){
+    if(!empty($row->getSourceProperty('num_dossier'))){
         $query = $this->select('catalogue_picture', 'fm')
         ->fields('fm',['id','ranking_score']);
         //$query->condition('fm.numDossier', ['15581', '15583'], 'IN');
-        $query->condition('fm.fiche_id', $fiche_id);
+        //$query->condition('fm.fiche_id', $fiche_id);
+        $query->condition('fm.numDossier', $row->getSourceProperty('num_dossier'));
         $tags = $query->execute()->fetchAll();
         $tags_ordered = [];      
         if(count($tags) > 0){
           foreach ($tags as $values){
             if(isset($values['ranking_score'])){
-              $tags_ordered[$values['ranking_score']] = [
-                'value' => $values['id']
-              ];
+              if(!isset($tags_ordered[$values['ranking_score']])){
+                $tags_ordered[$values['ranking_score']] = [
+                  'value' => $values['id']
+                ];
+              }
+              else{
+                $tags_ordered[] = [
+                  'value' => $values['id']
+                ];
+              }
             }
           }
           ksort($tags_ordered);
         }
         // Cancel the insertion as there are no images.
         else{
+          //var_dump("Cancel: no images for " . $row->getSourceProperty('num_dossier'));
           return false;
         }
         $row->setSourceProperty('list_images', $tags_ordered);
         $row->setDestinationProperty('list_images', $row->getSourceProperty('list_images'));
     }
     else{
+      //var_dump("Cancel: no fiches");
       return false;
     }
 
@@ -331,41 +382,176 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     }
 
     //Extracting the group logos
-    //$row->setSourceProperty('file_source', '/var/www/html/uploads/logos/thumb_L9104_30h.png');
-    $file_source = [];
-    $logos = [
-      'logo',
-      'logo1',
-      'logo2'
-    ];
-    $prefix = '/home/reunirse/www/dev/reunir/dev/';
-    $query = $this->select('catalogue_etablissement', 'n')
-    ->fields('n',['logo','logo1','logo2']);
-    $query->leftJoin(
-    'catalogue_fiche', 
-    'catalogue_fiche', 
-    'catalogue_fiche.id = n.fiche_id');
-    $query->leftJoin(
-    'catalogue_dossier', 
-    'catalogue_dossier', 
-    'catalogue_dossier.id = catalogue_fiche.num_dossier_id');
+    //var_dump("prepareRow 9");
+    $num_dossier = $row->getSourceProperty('num_dossier');
+    if(!empty($num_dossier)){
+      $file_source = [];
+      $logos = [
+        'logo',
+        'logo1',
+        'logo2',
+      ];
+      $logos_test = [
+        'logo_test_id',
+        'logo1_test_id',
+        'logo2_test_id',
+      ];
+      //$prefix = '/home/reunirse/www/dev/reunir/dev/';
+      $prefix = '/home/reunir/www/www/dev/';
 
-    
-    $query->condition('catalogue_dossier.num_dossier', $num_dossier);
-    $tags = $query->execute()->fetchAll();
+      $query = $this->select('catalogue_etablissement', 'n')
+      ->fields('n',['id','logo','logo1','logo2',
+      'logo_test_id','logo1_test_id','logo2_test_id']);
 
-  $tags_ordered = [];    
-  if(count($tags) > 0){
-    foreach ($tags as $values){
-      foreach ($logos as $logosValue){
-        if(!empty($values[$logosValue])){
-          $file_source[$logosValue] = $prefix . $values[$logosValue];
+      $query->leftJoin(
+      'catalogue_fiche',
+      'catalogue_fiche',
+      'catalogue_fiche.id = n.fiche_id');
+      $query->leftJoin(
+      'catalogue_dossier',
+      'catalogue_dossier',
+      'catalogue_dossier.id = catalogue_fiche.num_dossier_id');
+
+      $query->condition('catalogue_dossier.num_dossier', $num_dossier);
+      $tags = $query->execute()->fetchAll();
+
+      $tags_ordered = [];
+      if(count($tags) > 0){
+        $file_source = [];
+        foreach ($tags as $values){
+          //Parcourir les logos de base
+          foreach ($logos as $logosValue){
+            if(!empty($values[$logosValue])){
+              $file_name = explode(".", $values[$logosValue]);
+              if(isset($file_name[0]) && file_exists($prefix . $values[$logosValue])){
+                $file_source[strtolower($file_name[0])] = [
+                  'source' => $prefix . $values[$logosValue],
+                  'title' => '',
+                  'alt' => '',
+                ];
+              }
+            }
+          }
+        }
+
+        //Parcourir les logos test
+        foreach ($tags as $values){
+          foreach ($logos_test as $logosValue){
+            if(!empty($values[$logosValue])){
+              $query = $this->select('catalogue_logo', 'n')
+              ->fields('n',['image_web','label']);
+              $query->condition('n.id', $values[$logosValue]);
+              $tags_tmp = $query->execute()->fetchAll();
+              if(count($tags_tmp) > 0){
+                //var_dump("Query Result");
+                //var_dump($tags_tmp);
+                foreach ($tags_tmp as $tags_tmp_value){
+                  $file_name = explode(".", $tags_tmp_value['image_web']);
+                  if(isset($file_name[0]) && file_exists($prefix . $tags_tmp_value['image_web']) )
+                  $file_source[strtolower($file_name[0])] = [
+                    'source' => $prefix . $tags_tmp_value['image_web'],
+                    'title' => $tags_tmp_value['label'] ? $tags_tmp_value['label']: '',
+                    'alt' => $tags_tmp_value['label'] ? $tags_tmp_value['label']: '',
+                  ];
+                }
+              }
+            }
+          }
         }
       }
+      if(!empty($file_source)){
+        $file_source =  array_values($file_source);
+        $row->setSourceProperty('file_source', $file_source);
+      }
     }
+
+  //Extracting of fiches ids
+  if(!empty($num_dossier)){
+
+    $query = $this->select('catalogue_contenueditorial', 'n');
+
+    $query->fields('n', [
+      'fiche_id',
+    ]);
+
+    $query->leftJoin(
+      'catalogue_etablissement',
+      'catalogue_etablissement',
+      'catalogue_etablissement.fiche_id = n.fiche_id'
+    );
+    $query->leftJoin(
+      'catalogue_fiche',
+      'catalogue_fiche',
+      'catalogue_fiche.id = catalogue_etablissement.fiche_id'
+    );
+    $query->leftJoin(
+      'catalogue_dossier',
+      'catalogue_dossier',
+      'catalogue_dossier.id = catalogue_fiche.num_dossier_id'
+    );
+
+
+    //$query->condition('n.fiche_id', ['9379'], 'IN');
+    $query->condition('n.type', '1', '<>');
+    $query->condition('catalogue_dossier.num_dossier', $num_dossier);
+    $query->condition('catalogue_fiche.display', '1');
+    //$query->condition('catalogue_etablissement.fiche_id', $row->getSourceProperty('fiche_id'));
+
+    $query->condition('n.type', '1', '<>');
+    $query->orderBy('n.fiche_id', 'ASC');
+
+    $query->distinct();
+
+    $tags = $query->execute()->fetchAll();
+
+    $tags_ordered = [];
+    $fiche_id_list = [];
+    if(count($tags) > 0){
+      foreach ($tags as $values){
+        // add the fiche id into a list
+        $fiche_id_list[] = $values['fiche_id'];
+        //$fiche_id_list[0] = $values['fiche_id'];
+      }
+    }
+    //$fiche_id_list = '835';
+    $row->setSourceProperty('fiche_id_list', $fiche_id_list);
   }
-  if(!empty($file_source)){
-    $row->setSourceProperty('file_source', $file_source);
+
+  //Ajout du prefixe pour le fichier pdf
+  //var_dump("prepareRow 10");
+  if(!empty($row->getSourceProperty('pdf')) && file_exists($prefix . $row->getSourceProperty('pdf'))){
+    $row->setSourceProperty('pdf', $prefix . $row->getSourceProperty('pdf'));
+  }
+  elseif(file_exists($prefix . 'uploads/fiches/' . $num_dossier . '/pdf/' . $num_dossier . '.pdf')) {
+    $row->setSourceProperty('pdf', $prefix . 'uploads/fiches/' . $num_dossier . '/pdf/' . $num_dossier . '.pdf');
+  }
+
+  //Ajout des informations des personnes de contact
+  //var_dump("prepareRow 11");
+  if(!empty($row->getSourceProperty('id'))){
+
+    $query = $this->select('catalogue_contact', 'catalogue_contact')
+    ->fields('catalogue_contact',['id','etablissement_id','nom_prenom','telephone', 'portable','email','fax'])
+    ->fields('catalogue_typecontact',['nom']);
+    $query->leftJoin(
+    'catalogue_typecontact',
+    'catalogue_typecontact',
+    'catalogue_typecontact.id = catalogue_contact.type_id');
+    $query->condition('catalogue_contact.etablissement_id', $row->getSourceProperty('id'));
+    $query->condition('catalogue_typecontact.language_id', '1');
+
+    $tags = $query->execute()->fetchAll();
+    $contact_id_list = [];
+    if(count($tags) > 0){
+      var_dump("contact tags");
+      var_dump($tags);
+      foreach ($tags as $values){
+        // add the fiche id into a list
+        $contact_id_list[] = $values['id'];
+      }
+    }
+    $row->setSourceProperty('contact_id', $contact_id_list);
+    //$row->setDestinationProperty('meeting_facilities_id', $row->getSourceProperty('meeting_facilities_id'));
   }
 
     
@@ -407,6 +593,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'surface' => $this->t('Surface Gratuite'),
       'salle_infos' => $this->t('Informations Salles'),
       'list_images' => $this->t('Liste des Images'),
+      'pdf' => $this->t('Brochure'),
     ];
     return $fields;
   }
@@ -835,7 +1022,9 @@ SELECT
   n.__id AS "__id",
   catalogue_fiche.__id,
   catalogue_contenueditorial.*,
-  n.logo
+  n.logo,
+  n.logo1,
+  n.logo2
 FROM
 catalogue_etablissement n
 LEFT JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
@@ -845,10 +1034,8 @@ LEFT JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
 LEFT JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
 LEFT JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
 
-where num_dossier = 2682
-and 
-catalogue_contenueditorial.type = 1
-limit 20
+where num_dossier = 1232
+limit 20;
 
 
  */
