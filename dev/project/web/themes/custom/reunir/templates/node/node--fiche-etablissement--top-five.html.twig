@@ -42,47 +42,43 @@
   ]
   %}
 <div class="line-search-item">
-  <div>
-    <div class="">
-      <div {{ attributes.addClass(classes)}}>
-        {{ content.field_image_multi_1 }}
-        <div class="card-out">
-          <h4>{{ label }}</h4>
-          <div class="icons">
-            {{ content.field_integer_mono_5 }}
-            {{ content.field_integer_mono_1 }}
-          </div>
-          {{ content.field_integer_mono_4 }}
-          <a class="body-link" href="{{ url }}">{{ node.body.summary }} <i class="fa fa-arrow-right"></i></a>
-          {#<a href="{{ url }}"></a>#}
-          <div class="card-btm-option">      
-            {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}
-            <!-- AddToAny BEGIN -->
-          
-          
-            <button type="button" class="btn btn-link" data-toggle="modal" data-target="#socialLink"><img src="/themes/custom/reunir/images/share-item.svg">Partager</button>
-            <a href="{{ url }}" class=""><img src="/themes/custom/reunir/images/star.svg">Découvrir</a>
-          
-            <!-- Modal -->
-            <div class="modal fade" id="socialLink" tabindex="-1" role="dialog" aria-labelledby="socialLink" aria-hidden="true">
-              <div class="modal-dialog modal-sm" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h4 class="modal-title" id="myLargeModalLabel">Partager sur les Réseaux Sociaux</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                    </button>
-                  </div>                  
-                  <div class="modal-body a2a_kit a2a_kit_size_32 a2a_default_style"
-                    data-a2a-url="{{ url }}" 
-                    data-a2a-title="{{ label }}" 
-                    >
-                      <a class="a2a_dd"></a>
-                      <a class="a2a_button_facebook"></a>
-                      <a class="a2a_button_linkedin"></a>
-                      <a class="a2a_button_x"></a>              
-                  </div>
-                </div>
+  <div {{ attributes.addClass(classes)}}>
+    {{ content.field_image_multi_1 }}
+    <div class="card-out">
+      <h4 class="card-title">{{ label }}</h4>
+      <div class="icons">
+        <div class="stars-icons">
+          {{ content.field_integer_mono_5 }}
+        </div>
+        {{ content.field_integer_mono_1 }}
+      </div>
+      {{ content.field_integer_mono_4 }}
+      <a class="body-link" href="{{ url }}">{{ node.body.summary | raw }} <i class="fa fa-arrow-right"></i></a>
+      {#<a href="{{ url }}"></a>#}
+      <div class="card-btm-option">
+        {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}
+        <!-- AddToAny BEGIN -->
+        <button type="button" class="btn btn-link" data-toggle="modal" data-target="#socialLink"><img src="/themes/custom/reunir/images/share-item.svg">Partager</button>
+        <a href="{{ url }}" class=""><img src="/themes/custom/reunir/images/star.svg">Découvrir</a>
+
+        <!-- Modal -->
+        <div class="modal fade" id="socialLink" tabindex="-1" role="dialog" aria-labelledby="socialLink" aria-hidden="true">
+          <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h4 class="modal-title" id="myLargeModalLabel">Partager sur les Réseaux Sociaux</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body a2a_kit a2a_kit_size_32 a2a_default_style"
+                data-a2a-url="{{ url }}"
+                data-a2a-title="{{ label }}"
+                >
+                  <a class="a2a_dd"></a>
+                  <a class="a2a_button_facebook"></a>
+                  <a class="a2a_button_linkedin"></a>
+                  <a class="a2a_button_x"></a>
               </div>
             </div>
           </div>
