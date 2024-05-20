@@ -92,7 +92,7 @@
 <div class="contact-info contact-items">
   <span>Email :</span>
   {% for item in items %}
-    {{ item.content }}
+    <a href="mailto:{{ item.content }}">{{ item.content }}</a>
   {% endfor %}
   {#<span>Email :</span> Commercial1.max@mileade.com#}
 </div>
