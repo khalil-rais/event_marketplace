@@ -83,6 +83,6 @@
 <div class="contact-info contact-items">
   <span>Web : </span>
   {% for item in items %}
-    {{ item.content['#title'] }}
+    <a href="{{ item.content['#url'] }}">{{ item.content['#url'] }}</a>
   {% endfor %}
 </div>
