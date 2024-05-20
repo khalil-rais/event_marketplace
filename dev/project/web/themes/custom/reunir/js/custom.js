@@ -13,19 +13,19 @@
 	});
 
 	$(".popup-card, .popup-card *").click(function(){
-		console.log("Propagate 15");
+		//console.log("Propagate 15");
 		$(this).find(".form-radio.form-check-input").click();
 		event.stopPropagation();
 	});
 
 	$(".mini-devis-form .popup-card .form-radio.form-check-input").click(function(event){
-		console.log("Propagate 25");
+		//console.log("Propagate 25");
 		if($(this).parents('.popup-card').hasClass('hovered')){
-			console.log("Propagate 35");
+			//console.log("Propagate 35");
 			$(this).parents('.popup-card').removeClass('hovered');			
 		}
 		else{
-			console.log("Propagate 45");
+			//console.log("Propagate 45");
 			$(this).parents('.lieu-cards').find(".popup-card").removeClass('hovered');
 			$(this).parents('.popup-card').addClass('hovered');
 		}
@@ -43,7 +43,7 @@
 		else{
 			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- Sélectionner les services  --");
 		}
-		console.log("Propagate 350:" + number_of_services);
+		//console.log("Propagate 350:" + number_of_services);
 
 	});
 	  
@@ -95,7 +95,7 @@
 				slidesToScroll: 1,
 				arrows: true,
 				infinite: true,
-				autoplay: false,
+				autoplay: true,
 				responsive: [
 					{
 						breakpoint: 991,
@@ -114,14 +114,16 @@
 					{
 						breakpoint: 767,
 						settings: {
-							slidesToShow: 2,
+							arrows: false,
+							slidesToShow: 1,
 							slidesToScroll: 1,
 						}
 					},
 					{
 						breakpoint: 576,
 						settings: {
-							slidesToShow: 2,
+							arrows: false,
+							slidesToShow: 1,
 							slidesToScroll: 1,
 						}
 					}
