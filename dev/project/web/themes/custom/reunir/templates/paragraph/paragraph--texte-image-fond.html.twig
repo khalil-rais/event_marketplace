@@ -40,11 +40,15 @@
 #}
 
 {% if elements["field_image_fond"] == "1" %}
+{#Mode 16/9#}
   <section id="assistant" class="full-width-box">
     <div class="container">
       <div class="title">{{ content.field_text_mono_1 }}</div>
       <div class="sub-title">{{ content.field_text_mono_2 }}</div>
-      {{ content.field_image_mono_1 }}
+      <picture>
+        <source media="(max-width:768px)" srcset="{{file_url(elements["file_uri_mobile"])}}">
+        {{ content.field_image_mono_1 }}
+      </picture>      
       <div class="end">
         <div class="assist-content">
           {{ content.field_html_mono_1 }}
@@ -53,6 +57,7 @@
     </div>
   </section>
 {% elseif elements["field_image_fond"] == "2" %}
+{#Image Libre#}
   <div id="main">
     <section id="splitters" class="splitters">
       <div class="container">
@@ -81,6 +86,7 @@
     </section>
   </div>
 {% elseif elements["field_image_fond"] == "3" %}
+{#Hauteur Minimale#}
   <div id="main">
     <section id="splitters-full" class="splitters">
       <div class="container">
