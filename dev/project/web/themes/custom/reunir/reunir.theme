@@ -193,22 +193,28 @@ function reunir_preprocess_paragraph__texte_image_fond(&$variables){
                 ->load($variables['elements']['field_image_mono_1'][0]['#item']->get('target_id')->getValue());
         $variables['elements']['file_uri'] = $file->getFileUri();
     }
+    if(isset($variables['elements']['field_image_mono_2'][0]['#item'])){
+        $file = \Drupal::entityTypeManager()
+                ->getStorage('file')
+                ->load($variables['elements']['field_image_mono_2'][0]['#item']->get('target_id')->getValue());
+        $variables['elements']['file_uri_mobile'] = $file->getFileUri();
+    }
 }
 
 //doGetUploadLocation
 //field--paragraph--field-image-mono-1--texte-image-fond.html.twig' 
 //
 function reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond(&$variables){
-    ddl($variables,'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 0');
+    //ddl($variables,'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 0');
     if(isset($variables['element']['#object'])){
-        ddl($variables['element']['#object']->get('field_image_mono_1'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 6');
+        //ddl($variables['element']['#object']->get('field_image_mono_1'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 6');
         //ddl($variables['element']['#object']->get('field_image_mono_1')->get('list'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 8');
         //ddl($variables['element']['#object']->get('field_image_mono_1')->__get('list'),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 8');
         //ddl($variables['element']['#object']->get('field_image_mono_1')->first(),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 9');
         //getUploadLocation
         //ddl($variables['element']['#object']->get('field_image_mono_1')->first()->getUploadLocation(),'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 10');
         $variables['element']['field_image_mono_1'] = $variables['element']['#object']->get('field_image_mono_1')->first()->getUploadLocation();
-        ddl($variables['element'],'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 11');
+        //ddl($variables['element'],'reunir_preprocess_field__paragraph__field_image_mono_1__texte_image_fond 11');
         
         
         //getEntity
@@ -283,13 +289,13 @@ function reunir_preprocess_views_view__recherche_lieux_seminaires(&$variables){
     $variables['#attached']['library'][] =  'reunir/listing_etablissement';
 
     //Load a block
-    //
-    $block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_1');
+    // Deactivated due to this error:  	The "views_exposed_filter_block:recherche_lieux_seminaires-page_1" was not found
+    /*$block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_1');
     if (isset($block)){
         //$variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block_content')->view($block);
         $variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block')->view($block);
         $variables['standard_search_block'] = \Drupal::service('renderer')->renderRoot($variables['standard_search_block']);
-    }
+    }*/
     //
 }
 
@@ -298,6 +304,8 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
     // Get the page number
     $variables['#cache']['contexts'][] = 'url.path';
     $variables['#cache']['contexts'][] = 'url.query_args';
+    $variables['#cache']['tags'][] = 'top_destination_list';
+    //
     $params = $variables['view']->getRequest()->query->all();
 
     if(!isset($params['page']) || $params['page'] == '0' ){
@@ -328,7 +336,22 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
         }
         if (isset($params['field_integer_mono_1_value'])){
             // Fetching destinations whose capacity is smaller than the criteria.
-            $query->condition('field_capacite', $params['field_integer_mono_1_value'],'>=');
+            $condition1 = $query->andConditionGroup()
+                ->condition('field_capacite', $params['field_integer_mono_1_value'],'<=')
+                ->condition('field_capacite_maximale', $params['field_integer_mono_1_value'],'>=');
+
+            $condition2 = $query->andConditionGroup()
+                ->condition('field_capacite', $params['field_integer_mono_1_value'],'<=')
+                ->condition('field_capacite_maximale', NULL,'IS NULL');
+
+            $condition3 = $query->andConditionGroup()
+                ->condition('field_capacite', NULL,'IS NULL')
+                ->condition('field_capacite_maximale', $params['field_integer_mono_1_value'],'>=');
+            $orGroup = $query->orConditionGroup()
+                ->condition($condition1)
+                ->condition($condition2)
+                ->condition($condition3);
+            $query->condition($orGroup);
         }
         // Comparing the dates
         $now = new DrupalDateTime('now');
@@ -662,6 +685,27 @@ function reunir_preprocess_node__fiche_etablissement (&$variables) {
     $variables['mini_devis_form'] = \Drupal::formBuilder()->getForm('Drupal\reunir_devis\Form\MiniDevisForm');
     $variables['#attached']['library'][] =  'reunir/fiche_etablissement';
     $variables['#attached']['library'][] =  'reunir/custom';
+    $variables["#cache"]["contexts"][] = 'url';
+
+    if(isset($variables['elements']['#node'])){
+        $longitude = $variables['elements']['#node']->get('field_text_mono_2')->getValue();
+        $latitude = $variables['elements']['#node']->get('field_text_mono_5')->getValue();
+        //ddl($variables,"reunir_preprocess_node__fiche_etablissement");
+        //ddl($longitude,"Longitude");
+        //ddl($latitude,"Latitude");
+        if(isset($longitude[0]['value']) &&
+        $longitude[0]['value'] > -4 &&
+        $longitude[0]['value'] < 13 &&
+        isset($latitude[0]['value']) &&
+        $latitude[0]['value'] > 35 &&
+        $latitude[0]['value'] < 52
+        ){
+            $variables['show_map'] = true;
+        }
+        else{
+            $variables['show_map'] = false;
+        }
+    }
 }
 
 function reunir_preprocess_node__article (&$variables) {
