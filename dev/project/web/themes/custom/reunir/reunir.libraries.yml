@@ -65,6 +65,10 @@ bootstrap_cdn:
 custom:
   js:
     js/reunir.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
 
 listing_etablissement:
   js:
