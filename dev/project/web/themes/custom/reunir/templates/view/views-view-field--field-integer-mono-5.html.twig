@@ -25,13 +25,10 @@
 
 
 
-    {% set stars =  output.__toString()  | integer %}
-    {% if stars > 0 %}
-    
-    <div class="stars-icons">
-      {% for i in 1 .. stars %}
-        <i class="fa fa-star"></i>
-      {% endfor %}  
-    </div>
-    {% endif %}
+  {% set stars =  output.__toString()  | integer %}
+  {% if stars > 0 %}
+    {% for i in 1 .. stars %}
+      <i class="fa fa-star"></i>
+    {% endfor %}
+  {% endif %}  
 
