@@ -28,9 +28,11 @@ function gestion_preprocess_node__fiche_etablissement(&$variables)
   $field_taxo_mono_4 = $variables['node']->get('field_taxo_mono_4');
   if(isset($field_taxo_mono_4)){
     $field_taxo_mono_4 = $field_taxo_mono_4->getValue();
-    if(isset($field_taxo_mono_4[0]['target_id'])){
-      $variables['same_city_fiches'] = getSameCityFiches($variables['node']->id(), $field_taxo_mono_4[0]['target_id']);
-      //ddl($variables['same_city_fiches'],'same_city_fiches');
+    $surface_gratuite = $variables['node']->get('field_boolean_mono_3');
+    if(isset($surface_gratuite) && $surface_gratuite->getValue()[0]['value']){
+      if(isset($field_taxo_mono_4[0]['target_id'])){
+        $variables['same_city_fiches'] = getSameCityFiches($variables['node']->id(), $field_taxo_mono_4[0]['target_id']);
+      }
     }
   }
 }
