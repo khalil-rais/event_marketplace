@@ -88,8 +88,10 @@
             (content.field_text_mono_2 | render != '')
             %}
             <div class="location">
-              <!-- Button trigger modal -->                            
-              <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/location.svg" alt="Localisation Etablissement"> Voir la carte</button>
+              {% if show_map %}
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/location.svg" alt="Localisation Etablissement"><span class="voir_sur_carte"> Voir sur la carte</span></button>
+              {% endif %}
   
               <!-- Modal -->
               <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -113,16 +115,17 @@
           </div>
           
           <div class="custom-tag">
-            {% if content.field_boolean_mono_1.0["#markup"] == "On" %}
+            {% if content.field_boolean_mono_3['#items'].value != '1' %}
               {% set i = 1 %}
               {% for paragraph_item in field_paragraph_multi_2 %}
-                <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
+                <div class="express-access">
+                  <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
+                </div>
                 {% set i = i + 1 %}
               {% endfor %}
             {% endif %}
             {#{ dump(field_paragraph_multi_2) }#}
-          </div>
-            
+          </div>          
           <div class="lieu-row">
             <div class="lieu-img col-md-6">
               {{ content.field_image_multi_1 }}
@@ -138,7 +141,18 @@
               #}
               {{ content.field_image_multi_2 }}
             </div>
-
+            <div class="custom-tag-mobile row">
+              {% if content.field_boolean_mono_3['#items'].value != '1' %}
+                {% set i = 1 %}
+                {% for paragraph_item in field_paragraph_multi_2 %}
+                  <div class="express-access col-6">
+                    <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
+                  </div>
+                  {% set i = i + 1 %}
+                {% endfor %}
+              {% endif %}
+              {#{ dump(field_paragraph_multi_2) }#}
+            </div>  
             <div class="lieu-info col-md-6">
               <div class="title">
                 Devis gratuit 
@@ -165,30 +179,35 @@
           </div>
 
          <div class="lieu-row">
-            <div class="lieu-blc  col-md-6">
-              <div class="title">Services & installations </div>
-              <div class="icons">
-                {{ content.field_tags }}
+            {% if content.field_tags.value | trim is not empty %}
+              <div class="lieu-blc  col-md-6">
+                <div class="title">Services & installations </div>
+                <div class="icons">
+                  {{- content.field_tags -}}
+                </div>
               </div>
-            </div>
+            {% endif %}
 
             <div class="lieu-blc  col-md-6">
               <div class="title">Capacité</div>
               <div class="icons-orange">
                 <div class="star-header"><img class="icon-blue" src="/themes/custom/reunir/images/peoples.svg">{{ content.field_integer_mono_1 }}<span> personnes</span></div>
-                <div class="star-header"><img class="icon-blue" src="/themes/custom/reunir/images/parking.svg">{{ content.field_integer_mono_3 }}<span> places</span></div>
+                <div class="star-header"><img class="icon-blue" src="/themes/custom/reunir/images/salle.svg">{{ content.field_integer_mono_3 }}<span> salles</span></div>
                 <div class="star-header"><img class="icon-blue" src="/themes/custom/reunir/images/sleep-room.svg">{{ content.field_integer_mono_2 }}<span> chambres </div>
               </div>
             </div>
          </div>
 
          <div class="lieu-row">
-          <div class="lieu-blc  col-md-6">
-            <div class="title">Activités </div>
-            <div class="icons">
-              {{ content.field_taxo_multi_1 }}
+          {#Section Activités#}
+          {% if content.field_taxo_multi_1.value | trim is not empty %}
+            <div class="lieu-blc  col-md-6">
+              <div class="title">Activités </div>
+              <div class="icons">
+                {{ content.field_taxo_multi_1 }}
+              </div>
             </div>
-          </div>
+         {% endif %}
 
           <div class="lieu-blc  col-md-6">
             {% if content.field_boolean_mono_3['#items'].value != '1' %}
@@ -256,6 +275,7 @@
       </section>
       
       {% if same_city_fiches is not empty %}
+      <h3>Destinations similaires dans la même région</h3>
         <section id="card-scroll" class="full-width-box cm-padding-bottom-36 card-scroll">
           <div class="wrapper">
             <div class="container">
