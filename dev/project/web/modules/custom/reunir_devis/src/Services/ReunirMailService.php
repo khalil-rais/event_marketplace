@@ -30,13 +30,13 @@ class ReunirMailService
 		$mail->From       = "khalil.rais@reunir.com";
 		$mail->FromName   = "Projet Séminaire";
 		$mail->addCC('khalil.rais@reunir.com', 'khalil rais');		
-		$mail->AddAddress('khalil.rais@reunir.com');
+		$mail->AddAddress('projetseminaire@reunir.com');
 		$mail->Subject = $subject;
 		$mail->MsgHTML($body);
 		$mail->AltBody = strip_tags($body); // optional, comment out and test
 		
 		if ($to_cc != null){		
-			$mail->addCC('khalil.rais@prointernetsolutions.com');
+			$mail->addCC('projetseminaire@reunir.com');
 		}
 		if(!$mail->Send()) {
 			\Drupal::logger('Reunir')->notice('_notification_mail_smtp: '."Mailer Error: " . $mail->ErrorInfo);
