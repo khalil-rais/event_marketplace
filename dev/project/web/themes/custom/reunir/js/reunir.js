@@ -10,39 +10,41 @@
   Drupal.behaviors.mapSystem = {
     attach: function (context, settings) {
 
-        console.log("Initialization");
-        console.log(context);
+        //console.log("Initialization");
+        //console.log(context);
         $(once('myfeature', '#map-element', context)).each(function () {
           if(typeof settings.gestion != 'undefined' &&
           typeof settings.gestion.longitude != 'undefined' &&
-          typeof settings.gestion.latitude != 'undefined' ){    
+          typeof settings.gestion.latitude != 'undefined' ){
             // Creating map options
+            //console.log('Coords are: ' + settings.gestion.longitude + '-' + settings.gestion.latitude + '.');
             var mapOptions = {
-              center: [settings.gestion.longitude, settings.gestion.latitude],
+              //center: [settings.gestion.longitude, settings.gestion.latitude],
+              center: [settings.gestion.latitude, settings.gestion.longitude],
               zoom: 10
-              }          
-             // Creating a map object
-             var map = new L.map('map-element', mapOptions);
-             // Creating a Layer object
-             var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+            }
+            // Creating a map object
+            var map = new L.map('map-element', mapOptions);
+            // Creating a Layer object
+            var layer = new L.TileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
             
-             // Adding layer to the map
-             map.addLayer(layer);
-             L.marker([settings.gestion.longitude, settings.gestion.latitude]).addTo(map);
+            // Adding layer to the map
+            map.addLayer(layer);
+            //L.marker([settings.gestion.longitude, settings.gestion.latitude]).addTo(map);
+            L.marker([settings.gestion.latitude, settings.gestion.longitude]).addTo(map);
 
 
-             $('#exampleModal').on('shown.bs.modal', function () {
+            $('#exampleModal').on('shown.bs.modal', function () {
               setTimeout(function() {
-                console.log("Versuch 135");
+                //console.log("Versuch 135");
                 //map.invalidateSize();
                 if(typeof map != 'undefined'){ 
                   map.invalidateSize();
-                  console.log("Versuch 145");            
+                  //console.log("Versuch 145");            
                 }
               }, 10);
             });
-
-          }           
+          }
         });
     }
   };  
@@ -59,15 +61,15 @@
 
       // Add legends to each leaflet map instance in Drupal's settings array
       $(settings.leaflet).each(function() {
-        console.log("My Map400");
+        //console.log("My Map400");
         // Get the map object from the current iteration
         var map = this.lMap;
-        console.log('this.lMap', map);
+        //console.log('this.lMap', map);
         // Get the geojson
         var basePath = settings.customSettings.basePath;
         var geoJsonFile = basePath + '/data/geoJASONshort_fixed.geojson';
         $.getJSON(geoJsonFile, function(data) {
-          console.log('DATA!!!', data);
+          //console.log('DATA!!!', data);
           var geojson = L.geoJson(data, {
             style: function (feature) { 
               return {color: feature.properties.color};
