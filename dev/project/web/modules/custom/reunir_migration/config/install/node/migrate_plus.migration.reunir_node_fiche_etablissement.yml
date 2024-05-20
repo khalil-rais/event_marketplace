@@ -8,8 +8,9 @@ source:
     default_country: 'FR'
     default_format: 'full_html'
     id: 'id'
+    my_file: 'hello'
     revision_id: 'revision_id'
-    is_published: true
+    is_published: true    
 #    file_source: '/var/www/html/uploads/logos/thumb_L9104_30h.png'
 #    file_source: '/uploads/logos/thumb_L9104_30h.png'
 process:
@@ -45,6 +46,7 @@ process:
     plugin: migration_lookup
     migration: reunir_pays
     source: pays_id
+    no_stub: true
   field_email_mono_1: email
   field_link_mono_1/uri: web
   field_link_mono_1/title: nom  
@@ -104,6 +106,7 @@ process:
     plugin: migration_lookup
     migration: reunir_contenu_editorial_access
     source: fiche_id
+    no_stub: true
 
   field_paragraph_multi_5/0/target_id:
     plugin: if_condition
@@ -116,15 +119,28 @@ process:
     condition: not:empty
     do_get: '@temporary_ids_access/1'  
 
+  temporary_ids_contact:
+    plugin: migration_lookup
+    migration: reunir_contact
+    source: contact_id
+    no_stub: true
+
+  field_paragraph_multi_1:
+    plugin: extract_contact_entities
+    source: '@temporary_ids_contact'
+
   temporary_ids:
     plugin: migration_lookup
     migration: reunir_contenu_editorial
-    source: fiche_id
+#    source: fiche_id
+    source: fiche_id_list
+#    no_stub: true
 
   temporary_ids_large:
     plugin: migration_lookup
     migration: reunir_contenu_editorial_large
     source: meeting_facilities_id
+#    no_stub: true
 
   field_paragraph_multi_2:
     plugin: extract_editor_entities
@@ -201,6 +217,7 @@ process:
        plugin: migration_lookup
        migration: reunir_salle
        source: value
+       no_stub: true
      target_id:
        plugin: extract
        source: '@temporary_ids4'
@@ -220,11 +237,32 @@ process:
        plugin: migration_lookup
        migration: reunir_managed_files
        source: value
+       no_stub: true
 
-  field_image_multi_2:
-   plugin: file_import
-#   source: constants/file_source
+  field_image_multi_2: 
+   plugin: sub_process
    source: file_source
+   process:
+    target_id:
+     -
+      plugin: image_import
+      source: source
+     -
+      plugin: extract
+      index:
+       - target_id
+    title: 
+     -
+      plugin: get
+      source: title
+    alt: 
+     -
+      plugin: get
+      source: alt     
+
+  field_file_mono_1:
+   plugin: file_import
+   source: pdf  
 
   status: constants/is_published
   path/alias: slug

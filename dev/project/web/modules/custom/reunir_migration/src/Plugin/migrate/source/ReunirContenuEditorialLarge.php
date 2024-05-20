@@ -24,7 +24,8 @@ class ReunirContenuEditorialLarge extends SqlBase {
     $query->leftJoin(
       'catalogue_contenueditorial', 
       'catalogue_contenueditorial', 
-      'prgrph.model_id = catalogue_contenueditorial.id');
+      'catalogue_contenueditorial.id = prgrph.model_id'
+    );
     $query->condition('catalogue_contenueditorial.type', ['4', '5'], 'IN');
     $query->condition('prgrph.texte', '', '<>');    
    // $query->condition('catalogue_contenueditorial.fiche_id', ['9379'], 'IN');

@@ -39,11 +39,31 @@ class ReunirExtractEditorEntities extends ProcessPluginBase {
     }
     $merged_paragraph = [];
     foreach($merged_value as $item){
-      if (isset($item[0]) && $item[1]){
+      if (
+        isset($item[0]) &&
+        isset($item[1]) &&
+        is_string($item[0]) &&
+        is_string($item[1])
+      ){
         $merged_paragraph []= [
           'target_id' => $item[0], 
           'target_revision_id' => $item[1]
         ];
+      }
+      elseif (is_array($item)){
+        foreach($item as $subItem){
+          if (
+            isset($subItem[0]) &&
+            isset($subItem[1]) &&
+            is_string($subItem[0]) &&
+            is_string($subItem[1])
+          ){
+            $merged_paragraph []= [
+              'target_id' => $subItem[0],
+              'target_revision_id' => $subItem[1]
+            ];
+          }
+        }
       }
     }
     return $merged_paragraph;

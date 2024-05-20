@@ -24,9 +24,20 @@ class ReunirContenuEditorialAccess extends SqlBase {
     $query->leftJoin(
       'catalogue_contenueditorial', 
       'catalogue_contenueditorial', 
-      'prgrph.model_id = catalogue_contenueditorial.id');
+      'catalogue_contenueditorial.id = prgrph.model_id');
+    $query->leftJoin(
+      'catalogue_etablissement',
+      'catalogue_etablissement',
+      'catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id'
+    );
+    $query->leftJoin(
+      'catalogue_fiche',
+      'catalogue_fiche',
+      'catalogue_fiche.id = catalogue_etablissement.fiche_id'
+    );
     $query->condition('catalogue_contenueditorial.type', ['3'], 'IN');
     $query->condition('prgrph.texte', '', '<>');    
+    $query->condition('catalogue_fiche.display', 1);
 //    $query->condition('catalogue_contenueditorial.fiche_id', ['9379'], 'IN');
     $query->orderBy('catalogue_contenueditorial.type', 'ASC');
 
