@@ -518,3 +518,10 @@
 .express-search-form .full-width-box.visibility-hidden{
     visibility:hidden;
 }
+
+@media (max-width: 1023.98px) {
+    .express-search-form .search-box input[type=text],
+    #home .express-search-form .search-box .form-item-reunion-search-location input.search-input {
+        padding-right: 10px;
+    }
+}

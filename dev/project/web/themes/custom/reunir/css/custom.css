@@ -1,4 +1,7 @@
 /*Hide Countries from Etablissement Nodes Address Field*/
+.node--type-fiche-etablissement .page-header .container .custom-tag{
+	display: flex;
+}
 .node--type-fiche-etablissement .country{
   display: none;
 }
@@ -262,4 +265,111 @@
 
 .searches .view-etablissement .view-recherche-lieux-seminaires  input#edit-field-integer-mono-5-value{
 	display: none;
+}
+
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-taxo-mono-4-target-id,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-nid,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-8-value,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-7-value {
+	display: none;
+}
+
+@media (max-width: 1023.98px) {
+    .rev_slider h2.tp-caption.title {
+		width: 400px;
+	}
+	.node--type-home .rev_slider.tp-banner .tp-parallax-wrap {
+		top: 45px !important;
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+		left: 0 !important;
+	}
+	.rev_slider.tp-banner .tp-loop-wrap{
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+	.card-scroll .card.node--type-fiche-etablissement-suggestion {
+		width: 100%;
+	}
+	.we-offer-area .my-slider-v3.slick-slider{
+		margin-bottom: 10px;
+	}
+	.we-offer-area .my-slider-v3 .node--type-fiche-etablissement-suggestion .card-out h4.card-title{
+		justify-content: center;
+		font-size: 16px;
+		font-weight: 600;
+	}
+}
+
+@media (max-width: 768px) {
+	.node--type-fiche-etablissement.container{
+		padding-left: 0;
+		padding-right: 0;
+	}
+	.node--type-fiche-etablissement .voir_sur_carte{
+		display: none;
+	}
+	.node--type-fiche-etablissement .page-header .container .top-content .location{
+		max-width: 50px;
+	}
+	.node--type-fiche-etablissement .page-header .container .custom-tag{
+		display: none;
+	}
+	.node--type-fiche-etablissement .page-header .container .custom-tag-mobile .express-access{
+		text-align: center;
+		padding-bottom: 10px;
+		max-width: 47%;
+		margin-bottom: 12px;
+	}
+	.custom-tag-mobile {
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+	.custom-tag-mobile .express-access {
+		border-radius: 9px;
+		border: 1px solid #F48A69;
+		padding: 16px 10px;
+		margin-right: 10px;
+	}
+
+	.custom-tag-mobile .express-access a {
+		color: #10100F;
+		font-family: Montserrat;
+		font-size: 16px;
+		font-style: normal;
+		font-weight: 500;
+		line-height: normal;
+		letter-spacing: 0.6px;
+	}
+	.lieu-row .lieu-info {
+		background-color: #F5F5F580;
+		box-shadow: 0px 3.15px 3.15px 0px #00000040;
+		padding: 10px;
+	}
+	.node--type-fiche-etablissement .page-header .container{
+		padding-left: 0;
+		padding-right: 0;
+
+	}
+	.node--type-fiche-etablissement .lieu-row .lieu-blc .icons-orange .star-header {
+		margin-right: 16px;
+		margin-bottom: 10px;
+		font-family: "Montserrat";
+		letter-spacing: 0.6px;
+		color: rgba(16, 16, 15, 0.9);
+		margin-right: 24px;
+		font-size: 18px;
+		font-style: normal;
+		font-weight: 500;
+		line-height: normal;
+		letter-spacing: 0.4px;
+	}
+	.content-vertical .card-btm-option {
+		margin: 10px 0px 30px;
+	}
+}
+@media (min-width: 769px) {
+	.node--type-fiche-etablissement .page-header .container .custom-tag-mobile{
+		display: none;
+	}
 }

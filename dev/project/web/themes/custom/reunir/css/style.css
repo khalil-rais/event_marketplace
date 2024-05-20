@@ -493,6 +493,7 @@ h2.tp-caption.title {
 #home .btn-send {
   margin-right: 24px;
   margin-left: 10px;
+  display: flex;
 }
 #home .filter-elements div {
   position: relative !important;
@@ -638,22 +639,77 @@ h2.tp-caption.title {
 #home .fixed-banner-search {
   position: absolute;
   z-index: 999999;
-  top: 60%;
-  position: absolute;
-  top: 45%;
+  top: 65%;
   left: 0;
   width: inherit;
   padding: 0px 140px;
 }
 @media (max-width: 1279.98px) {
-  #home .fixed-banner-search {
+  /*#home .fixed-banner-search {
     top: 40%;
-  }
+  }*/
 }
 @media (max-width: 1023.98px) {
-  #home .fixed-banner-search {
+/*  #home .fixed-banner-search {
+    display: none;
+  }*/
+  .express-search-form {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.btn-group.filter-buttons.filter-list ul.dropdown-menu{
+    display:none;
+  }
+  
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content div.reunion_search_people{
+    display:none;
+  }
+  
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements{
+    padding-top: 0;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.btn-group.filter-buttons.filter-list ul.dropdown-menu{
     display: none;
   }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content div.search-box div.js-form-item.js-form-type-textfield.form-type-textfield.js-form-item-reunion-search-location.form-item-reunion-search-location{
+    top: 6px !important;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion{
+    display: flex;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content{
+    margin-right: 0;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.btn-send{
+    display: flex;
+    margin-right: 12px;
+    margin-left: 15px;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.btn-send input#edit-btn-send.btn {
+    position: absolute;
+    width: 100%;
+    height: 50px;
+  }
+
+  .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content div.search-box div.js-form-item.js-form-type-textfield.form-type-textfield.js-form-item-reunion-search-location.form-item-reunion-search-location.form-no-label.mb-3.pr-4.h-75 input#edit-reunion-search-location.search-input.form-autocomplete.form-control.ui-autocomplete-input{
+    margin-right: 0;
+    padding-right: 0;
+  }
+  
+  .fixed-banner-search,
+  #home .fixed-banner-search{
+    padding-right: 10px;
+    padding-left: 10px;
+    top: 75%;
+  }
+    
 }
 #home .works .filter-list.filter-buttons .dropdown-menu {
   border-radius: 0px;
@@ -762,7 +818,7 @@ h2.tp-caption.title {
   font-size: 14px;
   letter-spacing: 0.6px;
   color: rgba(17, 86, 119, 0.9);
-  background: rgba(148, 175, 192, 0.1) url("../img/calendar-icon.svg") left 1rem center no-repeat;
+  background: rgba(148, 175, 192, 0.1) url("/sites/default/files/module-assets/img/calendar-icon.svg") left 1rem center no-repeat;
   cursor: pointer;
   width: 100%;
 }
@@ -781,7 +837,7 @@ h2.tp-caption.title {
   font-size: 14px;
   letter-spacing: 0.6px;
   color: rgba(17, 86, 119, 0.9);
-  background: rgba(148, 175, 192, 0.1) url("../img/time.svg") left 1rem center no-repeat;
+  background: rgba(148, 175, 192, 0.1) url("/themes/custom/reunir/images/time.svg") left 1rem center no-repeat;
   cursor: pointer;
 }
 #home .calendar-box input[type=date]:focus {
@@ -1179,7 +1235,7 @@ h2.tp-caption.title.title-left {
 @media (max-width: 575.98px) {
   .we-offer-area .item p {
     margin-top: 16px;
-    font-size: 10px;
+    font-size: 15px;
     line-height: 15px;
   }
 }
@@ -3757,6 +3813,7 @@ transition: .4s linear;
   .content-vertical {
     flex-direction: column;
     margin-bottom: 24px;
+    max-width: 100%;
   }
 }
 .content-vertical .card {
@@ -3824,6 +3881,7 @@ transition: .4s linear;
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
+    margin-top: 10px;
   }
 }
 .content-vertical .card-out .stars-icons {
@@ -3992,7 +4050,8 @@ transition: .4s linear;
 }
 @media (max-width: 575.98px) {
   .location {
-    display: flex;
+    /*display: flex;*/
+    display: none;
     flex-direction: column;
     align-items: center;
     width: 100%;
@@ -4053,6 +4112,7 @@ transition: .4s linear;
 .lieu-row .lieu-img .logo-group{
   display: flex;
   justify-content: space-evenly;
+  flex-wrap: wrap;
 }
 .lieu-row .lieu-img .logo-group .logo-group-item img{
   width: auto;
@@ -7481,7 +7541,6 @@ transition: .4s linear;
 
 .custom-link {
   justify-content: center;
-  width: 0;
 }
 @media (max-width: 1279.98px) {
   .custom-link {
