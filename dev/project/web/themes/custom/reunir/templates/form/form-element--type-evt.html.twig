@@ -79,106 +79,39 @@
     description_display == 'invisible' ? 'visually-hidden',
   ]
 %}
-{#
-<div class="lieu-cards">
-    <div class="popup-card">
-      <a>
-        <img src="img/popup-card1.svg" alt="">
-        <div class="card-title">
-          Réunion, conférence
-        </div>
-      </a>
-    </div>
-    <div class="popup-card">
-      <a>
-        <img src="img/popup-card2.svg" alt="">
-        <div class="card-title">
-          Réunion, conférence
-        </div>
-      </a>
-    </div>
-</div>
-#}
 {% if type in ['checkbox', 'radio'] %}
-<li class="popup-card">
-  <div{{ attributes.addClass(classes) }}>
-    {% if prefix is not empty %}
-      <span class="field-prefix">{{ prefix }}</span>
-    {% endif %}
-    {% if description_display == 'before' and description.content %}
-      <div{{ description.attributes }}>
-        {{ description.content }}
+  {% if evt_icon %}
+    <li class="popup-card">
+      <div{{ attributes.addClass(classes) }}>
+        {% if prefix is not empty %}
+          <span class="field-prefix">{{ prefix }}</span>
+        {% endif %}
+        {% if description_display == 'before' and description.content %}
+          <div{{ description.attributes }}>
+            {{ description.content }}
+          </div>
+        {% endif %}
+        {% if checkbox_style == 'form-button' %}
+          <input{{ input_attributes.addClass(inputclass).setAttribute('autocomplete', 'off') }}>
+        {% else %}
+          <input{{ input_attributes.addClass(inputclass) }}>
+        {% endif %}
+        {% if label_display == 'after' %}
+          <div class="evt-icon">
+            {{ evt_icon | raw }}
+          </div>
+          <div class="evt-icon-title">
+            <label {{ label_attributes.addClass(labelclass).setAttribute('for', input_attributes.id) }}>
+              {{ input_title | raw }}
+            </label>          
+          </div>
+        {% endif %}
+        {% if errors %}
+          <div class="invalid-feedback form-item--error-message">
+            {{ errors }}
+          </div>
+        {% endif %}
       </div>
-    {% endif %}
-    {% if label_display in ['before', 'invisible'] %}
-      <label {{ label_attributes.addClass(labelclass).setAttribute('for', input_attributes.id) }}>
-        {{ evt_icon | raw }} {{ input_title | raw }}
-      </label>
-    {% endif %}
-    {% if checkbox_style == 'form-button' %}
-      <input{{ input_attributes.addClass(inputclass).setAttribute('autocomplete', 'off') }}>
-    {% else %}
-      <input{{ input_attributes.addClass(inputclass) }}>
-    {% endif %}
-    {% if label_display == 'after' %}
-      <label {{ label_attributes.addClass(labelclass).setAttribute('for', input_attributes.id) }}>
-        {{ evt_icon | raw }} {{ input_title | raw }}
-      </label>
-    {% endif %}
-    {% if suffix is not empty %}
-      <span class="field-suffix">{{ suffix }}</span>
-    {% endif %}
-    {% if errors %}
-      <div class="invalid-feedback form-item--error-message">
-        {{ errors }}
-      </div>
-    {% endif %}
-    {% if description_display in ['after', 'invisible'] and description.content %}
-      <small{{ description.attributes.addClass(description_classes) }}>
-        {{ description.content }}
-      </small>
-    {% endif %}
-  </div>
-{% else %}
-  <div{{ attributes.addClass(classes, 'mb-3', float_label ? 'form-floating') }}>
-    {% if label_display in ['before', 'invisible'] %}
-      {{ label }}
-    {% endif %}
-    {% if (prefix is not empty) or (suffix is not empty) %}
-      <div class="input-group{{ errors ? ' is-invalid' : '' }}">
-    {% endif %}
-    {% if prefix is not empty %}
-      <div class="input-group-prepend">
-        <span class="field-prefix input-group-text">{{ prefix }}</span>
-      </div>
-    {% endif %}
-    {% if description_display == 'before' and description.content %}
-      <div{{ description.attributes }}>
-        {{ description.content }}
-      </div>
-    {% endif %}
-    {{ children }}
-    {% if suffix is not empty %}
-      <div class="input-group-append">
-        <span class="field-suffix input-group-text">{{ suffix }}</span>
-      </div>
-    {% endif %}
-    {% if (prefix is not empty) or (suffix is not empty) %}
-      </div>
-    {% endif %}
-    {% if label_display == 'after' %}
-      {{ label }}
-    {% endif %}
-    {% if errors %}
-      <div class="invalid-feedback form-item--error-message">
-        {{ errors }}
-      </div>
-    {% endif %}
-    {% if description_display in ['after', 'invisible'] and description.content %}
-      <small{{ description.attributes.addClass(description_classes) }}>
-        {{ description.content }}
-      </small>
-    {% endif %}
-  </div>
-</li>
+    </li>
+  {% endif %}
 {% endif %}

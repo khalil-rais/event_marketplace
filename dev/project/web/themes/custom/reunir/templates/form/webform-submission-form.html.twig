@@ -1,0 +1,69 @@
+{#
+/**
+ * @file
+ * Default theme implementation for a webform submission form.
+ *
+ * Available variables:
+ * - form: The webform submission form.
+ *
+ * @ingroup themeable
+ */
+#}
+{#{ dump (form.elements.name) }#}
+{#
+                <div class="form-line form-content">
+                  <input type="text" placeholder="Nom, prénom">
+                  <input type="text" placeholder="Raison sociale">
+                </div>
+
+                <div class="form-line form-content">
+                  <input type="text" placeholder="Adresse e-mail">
+                  <input type="text" placeholder="Numéro de téléphone">
+                </div>
+
+                <div class="form-content">
+                  <input type="text" placeholder="à quel sujet ? ">
+                </div>
+
+                <div class="form-content">
+                  <textarea class="autoExpand" placeholder="VOTRE MESSAGE"></textarea>
+                </div>
+
+                <div class="form-content">
+                  <div class="custom-checkbox">
+                    <span>*</span>
+                    <input type="checkbox" id="html">
+                    <label for="html">J’ai pris connaissance et accepte les Conditions générales d’utilisation et la Politique de confidentialité de Réunir</label>
+                  </div>
+                </div>
+
+                <div class="form-btn">
+                  <a href="#" class="btn btn-underline">Envoyer</a>
+                </div>    
+#}
+{{ form | without('elements')}}
+  <div class="row form-line form-content">
+    {{ form.elements.name }}
+    {{ form.elements.entreprise }}    
+  </div>
+
+  <div class="row form-line form-content">
+    {{ form.elements.email }}
+    {{ form.elements.telephone }}
+  </div>
+
+  <div class="form-content">
+    {{ form.elements.subject }}    
+  </div>
+
+  <div class="form-content">
+    {{ form.elements.message }}
+  </div>
+
+  <div class="form-content">
+    <div class="custom-checkbox">
+        {{ form.elements.terms_of_service }}
+    </div>
+  </div>
+
+  {{ form.elements | without('name', 'entreprise', 'email', 'telephone', 'subject', 'message', 'terms_of_service')}}  

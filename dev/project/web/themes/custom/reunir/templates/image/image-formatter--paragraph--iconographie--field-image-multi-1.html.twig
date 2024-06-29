@@ -14,10 +14,18 @@
 #}
 {#{ dump(file_url(image['#uri'])) }#}
 {#{ dump(image['#alt']) }#}
-
-{% if image['#uri'] %}
-  <img src="{{ file_url(image['#uri']) }}" class="services-logo">
+{% if mode == '3' %}
+  <div class="img-container">
+    <img src="{{ file_url(image['#uri']) }}" class="carousel-image">
+  </div>
+{% else %}
   {% if image['#uri'] %}
-    <h4>{{ image['#alt'] }}</h4>
+    <div class="img-container">
+      <img src="{{ file_url(image['#uri']) }}" class="services-logo">
+    </div>
+
+    {% if image['#uri'] %}
+      <h4>{{ image['#alt'] }}</h4>
+    {% endif %}
   {% endif %}
 {% endif %}

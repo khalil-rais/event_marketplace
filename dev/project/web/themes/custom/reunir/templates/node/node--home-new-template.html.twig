@@ -1,0 +1,662 @@
+{#
+/**
+ * @file
+ * Bootstrap Barrio's theme implementation to display a node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+     Only "getter" methods (method names starting with "get", "has", or "is")
+     and a few common methods such as "id" and "label" are available. Calling
+     other methods (such as node.delete) will result in an exception.
+ * - label: The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: Themed creation date field.
+ * - author_name: Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ *   The attributes.class element may contain one or more of the following
+ *   classes:
+ *   - node: The current template type (also known as a "theming hook").
+ *   - node--type-[type]: The current node type. For example, if the node is an
+ *     "Article" it would result in "node--type-article". Note that the machine
+ *     name will often be in a short form of the human readable label.
+ *   - node--view-mode-[view_mode]: The View Mode of the node; for example, a
+ *     teaser would result in: "node--view-mode-teaser", and
+ *     full: "node--view-mode-full".
+ *   The following are controlled through the node publishing options.
+ *   - node--promoted: Appears on nodes promoted to the front page.
+ *   - node--sticky: Appears on nodes ordered above other non-sticky nodes in
+ *     teaser listings.
+ *   - node--unpublished: Appears on unpublished nodes visible only to site
+ *     admins.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ * - readmore: Flag for more state. Will be true if the teaser content of the
+ *   node cannot hold the main body content.
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_node()
+ */
+#}
+{{ attach_library('bootstrap_barrio/node') }}
+{#{ dump() }#}
+
+<section id="home" class="full-width-box">
+  {{ content.field_paragraph_multi_1 }}
+</section>
+
+
+<div class="fixed-banner-search">
+  {{ express_search_form }}
+</div>
+
+<div class="editorial-content">                      
+  <section id="services" class="we-offer-area text-center">
+    {{ content.field_paragraph_multi_2 }}
+  </section>
+</div>
+        <!-- Fin Section Première Ligne de Sliders -->        
+
+
+
+{#{ content }#}
+    {#
+      <section id="home" class="full-width-box">
+        <div class="slider rs-slider full-width load">
+          <div class="tp-banner-container">
+            <div class="rev_slider tp-banner">
+              <ul>
+                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                  <div class="elements">
+                    <h2 class="tp-caption title"
+                      data-x="center"
+                      data-y="240"
+                      data-voffset="170"
+                      data-start="700"
+                      data-transform_in="x:left;s:1000;e:Power4.easeOut"
+                      data-transform_out="x:left;s:400;e:Power1.easeIn">
+                        L’organisateur de vos événements,<br>
+                        séminaires, congrès, conventions
+                    </h2>            
+                    <div class="tp-caption"
+                      data-x="500"
+                      data-y="20"
+                      data-start="450"
+                      data-transform_in="y:bottom;s:1000;e:Power4.easeOut"
+                      data-transform_out="y:bottom;s:500;e:Power1.easeIn"
+                      style="z-index: 3">
+                    </div>
+                  </div>          
+                  <img class="replace-2x" src="/sites/default/files/module-assets/img/carrousel1.png" alt="" data-bgfit="cover" data-bgposition="center top" data-bgrepeat="no-repeat">
+                </li>
+                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                  <div class="elements">
+                    <h2 class="tp-caption title"
+                      data-x="center"
+                      data-y="240"
+                      data-voffset="170"
+                      data-start="700"
+                      data-transform_in="x:left;s:1000;e:Power4.easeOut"
+                      data-transform_out="x:left;s:400;e:Power1.easeIn">
+                        L’organisateur de vos événements,<br>
+                        séminaires, congrès, conventions
+                    </h2>      
+                    <div class="tp-caption"
+                      data-x="500"
+                      data-y="20"
+                      data-start="450"
+                      data-transform_in="y:bottom;s:1000;e:Power4.easeOut"
+                      data-transform_out="y:bottom;s:500;e:Power1.easeIn"
+                      style="z-index: 3">
+                    </div>
+                  </div>            
+                  <img class="replace-2x" src="/sites/default/files/module-assets/img/carrousel2.png" alt="" data-bgfit="cover" data-bgposition="center top" data-bgrepeat="no-repeat">
+                </li>
+                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                  <div class="elements">
+                    <h2 class="tp-caption title"
+                      data-x="center"
+                      data-y="240"
+                      data-voffset="170"
+                      data-start="700"
+                      data-transform_in="x:left;s:1000;e:Power4.easeOut"
+                      data-transform_out="x:left;s:400;e:Power1.easeIn">
+                      L’organisateur de vos événements,<br>
+                      séminaires, congrès, conventions
+                    </h2>      
+                    <div class="tp-caption"
+                      data-x="500"
+                      data-y="20"
+                      data-start="450"
+                      data-transform_in="y:bottom;s:1000;e:Power4.easeOut"
+                      data-transform_out="y:bottom;s:500;e:Power1.easeIn"
+                      style="z-index: 3">
+                    </div>
+                  </div>            
+                  <img class="replace-2x" src="/sites/default/files/module-assets/img/carrousel3.png" alt="" data-bgfit="cover" data-bgposition="center top" data-bgrepeat="no-repeat">
+                </li>        
+              </ul>
+            </div>
+            <div class="fixed-banner-search">
+              <div class="full-width-box cm-padding-bottom-36 works">
+                  <div class="portfolio">
+                    <div class="btn-group filter-buttons filter-list">
+                    <ul class="dropdown-menu" role="menu">
+                      <li><a href="#" data-filter=".reunion" class="active"><img src="/sites/default/files/module-assets/img/conseil.svg">Réunion, Conférence et Séminaire, Congrès</a></li>
+                      <li><a href="#" data-filter=".hebergement"><img src="/sites/default/files/module-assets/img/Confetti.svg">Soirée entreprise</a></li>
+                      <li><a href="#" data-filter=".restauration"><img src="/sites/default/files/module-assets/img/plate.svg">Repas d’affaires </a></li>
+                      <li><a href="#" data-filter=".activites-animations"><img src="/sites/default/files/module-assets/img/rugby.svg">Activités & Animations </a></li>
+                    </ul>
+                    <div class="clearfix"></div>
+                    </div>
+                  <div class="clearfix"></div>
+                
+                  <div class="filter-elements">
+
+                    <div class="reunion">
+                      <div class="content">
+                        <div class="search-box">
+                          <button class="search-btn"><img src="/sites/default/files/module-assets/img/icon-search.svg"></button>
+                          <input class="search-input" type="text" placeholder="Paris, 75, ile-de-france...">
+                        </div>
+                        <!---
+                        <div class="calendar-box">
+                          <input type="date" value="2017-01-01" min="2005-01-01" max="2019-01-01">
+                        </div>
+                        <div class="time">
+                          <input type="text"  placeholder="Demi-journée, 2 jours...">
+                      </div>
+                      -->
+                      <div class="people">
+                        <input type="text"  placeholder="10 personnes... " >
+                    </div>
+                    <div class="btn-send">
+                          <a href="#" class="btn btn-primary-theme">
+                            <svg width="28" height="25" viewBox="0 0 28 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11.9892 1.95684L13.3311 0.735486C13.8992 0.218337 14.818 0.218337 15.3801 0.735486L27.1304 11.4251C27.6986 11.9422 27.6986 12.7785 27.1304 13.2901L15.3801 23.9852C14.8119 24.5023 13.8932 24.5023 13.3311 23.9852L11.9892 22.7638C11.415 22.2412 11.4271 21.3884 12.0134 20.8768L19.2969 14.561L1.92527 14.561C1.12136 14.561 0.474609 13.9723 0.474609 13.2406L0.474609 11.4801C0.474609 10.7484 1.12136 10.1597 1.92527 10.1597L19.2969 10.1597L12.0134 3.84388C11.421 3.33223 11.4089 2.47949 11.9892 1.95684Z" fill="white"/>
+                              </svg>
+                          </a>
+                        </div>
+                      </div>
+
+                      <div class="content align-content-center">
+                        <!--
+                        <div class="checkboxes">
+                          <div class="custom-dpd">
+                          <div>
+                            <div class="dropdown on" data-control="checkbox-dropdown">
+                              <div class="dropdown-list">
+                                <label class="dropdown-option">
+                                  <input type="checkbox" name="dropdown-group" value="Selection 1" />
+                                  Dates flexibles
+                                </label>               
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="custom-dpd">
+                          <div>
+                            <div class="dropdown on" data-control="checkbox-dropdown">
+                              <div class="dropdown-list">
+                                <label class="dropdown-option">
+                                  <input type="checkbox" name="dropdown-group" value="Selection 1" />
+                                  Voir toutes les formules
+                                </label>               
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        </div>
+                        -->
+                        
+                      </div>
+                    </div>
+
+                    <div class="hebergement col-xs-12 col-sm-3 col-md-3 col-6">
+                      <p>hebergement</p>
+                    </div>
+
+
+                    <div class="restauration col-xs-12 col-sm-3 col-md-3 col-6">
+                      <p>resto</p>
+                    </div>
+
+                    <div class="activites-animations col-xs-12 col-sm-3 col-md-3 col-6">
+                      <p>animation</p>
+                    </div>
+
+                  </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="main">                      
+        <section id="services" class="we-offer-area text-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="site-heading text-center">
+                            <h2>Notre Savoir-faire</h2>
+                        </div>
+                    </div>
+                </div>
+                    <div class="row our-offer-items less-carousel">
+                        <div class="col equal-height">
+                            <div class="item">
+                                <img src="/sites/default/files/module-assets/img/bienveillance web.png" class="services-logo">
+                                <h4>La bienveillance</h4>                           
+                            </div>
+                        </div>
+                        <div class="col equal-height">
+                            <div class="item">
+                              <img src="/sites/default/files/module-assets/img/handss.png" class="services-logo">
+                                <h4>La collaboration</h4>
+                            </div>
+                        </div>
+                        <div class="col equal-height">
+                            <div class="item">
+                              <img src="/sites/default/files/module-assets/img/lamp.png" class="services-logo">
+                                <h4>La créativité</h4>
+                            </div>
+                        </div>
+                        <div class="col equal-height">
+                            <div class="item">
+                              <img src="/sites/default/files/module-assets/img/peoples.png" class="services-logo">
+                                <h4>Le professionnalisme</h4>
+                            </div>
+                        </div>
+                    </div>
+                <div class="row">
+                  <div class="col-md-12">
+                      <div class="site-heading text-center">
+                          <p>
+                            Découvrez les solutions Réunir 
+                            pour chacune de vos manifestations professionnelles.
+                          </p>
+                          <a href="" class="btn btn-primary-theme">Notre histoire</a>
+                      </div>
+                  </div>
+              </div>
+            </div>
+        </section>
+        <section id="card-scroll" class="full-width-box cm-padding-bottom-36 card-scroll">        
+          <div class="wrapper">
+            <div class="container">
+              <div class="title-v2">
+                Nos suggestions <div class="sugg-heart"><img src="/sites/default/files/module-assets/img/love.svg" alt=""></div>
+              </div>
+              <div class="my-slider-v3">            
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel2.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/sleep.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/cloud.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/needed.svg"/></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel3.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/sleep.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/cloud.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/needed.svg"/></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>                                      
+              </div>
+              <!-- Fin Section Première Ligne de Sliders -->
+              <!-- Début Section Deuxième Ligne de Sliders -->
+              <div class="my-slider-v3">            
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel2.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/sleep.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/cloud.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/needed.svg"/></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/hotel3.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/sleep.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/cloud.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/needed.svg"/></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <h4 class="card-title">Worem ipsum do</h4>
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-img-top">
+                    <img src="/sites/default/files/module-assets/img/cheks.png" class="d-block w-100" alt="...">
+                  </div>
+                  <div class="card-out">
+                    <div class="inch-icons">
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/restaurant.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/appartement.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/bag.svg" /></a>
+                      <a href="#" class="star-header"><img class="icon-blue" src="/sites/default/files/module-assets/img/tree.svg" /></a>
+                    </div>
+                  </div>
+                </div>                                      
+              </div>
+              <!-- Fin Section Deuxième Ligne de Sliders -->
+            </div>
+          </div>
+        </section>
+        <section id="assistant" class="full-width-box">
+          <div class="container">
+            <div class="title">Vous manquez de temps pour l’organisation de votre prochain projet ? </div>
+            <div class="sub-title">Nous vous accompagnons dans l’organisation de vos événements</div>
+            <div class="assist-img" style="background-image: url('/sites/default/files/module-assets/img/customer-service.png');"></div>
+            <div class="end">
+              <div class="assist-content">
+                <div class="title">Réunir Sérénity</div>
+                <div class="info-assist">appelez-nous au <a>01 53 60 61 87</a> ou <a>01 53 61 60 00</a></div>
+                <div class="assist-desc">
+                  Un service d’assistance gratuit qui vous aide à trouver le meilleur lieu au tarif le plus avantageux dans les meilleurs établissements 
+                </div>
+              </div>
+            </div>          
+          </div>
+        </section>
+        <section id="contact" class="we-offer-area text-center">
+          <div class="container">
+             <div class="top-content">
+              <div class="title">Notre priorité, votre sérénité </div>
+              <div class="sub-title">Confiez-nous votre projet ! </div>
+            </div>
+            <div class="row our-offer-items less-carousel">
+              <div class="col equal-height">
+                <div class="item">
+                  <img src="/sites/default/files/module-assets/img/tache.svg" class="services-logo">
+                  <p>Vous remplissez votre cahier des charges en ligne</p>                           
+                </div>
+              </div>
+              <div class="col equal-height">
+                  <div class="item">
+                    <img src="/sites/default/files/module-assets/img/computer.svg" class="services-logo">
+                      <p>Nous recherchons les meilleures offres du marché</p>
+                  </div>
+              </div>
+              <div class="col equal-height">
+                  <div class="item">
+                    <img src="/sites/default/files/module-assets/img/share.svg" class="services-logo">
+                      <p>Vous recevez les devis ou une synthèse comparative gratuite selon  votre choix</p>
+                  </div>
+              </div>
+            </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="site-heading text-center">
+                      <a href="" class="btn btn-primary-theme">Contactez-nous</a>
+                      <a href="" class="btn btn-simple-theme">pour plus d’informations</a>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </section>
+        <section id="splitters" class="splitters">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="splitter-image" style="background-image: url('/sites/default/files/module-assets/img/splitter.png');">
+                  <div class="splitter-title">
+                    Nos derniers événements<br>
+                    dans vos villes 
+                  </div>
+                  <div class="splitter-content">
+                    <div class="splitter-desc">
+                      Salons, séminaires,<br>
+                      workshop, expositions,<br> 
+                      reportages photos...
+                    </div>
+                    <a href="#" class="btn btn-simple-theme">voir les actualités</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    #}

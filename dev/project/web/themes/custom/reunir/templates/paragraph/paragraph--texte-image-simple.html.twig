@@ -2,10 +2,12 @@
   <div class="container">
     <div class="row content-md">
       <div class="history-top">
-        {% if content.field_text_mono_1 %}
-          <h3 class="title-m0">{{ content.field_text_mono_1 }}</div>
-        {% endif %}        
-        {{ content.field_image_mono_1 }}
+        <div class="paragraph--texte-image-simple">
+          {% if content.field_html_simple_mono_1 %}
+            <h3 class="title-m0">{{ content.field_html_simple_mono_1 }}</div>
+          {% endif %}        
+          {{ content.field_image_mono_1 }}
+        </div>
       </div>
     </div>
   </div>      

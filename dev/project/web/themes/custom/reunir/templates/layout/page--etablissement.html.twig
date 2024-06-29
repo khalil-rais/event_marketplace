@@ -154,6 +154,11 @@
               <section class="section container">                  
                 <div class="top-searching col-md-12 line-search-item">
                   <div class="title">Ma recherche</div>
+                  {% if search_criteria %}
+                    <div class="search_criteria">
+                      <h4>{{ search_criteria }}</h4>
+                    </div>
+                  {% endif %}                  
                   <div id="myPopup" class="popup hide">
                     <div class="popup-content">
                       <div class="popup-header">
