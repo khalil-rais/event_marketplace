@@ -1,0 +1,35 @@
+id: reunir_redirect
+migration_group: reunir_migrate_drupal_7
+label: 'Fiche Etablissement'
+source:
+  plugin: reunir_redirect
+  key: migrate
+
+  constants:
+    default_language: 'und'
+    default_status_code: 301
+    #url_test: 'internal:/node/5'
+    #url_test: 'internal:/sites/default/files/1716.pdf'
+process:
+  #redirect_source: slug
+  redirect_source/path: slug
+  #redirect_destination: constants/url_test
+  #redirect_redirect: constants/url_test
+  redirect_redirect: file_url
+  #redirect_destination: file_url
+  #redirect_redirect/uri: file_url
+  #redirect_redirect/uri:
+  #  plugin: d7_path_redirect
+  #  source:
+  #    - file_url
+  #    - constants/default_status_code
+  language: constants/default_language
+  status_code: constants/default_status_code
+  #rid: num_dossier
+
+destination:
+  plugin: 'entity:redirect'
+  #plugin: 'entity:node'
+  #default_bundle: Redirect
+  #default_bundle: article
+  no_stub: true

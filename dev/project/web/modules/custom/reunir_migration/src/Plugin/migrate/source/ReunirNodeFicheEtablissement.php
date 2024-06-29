@@ -44,6 +44,9 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'latitude',
       'fiche_id',
       'type',
+      'nb_amphis',
+      'nb_auditoriums',
+      'groupe_id',
     ]);
 
     $query->fields('geo_pays',['iso1']);
@@ -51,116 +54,36 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     $query->fields('catalogue_fiche',['pdf','surface','display','slug','num_dossier_id']);
     $query->addField('catalogue_fiche','id','catalogue_fiche_id');
     $query->fields('catalogue_dossier',['num_dossier']);
+    $query->fields('catalogue_etablissementtranslation',['parking']);
     
     $query->leftJoin('geo_pays', 'geo_pays','n.pays_id = geo_pays.id');
     $query->leftJoin('catalogue_contenueditorial', 'catalogue_contenueditorial','n.fiche_id = catalogue_contenueditorial.fiche_id');
     $query->leftJoin('catalogue_contenueditorialtranslation', 'catalogue_contenueditorialtranslation','catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id');
     $query->leftJoin('catalogue_fiche', 'catalogue_fiche','catalogue_fiche.id = n.fiche_id');
     $query->leftJoin('catalogue_dossier', 'catalogue_dossier','catalogue_fiche.num_dossier_id = catalogue_dossier.id');
-
-    //$query->leftJoin('catalogue_millesime', 'catalogue_millesime',
-    //'catalogue_millesime.id = catalogue_fiche.millesime_id');
+    $query->leftJoin('catalogue_etablissementtranslation', 'catalogue_etablissementtranslation','catalogue_etablissementtranslation.model_id = n.id');
+    $query->leftJoin('catalogue_millesime', 'catalogue_millesime','catalogue_millesime.id = catalogue_fiche.millesime_id');
 
 
     //$query->condition('n.id', ['8891885'], 'IN');
     //$query->condition('num_dossier', ['336','1229'], 'IN');
+    $query->condition('num_dossier', ['454','1382','6048','11300','15563','15594','15724','15738','15739','15740','15753','99999'], 'Not IN');
     $query->isNotNull('n.nom');
     $query->condition('catalogue_contenueditorial.type', '1');
+    $query->condition('catalogue_millesime.contentType', 'web');
+    $query->condition('catalogue_etablissementtranslation.language_id', '1');
+    //$query->condition('num_dossier', ['2629'], 'IN');
 
     //$query->condition('catalogue_fiche.display', 1);
-    //$query->condition('catalogue_contenueditorialtranslation.language_id', 1);
     //$Group = $query->orConditionGroup()
     //->condition('catalogue_millesime.contentType', 'web')
     //->condition('catalogue_fiche.webOnly', 1);
-    //$query->condition($Group);
-    
-    
-    //$query->condition('n.language', 'fr');
-    //$query->condition('fdb.bundle', 'article');
-    //$query->condition('fdb.deleted', '0');
-    //$query->condition('fdfc.bundle', 'article');
-    //$query->condition('fdfc.deleted', '0');
+    //$query->condition($Group);    
 
     //$query->orderBy('n.nid', 'DESC');
     //$query->range(0,100);
-     // echo $query->__toString() . "\n";
-/*
+    // echo $query->__toString() . "\n";
 
-
-    select 
-      catalogue_etablissement.nom,
-      catalogue_etablissement.id,
-      catalogue_etablissement.region,
-      catalogue_etablissement.departement_id,
-      catalogue_etablissement.adresse_ligne1,
-      catalogue_etablissement.adresse_ligne2,
-      catalogue_etablissement.code_postal,
-      catalogue_etablissement.ville,
-      catalogue_etablissement.ville_id,
-      catalogue_etablissement.pays_id,
-      catalogue_etablissement.email,
-      catalogue_etablissement.web,
-      catalogue_etablissement.accomodation,
-      catalogue_etablissement.nb_chambres,
-      catalogue_etablissement.nb_salles,
-      catalogue_etablissement.en_ville,
-      catalogue_etablissement.video_youtube,
-      catalogue_etablissement.fax,
-      catalogue_etablissement.telephone,
-      catalogue_etablissement.etoiles,
-      catalogue_etablissement.longitude,
-      catalogue_etablissement.latitude,
-      catalogue_etablissement.fiche_id,
-      catalogue_etablissement.type,
-      geo_pays.iso1,
-      catalogue_contenueditorialtranslation.texte,
-      catalogue_fiche.surface,
-      catalogue_fiche.display,
-      catalogue_fiche.slug,
-      catalogue_dossier.num_dossier
-
-      from 
-
-      catalogue_etablissement
-
-      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
-      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
-      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
-      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
-      
-      where 
-      catalogue_contenueditorial.type = '1'
-      
-      limit 10
-
-      //////////////////////////////////////////
-
-    select 
-      catalogue_etablissement.nom,
-      catalogue_fiche.display,
-      catalogue_fiche.slug,
-      catalogue_dossier.num_dossier
-
-      from 
-
-      catalogue_etablissement
-
-      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
-      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
-      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
-      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
-      
-      where 
-      catalogue_contenueditorial.type = '1' and 
-      catalogue_fiche.display != '0' and 
-      catalogue_etablissement.nom = null
-      
-      limit 10
-
-
-*/
     return $query;
   }
 
@@ -274,7 +197,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       7: Gratuit
       8: Indéfini
     */
-    if(!empty($surface) && $surface == 7){
+    if(!empty($surface) && ($surface == 7 || $surface == 3)){
       $row->setSourceProperty('surface',true);
     }
     else{
@@ -413,6 +336,8 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'catalogue_dossier.id = catalogue_fiche.num_dossier_id');
 
       $query->condition('catalogue_dossier.num_dossier', $num_dossier);
+      // Condition ajoutée car il ne faut pas multiplier les logos.
+      $query->condition('n.id', $row->getSourceProperty('id'));
       $tags = $query->execute()->fetchAll();
 
       $tags_ordered = [];
@@ -543,8 +468,8 @@ class ReunirNodeFicheEtablissement extends SqlBase {
     $tags = $query->execute()->fetchAll();
     $contact_id_list = [];
     if(count($tags) > 0){
-      var_dump("contact tags");
-      var_dump($tags);
+      //var_dump("contact tags");
+      //var_dump($tags);
       foreach ($tags as $values){
         // add the fiche id into a list
         $contact_id_list[] = $values['id'];
@@ -594,6 +519,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'salle_infos' => $this->t('Informations Salles'),
       'list_images' => $this->t('Liste des Images'),
       'pdf' => $this->t('Brochure'),
+      'groupe_id' => $this->t('Groupe id'),
     ];
     return $fields;
   }
@@ -722,7 +648,7 @@ MariaDB [migrate]>
       where 
       catalogue_contenueditorial.type = '1'
       and
-      num_dossier = 1013
+      num_dossier = 2837
       and 
       display = 1
       and
@@ -799,7 +725,7 @@ fiche_id = 8989
       left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
       
       where 
-      num_dossier = 1148
+      num_dossier = 2837
       and 
       display = 1
       and
@@ -841,67 +767,6 @@ fiche_id = 8989
 
 */
 
-/**
-
-SELECT COUNT(*) AS "expression"
-FROM
-(
-  SELECT "n.nom" AS "nom", 
-  "n.id" AS "id", 
-  "n.region" AS "region", 
-  "n.departement_id" AS "departement_id", 
-  "n.adresse_ligne1" AS "adresse_ligne1", 
-  "n.adresse_ligne2" AS "adresse_ligne2", 
-  "n.code_postal" AS "code_postal", 
-  "n.ville" AS "ville", 
-  "n.ville_id" AS "ville_id", 
-  "n.pays_id" AS "pays_id", 
-  "n.email" AS "email", 
-  "n.web" AS "web", 
-  "n.accomodation" AS "accomodation", 
-  "n.nb_chambres" AS "nb_chambres", 
-  "n.nb_salles" AS "nb_salles", 
-  "n.en_ville" AS "en_ville", 
-  "n.video_youtube" AS "video_youtube", 
-  "n.fax" AS "fax",
-  "n.telephone" AS "telephone", 
-  "n.etoiles" AS "etoiles", 
-  "n.longitude" AS "longitude", 
-  "n.latitude" AS "latitude", 
-  "n.fiche_id" AS "fiche_id", 
-  "n.type" AS "type", 
-  "n.__id" AS "__id", 
-  "geo_pays.iso1" AS "iso1", 
-  "catalogue_contenueditorialtranslation.texte" AS "texte", 
-  "catalogue_fiche.surface" AS "surface",
-  "catalogue_fiche.display" AS "display", 
-  "catalogue_fiche.slug" AS "slug", 
-  "catalogue_fiche.num_dossier_id" AS "num_dossier_id", 
-  "catalogue_fiche.id" AS "catalogue_fiche_id", 
-  "catalogue_fiche.__id" AS "chika", 
-  "catalogue_dossier.num_dossier" AS "num_dossier", 
-  MAX(chika) AS "expression", 
-  1 AS "expression_2"
-FROM
-catalogue_etablissement n
-LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
-LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
-LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
-LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
-LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
-GROUP BY "__id"
-
-
-
-) "subquery"; 
-
-Array
-(
-)
-
-
- */
 
  /*
 
@@ -1111,3 +976,217 @@ limit 20
 
 
  */
+
+ /*
+
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_etablissement.id,
+      catalogue_etablissement.region,
+      catalogue_etablissement.departement_id,
+      catalogue_etablissement.adresse_ligne1,
+      catalogue_etablissement.adresse_ligne2,
+      catalogue_etablissement.code_postal,
+      catalogue_etablissement.ville,
+      catalogue_etablissement.ville_id,
+      catalogue_etablissement.pays_id,
+      catalogue_etablissement.email,
+      catalogue_etablissement.web,
+      catalogue_etablissement.accomodation,
+      catalogue_etablissement.nb_chambres,
+      catalogue_etablissement.nb_salles,
+      catalogue_etablissement.en_ville,
+      catalogue_etablissement.video_youtube,
+      catalogue_etablissement.fax,
+      catalogue_etablissement.telephone,
+      catalogue_etablissement.etoiles,
+      catalogue_etablissement.longitude,
+      catalogue_etablissement.latitude,
+      catalogue_etablissement.fiche_id,
+      catalogue_etablissement.type,
+      geo_pays.iso1,
+      catalogue_contenueditorialtranslation.texte,
+      catalogue_fiche.surface,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      
+      where 
+      catalogue_contenueditorial.type = '1'
+      
+      limit 10
+
+      //////////////////////////////////////////
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      
+      where 
+      catalogue_contenueditorial.type = '1' and 
+      catalogue_fiche.display != '0' and 
+      catalogue_etablissement.nom = null
+      
+      limit 10
+
+
+*/
+
+/*
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_etablissement.id,
+      catalogue_etablissement.region,
+      catalogue_etablissement.departement_id,
+      catalogue_etablissement.adresse_ligne1,
+      catalogue_etablissement.adresse_ligne2,
+      catalogue_etablissement.code_postal,
+      catalogue_etablissement.ville,
+      catalogue_etablissement.ville_id,
+      catalogue_etablissement.pays_id,
+      catalogue_etablissement.email,
+      catalogue_etablissement.web,
+      catalogue_etablissement.accomodation,
+      catalogue_etablissement.nb_chambres,
+      catalogue_etablissement.nb_salles,
+      catalogue_etablissement.en_ville,
+      catalogue_etablissement.video_youtube,
+      catalogue_etablissement.fax,
+      catalogue_etablissement.telephone,
+      catalogue_etablissement.etoiles,
+      catalogue_etablissement.longitude,
+      catalogue_etablissement.latitude,
+      catalogue_etablissement.fiche_id,
+      catalogue_etablissement.type,
+      geo_pays.iso1,
+      catalogue_contenueditorialtranslation.texte,
+      catalogue_fiche.surface,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier,
+      catalogue_contenueditorial.type
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
+      
+      where 
+      num_dossier = 2837
+      and 
+      display = 1
+      and
+      catalogue_contenueditorialtranslation.language_id = 1
+      and
+      (catalogue_millesime.contentType ='web' or catalogue_fiche.webOnly = 1);
+
+
+*/
+
+/*
+
+    select 
+      catalogue_etablissement.nom,
+      catalogue_etablissement.id,
+      catalogue_etablissement.region,
+      catalogue_etablissement.departement_id,
+      catalogue_etablissement.adresse_ligne1,
+      catalogue_etablissement.adresse_ligne2,
+      catalogue_etablissement.code_postal,
+      catalogue_etablissement.ville,
+      catalogue_etablissement.ville_id,
+      catalogue_etablissement.pays_id,
+      catalogue_etablissement.email,
+      catalogue_etablissement.web,
+      catalogue_etablissement.accomodation,
+      catalogue_etablissement.nb_chambres,
+      catalogue_etablissement.nb_salles,
+      catalogue_etablissement.en_ville,
+      catalogue_etablissement.video_youtube,
+      catalogue_etablissement.fax,
+      catalogue_etablissement.telephone,
+      catalogue_etablissement.etoiles,
+      catalogue_etablissement.longitude,
+      catalogue_etablissement.latitude,
+      catalogue_etablissement.fiche_id,
+      catalogue_etablissement.type,
+      geo_pays.iso1,
+      catalogue_contenueditorialtranslation.texte,
+      catalogue_fiche.surface,
+      catalogue_fiche.display,
+      catalogue_fiche.slug,
+      catalogue_dossier.num_dossier,
+      catalogue_contenueditorial.type
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
+      
+      where 
+      num_dossier = 2837;
+
+
+*/
+
+
+/*
+
+    select 
+      display,
+      catalogue_contenueditorialtranslation.language_id,
+      catalogue_millesime.contentType,
+      catalogue_fiche.webOnly
+
+      from 
+
+      catalogue_etablissement
+
+      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
+      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
+      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
+      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
+      left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
+      
+      where 
+      num_dossier = 2837;
+
+
+*/

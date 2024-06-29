@@ -1,0 +1,20 @@
+# Migration for category taxonomy
+id: reunir_groupe
+label: Groupe Taxonomy tags
+migration_group: reunir_migrate_drupal_7
+
+source:
+  plugin: reunir_groupe
+
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: groupe
+
+process:
+  vid:
+    plugin: default_value
+    default_value: groupe
+  name: nom
+  weight: id
+
+migration_dependencies: { }

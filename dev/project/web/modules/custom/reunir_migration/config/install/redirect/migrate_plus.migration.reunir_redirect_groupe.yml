@@ -1,0 +1,42 @@
+id: reunir_redirect_groupe
+migration_group: reunir_migrate_drupal_7
+label: 'Fiche Etablissement'
+source:
+  plugin: reunir_redirect_groupe
+  key: migrate
+
+  constants:
+    default_language: 'und'
+    default_status_code: 301
+    default_source_path: 'groupes-chaines'
+    default_destination_path: 'internal:/etablissement?field_taxo_mono_5_target_id='
+
+process:
+  temporary_ids1:
+    plugin: migration_lookup
+    migration: reunir_groupe
+    source: groupe_id
+  temporary_ids2:
+    plugin: concat
+    delimiter: "-"
+    source:
+      - slug
+      - groupe_id
+  redirect_source/path: 
+    plugin: concat
+    delimiter: "/"
+    source:
+      - constants/default_source_path
+      - '@temporary_ids2'
+  redirect_redirect:
+    plugin: concat
+    delimiter: ""
+    source:
+      - constants/default_destination_path
+      - '@temporary_ids1'
+  language: constants/default_language
+  status_code: constants/default_status_code
+
+destination:
+  plugin: 'entity:redirect'
+  no_stub: true

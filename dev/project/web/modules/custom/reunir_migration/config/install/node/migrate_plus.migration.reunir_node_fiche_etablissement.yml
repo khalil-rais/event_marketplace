@@ -42,6 +42,16 @@ process:
     source: '@temporary_ids1'
     condition: not:empty
     do_get: '@temporary_ids1'
+  temporary_ids2:
+    plugin: migration_lookup
+    migration: reunir_groupe
+    source: groupe_id
+    no_stub: true
+  field_taxo_mono_5:
+    plugin: if_condition
+    source: '@temporary_ids2'
+    condition: not:empty
+    do_get: '@temporary_ids2'
   field_taxo_mono_3: 
     plugin: migration_lookup
     migration: reunir_pays
@@ -58,10 +68,13 @@ process:
   field_text_mono_4: fax
   field_text_mono_3: telephone
   field_integer_mono_5: etoiles
+  field_integer_mono_6: nb_auditoriums
+  field_integer_mono_7: nb_amphis
   field_text_mono_2: longitude
   field_text_mono_5: latitude
   field_text_mono_7: fiche_id
   field_text_mono_8: num_dossier_id
+  field_text_mono_9: parking
   body/value: texte
   body/format: constants/default_format
   body/summary: summary
