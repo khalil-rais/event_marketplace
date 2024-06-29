@@ -1,0 +1,59 @@
+
+{%
+  set classes = [
+    'field',
+    'field--name-' ~ field_name|clean_class,
+    'field--type-' ~ field_type|clean_class,
+    'field--label-' ~ label_display,
+  ]
+%}
+{%
+  set title_classes = [
+    'field__label',
+    label_display == 'visually_hidden' ? 'visually-hidden',
+  ]
+%}
+{%
+  set card_id = 1
+%}
+
+{% if label_hidden %}
+  {% if multiple %}
+    {#<div class="slider-new-home rs-slider full-width load">#}
+    <div class="slider rs-slider full-width load">
+      <div class="tp-banner-container">
+        <div class="rev_slider tp-banner">
+          <ul>
+            {% for item in items %}
+              <li data-delay="1900" data-transition="slidehorizontal" data-masterspeed="5000" data-speed="5000">
+                {{ item.content }}
+              </li>
+            {% endfor %}     
+          </ul>
+        </div>                          
+      </div>
+    </div>
+{#
+    <div class="fixed-banner-search">
+      {{ express_search_form }}
+    </div>  
+#}  
+  {% else %}
+    {% for item in items %}
+      <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(classes) }}>
+    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% if multiple %}
+      <div class='field__items'>
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>
+    {% endfor %}
+    {% if multiple %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

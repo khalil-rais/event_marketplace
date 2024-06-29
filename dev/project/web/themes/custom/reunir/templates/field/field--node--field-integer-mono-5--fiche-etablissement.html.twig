@@ -85,9 +85,11 @@
 {% for item in items %}
   {% set stars =  item.content['#markup']  | integer %}
   {% if stars > 0 %}
-    {% for i in 1 .. stars %}
-      <i class="fa fa-star"></i>
-    {% endfor %}
+    <div class="stars-icons">
+      {% for i in 1 .. stars %}
+        <i class="fa fa-star"></i>
+      {% endfor %}
+    </div>
   {% endif %}
 {% endfor %}
 

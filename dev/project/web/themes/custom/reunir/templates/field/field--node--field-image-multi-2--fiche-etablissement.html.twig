@@ -53,11 +53,17 @@
 %}
 
 {% if label_hidden %}
-  {% if multiple %}
+  {% if multiple %}  
     <div{{ attributes.addClass(classes, 'field__items') }} id="carousel" data-interval="false">
       <div class="logo-group">
         {% for item in items %}
-          {{ item.content }}
+          {% if element.field_taxo_mono_5 %}
+            <a href="{{ element.field_taxo_mono_5 }}">
+              {{ item.content }}
+            </a>
+          {% else %}
+            {{ item.content }}
+          {% endif %}        
         {% endfor %}
       </div>
     </div>
