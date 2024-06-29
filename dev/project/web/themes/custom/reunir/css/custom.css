@@ -2,9 +2,6 @@
 .node--type-fiche-etablissement .page-header .container .custom-tag{
 	display: flex;
 }
-.node--type-fiche-etablissement .country{
-  display: none;
-}
 
 .node--type-fiche-etablissement .postal-code,
 .node--type-fiche-etablissement .locality-code{
@@ -64,11 +61,16 @@
 /*Champ Capacité*/
 .icons-orange{
   display: flex;
+  flex-wrap: wrap;
 }
 
 .icons-orange .star-header{
   flex-grow: 3;
 }
+
+.icons-orange .star-header.col-md-4{
+	padding-right: 0;
+  }
 
 /*Champ Accès*/
 .lieu-row .lieu-blc .lieu-tag .point-acces{
@@ -164,8 +166,9 @@
 .view-etablissement .col-md-12{
 	padding-left: 0;
 	padding-right: 0;
+	flex-direction: column;
+	align-items: normal;
 }
-
 .view-etablissement .view-recherche-lieux-seminaires .content .card{
 	border: none;
 }
@@ -270,7 +273,10 @@
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-taxo-mono-4-target-id,
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-nid,
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-8-value,
-.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-7-value {
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-7-value,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-integer-mono-1-value-1,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-integer-mono-1-value-1-max,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-integer-mono-1-value-1-min {
 	display: none;
 }
 

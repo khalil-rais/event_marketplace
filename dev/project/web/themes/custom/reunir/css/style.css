@@ -44,9 +44,9 @@ a {
   cursor: pointer;
 }
 
-ul, li {
+/*ul, li {
   list-style: none;
-}
+}*/
 
 .bolder {
   font-weight: bolder;
@@ -1331,7 +1331,8 @@ h2.tp-caption.title.title-left {
     line-height: 24px;
   }
 }
-.btn.btn-primary-theme:hover {
+.btn.btn-primary-theme:hover,
+.footer-form .btn.btn-primary-theme:hover {
   color: var(--primary-bg-color);
   background: transparent;
   border: 2px solid #94AFC0;
@@ -1460,6 +1461,9 @@ h2.tp-caption.title.title-left {
   align-items: center;
   letter-spacing: 0.6px;
   color: #10100F;
+}
+.node--type-fiche-etablissement-suggestion .card-out .card-title{
+  line-height: 30px;
 }
 @media (max-width: 575.98px) {
   .card-out .card-title {
@@ -2477,6 +2481,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .content-md .history-top {
   padding: 0;
+	display: flex;
+	justify-content: center;
 }
 @media (max-width: 575.98px) {
   .content-md .history-top img {
@@ -3057,7 +3063,8 @@ a.decoration {
   line-height: 30px; /* 136.364% */
   letter-spacing: 0.623px;
 }
-.actualities .actus-item .description {
+.actualities .actus-item .description,
+.paragraph--texte-libre--article {
   font-family: "Montserrat";
   color: #10100F;
   font-size: 18px;
@@ -4116,6 +4123,7 @@ transition: .4s linear;
 }
 .lieu-row .lieu-img .logo-group .logo-group-item img{
   width: auto;
+  max-width: 300px;
 }
 @media (max-width: 575.98px) {
   .lieu-row .lieu-info {
@@ -5849,14 +5857,14 @@ transition: .4s linear;
   display: flex;
 }
 .contact .title {
-  font-family: "Montserrat";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 32px;
-  line-height: normal;
-  letter-spacing: 0.6px;
-  color: #10100F;
-  margin-bottom: 40px;
+	color: #10100F;
+	font-family: Montserrat;
+	font-size: 24px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 30px;
+	letter-spacing: 0.4px;
+	margin-bottom: 10px;
 }
 @media (max-width: 575.98px) {
   .contact .title {
@@ -7992,6 +8000,8 @@ main.custom-header {
 
 .node--type-home .card.node--type-fiche-etablissement-suggestion .card-out{
   margin: 14px 5px;
+  display: flex;
+  justify-content: center;
 }
 
 .node--type-home .card.node--type-fiche-etablissement-suggestion .card-out .read-more {

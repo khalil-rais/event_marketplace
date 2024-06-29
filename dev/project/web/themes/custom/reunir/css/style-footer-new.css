@@ -1,0 +1,130 @@
+/***** Footer *******/
+footer.new-footer .container{
+  max-width: 1520px;
+  margin-right: auto;
+  margin-left: auto;
+  display: flex;
+  padding-top: 17px;
+  padding-bottom: 20px;
+}
+
+footer.new-footer .container .site-footer__top{
+  width: 100%;
+  display: flex;
+}
+
+footer.new-footer .container .footer-container{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+footer.new-footer .container .footer-container .footer-left-container{
+  width: 1300px;
+  display: flex;
+
+}
+footer.new-footer .container .footer-container .footer-left-container .reunir-info-container{
+  width: 230px;
+}
+footer.new-footer .container .footer-container .menu-listing-container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 27px;
+    position: relative;
+    width: 819px;
+    margin-top: -190px;
+    margin-left: auto;
+    margin-right: auto;
+}
+footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content{
+  width: 270px;
+  text-align: center;
+}
+footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content:nth-child(4),
+footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content:nth-child(5), 
+footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content:nth-child(6)  {
+  margin-top: 35px;
+}
+.footer-logo-address{
+  color: #115677;
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+footer.new-footer .container .footer-container .footer-bottom-container {
+	width: 642px;
+	position: absolute;
+	right: 0;
+	display: flex;
+	flex-direction: row;
+  padding-top: 157px;
+}
+footer.new-footer .footer-container .social-network-container {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-around;
+	position: relative;
+	margin: 0 auto;
+  padding-top: 43px;
+}
+footer.new-footer .footer-container .social-network-inner-container{
+  width: 204px;
+  display: flex;
+  justify-content: center;
+}
+footer.new-footer .footer-container .social-network-inner-container .social-network{
+  padding-left: 25px;
+  padding-right: 25px;
+}
+footer.new-footer .terms-of-service-container{
+    width: 880px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-top: 3px;
+}
+footer.new-footer .footer-logo-container{
+  margin-bottom: 32px;
+}
+footer.new-footer .footer-logo-container,
+footer.new-footer .footer-logo-address{
+  padding-left: 16px;
+}
+footer.new-footer .footer-copyright{
+  color: #94AFC0;
+  text-align: center;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: Montserrat;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px; /* 160% */
+  letter-spacing: 0.4px;
+  margin-top: 18px;
+}
+footer.new-footer .menu-listing-content a{
+  color: #000;
+  text-align: center;
+  font-family: Roboto;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration-line: underline;
+}
+footer.new-footer .terms-of-service-content a{
+  color: #94AFC0;
+  font-family: Roboto;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-decoration-line: underline;
+
+}
