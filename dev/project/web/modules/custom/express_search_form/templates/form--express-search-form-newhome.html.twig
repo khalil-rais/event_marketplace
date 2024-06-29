@@ -1,0 +1,97 @@
+{#
+/**
+ * @file
+ * Theme override for the search form.
+ *
+ * Available variables:
+ * - form: A render array representing the form.
+ *
+ * @see template_preprocess()
+ * @see theme()
+ */
+#}
+{#{ dump () }#}
+
+
+<div id="express-search-form-container" class="full-width-box visibility-hidden">
+    <form class="fixed-banner-search">
+        <div class="full-width-box cm-padding-bottom-36 works">
+            <div class="portfolio">
+                <div class="btn-group filter-buttons filter-list">          
+                    <ul class="dropdown-menu" role="menu">
+                        <li class="reunion"><a href="#" data-rank="1" data-filter=".reunion" class="active"><img src="/modules/custom/express_search_form/img/conseil_new.svg"/>{{ form.filter_buttons.reunion['#value'] }}</a></li>
+                        <li class="hebergement"><a href="#" data-rank="2" data-filter=".hebergement"><img src="/modules/custom/express_search_form/img/Confetti_new.svg"/>{{ form.filter_buttons.hebergement['#value'] }}</a></li>
+                        <li class="restauration"><a href="#" data-rank="3" data-filter=".restauration"><img src="/modules/custom/express_search_form/img/plate_new.svg"/>{{ form.filter_buttons.restauration['#value'] }}</a></li>
+                        <li class="activites-animations"><a href="#" data-rank="4" data-filter=".activites-animations"><img src="/modules/custom/express_search_form/img/rugby_new.svg"/>{{ form.filter_buttons.restauration['#value'] }}</a></li>
+                    </ul>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="form-filter-wrapper">
+                    <div class="filter-elements">
+                        <div class="reunion">
+                            <div class="content">
+                                <div class="search-box">
+                                    {{ form.filter_elements.reunion_search_location }}
+                                </div>
+                                <div class="reunion_search_people">
+                                    {{ form.filter_elements.reunion_search_people }}
+                                </div>
+                                <div class="reunion_search_capacite">
+                                    {{ form.filter_elements.reunion_search_capacite }}
+                                </div>
+                            </div>
+                        </div>
+                        {#Tab 2#}                  
+                        <div class="hebergement">
+                            <div class="content">
+                                <div class="search-box">
+                                    {{ form.filter_elements.reunion_search_location_2 }}
+                                </div>
+                                <div class="reunion_search_people">
+                                    {{ form.filter_elements.reunion_search_people_2 }}
+                                </div>
+                                <div class="reunion_search_capacite">
+                                    {{ form.filter_elements.reunion_search_capacite_2 }}
+                                </div>
+                            </div>
+                        </div>
+                        {#Tab 3#}
+                        <div class="restauration">
+                            <div class="content">
+                                <div class="search-box">
+                                    {{ form.filter_elements.reunion_search_location_3 }}
+                                </div>
+                                <div class="reunion_search_people">
+                                    {{ form.filter_elements.reunion_search_people_3 }}
+                                </div>
+                                <div class="reunion_search_capacite">
+                                    {{ form.filter_elements.reunion_search_capacite_3 }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {#Tab 4#}
+                        <div class="activites-animations">
+                            <div class="content">
+                                <div class="search-box">
+                                    {{ form.filter_elements.reunion_search_location_4 }}
+                                </div>
+                                <div class="reunion_search_people">
+                                    {{ form.filter_elements.reunion_search_people_4 }}
+                                </div>
+                                <div class="reunion_search_capacite">
+                                    {{ form.filter_elements.reunion_search_capacite_4 }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-send">
+                        {{ form.btn_send }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{ form|without('filter_elements', 'btn_send', 'filter_buttons') }}
+    </form>  
+</div>
+

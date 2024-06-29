@@ -24,25 +24,25 @@ class ExpressSearchForm extends FormBase
             
             'reunion' => [
                 '#type' => 'submit',
-                '#value' => $this->t('Réunion, Conférence et Séminaire, Congrès'),
+                '#value' => $this->t('Séminaires'),
                 //'#submit' => ['::filterButtonClick'],
             ],
             'hebergement' => [
                 '#type' => 'submit',
-                '#value' => $this->t('Soirée entreprise'),
+                '#value' => $this->t('Conférences & Congrès'),
                 //'#submit' => ['::filterButtonClick'],
             ],
             'restauration' => [
                 '#type' => 'submit',
-                '#value' => $this->t('Repas d’affaires'),
+                '#value' => $this->t('Réunion & Repas d’affaires'),
                 //'#submit' => ['::filterButtonClick'],
             ],
-            /*
+            
             'activites_animations' => [
                 '#type' => 'submit',
-                '#value' => $this->t('Activités & Animations'),
+                '#value' => $this->t('Activités & animations'),
                 //'#submit' => ['::filterButtonClick'],
-            ],*/
+            ],
         ];
 
         $form['filter_elements'] = [
@@ -51,7 +51,7 @@ class ExpressSearchForm extends FormBase
             'reunion_search_location' => [
                 '#type' => 'textfield',
                 '#autocomplete_route_name' => 'express_search_form.autocomplete.items',
-                '#placeholder' => $this->t('Lieu ou Établissement...'),
+                '#placeholder' => $this->t('Saisissez une destination*'),
                 '#attributes' => [
                     'class' => ['search-input'],
                 ],
@@ -60,6 +60,19 @@ class ExpressSearchForm extends FormBase
                 '#type' => 'textfield',
                 '#placeholder' => $this->t('Nombre de Personnes...'),
             ],
+            'reunion_search_capacite' => [
+                '#type' => 'select',
+                '#options' => [
+                    '0' => $this->t('Capacité souhaitée'),
+                    '1' => $this->t('Jusqu’à 25 personnes'),
+                    '2' => $this->t('Jusqu’à 50 personnes'),
+                    '3' => $this->t('Jusqu’à 100 personnes'),
+                    '4' => $this->t('De 100 à 400 personnes'),
+                    '5' => $this->t('+ de 400 personnes '),
+                ],
+                '#default_value' => '0',
+            ],
+
               /*
             'date' => [
                 '#type' => 'date',
@@ -82,28 +95,78 @@ class ExpressSearchForm extends FormBase
             'reunion_search_location_2' => [
                 '#type' => 'textfield',
                 '#autocomplete_route_name' => 'express_search_form.autocomplete.items',
-                '#placeholder' => $this->t('Lieu ou Établissement...'),
+                '#placeholder' => $this->t('Saisissez une destination*'),
                 '#attributes' => [
                     'class' => ['search-input'],
                 ],
             ],
             'reunion_search_people_2' => [
                 '#type' => 'textfield',
-                '#placeholder' => $this->t('Nombre de Personnes...'),
+                '#placeholder' => $this->t('Capacité'),
+            ],
+            'reunion_search_capacite_2' => [
+                '#type' => 'select',
+                '#options' => [
+                    '0' => $this->t('Capacité souhaitée'),
+                    '1' => $this->t('Jusqu’à 25 personnes'),
+                    '2' => $this->t('Jusqu’à 50 personnes'),
+                    '3' => $this->t('Jusqu’à 100 personnes'),
+                    '4' => $this->t('De 100 à 400 personnes'),
+                    '5' => $this->t('+ de 400 personnes '),
+                ],
+                '#default_value' => '0',
             ],
 
             // Tabs 3.
             'reunion_search_location_3' => [
                 '#type' => 'textfield',
                 '#autocomplete_route_name' => 'express_search_form.autocomplete.items',
-                '#placeholder' => $this->t('Lieu ou Établissement...'),
+                '#placeholder' => $this->t('Saisissez une destination*'),
                 '#attributes' => [
                     'class' => ['search-input'],
                 ],
             ],
             'reunion_search_people_3' => [
                 '#type' => 'textfield',
-                '#placeholder' => $this->t('Nombre de Personnes...'),
+                '#placeholder' => $this->t('Capacité'),
+            ],
+            'reunion_search_capacite_3' => [
+                '#type' => 'select',
+                '#options' => [
+                    '0' => $this->t('Capacité souhaitée'),
+                    '1' => $this->t('Jusqu’à 25 personnes'),
+                    '2' => $this->t('Jusqu’à 50 personnes'),
+                    '3' => $this->t('Jusqu’à 100 personnes'),
+                    '4' => $this->t('De 100 à 400 personnes'),
+                    '5' => $this->t('+ de 400 personnes '),
+                ],
+                '#default_value' => '0',
+            ],
+
+            // Tabs 4.
+            'reunion_search_location_4' => [
+                '#type' => 'textfield',
+                '#autocomplete_route_name' => 'express_search_form.autocomplete.items',
+                '#placeholder' => $this->t('Saisissez une destination*'),
+                '#attributes' => [
+                    'class' => ['search-input'],
+                ],
+            ],
+            'reunion_search_people_4' => [
+                '#type' => 'textfield',
+                '#placeholder' => $this->t('Capacité'),
+            ],
+            'reunion_search_capacite_4' => [
+                '#type' => 'select',
+                '#options' => [
+                    '0' => $this->t('Capacité souhaitée'),
+                    '1' => $this->t('Jusqu’à 25 personnes'),
+                    '2' => $this->t('Jusqu’à 50 personnes'),
+                    '3' => $this->t('Jusqu’à 100 personnes'),
+                    '4' => $this->t('De 100 à 400 personnes'),
+                    '5' => $this->t('+ de 400 personnes '),
+                ],
+                '#default_value' => '0',
             ],
 
         ];
@@ -119,8 +182,22 @@ class ExpressSearchForm extends FormBase
             '#theme' => 'custom_express_search_form_button',
         ];
 
-        $form['#theme'] = 'form__express_search_form';
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'home') {
+                $classic_template = $node->get('field_boolean_mono_1')->getValue();
+                if (!empty($classic_template) &&
+                isset($classic_template[0]['value']) &&
+                $classic_template[0]['value'] == '1'){
+                    $form['btn_send']['#theme'] = 'custom_express_search_form_button_newhome';
+                    $form['#theme'] = 'form__express_search_form_newhome';
+                    return $form;
+                }                
+            }
+        }
 
+        $form['#theme'] = 'form__express_search_form';
         return $form;
     }
 
@@ -133,14 +210,22 @@ class ExpressSearchForm extends FormBase
             '1' => [
                 'location' => 'reunion_search_location',
                 'capacity' => 'reunion_search_people',
+                'capacity_select' => 'reunion_search_capacite',
             ],
             '2' => [
                 'location' => 'reunion_search_location_2',
                 'capacity' => 'reunion_search_people_2',
+                'capacity_select' => 'reunion_search_capacite_2',
             ],
             '3' => [
                 'location' => 'reunion_search_location_3',
                 'capacity' => 'reunion_search_people_3',
+                'capacity_select' => 'reunion_search_capacite_3',
+            ],
+            '4' => [
+                'location' => 'reunion_search_location_4',
+                'capacity' => 'reunion_search_people_4',
+                'capacity_select' => 'reunion_search_capacite_4',
             ],
         ];
         $current_tab = $form_state->getValue('current_tab');
@@ -195,6 +280,37 @@ class ExpressSearchForm extends FormBase
         if(isset($reunion_search_people)){
             $route_arguments['field_integer_mono_1_value'] = $reunion_search_people;
         }
+
+        // Intervalle de Capacité
+        $capacity_select = $form_state->getValue($tabs_field_mapping[$current_tab]['capacity_select']);
+        if(isset($capacity_select)){
+/*
+<select data-drupal-selector="edit-reunion-search-capacite" 
+id="edit-reunion-search-capacite" name="reunion_search_capacite" class="form-select">
+    <option value="0" selected="selected">Capacité souhaitée</option>
+    <option value="1">Jusqu’à 25 personnes</option>
+    <option value="2">Jusqu’à 50 personnes</option>
+    <option value="3">Jusqu’à 100 personnes</option>
+    <option value="4">De 100 à 400 personnes</option>
+    <option value="5">+ de 400 personnes </option></select>
+*/
+            if($capacity_select == '1'){
+                $route_arguments['field_integer_mono_1_value_1'] = ['min' => '1', 'max' => '25'];
+            }
+            elseif($capacity_select == '2'){
+                $route_arguments['field_integer_mono_1_value_1'] = ['min' => '26', 'max' => '50'];
+            }
+            elseif($capacity_select == '3'){
+                $route_arguments['field_integer_mono_1_value_1'] = ['min' => '51', 'max' => '100'];
+            }
+            elseif($capacity_select == '4'){
+                $route_arguments['field_integer_mono_1_value_1'] = ['min' => '101', 'max' => '400'];
+            }
+            elseif($capacity_select == '5'){
+                $route_arguments['field_integer_mono_1_value'] = '400';
+            }
+        }
+
         // Affectation de la catégorie de lieu.
         if ($current_tab == "2"){
             $route_arguments['field_type_de_lieu_value'] = ['5' => '5'];

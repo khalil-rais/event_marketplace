@@ -13,7 +13,15 @@ function express_search_form_theme($existing, $type, $theme, $path)
             'render element' => 'form',
             '#type' => 'form',
         ],
+        //form__express_search_form_newhome
+        'form__express_search_form_newhome' => [
+            'render element' => 'form',
+            '#type' => 'form',
+        ],
         'custom_express_search_form_button' => [
+            'variables' => ['element' => NULL],
+        ],
+        'custom_express_search_form_button_newhome' => [
             'variables' => ['element' => NULL],
         ],
     ];
