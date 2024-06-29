@@ -6,11 +6,117 @@ namespace Drupal\gestion\Controller;
 
 
 use Drupal\Core\Controller\ControllerBase;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+
 
 /**
  * Manage invoice access and generation.
  */
 class ReunirGestionController extends ControllerBase {
+
+  /**
+   * @param $region_id
+   * @param $region_label
+   * @return array
+   */
+  public function etablissement_region($region_id, $region_label): RedirectResponse
+  {
+    
+    if(is_numeric($region_id)){
+      // Lookup new id from the migration tables
+      $lookup = \Drupal::service('migrate.lookup');
+      $lookupOuput = $lookup->lookup('reunir_region', [$region_id]);
+      $path = '/etablissement?field_taxo_mono_1_target_id[]=' . $lookupOuput[0]['tid'];
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+    else{    
+      $path = '/etablissement' ;
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+  }
+
+  /**
+   * @param $departement_id
+   * @param $departement_label
+   * @return array
+   */
+  public function etablissement_departement($departement_id, $departement_label): RedirectResponse
+  {
+    
+    if(is_numeric($departement_id)){
+      // Lookup new id from the migration tables
+      $lookup = \Drupal::service('migrate.lookup');
+      $lookupOuput = $lookup->lookup('reunir_departement', [$departement_id]);
+      $path = '/etablissement?field_taxo_mono_2_target_id[]=' . $lookupOuput[0]['tid'];
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+    else{    
+      $path = '/etablissement' ;
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+  }
+
+  /**
+   * @param $ville_id
+   * @param $ville_label
+   * @return array
+   */
+  //public function content($name)
+  public function etablissement_ville($ville_id, $ville_label): RedirectResponse
+  {
+    
+    if(is_numeric($ville_id)){
+      // Lookup new id from the migration tables
+      $lookup = \Drupal::service('migrate.lookup');
+      $lookupOuput = $lookup->lookup('reunir_ville', [$ville_id]);
+      $path = '/etablissement?field_taxo_mono_4_target_id[]=' . $lookupOuput[0]['tid'];
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+    else{    
+      $path = '/etablissement' ;
+      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      $response->send();
+    }
+  }
+
+  /**
+   * @param $name
+   * @return array
+   */
+  //public function content($name)
+  public function debug_route($name): RedirectResponse
+  {
+    $route_name = 'view.recherche_lieux_seminaires.page_1';
+    $route_params = [
+      "view_id" => "recherche_lieux_seminaires",
+      "display_id" => "page_1"
+    ];
+
+    $path = \Drupal\Core\Url::fromRoute($route_name, $route_params)->toString();
+    $response = new RedirectResponse($path);
+    $response->send();
+
+    /*
+    $route_name = 'view.recherche_lieux_seminaires.page_1';
+    $route_params = [
+      "view_id" => "recherche_lieux_seminaires",
+      "display_id" => "page_1"
+    ];
+    $this->redirect($route_name, $route_params);
+    */
+    /*
+    return [
+      '#type' => 'markup',
+      '#markup' => $this->t('Hello @name .', array('@name' => $name)),
+    ];*/
+  }
+
 
   /**
    * @param $name
@@ -19,6 +125,26 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function debug($name)
   {
+    // Route to specific node.
+    //  	/www_forward/14591/
+    ddl("Route to specific node","Debug 2");
+
+    $query = \Drupal::entityQuery('path_alias');
+    //https://www.reunir.com/fr/domaines-saint-endreol-golf-spa-resort-2136
+    $query->condition('path', '2136', 'CONTAINS'); //searching the title for a search term
+    $query->accessCheck(TRUE);
+    $path_ids = $query->execute();
+    var_dump($path_ids);
+    ddl($path_ids,"debug output");
+
+    //return $this->redirect('entity.node.canonical', ['node' => '26589']);
+
+    /*$routeName = 'entity.node.canonical';
+    //$routeParameters = ['node' => $nodeId];
+    $routeParameters = ['node' => '26589'];
+    $url = \Drupal::url($routeName, $routeParameters);
+    return new RedirectResponse($url);*/
+
     //Extracting the taxonomy having specific names
     /*
     $query = \Drupal::entityQuery('taxonomy_term');

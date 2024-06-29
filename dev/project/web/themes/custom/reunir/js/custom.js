@@ -12,8 +12,13 @@
 		$(".custom-model-main").removeClass('model-open');
 	});
 
-	$(".popup-card, .popup-card *").click(function(){
-		//console.log("Propagate 15");
+	/*$(".popup-card, .popup-card *").click(function(){
+		console.log("Propagate 15");
+		$(this).find(".form-radio.form-check-input").click();
+		event.stopPropagation();
+	});*/
+
+	$(".popup-card").click(function(){
 		$(this).find(".form-radio.form-check-input").click();
 		event.stopPropagation();
 	});
@@ -129,7 +134,7 @@
 					}
 				]
 			});
-		}	
+		}
 		if ($('.my-slider-v4').length) {
 			$('.my-slider-v4').slick({
 				slidesToShow: 4,
@@ -160,6 +165,16 @@
 						}
 					}
 				]
+			});
+		}
+		if ($('.recommended-us').length) {
+			$('.recommended-us').slick({
+				slidesToShow: 4,
+				slidesToScroll: 1,
+				autoplay: true,
+				autoplaySpeed: 2000,
+				prevArrow: false,
+				nextArrow: false,
 			});
 		}
 	});

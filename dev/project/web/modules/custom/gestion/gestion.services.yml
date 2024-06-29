@@ -1,0 +1,5 @@
+services:
+  gestion.route_subscriber:
+    class: Drupal\gestion\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }

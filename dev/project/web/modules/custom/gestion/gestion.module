@@ -4,6 +4,7 @@ use \Drupal\Core\Breadcrumb\Breadcrumb ;
 use \Drupal\Core\Routing\RouteMatchInterface;
 use \Drupal\views\ViewExecutable;
 use \Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * @param $variables
@@ -35,6 +36,10 @@ function gestion_preprocess_node__fiche_etablissement(&$variables)
       }
     }
   }
+}
+
+function gestion_preprocess_node__fiche_etablissement_new_template(&$variables){
+  gestion_preprocess_node__fiche_etablissement($variables);
 }
 
 function getNodeInfos($field_paragraph_multi_2) {
@@ -280,4 +285,45 @@ function getSameCityFiches($nodeId, $villeId){
 
 function gestion_preprocess_breadcrumb(&$variables) {
   $variables['#cache']['contexts'][] = 'url';
+}
+
+function gestion_form_alter(&$form, FormStateInterface &$form_state, $form_id) {
+  if(str_starts_with($form_id, 'views_exposed_form')){
+    if(isset($form["actions"]["submit"]["#value"]) &&
+    $form["actions"]["submit"]["#value"] == "Apply"
+    ){
+      $form["actions"]["submit"]["#value"] = "Chercher";
+    }
+    //views-exposed-form-recherche-lieux-seminaires-page-2
+    //views-exposed-form-recherche-lieux-seminaires-page
+    //ddl($form,"customer_support_form_alter");
+  }  
+}
+
+function gestion_page_attachments_alter(array &$attachments){
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  if($route_name=='entity.node.canonical'){
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if ($node->getType() == 'home') {
+      $classic_template = $node->get('field_boolean_mono_1')->getValue();
+      if (!empty($classic_template) &&
+      isset($classic_template[0]['value']) &&
+      $classic_template[0]['value'] == '1'){  
+        if(isset($attachments['#attached']['library'])){
+          $attachments['#attached']['library'][] = 'reunir/accueil_new';
+        }
+      }
+    }
+    elseif ($node->getType() == 'fiche_etablissement') {
+      $new_template = $node->get('field_boolean_mono_4')->getValue();
+      if (empty($new_template) || 
+      (isset($new_template[0]['value']) &&
+      $new_template[0]['value'] == '1')){  
+        if(isset($attachments['#attached']['library'])){
+          $attachments['#attached']['library'][] = 'reunir/fiche_new';
+        }
+      }
+
+    }
+  }
 }

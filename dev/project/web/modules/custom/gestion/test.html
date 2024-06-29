@@ -1,0 +1,92 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script>
+            $(function() {
+                var status = 0;
+                //var star = $(this).val();
+                var star = 0;
+                if($.isNumeric( star ) && star >= 1 && star <= 5){
+                    console.log(star + " is numeric")
+                    $('#star' + star ).addClass('iconFavorite_hover');
+                    $('#star' + star ).prevAll('.icon').addClass('iconFavorite_hover');
+                    $('#star' + star ).nextAll('.icon').removeClass('iconFavorite_hover');
+                }
+
+                $('.icon').mouseover(function() {
+                    // Colorize the current star and the ones before him.
+                    $(this).addClass('iconFavorite_hover');
+                    $(this).prevAll('.icon').addClass('iconFavorite_hover');
+                    $(this).nextAll('.icon').removeClass('iconFavorite_hover');
+                });                
+                $('.icon').mouseout(function() {
+                    // Uncolorize the current star and the ones before him.
+                    var icon_class = $("input:text").val();
+                    if($.isNumeric( icon_class )){
+                        icon_class = "#star" + icon_class;
+                        $(icon_class).addClass('iconFavorite_hover');
+                        $(icon_class).prevAll('.icon').addClass('iconFavorite_hover');
+                        $(icon_class).nextAll('.icon').removeClass('iconFavorite_hover');
+                    }
+                    else{
+                        $('.icon').removeClass('iconFavorite_hover');
+                    }
+                });
+                $('.icon').click(function() {
+                    // Get the star id and assign it to the field.
+                    $(this).addClass('iconFavorite_hover');
+                    $(this).prevAll('.icon').addClass('iconFavorite_hover');
+                    $(this).nextAll('.icon').removeClass('iconFavorite_hover');
+                    var star = $(this).attr('id').replace("star","");
+                    if($.isNumeric( star )){
+                        if( star != "1" || $("input:text").val()==''){
+                            //$("input:text").val(star);
+                            $('[name="etoiles"]').val(star);
+                        }
+                        else{
+                            //$("input:text").val(null);
+                            $('[name="etoiles"]').val(null);
+                            $(".icon").removeClass('iconFavorite_hover');
+                        }
+                    }
+                });
+            });      
+        </script>
+        <style>
+            .icon{
+                /*float: right;*/
+                background: url(http://localhost/modules/custom/gestion/star_gray.svg) no-repeat;
+                width: 20px;
+                height: 19px;
+                border: none;
+                display:inline-block;
+            }
+            .iconFavorite_hover, .icon_hover_perm{
+                /*float: right;*/
+                /*background: url(http://www.custom52.com/Images/star_icon.gif) no-repeat;*/                
+                background: url(http://localhost/modules/custom/gestion/star.svg) no-repeat;
+                width: 20px;
+                height: 19px;
+                border: none;
+                display:inline-block;
+            }
+        </style>
+
+    </head>
+    <body>
+        <div style="height: 20px"></div>    
+        <!--<div id="star1" class="icon iconFavorite icon_hover_perm"></div>-->
+        <div id="star1" class="icon"></div>
+        <div id="star2" class="icon"></div>
+        <div id="star3" class="icon"></div>
+        <div id="star4" class="icon"></div>
+        <div id="star5" class="icon"></div>
+        <div style="margin-top: 20px;">
+            <form action="/action_page.php">
+                <label for="fname">Etoiles:</label>
+                <input type="text" id="etoiles" name="etoiles"><br><br>
+                <input type="submit" value="Submit">
+            </form>            
+        </div>        
+    </body>
+</html>

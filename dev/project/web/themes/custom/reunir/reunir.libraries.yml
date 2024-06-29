@@ -70,6 +70,29 @@ custom:
     - core/drupal
     - core/once
 
+accueil_new:
+  css:
+    component:
+      css/style-home-new.css: {}
+      css/style-footer-new.css: {}
+    theme:
+      https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap: { type: external }
+      https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap: { type: external }
+
+fiche_new:
+  css:
+    component:
+      css/style-fiche-new.css: {}
+      css/style-footer-new.css: {}
+    theme:
+      https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap: { type: external }
+      https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap: { type: external }
+
+contact:
+  css:
+    component:
+      css/contact.css: {}
+
 listing_etablissement:
   js:
     https://static.addtoany.com/menu/page.js: {}

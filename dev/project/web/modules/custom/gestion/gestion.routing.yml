@@ -1,3 +1,30 @@
+reunir_gestion.etablissement_region:
+  path: '/etablissement/region/{region_id}/{region_label}'
+  defaults:
+    _controller: '\Drupal\gestion\Controller\ReunirGestionController::etablissement_region'
+  requirements:
+    _permission: 'access content'
+reunir_gestion.etablissement_departement:
+  path: '/etablissement/departement/{departement_id}/{departement_label}'
+  defaults:
+    _controller: '\Drupal\gestion\Controller\ReunirGestionController::etablissement_departement'
+  requirements:
+    _permission: 'access content'
+reunir_gestion.etablissement_ville:
+  path: '/etablissement/ville/{ville_id}/{ville_label}'
+  defaults:
+    _controller: '\Drupal\gestion\Controller\ReunirGestionController::etablissement_ville'
+  requirements:
+    _permission: 'access content'
+reunir_gestion.debug_route:
+#  path: '/{name}/pdf'
+  path: '/kefta/{name}/pdf'
+  defaults:
+    _controller: '\Drupal\gestion\Controller\ReunirGestionController::debug_route'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
 reunir_gestion.debug:
   path: '/debug/{name}'
   defaults:

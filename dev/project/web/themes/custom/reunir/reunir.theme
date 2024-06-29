@@ -33,6 +33,65 @@ function ice_system_preprocess_node(&$variables) {
 
 }
 
+function reunir_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            $new_template = $node->get('field_boolean_mono_1')->getValue();
+            if (isset($new_template[0]['value']) &&
+            $new_template[0]['value'] == '1'){
+                $suggestions[] = 'page__node__home_new_template';
+            }
+        }
+        elseif ($node->getType() == 'fiche_etablissement') {
+            $classic_template = $node->get('field_boolean_mono_4')->getValue();
+            if (isset($classic_template[0]['value']) &&
+            $classic_template[0]['value'] == '1'){
+                $suggestions[] = 'page__node__fiche_etablissement_new_template';
+                //page--node--fiche-etablissement-new-template
+            }
+        }
+    }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * @param array<String> $suggestions
+ */
+function reunir_theme_suggestions_region_alter(array &$suggestions):void {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (!empty($classic_template) &&
+                isset($classic_template[0]['value']) &&
+                $classic_template[0]['value'] == '1'){  
+                if(in_array('region__top_header',$suggestions)){
+                    $suggestions[] = 'region__top_header__new_home';
+                }
+                elseif(in_array('region__footer_first',$suggestions)){  
+                    $suggestions[] = 'region__footer_first_new_template';
+                }                
+            }
+        }
+        elseif ($node->getType() == 'fiche_etablissement') {
+            $new_template = $node->get('field_boolean_mono_4')->getValue();
+            if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){  
+                if(in_array('region__top_header',$suggestions)){
+                    $suggestions[] = 'region__top_header__new_home';
+                }
+                elseif(in_array('region__footer_first',$suggestions)){  
+                    $suggestions[] = 'region__footer_first_new_template';
+                }                
+            }
+        }
+    }
+}
+
 function reunir_theme_suggestions_paragraph_alter(array &$suggestions, array $variables) {
     $route_name = \Drupal::routeMatch()->getRouteName();
     if($route_name=='entity.node.canonical'){
@@ -50,6 +109,42 @@ function reunir_theme_suggestions_paragraph_alter(array &$suggestions, array $va
             // image-formatter--node--fiche-etablissement-suggestion--field-image-multi-1
             //$suggestions[] = 'image_formatter__node__fiche_etablissement_suggestion__field_image_multi_1';
         }
+        elseif ($node->getType() == 'home') {
+            //ddl("reunir_theme_suggestions_node_alter 3");
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (!empty($classic_template) &&
+                isset($classic_template[0]['value']) &&
+                $classic_template[0]['value'] == '1'){ 
+                //ddl("reunir_theme_suggestions_node_alter 4"); 
+                if(in_array('paragraph__carrousel_item',$suggestions)){
+                    $suggestions[] = 'paragraph__carrousel_item_new_template';
+                }
+                elseif(in_array('paragraph__texte_libre',$suggestions)){
+                    $suggestions[] = 'paragraph__texte_libre_new_template';                    
+                }
+                elseif(in_array('paragraph__fiche_grille',$suggestions)){
+                    $suggestions[] = 'paragraph__fiche_grille_new_template';                    
+                }
+                elseif(in_array('paragraph__iconographie',$suggestions)){
+                    $suggestions[] = 'paragraph__iconographie_new_template';                    
+                }
+                elseif(in_array('paragraph__cta',$suggestions)){
+                    $suggestions[] = 'paragraph__cta_new_template';                    
+                }
+                elseif(in_array('paragraph__texte_image_fond',$suggestions)){
+                    $suggestions[] = 'paragraph__texte_image_fond_new_template';                    
+                }
+            }
+        }
+        elseif ($node->getType() == 'fiche_etablissement') {
+            if(in_array('paragraph__acces',$suggestions)){
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'paragraph__acces_new_template';
+                }
+            }
+        }
     }
 
     /*if(isset($variables['elements']['#paragraph'])){
@@ -66,11 +161,18 @@ function reunir_theme_suggestions_paragraph_alter(array &$suggestions, array $va
 }
 
 
-
+function reunir_preprocess_paragraph__carrousel_item_new_template(&$variables){
+    $field_link_mono_1 = $variables['elements']['#paragraph']->get('field_link_mono_1')->getValue();
+    if(isset($field_link_mono_1[0]['title'])){
+        //$variables['elements']['link_title'] = $variables['elements']['#paragraph']->get('field_link_mono_1');
+        $variables['elements']['link_title'] = $variables['elements']['#paragraph']->get('field_link_mono_1')->first()->getUrl();
+        //->first()->getUrl();
+    }
+}
 
 function reunir_preprocess_paragraph__cta(&$variables){    
     $field_text_mono_1 = $variables['elements']['#paragraph']->get('field_text_mono_1')->getValue();
-    ddl($field_text_mono_1, 'reunir_preprocess_paragraph__cta 1');
+    //ddl($field_text_mono_1, 'reunir_preprocess_paragraph__cta 1');
     if(empty($field_text_mono_1[0]['value'])){
         $field_link_mono_1 = $variables['elements']['#paragraph']->get('field_link_mono_1')->getValue();
         if(isset($field_link_mono_1[0]['title'])){
@@ -104,6 +206,13 @@ function reunir_preprocess_paragraph__iconographie(&$variables){
     if(isset($variables['elements']['#paragraph'])){
         //ddl($variables['elements']['#paragraph'].get('field_mode').getValue(),"reunir_preprocess_paragraph__iconographie 2");
         //ddl($variables['elements']['#paragraph']->get('field_mode')->getValue(),"reunir_preprocess_paragraph__iconographie 2");
+        $variables['elements']['field_mode'] = $variables['elements']['#paragraph']->get('field_mode')->getValue();
+    }    
+}
+
+function reunir_preprocess_paragraph__iconographie_new_template(&$variables){
+    if(isset($variables['elements']['#paragraph'])){
+        //paragraph--iconographie-new-template
         $variables['elements']['field_mode'] = $variables['elements']['#paragraph']->get('field_mode')->getValue();
     }    
 }
@@ -143,7 +252,7 @@ function reunir_preprocess_paragraph__element_carrelage(&$variables){
                         ['target_id']
             );
         $variables['elements']['image_mono_2'] = $field_image_mono_2->getFileUri();
-        ddl($variables['elements']['image_mono_2'],'reunir_preprocess_paragraph__element_carrelage 1');
+        //ddl($variables['elements']['image_mono_2'],'reunir_preprocess_paragraph__element_carrelage 1');
 
     }
 }
@@ -177,6 +286,31 @@ function reunir_preprocess_paragraph__hero_image(&$variables){
 }
 
 function reunir_preprocess_paragraph__texte_image_fond(&$variables){
+    if(isset($variables['elements']['#paragraph'])){
+        $field_mode_rectangle = $variables['elements']['#paragraph']->get('field_mode_rectangle')->getValue();
+        if(!empty($field_mode_rectangle[0]['value'])){
+            $variables['elements']['field_mode_rectangle'] = $field_mode_rectangle[0]['value'];
+        }
+        $field_image_fond = $variables['elements']['#paragraph']->get('field_image_fond')->getValue();
+        if(!empty($field_image_fond[0]['value'])){
+            $variables['elements']['field_image_fond'] = $field_image_fond[0]['value'];
+        }
+    }
+    if(isset($variables['elements']['field_image_mono_1'][0]['#item'])){
+        $file = \Drupal::entityTypeManager()
+                ->getStorage('file')
+                ->load($variables['elements']['field_image_mono_1'][0]['#item']->get('target_id')->getValue());
+        $variables['elements']['file_uri'] = $file->getFileUri();
+    }
+    if(isset($variables['elements']['field_image_mono_2'][0]['#item'])){
+        $file = \Drupal::entityTypeManager()
+                ->getStorage('file')
+                ->load($variables['elements']['field_image_mono_2'][0]['#item']->get('target_id')->getValue());
+        $variables['elements']['file_uri_mobile'] = $file->getFileUri();
+    }
+}
+
+function reunir_preprocess_paragraph__texte_image_fond_new_template(&$variables){
     if(isset($variables['elements']['#paragraph'])){
         $field_mode_rectangle = $variables['elements']['#paragraph']->get('field_mode_rectangle')->getValue();
         if(!empty($field_mode_rectangle[0]['value'])){
@@ -236,10 +370,13 @@ function reunir_preprocess_image_formatter(&$variables) {
         //kint($variables['item']->get('parent'));
         $node = $variables['item']->getEntity();
         if( $node->hasField('field_image_multi_1')){
-            $imageIdActive = $node->get('field_image_multi_1')->getValue()[0]['target_id'];        
-            $variables['attributes']['class'][] = 'carousel-item';
-            if ($imageId == $imageIdActive){
-                $variables['attributes']['class'][] = 'active';
+            $imageIdActive = $node->get('field_image_multi_1')->getValue();
+            if(isset($imageIdActive[0]['target_id'])){
+                $imageIdActive = $imageIdActive[0]['target_id'];
+                $variables['attributes']['class'][] = 'carousel-item';
+                if ($imageId == $imageIdActive){
+                    $variables['attributes']['class'][] = 'active';
+                }                
             }
         }
         //kint($node->get('field_image_multi_1')->getValue()[0]['target_id']);
@@ -285,7 +422,12 @@ function reunir_preprocess_views_view_fields__recherche_lieux_seminaires(&$varia
 }
 
 function reunir_preprocess_views_view__recherche_lieux_seminaires(&$variables){
-    //kint($variables);
+    
+    if(isset($variables['rows'][0]['#rows'])){
+        // Randomize the listing.
+        $variables['#cache']['max-age'] = 1800;        
+        shuffle($variables['rows'][0]['#rows']);
+    }
     $variables['#attached']['library'][] =  'reunir/listing_etablissement';
 
     //Load a block
@@ -334,7 +476,7 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
         if (!empty($reunion_search_location)){
             $query->condition('field_lieu', $reunion_search_location, 'IN');
         }
-        if (isset($params['field_integer_mono_1_value'])){
+        if (!empty($params['field_integer_mono_1_value'])){
             // Fetching destinations whose capacity is smaller than the criteria.
             $condition1 = $query->andConditionGroup()
                 ->condition('field_capacite', $params['field_integer_mono_1_value'],'<=')
@@ -353,6 +495,34 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
                 ->condition($condition3);
             $query->condition($orGroup);
         }
+        elseif(!empty($params['field_integer_mono_1_value_1'])){
+            // Fetching destinations whose capacity is in the intervall criteria.
+            //ddl($params['field_integer_mono_1_value_1'],"Fetching destinations whose capacity is in the intervall criteria.");
+            if(!empty($params['field_integer_mono_1_value_1']['min']) &&
+            !empty($params['field_integer_mono_1_value_1']['max'])){
+                $condition1 = $query->andConditionGroup()
+                    ->condition('field_capacite', $params['field_integer_mono_1_value_1']['max'],'<=')
+                    ->condition('field_capacite_maximale', $params['field_integer_mono_1_value_1']['min'],'>=');
+            }
+
+            if(!empty($params['field_integer_mono_1_value_1']['max'])){
+                $condition2 = $query->andConditionGroup()
+                ->condition('field_capacite', $params['field_integer_mono_1_value_1']['max'],'<=')
+                ->condition('field_capacite_maximale', NULL,'IS NULL');
+            }
+
+            if(!empty($params['field_integer_mono_1_value_1']['min'])){
+                $condition3 = $query->andConditionGroup()
+                ->condition('field_capacite', NULL,'IS NULL')
+                ->condition('field_capacite_maximale', $params['field_integer_mono_1_value_1']['min'],'>=');
+            }
+
+            $orGroup = $query->orConditionGroup()
+                ->condition($condition1)
+                ->condition($condition2)
+                ->condition($condition3);
+            $query->condition($orGroup);
+        }
         // Comparing the dates
         $now = new DrupalDateTime('now');
         $query->condition('field_date_debut', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '<=');
@@ -361,6 +531,7 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
         $destination_ids = $query->execute();
         $destinations = \Drupal::entityTypeManager()->getStorage('top_destination')->loadMultiple($destination_ids); //process the nodes however is desired
         $result = [];
+        $promoteNodes = [];
         // Extracting the destinations.
         foreach($destinations as $destination){
             $field_etablissement_id = $destination->get('field_etablissement')->getValue();
@@ -372,15 +543,44 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
                 $entity_type = 'node';
                 $entity_id = $field_etablissement_id[0]['target_id'];
                 $view_mode = $field_section_affichage[0]['value'];
-                $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
-                $view_builder = \Drupal::entityTypeManager()->getViewBuilder($entity_type);
-                $pre_render = $view_builder->view($entity, $view_mode);
-                $variables[$field_section_affichage[0]['value']][] = $pre_render;
+                if(!isset($promoteNodes[$view_mode])){
+                    $promoteNodes[$view_mode] = [];
+                }
+                if(!in_array($entity_id,$promoteNodes[$view_mode])){
+                    $promoteNodes[$view_mode][] = $entity_id;                
+                    $entity = \Drupal::entityTypeManager()->getStorage($entity_type)->load($entity_id);
+                    $view_builder = \Drupal::entityTypeManager()->getViewBuilder($entity_type);
+                    $pre_render = $view_builder->view($entity, $view_mode);
+                    $variables[$field_section_affichage[0]['value']][] = $pre_render;
+                }
             }
         }
+        if (isset($variables['top_five']) || isset($variables['first_page'])){
+            // Randomize the listing.                         
+            $variables['#cache']['max-age'] = 1800;
+            if(isset($variables['top_five'])){
+                shuffle($variables['top_five']);
+            }
+            if(isset($variables['first_page'])){
+                shuffle($variables['first_page']);
+            }            
+        }
+        
     }
 }
+function reunir_preprocess_page__webform__contact(&$variables){
+    $variables['#attached']['library'][] = 'reunir/contact';
+}
 function reunir_preprocess_page__etablissement(&$variables){
+    $query = \Drupal::request()->query->all();
+    // Extraction des Critères de Recherche
+    $critereRecherche = getCritereRecherche($query);
+    //ddl($critereRecherche,"reunir_preprocess_page__etablissement");
+    if(!empty($critereRecherche)){
+        $variables['search_criteria'] = $critereRecherche;
+    }
+    //ddl($critereRecherche, "reunir_preprocess_page__etablissement 3");
+
     $block = \Drupal\block\Entity\Block::load('reunir_exposedformrecherche_lieux_seminairespage_2');
     if (isset($block)){
         //$variables['standard_search_block'] = \Drupal::entityTypeManager()->getViewBuilder('block_content')->view($block);
@@ -408,15 +608,86 @@ function reunir_preprocess_page__etablissement(&$variables){
     }   
 }
 
+function reunir_theme_suggestions_taxonomy_term_alter(&$suggestions, array $variables) {
+    if(in_array('taxonomy_term__activite', $suggestions)){
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'fiche_etablissement') {
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'taxonomy_term__activite_new_template';
+                }
+            }
+        }
+    }
+    elseif(in_array('taxonomy_term__service_installation', $suggestions)){
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'fiche_etablissement') {
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'taxonomy_term__service_installation_new_template';
+                }
+            }
+        }
+    }
+}
+
 function reunir_theme_suggestions_image_alter(&$suggestions, array $variables) {
     $route_name = \Drupal::routeMatch()->getRouteName();
     if($route_name=='entity.node.canonical'){
         $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'fiche_etablissement') {
+            $new_template = $node->get('field_boolean_mono_4')->getValue();
+            if (isset($new_template[0]['value']) &&
+            $new_template[0]['value'] == '1'){
+                $suggestions[] = 'image__new_template';
+            }
+        }
+    }
+}
+
+function reunir_theme_suggestions_node_alter(&$suggestions, array $variables) {
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    //ddl("reunir_theme_suggestions_node_alter 1");
+    if($route_name=='entity.node.canonical'){
+        //ddl("reunir_theme_suggestions_node_alter 2");
+        $node = \Drupal::routeMatch()->getParameter('node');
         if ($node->getType() == 'home') {
-            // image-formatter--node--fiche-etablissement-suggestion--field-image-multi-1
-            $suggestions[] = 'image_formatter__node__fiche_etablissement_suggestion__field_image_multi_1';
+            //ddl("reunir_theme_suggestions_node_alter 3");
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (!empty($classic_template) &&
+            isset($classic_template[0]['value']) &&
+            $classic_template[0]['value'] == '1'){ 
+                //ddl("reunir_theme_suggestions_node_alter 4"); 
+                if(in_array('node__home',$suggestions)){  
+                    //ddl("reunir_theme_suggestions_node_alter 5");
+                    $suggestions[] = 'node__home_new_template';
+                }
+                elseif(in_array('node__fiche_etablissement__suggestion',$suggestions)){
+                    $suggestions[] = 'node__fiche_etablissement__suggestion_new_template';
+                }
+            }
+        }
+        elseif ($node->getType() == 'fiche_etablissement') {
+            $new_template = $node->get('field_boolean_mono_4')->getValue();
+            if (isset($new_template[0]['value']) &&
+            $new_template[0]['value'] == '1'){
+                if(in_array('node__fiche_etablissement',$suggestions)){
+                    $suggestions[] = 'node__fiche_etablissement_new_template';
+                }
+            }
         }
     }    
+}
+
+function reunir_preprocess_node__home_new_template (&$variables) {
+    $variables['express_search_form'] = \Drupal::formBuilder()->getForm('Drupal\express_search_form\Form\ExpressSearchForm');
+    $variables['#attached']['library'][] =  'express_search_form/express_search_form';
 }
 
 function reunir_preprocess_field__node__field_tags__fiche_etablissement__suggestion (&$variables){
@@ -475,10 +746,30 @@ $url = $file->url();
     //dpm($variables);
 }
 
+
+function reunir_preprocess_form_element__type_evt_new_template(&$variables){
+    // Extract Taxonomy Image
+    $properties = [];
+    if (!empty($variables['element']['#return_value'])) {     
+      $term = \Drupal::entityTypeManager()
+      ->getStorage('taxonomy_term')
+      ->load($variables['element']['#return_value']);
+      $field_image_mono = $term->get('field_image_mono_2')->getValue();
+      if (isset($field_image_mono[0]['target_id'])){
+        //$file = \Drupal\file\Entity\File::load($field_image_mono[0]['target_id']);
+        $file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_mono[0]['target_id']);        
+        //$absolute_path = \Drupal::service('file_system')->realpath($file->get('uri')->getValue()[0]['value']);
+        $absolute_path = $file->createFileUrl(TRUE);    
+        $variables['evt_icon'] = '<img src="' . $absolute_path . '" />';
+      }
+    }
+}
+
 function reunir_theme_suggestions_form_alter(&$suggestions, array $variables) {    
     //dpm($variables);
     //
-    if (isset($variables['element']['#id']) && $variables['element']['#id'] == 'detailed-devis-form'){
+    if (isset($variables['element']['#id']) && 
+    ($variables['element']['#id'] == 'detailed-devis-form' || $variables['element']['#id'] == 'detailed-devis-form-generic')){
         $suggestions[] = 'form__detailed_devis';
 
     }
@@ -488,6 +779,17 @@ function reunir_theme_suggestions_form_alter(&$suggestions, array $variables) {
 function reunir_theme_suggestions_form_element_alter(&$suggestions, array $variables) {    
     if (isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
         $suggestions[] = 'form_element__type_evt';
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'fiche_etablissement') {
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){  
+                    $suggestions[] = 'form_element__type_evt_new_template';
+                }                
+            }
+        }
     }
     elseif (isset($variables['element']['#name']) && str_starts_with($variables['element']['#name'], 'formule')){
         $suggestions[] = 'form_element__type_formule';
@@ -523,7 +825,7 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
     elseif (isset($variables['element']['#name']) && $variables['element']['#name'] == 'field_integer_mono_5_value'){
         $route_name = \Drupal::routeMatch()->getRouteName();        
         //if($route_name == 'view.recherche_lieux_seminaires.page_1'){
-        if(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+        if(isset($route_name) && str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
             
             $suggestions[] = 'form_element__standing';
         }
@@ -531,7 +833,7 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
     elseif (isset($variables['element']['#name']) && str_starts_with($variables['element']['#name'], 'field_type_de_lieu_value')){
         $route_name = \Drupal::routeMatch()->getRouteName();
         //if($route_name == 'view.recherche_lieux_seminaires.page_1'){
-        if(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+        if(isset($route_name) && str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
             $suggestions[] = 'form_element__type_de_lieu';
         }
     }
@@ -543,6 +845,21 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
     ){
         $suggestions[] = 'form_element__express_search';
         //form-element--express-search
+    }
+    elseif (isset($variables['element']['#name']) &&
+    in_array($variables['element']['#name'],["message", "subject", "telephone", "email", "entreprise", "name"])
+    ){
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name == 'entity.webform.canonical'){
+            $suggestions[] = 'form_element__webform' . '_' . $variables['element']['#name'];
+        }
+        //ddl($route_name,"reunir_theme_suggestions_form_element_alter");        
+    }
+    elseif (isset($variables['element']['#name']) &&
+    str_starts_with($variables['element']['#name'], 'reunion_search_capacite')
+    ){
+        $suggestions[] = 'form_element__reunion_search_capacite' ;
+        //ddl($route_name,"reunir_theme_suggestions_form_element_alter");        
     }
     //"#name" => "type_evt"
 }
@@ -589,6 +906,17 @@ function reunir_theme_suggestions_form_element_alter(&$suggestions, array $varia
 function reunir_theme_suggestions_fieldset_alter(&$suggestions, array $variables) {            
     if(isset($variables['element']['#name']) && $variables['element']['#name'] == 'formule'){
         $suggestions[] = 'fieldset__formule';
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'fiche_etablissement') {
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){  
+                    $suggestions[] = 'fieldset__formule_new_template';
+                }
+            }
+        }
     }
     elseif(isset($variables['element']['#name']) && $variables['element']['#name'] == 'type_evt'){
         $suggestions[] = 'fieldset__type_evt';
@@ -668,11 +996,32 @@ function reunir_theme_suggestions_input_alter(&$suggestions, array $variables) {
             $suggestions[] = 'input__express_search_fiche';
             //input--express-search-fiche
         }
+        elseif(isset($variables['element']['#theme']) && 
+        $variables['element']['#theme'] == 'custom_express_search_form_button_newhome'){
+            $suggestions[] = 'input__express_search_fiche_newhome';
+        }
         else{
             $suggestions[] = 'input__search_fiche';
+            $route_name = \Drupal::routeMatch()->getRouteName();
+            if($route_name=='entity.node.canonical'){
+                $node = \Drupal::routeMatch()->getParameter('node');
+                if ($node->getType() == 'fiche_etablissement') {                 
+                    $new_template = $node->get('field_boolean_mono_4')->getValue();
+                    if (isset($new_template[0]['value']) &&
+                    $new_template[0]['value'] == '1'){  
+                        $suggestions[] = 'input__search_fiche_new_template';
+                    }
+                }
+            }            
         }       
     }
 
+}
+
+function reunir_preprocess_field__node__field_address (&$variables) {
+    if(isset($variables['items'][0]['content']['country']['#value'])){
+        $variables['items'][0]['content']['country']['#value'] = "";
+    }
 }
 
 function reunir_preprocess_field__node__field_paragraph_multi_1__home (&$variables) {
@@ -708,6 +1057,10 @@ function reunir_preprocess_node__fiche_etablissement (&$variables) {
     }
 }
 
+function reunir_preprocess_node__fiche_etablissement_new_template (&$variables) {
+    reunir_preprocess_node__fiche_etablissement($variables);
+}
+
 function reunir_preprocess_node__article (&$variables) {
     $variables['#attached']['library'][] =  'reunir/article';
 }
@@ -721,6 +1074,81 @@ function reunir_preprocess_form__detailed_devis (&$variables) {
     else{
         $variables['form_step'] = 1;
     }   
+}
+function reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement(&$variables) {
+    if(isset($variables['element']['#object'])){
+        $variables['carousel_id'] = $variables['element']['#object']->id();
+
+    }
+    //ddl($variables, "field__node__field_image_multi_1__fiche_etablissement 1");
+    
+}
+function reunir_preprocess_field__node__field_image_multi_2__fiche_etablissement (&$variables) {
+    // Add the group taxonomy link.s
+    if(isset($variables['element']['#object'])){
+        $field_taxo_mono_5 = $variables['element']['#object']->get('field_taxo_mono_5')->getValue();
+        if(isset($field_taxo_mono_5[0]['target_id'])){
+            $variables['element']['field_taxo_mono_5'] = '/etablissement?field_taxo_mono_5_target_id=' . $field_taxo_mono_5[0]['target_id'];            
+        }
+    }      
+}
+
+function reunir_preprocess_field__paragraph__field_image_multi_1__iconographie_new_template(&$variables){
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (!empty($classic_template) &&
+            isset($classic_template[0]['value']) &&
+            $classic_template[0]['value'] == '1'){  
+                $variables['mode'] = $variables['element']['#object']->get('field_mode')->getValue();
+                if(isset($variables['mode'][0]['value'])){
+                    $variables['mode'] = $variables['mode'][0]['value'];
+                }
+                else{
+                    $variables['mode'] = '0';
+                }
+            }
+        }
+    }
+
+    
+    //$variables['item']->get('parent');
+    /*if(isset($variables['element']['#object'])){
+        $variables['mode'] = $variables['element']['#object']->get('field_mode')->getValue();
+        if(isset($variables['mode'][0]['value'])){
+            $variables['mode'] = $variables['mode'][0]['value'];
+        }
+        else{
+            $variables['mode'] = '0';
+        }
+        ddl($variables['mode'], "image_formatter__paragraph__iconographie__field_image_multi_1 2");
+    }*/
+
+}
+
+function reunir_preprocess_image_formatter__paragraph__iconographie__field_image_multi_1(&$variables){
+    $route_name = \Drupal::routeMatch()->getRouteName();
+    if($route_name=='entity.node.canonical'){
+        $node = \Drupal::routeMatch()->getParameter('node');
+        if ($node->getType() == 'home') {
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (!empty($classic_template) &&
+            isset($classic_template[0]['value']) &&
+            $classic_template[0]['value'] == '1'){  
+                //ddl($variables['item']->getParent()->getParent(), "reunir_preprocess_image_formatter__paragraph__iconographie__field_image_multi_1");
+                //ddl($variables['item']->getParent()->getParent()->get('field_mode'), "reunir_preprocess_image_formatter__paragraph__iconographie__field_image_multi_1");
+                $variables['mode'] = $variables['item']->getParent()->getParent()->get('field_mode')->getValue();
+                if(isset($variables['mode'][0]['value'])){
+                    $variables['mode'] = $variables['mode'][0]['value'];
+                }
+                else{
+                    $variables['mode'] = '0';
+                }                
+            }
+        }
+    }
 }
 
 function reunir_preprocess_input__submit_devis (&$variables) {
@@ -744,14 +1172,41 @@ function reunir_theme_suggestions_field_alter (&$suggestions, array $variables) 
                     $suggestions[] = 'field__node__field_tags__fiche_etablissement__suggestion';
                 }                
             }
+            $classic_template = $node->get('field_boolean_mono_1')->getValue();
+            if (! empty($classic_template) &&
+            isset($classic_template[0]['value']) &&
+            $classic_template[0]['value'] == '1'){  
+                if(in_array('field__node__field_paragraph_multi_1__home',$suggestions)){  
+                    $suggestions[] = 'field__node__field_paragraph_multi_1__home_new_template';
+                }
+                elseif(in_array('field__paragraph__field_image_multi_1__iconographie',$suggestions)){
+                    $suggestions[] = 'field__paragraph__field_image_multi_1__iconographie_new_template';
+                }
+            }
         }
         elseif ($node->getType() == 'article') {
             if(in_array('field__paragraph__field_html_multi_1__bi_paragraphe',$suggestions)){
                 $suggestions[] = 'field__paragraph__field_html_multi_1__bi_paragraphe__article';
             }
         }
+        elseif ($node->getType() == 'fiche_etablissement') {
+            if(in_array('field__node__field_integer_mono_5__fiche_etablissement',$suggestions)){
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){  
+                    $suggestions[] = 'field__node__field_integer_mono_5__fiche_etablissement_new_template';
+                }
+            }
+            elseif(in_array('field__paragraph__field_image_multi_1__iconographie',$suggestions)){
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){  
+                    $suggestions[] = 'field__paragraph__field_image_multi_1__iconographie_new_template';
+                }                                   
+            }
+        }
     }
-    elseif(str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
+    elseif(isset($route_name) && str_starts_with($route_name, 'view.recherche_lieux_seminaires')){
         // Adding the top_five and first_page display modes.
         if(in_array('field__node__field_integer_mono_1__fiche_etablissement',$suggestions)){
             if(isset($variables['element']['#view_mode']) ){
@@ -766,6 +1221,45 @@ function reunir_theme_suggestions_field_alter (&$suggestions, array $variables) 
     }
 
     // $suggestions[] = 'input__search_fiche';
+}
+
+function getCritereRecherche($query){
+    $lookupOuput = ['search_criteria' => ''];
+    
+    if(isset($query['field_taxo_mono_2_target_id']) &&
+    is_numeric($query['field_taxo_mono_2_target_id'])){
+        $lookupOuput['reunir_departement'] = \Drupal\taxonomy\Entity\Term::load($query['field_taxo_mono_2_target_id'])->get('name')->value;
+    }
+
+    if(isset($query['field_taxo_mono_4_target_id']) &&
+    is_array($query['field_taxo_mono_4_target_id'])){
+        foreach($query['field_taxo_mono_4_target_id'] as $key => $value){
+            $lookupOuput['reunir_ville'][] = \Drupal\taxonomy\Entity\Term::load($value)->get('name')->value;
+        }
+    }
+
+    if(isset($query['field_taxo_mono_1_target_id']) &&
+    is_numeric($query['field_taxo_mono_1_target_id'])){
+        $lookupOuput['reunir_region'] = \Drupal\taxonomy\Entity\Term::load($query['field_taxo_mono_1_target_id'])->get('name')->value;
+
+    }
+    if(isset($lookupOuput['reunir_departement'])){
+        $lookupOuput['search_criteria'] = 'Département: ' . $lookupOuput['reunir_departement'] . '.';
+    }
+    if(isset($lookupOuput['reunir_ville'])){
+        $lookupOuput['search_criteria'] = ' Ville: ' . implode(',', $lookupOuput['reunir_ville']) . '.';
+    }
+    if(isset($lookupOuput['reunir_region'])){
+        $lookupOuput['search_criteria'] = ' Région: ' . $lookupOuput['reunir_region'] . '.';
+    }
+    return $lookupOuput['search_criteria'];
+}
+
+function reunir_preprocess_paragraph__texte_libre_new_template(&$variables){
+    $field_boolean_mono_1 = $variables['elements']['#paragraph']->get('field_boolean_mono_1')->getValue();
+    if(!empty($field_boolean_mono_1[0]['value'])){
+        $variables['elements']['ligne_inferieure'] = $field_boolean_mono_1[0]['value'];
+    }    
 }
 
 /*

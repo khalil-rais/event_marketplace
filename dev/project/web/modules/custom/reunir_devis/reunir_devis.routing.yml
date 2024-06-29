@@ -21,3 +21,11 @@ reunir_devis.detailed_devis_form:
     _title: 'DetailedDevisForm'
   requirements:
     _permission: 'access content'
+
+reunir_devis.detailed_devis_form_generic:
+  path: '/demande-devis'
+  defaults:
+    _form: 'Drupal\reunir_devis\Form\GenericDevisForm'
+    _title: 'GenericDevisForm'
+  requirements:
+    _permission: 'access content'

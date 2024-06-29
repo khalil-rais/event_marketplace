@@ -248,7 +248,7 @@
 
             $form['process_workflow']['secondback'] = [
                 '#type' => 'submit',
-                '#value' => 'Back',
+                '#value' => 'Précédent',
                 '#submit' => ['::secondBack'],
                 '#attributes' => [
                     'class' => [
@@ -258,7 +258,7 @@
             ];
             $form['process_workflow']['secondnext'] = [
                 '#type' => 'submit',
-                '#value' => 'Next',
+                '#value' => 'Suivant',
                 '#attributes' => [
                     'class' => [
                         'connect',
