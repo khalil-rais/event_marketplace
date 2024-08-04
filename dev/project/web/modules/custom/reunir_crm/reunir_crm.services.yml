@@ -1,3 +1,4 @@
 services:
   reunir_crm.ReunirCrm:
     class: Drupal\reunir_crm\Services\ReunirCrm
+    arguments: ['@database']

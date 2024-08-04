@@ -58,10 +58,24 @@ class ReunirCrmController extends ControllerBase {
 
   public function debug($name = 'test')
   {
-    
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $crmService->updateHomePageCarousel();
+    //updateHomePageCarousel
+    //$crmService->getPageVisitors('/node/26634', '', '');
+
+    //$nodePath = $crmService->getNodePath('https://reunir.com/en/accueil_crm');
+    //ddl($nodePath,"Node Path");
+
+    /*$row = ['id' => 5747, 'display_stats' => 5];
+    $pageVisitors = 10;
+    $updatedRows = $crmService->updateCarouselStatisticRow($pageVisitors, $row);
+    ddl($updatedRows,"debug updated rows");*/
+
+
+    /*
       $crmService = \Drupal::service('reunir_crm.ReunirCrm');
       $crmService->updateHomePageCarousel();
-
+    */
 
 /*    
       // Connect to the database      

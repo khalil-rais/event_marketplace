@@ -3,18 +3,31 @@
 namespace Drupal\reunir_crm\Services;
 
 use Drupal\paragraphs\Entity\Paragraph;
-
+use Drupal\Core\Database\Connection;
 
 class ReunirCrm {
 
-  public function getCrmCarousel() {
+  /**
+   * The database service.
+   *
+   * @var \Drupal\Core\Database\Connection
+   */
+  protected $database;
+
+  const FRONT_PAGE_ID = "26637";
+
+  public function __construct(Connection $database) {
+    $this->database = $database;
+  }
+
+  private function getCrmCarousel() {
     $today = date('Y-m-d H:i:s');
     $rows = [];
       
     \Drupal\Core\Database\Database::setActiveConnection('crm');
     $db = \Drupal\Core\Database\Database::getConnection();
     $query = $db->select('t_WebBanner', 't_WebBanner');
-    $query->fields('t_WebBanner', ['file_name','redirect_url','display_stats']);
+    $query->fields('t_WebBanner', ['file_name','redirect_url','display_stats','start_date','end_date','id']);
     $query->condition('t_WebBanner.type_id', 2);
     $query->condition('t_WebBanner.status_id', 1);
     $query->condition('t_WebBanner.start_date', $today,'<=');
@@ -25,42 +38,115 @@ class ReunirCrm {
     // Stop the connection
     \Drupal\Core\Database\Database::setActiveConnection();
     foreach ($tag_name as $val){
-      if(!empty($val->redirect_url)){
-        $nodePath = explode('/',$val->redirect_url);
-        if(is_array($nodePath)){
-          $nodePath = end($nodePath);
-          $nodePath = \Drupal::service('path_alias.manager')->getPathByAlias('/' . $nodePath);
+      $nodePath = $this->getNodePath($val->redirect_url);
+      if(!empty($nodePath)){
+        if (preg_match('/node\/(\d+)/', $nodePath, $matches)) {
+          $nodePath = \Drupal::entityTypeManager()->getStorage('node')->load($matches[1]);
           if(!empty($nodePath)){
-            if (preg_match('/node\/(\d+)/', $nodePath, $matches)) {
-              $nodePath = \Drupal::entityTypeManager()->getStorage('node')->load($matches[1]);
-              if(!empty($nodePath)){
-                $nodePath = $nodePath->label();
-              }
-              else{
-                $nodePath = '';
-              }
-            }
+            $nodePath = $nodePath->label();
+          }
+          else{
+            $nodePath = '';
           }
         }
-        else{
-          $nodePath = '';
-        }
       }
+
       $rows[] = [
         'file_name' => $val->file_name,
         'redirect_url' => $val->redirect_url,
         'display_stats' => $val->display_stats,
         'title' => $nodePath,
+        'start_date' => $val->start_date,
+        'end_date' => $val->end_date,
+        'id' => $val->id,
       ];
+
+      // Update the carousel statistics
+      $this->updateCarouselStatistics($rows);
     }
     return $rows;
   }
 
+  // Transform standard URL to a node path
+  private function getNodePath($redirectUrl){
+    //public function getNodePath($redirectUrl){
+    $nodePath = '';
+    
+    if(!empty($redirectUrl)){
+      $nodePath = explode('/',$redirectUrl);
+      if(is_array($nodePath)){
+        $nodePath = end($nodePath);
+        $nodePath = \Drupal::service('path_alias.manager')->getPathByAlias('/' . $nodePath);      
+      }
+    }
+
+    return $nodePath;
+  }
+
+  // Hover through the rows to update the statistics
+  private function updateCarouselStatistics($rows){
+    //$pageUrl = '/node/26637';
+    $pageUrl = '/node/' . self::FRONT_PAGE_ID;
+    // Loop through the rows
+    foreach($rows as $row){
+      // Extract the page canonic url
+
+      // Get the front page statistics between the start and the end date.
+      $startingDate = $row['start_date'];
+      $endingDate = $row['end_date'];
+      if(!empty($startingDate) && !empty($endingDate)){
+        $pageVisitors = $this->getPageVisitors($pageUrl, $startingDate, $endingDate);
+        // Database update.
+        $updatedRows = $this->updateCarouselStatisticRow($pageVisitors, $row);        
+      }
+    }
+  }
+
+  // Extract how many visits accessed to the pageUrl during the two dates.
+  private function getPageVisitors($pageUrl, $startingDate, $endingDate){
+    //public function getPageVisitors($pageUrl, $startingDate, $endingDate){
+      $startingDate = strtotime($startingDate);	
+      $endingDate = strtotime($endingDate);
+
+      $query = $this->database->select('visitors', 'v');
+      $query->fields('v', ['visitors_id']);
+      $query->condition('bot', 1, '<>');
+      $query->condition('visitors_path', $pageUrl);
+      $query->condition('visitors_date_time', $endingDate,'<=');
+      $query->condition('visitors_date_time', $startingDate, '>=');       
+      $results = $query->execute()->fetchAll();
+      return count($results);
+  }
+
+  // Update the database row with the pageVisitors statistic.
+  private function updateCarouselStatisticRow($pageVisitors, $row){
+    $num_updated = 0;
+    // Do not update the database if the page visits is reduced.
+    if(isset($row['id']) && 
+      $pageVisitors > intval($row['display_stats'])){
+      \Drupal\Core\Database\Database::setActiveConnection('crm');
+      $db = \Drupal\Core\Database\Database::getConnection();
+
+      $num_updated = $db->update('t_WebBanner')
+        ->fields([
+          'display_stats' => $pageVisitors,
+      ])
+      ->condition('id', $row['id'])
+      ->execute();
+
+      // Stop the connection
+      \Drupal\Core\Database\Database::setActiveConnection();
+    }
+    return $num_updated;
+  }
+
+  // Remove the carousel item paragraph entry if it is not in the row
   private function fetchParagraphInRows($paragraph,&$crmRows){
     $elementFound = false;
     $field_link_mono_1 = $paragraph->get('field_link_mono_1')->getValue();
     $field_text_long_mono_1 = $paragraph->get('field_text_long_mono_1')->getValue();
     $field_image_mono_1 = $paragraph->get('field_image_mono_1')->getValue();
+    // Get the image file name.
     if(isset($field_image_mono_1[0]['target_id'])){
       $field_image_mono_1 = \Drupal::entityTypeManager()->getStorage('file')->
                 load($field_image_mono_1[0]['target_id']);
@@ -76,6 +162,7 @@ class ReunirCrm {
     }
 
     $i = 0;
+    // Is there an entry in the crmRows identical to the current paragraph item.
     while($i < count($crmRows) && !$elementFound){
       if(isset($field_link_mono_1) &&
       $field_link_mono_1[0]['uri'] == $crmRows[$i]['redirect_url'] &&
@@ -97,26 +184,28 @@ class ReunirCrm {
     $field_paragraph_multi_1 = $node->get('field_paragraph_multi_1');
     $field_paragraph_multi_1_value = $node->get('field_paragraph_multi_1')->getValue();
 
-    if(is_array($field_paragraph_multi_1_value)){      
+    if(is_array($field_paragraph_multi_1_value)){
       for($i=count($field_paragraph_multi_1_value) - 1; $i >= 0 ; $i--){
         // Remove CRM items only
-        $paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load($field_paragraph_multi_1_value[$i]['target_id']);
+        $paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')
+                      ->load($field_paragraph_multi_1_value[$i]['target_id']);
         if(isset($paragraph)){
-          $field_boolean_mono_1 = $paragraph->get('field_boolean_mono_1')->getValue();
+          $field_boolean_mono_1 = $paragraph->get('field_boolean_mono_1')
+                                  ->getValue();
           if($field_boolean_mono_1[0]['value'] == '1'){
-            // Remove the carousel item paragraph entry if it is not in the row          
+            // Remove the carousel item paragraph entry if it is not in the row
+            // If the carousel is identical to the row entry, remove it from the row
             if(!$this->fetchParagraphInRows($paragraph,$crmRows)){
               $field_paragraph_multi_1->removeItem($i);
-            }          
-            // If the carousel is identical to the row entry, remove it from the row
-            // Remove the image entity
-            $field_image_mono_1 = $paragraph->get('field_image_mono_1')->getValue();
-            if(isset($field_image_mono_1[0]['target_id'])){
-              $file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_mono_1[0]['target_id']);
-              $file->delete();
+              // Remove the image entity
+              $field_image_mono_1 = $paragraph->get('field_image_mono_1')->getValue();
+              if(isset($field_image_mono_1[0]['target_id'])){
+                $file = \Drupal::entityTypeManager()->getStorage('file')->load($field_image_mono_1[0]['target_id']);
+                $file->delete();
+              }
+              // Remove the carousel paragraph entity
+              $paragraph->delete();
             }
-            // Remove the carousel paragraph entity
-            $paragraph->delete();
           }
         }
       }
@@ -188,153 +277,10 @@ class ReunirCrm {
     // Get the list of CRM rows to be updated.
     $crmRows = $this->getCrmCarousel();
     // Remove from the node the paragraphs outdated and from the CRM rows the rows already provided.
-    $this->removeCRMImageFromEntity('26637', $crmRows);
+    $this->removeCRMImageFromEntity(self::FRONT_PAGE_ID, $crmRows);
     // Add the CRM rows to the carousel.
     if(count($crmRows) > 0){
-      $this->addCRMImageToEntity('26637', $crmRows);
-    }
-        
-        
-    // Information on file
-    /*$file = \Drupal::entityTypeManager()->getStorage('file')->load('107727');
-    ddl($file->getFilename(),"updateHomePageCarousel file");*/    
-
-    //ddl($this->getCrmCarousel(),'updateHomePageCarousel 100');
-
-    //$paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120639');
-    //$paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120627');
-    //$paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120628');
-    //$paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120629');    
-
-
-    // Supprimer les carrousels
-    /*$node = \Drupal::entityTypeManager()->getStorage('node')->load('26637');
-    $field_paragraph_multi_1 = $node->get('field_paragraph_multi_1');
-    $field_paragraph_multi_1_value = $node->get('field_paragraph_multi_1')->getValue();
-    //ddl(array_keys($field_paragraph_multi_1_value),"updateHomePageCarousel 21");
-    if(is_array($field_paragraph_multi_1_value)){
-      for($i=0; $i < count($field_paragraph_multi_1_value); $i++){
-        $field_paragraph_multi_1->removeItem(0);
-      }
-    }
-    $node->save();*/
-    // Display the values
-    //ddl($field_paragraph_multi_1, "updateHomePageCarousel 10");
-    //$field_paragraph_multi_1->delete();
-    //$node->save();
-    //$node->set('field_paragraph_multi_1', $field_paragraph_multi_1);
-
-
-
-    // Identifiant du carousel de la page échantillon.    
-    /*$node = \Drupal::entityTypeManager()->getStorage('node')->load('26637');
-    $field_paragraph_multi_1 = $node->get('field_paragraph_multi_1')->getValue();
-    $paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120639');
-    $field_paragraph_multi_1[] = [
-      'target_id' => $paragraph->id(),
-      'target_revision_id' => $paragraph->getRevisionId(),
-    ];
-    $node->set('field_paragraph_multi_1', $field_paragraph_multi_1);
-    $node->save();*/
-
-
-    //ddl($node->get('field_paragraph_multi_1')->getValue(),"updateHomePageCarousel 1");
-
-    
-    /*$current = $node->get('NODE_FIELD_NAME')->getValue();
-    $current[] = array(
-        'target_id' => $paragraph->id(),
-        'target_revision_id' => $paragraph->getRevisionId(),
-      );
-    $node->set('NODE_FIELD_NAME', $current);
-    $node->save();*/    
-
-    
-
-    /*
-    $image_source_path = 'https://static2.reunir.com/images/banner/20240802050359_20200825152855.jpg';
-    $image_target_path = 'public://carrousel-images/peff.jpg';
-    $image_data = file_get_contents ($image_source_path);
-    $image_alt = 'some alt text';
-    $image_object = \Drupal::service('file.repository')
-                      ->writeData($image_data, $image_target_path);
-    $paragraph = \Drupal::entityTypeManager()
-                    ->getStorage('paragraph')->load('120639');
-    $paragraph->set('field_image_mono_1', [
-        'target_id' => $image_object->id(),
-        'alt' => $image_alt,
-        'title' => $image_alt,
-    ]);
-    $paragraph->save();
-    */
-
-    /*    
-    $paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')->load('120639');
-    $field_boolean_mono_1 = $paragraph->get('field_boolean_mono_1')->getValue();
-    $field_link_mono_1 = $paragraph->get('field_link_mono_1')->getValue();
-    $field_text_long_mono_1 = $paragraph->get('field_text_long_mono_1')->getValue();
-    $field_image_mono_1 = $paragraph->get('field_image_mono_1')->getValue();
-    $field_text_alignement = $paragraph->get('field_text_alignement')->getValue();
-    ddl($field_text_alignement,"updateHomePageCarousel 6");
-    */
-
-        // Ajout du champ alignement
-    /*
-    $paragraph->set('field_text_alignement', '2'); 
-    $paragraph->save();*/
-
-    // Set field_boolean_mono_1
-    //$paragraph->set('field_boolean_mono_1', true); 
-
-    // Set field_link_mono_1
-    /*$paragraph->set('field_link_mono_1', [
-      'uri' => 'https://google.com',      
-      'title' => 'Title',      
-      'options' => [
-        'attributes' => [      
-          'target' => '_blank',
-          'alt' => 'my link',
-        ]
-      ]      
-      ]
-    ); 
-    */
-
-    // Set field_text_long_mono_1
-    //$paragraph->set('field_text_long_mono_1', 'My first CRM Example'); 
-    //$paragraph->save();
-
-    // Set field_image_mono_1
-
-    /*
-    // $node = \Drupal::entityTypeManager()->getStorage('node')->load('26637');
-    // ddl($node->get('field_paragraph_multi_1')->getValue(),"updateHomePageCarousel");
-
-    // Create a new paragraph element
-    $paragraph = Paragraph::create(['type' => 'carrousel_item',]);
-    //$paragraph->set('TEXT_FIELD_NAME', $content); 
-    $paragraph->set('field_boolean_mono_1', true); 
-    
-    //if ($fid) {
-    //  $file = file_load($fid);
-    //  $paragraph->set('IMAGE_FIELD_NAME', $file);
-    //}
-    $paragraph->isNew();
-    $paragraph->save();	
-    ddl("New paragraph with id " . $paragraph->id() . " is created.","updateHomePageCarousel");
-    */
-
-      
-    // Grab any existing paragraphs from the node, and add this one 
-    /*$current = $node->get('NODE_FIELD_NAME')->getValue();
-    $current[] = array(
-        'target_id' => $paragraph->id(),
-        'target_revision_id' => $paragraph->getRevisionId(),
-      );
-    $node->set('NODE_FIELD_NAME', $current);
-    $node->save();*/
-    
-    
+      $this->addCRMImageToEntity(self::FRONT_PAGE_ID, $crmRows);
+    }    
   }
-
 }
