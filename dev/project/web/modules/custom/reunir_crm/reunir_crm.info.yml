@@ -1,0 +1,6 @@
+name: Reunir CRM
+type: module
+description: Reunir CRM Module
+package: Custom
+core: 8.x
+core_version_requirement: ^9 || ^10

@@ -1,0 +1,8 @@
+reunir_crm.debug:
+  path: '/reunir-crm/debug'
+  defaults:
+    _controller: '\Drupal\reunir_crm\Controller\ReunirCrmController::debug'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'

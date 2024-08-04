@@ -1,0 +1,5 @@
+<?php
+
+function reunir_crm_cron() {
+  \Drupal::logger('reunir_crm')->notice('The cron is executed by reunir_crm_cron');
+}
