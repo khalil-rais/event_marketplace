@@ -20,7 +20,7 @@ class ReunirCrm {
     $this->database = $database;
   }
 
-  private function getCrmCarousel() {
+  private function getCrmPromotion($category = 2) {
     $today = date('Y-m-d H:i:s');
     $rows = [];
       
@@ -28,7 +28,7 @@ class ReunirCrm {
     $db = \Drupal\Core\Database\Database::getConnection();
     $query = $db->select('t_WebBanner', 't_WebBanner');
     $query->fields('t_WebBanner', ['file_name','redirect_url','display_stats','start_date','end_date','id']);
-    $query->condition('t_WebBanner.type_id', 2);
+    $query->condition('t_WebBanner.type_id', $category);
     $query->condition('t_WebBanner.status_id', 1);
     $query->condition('t_WebBanner.start_date', $today,'<=');
     $query->condition('t_WebBanner.end_date', $today,'>=');
@@ -69,7 +69,6 @@ class ReunirCrm {
 
   // Transform standard URL to a node path
   private function getNodePath($redirectUrl){
-    //public function getNodePath($redirectUrl){
     $nodePath = '';
     
     if(!empty($redirectUrl)){
@@ -77,6 +76,28 @@ class ReunirCrm {
       if(is_array($nodePath)){
         $nodePath = end($nodePath);
         $nodePath = \Drupal::service('path_alias.manager')->getPathByAlias('/' . $nodePath);      
+      }
+    }
+
+    return $nodePath;
+  }
+
+  // Transform standard URL to a node path
+  private function getNodeIdFromPath($redirectUrl){
+    $nodePath = '';
+    
+    if(!empty($redirectUrl)){
+      $nodePath = explode('/',$redirectUrl);
+      if(is_array($nodePath)){
+        $nodePath = end($nodePath);
+        $nodePath = \Drupal::service('path_alias.manager')->getPathByAlias('/' . $nodePath);
+        if(!empty($nodePath)){
+          if (preg_match('/node\/(\d+)/', $nodePath, $matches)) {
+            if(!empty($matches[1])){
+              return $matches[1];
+            }
+          }
+        }
       }
     }
 
@@ -272,10 +293,99 @@ class ReunirCrm {
     $node->save();
   }
 
+  public function updateCoupDeCoeur(){
+    // Get the list of CoupDeCoeur rows.
+    $crmRows = $this->getCrmPromotion(3);
+
+    // Get the paragraph fiche en grille.
+    $prgrphFicheEnGrille = $this->getFicheEnGrille(self::FRONT_PAGE_ID);
+
+    // Update the paragraph fiche en grille.
+    $this->updateFicheEnGrille($crmRows, $prgrphFicheEnGrille);
+  }
+
+  // Get the paragraph fiche en grille.
+  private function getFicheEnGrille($nodeId){
+    // Load the node.
+    $node = \Drupal::entityTypeManager()->getStorage('node')
+              ->load($nodeId);
+    // Load the editorial field.
+    if(isset($node)){
+      $field_paragraph_multi_2 = $node->get('field_paragraph_multi_2')
+                                    ->getValue();
+      if(is_array($field_paragraph_multi_2)){
+        $editorialItemFound = false;
+        $i = 0;
+        while($i < count($field_paragraph_multi_2) && !$editorialItemFound){
+          if(isset($field_paragraph_multi_2[$i]['target_id'])){
+            $multi2Item = \Drupal::entityTypeManager()->getStorage('paragraph')
+                            ->load($field_paragraph_multi_2[$i]['target_id']);
+            if($multi2Item->bundle() == 'fiche_grille'){
+              $editorialItemFound = true;
+              break;
+            }
+          }
+          $i++;
+        }
+        if($editorialItemFound){
+          return $multi2Item;
+        }
+      }
+    }
+    return null;
+  }
+
+  // Update the paragraph fiche en grille.
+  private function updateFicheEnGrille($crmRows, $prgrphFicheEnGrille){
+    // Update the crmRows with node id
+    foreach($crmRows as $key => $crmRowItem){
+      if(!empty($crmRowItem['redirect_url'])){
+        $crmRows[$key]['nid'] = $this->getNodeIdFromPath($crmRowItem['redirect_url']);
+      }
+    }
+
+    // Loop through the prgrphFicheEnGrille items
+    if(!empty($prgrphFicheEnGrille)){
+      $field_content_multi_1 = $prgrphFicheEnGrille->get('field_content_multi_1')
+                                  ->getValue();
+      if(!empty($field_content_multi_1)){
+        for($i=count($field_content_multi_1) - 1; $i >= 0 ; $i--){
+          $foundInCrmRows = false;
+          $j = count($crmRows) - 1;
+          while($j >= 0 && !$foundInCrmRows){
+            // if the current item exists in the crmRows, 
+            // the related item in the crmRows should be removed.            
+            if(!empty($crmRows[$j]['nid']) && 
+            $field_content_multi_1[$i]['target_id'] == $crmRows[$j]['nid']
+            ){
+              unset($crmRows[$j]['nid']);
+            }
+            $j --;
+          }
+          // if the current item does not exist in the crmRows.
+          if(!$foundInCrmRows){
+            // remove it from the paragraph items.
+            unset($field_content_multi_1[$i]);
+          }
+        }
+      }
+    }
+
+    // Loop through the crmRows
+    foreach($crmRows as $crmRowItem){
+      if(isset($crmRowItem['nid'])){
+        $field_content_multi_1[] = $crmRowItem['nid'];
+      }      
+    }
+    $prgrphFicheEnGrille->set('field_content_multi_1',$field_content_multi_1);
+    // To be re-activated later.
+    $prgrphFicheEnGrille->save();
+  }
+
   public function updateHomePageCarousel(){
 
     // Get the list of CRM rows to be updated.
-    $crmRows = $this->getCrmCarousel();
+    $crmRows = $this->getCrmPromotion(2);
     // Remove from the node the paragraphs outdated and from the CRM rows the rows already provided.
     $this->removeCRMImageFromEntity(self::FRONT_PAGE_ID, $crmRows);
     // Add the CRM rows to the carousel.
