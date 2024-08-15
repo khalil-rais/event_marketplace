@@ -276,7 +276,8 @@
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-7-value,
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-integer-mono-1-value-1,
 .searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-integer-mono-1-value-1-max,
-.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-integer-mono-1-value-1-min {
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-integer-mono-1-value-1-min,
+.searches .view-etablissement .view.view-recherche-lieux-seminaires:not(.admin-user) div.form-item-field-text-mono-10-value {
 	display: none;
 }
 

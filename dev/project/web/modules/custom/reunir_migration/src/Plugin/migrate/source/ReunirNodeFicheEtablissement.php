@@ -66,8 +66,10 @@ class ReunirNodeFicheEtablissement extends SqlBase {
 
 
     //$query->condition('n.id', ['8891885'], 'IN');
-    //$query->condition('num_dossier', ['336','1229'], 'IN');
-    $query->condition('num_dossier', ['454','1382','6048','11300','15563','15594','15724','15738','15739','15740','15753','99999'], 'Not IN');
+    //$whiteListedDossier = ['336'];
+    //$query->condition('num_dossier', $whiteListedDossier, 'IN');
+    $blackListedDossier = ['11','69','91','279','303','374','404','454','458','508','511','538','653','712','742','1089','1117','1192','1288','1346','1382','1450','1463','1497','1515','1598','1701','1706','1709','1723','1727','1772','1775','1821','1946','2013','2039','2047','2190','2217','2381','2395','2408','2448','2501','2508','2552','2568','2585','2660','2675','2712','2778','2797','2802','2811','2837','2840','2894','2919','2966','2968','3013','3033','3037','3074','3080','3110','3166','3168','3180','3215','3286','3380','3381','6048','11300','11532','11786','11900','13298','13837','13943','14193','14211','14280','14316','14322','14327','14394','14408','14430','14588','14590','14599','14603','14605','14609','14618','14621','14775','14848','14850','14851','14854','14856','14872','14897','14901','14928','14929','14944','14952','14963','15013','15014','15110','15111','15140','15151','15176','15264','15367','15446','15563','15591','15594','15607','15617','15658','15678','15700','15716','15724','15738','15739','15740','15753','99999'];
+    $query->condition('num_dossier', $blackListedDossier, 'Not IN');
     $query->isNotNull('n.nom');
     $query->condition('catalogue_contenueditorial.type', '1');
     $query->condition('catalogue_millesime.contentType', 'web');
@@ -504,6 +506,7 @@ class ReunirNodeFicheEtablissement extends SqlBase {
       'accomodation' => $this->t('Nbr Persons'),
       'nb_chambres' => $this->t('Nbr Chambres'),
       'nb_salles' => $this->t('Nbr Salles'),
+      'num_dossier' => $this->t('Num Dossier CRM'),
       'en_ville' => $this->t('In City'),
       'video_youtube' => $this->t('Youtube Video Code'),
       'fax' => $this->t('Fax'),
@@ -648,7 +651,7 @@ MariaDB [migrate]>
       where 
       catalogue_contenueditorial.type = '1'
       and
-      num_dossier = 2837
+      num_dossier = 1013
       and 
       display = 1
       and
@@ -725,7 +728,7 @@ fiche_id = 8989
       left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
       
       where 
-      num_dossier = 2837
+      num_dossier = 1148
       and 
       display = 1
       and
@@ -767,6 +770,67 @@ fiche_id = 8989
 
 */
 
+/**
+
+SELECT COUNT(*) AS "expression"
+FROM
+(
+  SELECT "n.nom" AS "nom", 
+  "n.id" AS "id", 
+  "n.region" AS "region", 
+  "n.departement_id" AS "departement_id", 
+  "n.adresse_ligne1" AS "adresse_ligne1", 
+  "n.adresse_ligne2" AS "adresse_ligne2", 
+  "n.code_postal" AS "code_postal", 
+  "n.ville" AS "ville", 
+  "n.ville_id" AS "ville_id", 
+  "n.pays_id" AS "pays_id", 
+  "n.email" AS "email", 
+  "n.web" AS "web", 
+  "n.accomodation" AS "accomodation", 
+  "n.nb_chambres" AS "nb_chambres", 
+  "n.nb_salles" AS "nb_salles", 
+  "n.en_ville" AS "en_ville", 
+  "n.video_youtube" AS "video_youtube", 
+  "n.fax" AS "fax",
+  "n.telephone" AS "telephone", 
+  "n.etoiles" AS "etoiles", 
+  "n.longitude" AS "longitude", 
+  "n.latitude" AS "latitude", 
+  "n.fiche_id" AS "fiche_id", 
+  "n.type" AS "type", 
+  "n.__id" AS "__id", 
+  "geo_pays.iso1" AS "iso1", 
+  "catalogue_contenueditorialtranslation.texte" AS "texte", 
+  "catalogue_fiche.surface" AS "surface",
+  "catalogue_fiche.display" AS "display", 
+  "catalogue_fiche.slug" AS "slug", 
+  "catalogue_fiche.num_dossier_id" AS "num_dossier_id", 
+  "catalogue_fiche.id" AS "catalogue_fiche_id", 
+  "catalogue_fiche.__id" AS "chika", 
+  "catalogue_dossier.num_dossier" AS "num_dossier", 
+  MAX(chika) AS "expression", 
+  1 AS "expression_2"
+FROM
+catalogue_etablissement n
+LEFT OUTER JOIN geo_pays geo_pays ON n.pays_id = geo_pays.id
+LEFT OUTER JOIN catalogue_contenueditorial catalogue_contenueditorial ON n.fiche_id = catalogue_contenueditorial.fiche_id
+LEFT OUTER JOIN catalogue_contenueditorialtranslation catalogue_contenueditorialtranslation ON catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
+LEFT OUTER JOIN catalogue_fiche catalogue_fiche ON catalogue_fiche.id = n.fiche_id
+LEFT OUTER JOIN catalogue_dossier catalogue_dossier ON catalogue_fiche.num_dossier_id = catalogue_dossier.id
+LEFT OUTER JOIN catalogue_millesime catalogue_millesime ON catalogue_millesime.id = catalogue_fiche.millesime_id
+GROUP BY "__id"
+
+
+
+) "subquery"; 
+
+Array
+(
+)
+
+
+ */
 
  /*
 
@@ -1054,41 +1118,26 @@ limit 20
 
 
 */
-
 /*
 
+https://www.reunir.com/fr/node/26615
+
+
+  
     select 
       catalogue_etablissement.nom,
       catalogue_etablissement.id,
       catalogue_etablissement.region,
       catalogue_etablissement.departement_id,
-      catalogue_etablissement.adresse_ligne1,
-      catalogue_etablissement.adresse_ligne2,
-      catalogue_etablissement.code_postal,
-      catalogue_etablissement.ville,
       catalogue_etablissement.ville_id,
       catalogue_etablissement.pays_id,
-      catalogue_etablissement.email,
-      catalogue_etablissement.web,
-      catalogue_etablissement.accomodation,
-      catalogue_etablissement.nb_chambres,
-      catalogue_etablissement.nb_salles,
-      catalogue_etablissement.en_ville,
-      catalogue_etablissement.video_youtube,
-      catalogue_etablissement.fax,
-      catalogue_etablissement.telephone,
-      catalogue_etablissement.etoiles,
-      catalogue_etablissement.longitude,
-      catalogue_etablissement.latitude,
       catalogue_etablissement.fiche_id,
       catalogue_etablissement.type,
       geo_pays.iso1,
-      catalogue_contenueditorialtranslation.texte,
       catalogue_fiche.surface,
       catalogue_fiche.display,
       catalogue_fiche.slug,
-      catalogue_dossier.num_dossier,
-      catalogue_contenueditorial.type
+      catalogue_dossier.num_dossier
 
       from 
 
@@ -1102,91 +1151,11 @@ limit 20
       left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
       
       where 
-      num_dossier = 2837
-      and 
-      display = 1
+      catalogue_etablissement.nom like 'Les Jardins de l\'Anjou%'
       and
       catalogue_contenueditorialtranslation.language_id = 1
       and
       (catalogue_millesime.contentType ='web' or catalogue_fiche.webOnly = 1);
 
-
 */
 
-/*
-
-    select 
-      catalogue_etablissement.nom,
-      catalogue_etablissement.id,
-      catalogue_etablissement.region,
-      catalogue_etablissement.departement_id,
-      catalogue_etablissement.adresse_ligne1,
-      catalogue_etablissement.adresse_ligne2,
-      catalogue_etablissement.code_postal,
-      catalogue_etablissement.ville,
-      catalogue_etablissement.ville_id,
-      catalogue_etablissement.pays_id,
-      catalogue_etablissement.email,
-      catalogue_etablissement.web,
-      catalogue_etablissement.accomodation,
-      catalogue_etablissement.nb_chambres,
-      catalogue_etablissement.nb_salles,
-      catalogue_etablissement.en_ville,
-      catalogue_etablissement.video_youtube,
-      catalogue_etablissement.fax,
-      catalogue_etablissement.telephone,
-      catalogue_etablissement.etoiles,
-      catalogue_etablissement.longitude,
-      catalogue_etablissement.latitude,
-      catalogue_etablissement.fiche_id,
-      catalogue_etablissement.type,
-      geo_pays.iso1,
-      catalogue_contenueditorialtranslation.texte,
-      catalogue_fiche.surface,
-      catalogue_fiche.display,
-      catalogue_fiche.slug,
-      catalogue_dossier.num_dossier,
-      catalogue_contenueditorial.type
-
-      from 
-
-      catalogue_etablissement
-
-      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
-      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
-      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
-      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
-      left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
-      
-      where 
-      num_dossier = 2837;
-
-
-*/
-
-
-/*
-
-    select 
-      display,
-      catalogue_contenueditorialtranslation.language_id,
-      catalogue_millesime.contentType,
-      catalogue_fiche.webOnly
-
-      from 
-
-      catalogue_etablissement
-
-      left join geo_pays on catalogue_etablissement.pays_id = geo_pays.id
-      left join catalogue_contenueditorial on catalogue_etablissement.fiche_id = catalogue_contenueditorial.fiche_id
-      left join catalogue_contenueditorialtranslation on catalogue_contenueditorial.id = catalogue_contenueditorialtranslation.model_id
-      left join catalogue_fiche on catalogue_fiche.id = catalogue_etablissement.fiche_id
-      left join catalogue_dossier on catalogue_fiche.num_dossier_id = catalogue_dossier.id
-      left join catalogue_millesime on catalogue_millesime.id = catalogue_fiche.millesime_id
-      
-      where 
-      num_dossier = 2837;
-
-
-*/
