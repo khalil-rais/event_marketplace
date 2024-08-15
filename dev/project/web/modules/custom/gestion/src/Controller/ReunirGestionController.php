@@ -78,7 +78,8 @@ class ReunirGestionController extends ControllerBase {
       $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
       $response->send();
     }
-    else{    
+    else{
+      \Drupal::logger('gestion')->error("La ville " . $ville_id . " n'est pas numérique");
       $path = '/etablissement' ;
       $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
       $response->send();
