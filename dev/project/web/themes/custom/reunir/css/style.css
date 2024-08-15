@@ -479,10 +479,12 @@ h2.tp-caption.title {
   }
 }
 
-#home .content {
+#home .content,
+.node--type-article .express-search-form .content {
   margin: 0px 16px;
 }
-#home .content .btn-send {
+#home .content .btn-send,
+.node--type-article .express-search-form .btn-send  {
   width: -moz-fit-content;
   width: fit-content;
 }
@@ -490,33 +492,40 @@ h2.tp-caption.title {
   display: flex;
   margin: 0px auto;
 }
-#home .btn-send {
+#home .btn-send,
+.node--type-article .btn-send {
   margin-right: 24px;
   margin-left: 10px;
   display: flex;
 }
-#home .filter-elements div {
+#home .filter-elements div,
+.node--type-article .filter-elements div {
   position: relative !important;
   top: 0 !important;
   width: 100%;
 }
-#home .btn-group, #home .btn-group-vertical {
+#home .btn-group, #home .btn-group-vertical,
+.node--type-article .btn-group, #home .btn-group-vertical{
   width: 100%;
 }
-#home .align-content-center {
+#home .align-content-center,
+.node--type-article .align-content-center{
   justify-content: center;
   margin-top: 16px;
   justify-content: space-between;
 }
-#home .btn-send a:hover path {
+#home .btn-send a:hover path,
+.node--type-article .btn-send a:hover path {
   fill: var(--primary-bg-color);
 }
-#home .custom-dpd .dropdown {
+#home .custom-dpd .dropdown,
+.node--type-article .custom-dpd .dropdown {
   position: relative;
   font-size: 14px;
   color: #333;
 }
-#home .custom-dpd .dropdown .dropdown-list {
+#home .custom-dpd .dropdown .dropdown-list,
+.node--type-article .custom-dpd .dropdown .dropdown-list {
   padding: 12px;
   background: transparent;
   /*position: absolute;*/
@@ -636,7 +645,7 @@ h2.tp-caption.title {
 #home .custom-dpd .dropdown input[type=checkbox]:checked::before {
   transform: scale(1);
 }
-#home .fixed-banner-search {
+#home .fixed-banner-search{
   position: absolute;
   z-index: 999999;
   top: 65%;
@@ -8015,12 +8024,13 @@ main.custom-header {
 }
 
 /* Article image type */
-.node--type-article .article-hero-image{
-  height: 800px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-
+.node--type-article .article-hero-image {
+	height: 800px;
+	display: flex;
+	justify-content: center;
+	position: absolute;
+	width: 100%;
+	flex-direction: column;
 }
 
 .node--type-article .article-hero-image .hero-image-container {
@@ -8082,10 +8092,13 @@ main.custom-header {
 }
 
 .node--type-article .fixed-banner-search {
-	position: absolute;
-	z-index: 99;
-	top: 60%;
-	margin: 0px auto;
-	width: auto;
-  left: auto;
+	z-index: 999999;
+	width: 1008px;
+	position: relative;
+	top: -214px;
+	left: auto;
+}
+
+.node--type-article .history-contents.history-header{
+  height: 592px;
 }

@@ -63,9 +63,11 @@
 
 
 
-<section id="history" class="history-contents">
-  {{ content.field_paragraph_mono_1 }}
-</section>
+{% if content.field_paragraph_mono_1.0 %}
+  <section id="history" class="history-contents history-header">  
+    {{ content.field_paragraph_mono_1 }}
+  </section>
+{% endif %}
 <div class="container article-title">
   <div class="row content-md">
     <div class="history-top">

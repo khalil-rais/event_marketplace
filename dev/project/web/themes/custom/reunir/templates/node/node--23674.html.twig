@@ -1,8 +1,10 @@
 {{ attach_library('bootstrap_barrio/node') }}
 
-<section id="history" class="history-contents">
-  {{ content.field_paragraph_mono_1 }}
-</section>
+{% if content.field_paragraph_mono_1.0 %}
+  <section id="history" class="history-contents">  
+    {{ content.field_paragraph_mono_1 }}
+  </section>
+{% endif %}
 <div class="container article-title">
   <div class="row content-md">
     <div class="history-top">
@@ -26,10 +28,7 @@
           <div class="actus-item col-md-12">
             <div class="title">Le site Réunir.com</div>
           </div>
-          <div class="actus-item actus-item-single-it col-md-6">
-            <img src="/sites/default/files/img/reunirdotcom.png" alt="">
-          </div>
-          <div class="actus-item col-md-6">
+          <div class="actus-item col-md-12">
             <div class="description">
               <p><strong>Sur www.réunir.com, découvrez toute la richesse du Répertoire Réunir, l'interactivité en plus.</strong></p>
               <p>Réunir.com est l’outil de référence des organisateurs de réunions, séminaires, congrès et conventions.</p>                
@@ -45,10 +44,7 @@
           <div class="actus-item col-md-12">
             <div class="title">Le Magazine online magazine.reunir.com</div>
           </div>
-          <div class="actus-item actus-item-single-it col-md-6">
-            <img src="/sites/default/files/img/magazinereunir.png" alt="">
-          </div>
-          <div class="actus-item col-md-6">
+          <div class="actus-item col-md-12">
             <div class="description">                
               <p><strong>Le magazine qui vous conseille et vous propose de nouvelles idées sur les séminaires, congres, évènements et les meilleurs prestataires</strong></p>
               <p>Plus de 500 actualités mise en ligne, une incrémentation quotidienne.</p>
@@ -64,10 +60,7 @@
           <div class="actus-item col-md-12">
             <div class="title">Le Salon Réunir</div>
           </div>
-          <div class="actus-item actus-item-single-it col-md-6">
-            <img src="/sites/default/files/img/salon2017.png" alt="">
-          </div>
-          <div class="actus-item col-md-6">
+          <div class="actus-item col-md-12">
             <div class="description">
               <strong>Au centre de Paris, dans un cadre prestigieux, le grand salon du tourisme d’affaire de la rentrée pour mieux organiser vos manifestations en France ou à l’international</strong>
               <p>Au Musée des Arts Forains le 6 octobre 2022, plus de 500 établissements sont rassemblés pour vous offrir le meilleur du séminaire, du congrès et de l’incentive.</p>
@@ -80,10 +73,7 @@
           <div class="actus-item col-md-12">
             <div class="title">Réunir Sérénity : votre chef de projet personnel</div>
           </div>
-          <div class="actus-item actus-item-single-it col-md-6">
-            <img src="/sites/default/files/img/reunirserenity.png" alt="">
-          </div>
-          <div class="actus-item col-md-6">
+          <div class="actus-item col-md-12">
             <div class="description">  
               <strong>Un service d’assistance gratuit qui vous aide à trouver le meilleur lieu au meilleur prix dans les meilleurs établissements</strong>
               <p>Un fonctionnement simple, vous répondez à quelqus questions directement sur le site ou vous nous appellez au 01 53 60 61 87 ou 01 53 61 60 00.</p>
@@ -102,10 +92,7 @@
           <div class="actus-item col-md-12">
             <div class="title">L'histoire de l'entreprise Réunir</div>
           </div>
-          <div class="actus-item actus-item-single-it col-md-6">
-            <img src="/sites/default/files/img/Fondateurs.png" alt="">
-          </div>
-          <div class="actus-item col-md-6">
+          <div class="actus-item col-md-12">
             <div class="description">  
               <strong>Les origines</strong>
               <p>En 1986, il n’était pas aisé de choisir un lieu où tenir une réunion professionnelle. Visionnaire, Philippe Juranville, directeur marketing d’un grand laboratoire pharmaceutique, imagine de regrouper les offres des salles de réunion, salons, hôtels, centres de congrès, dans un Guide. Il quitte sa société pour créer Réunir et en devenir le Président. Avec Paul Tran Trung, son ancien collaborateur devenu directeur commercial et Françoise Laurain nommée directrice générale, il convainc peu à peu les établissements de présenter leur offre dans un guide (puis dès 1988 aussi sur Minitel) selon des critères objectifs et identiques pour chacun. Le succès est immédiat. Au point de voir figurer Réunir dans le célèbre traité de marketing “Mercator” (édition Dunod) comme un exemple de réussite d’une entreprise implantée sur un marché de niche. En 1989, Réunir édite Scoop, la lettre d’information des décideurs (devenue en 2006 le magazine Réunir). En 1994, Réunir organise son premier salon (les Rencontres Professionnelles). En 1998, l’ensemble du Guide est accessible sur Internet. </p>

@@ -1,13 +1,15 @@
 {{ attach_library('bootstrap_barrio/node') }}
 
-<section id="history" class="history-contents">
-  {{ content.field_paragraph_mono_1 }}
-</section>
+{% if content.field_paragraph_mono_1.0 %}
+  <section id="history" class="history-contents">  
+    {{ content.field_paragraph_mono_1 }}
+  </section>
+{% endif %}
 <div class="container article-title">
   <div class="row content-md">
     <div class="history-top">
       <div class="title-m0">
-        {{ label }}
+        <h1>{{ label }}</h1>
       </div>
     </div>
   </div>
@@ -72,5 +74,8 @@
         </div>
       </div>
     </div>
-  </div>
+    <div class="row">
+      {{ elements.contact_form }}
+    </div>
+  </div>  
 </section>
