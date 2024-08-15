@@ -292,7 +292,7 @@
                 if(!empty($step_1_data["type_evt"])){
                     $vid = 'type_evenement';
                     $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);  
-                    $listEvt = [];
+                    $listEvt = ['aucun' => 'Aucune sélection'];
                     foreach ($terms as $term) {
                         $listEvt[$term->tid] = $term->name;
                     }
@@ -306,8 +306,8 @@
                     $step_1_data["date_flexible"] = "Non";
                 }
                 $services_souhaites = [
-                    1 => 'Salle de R&eacute;union', 
-                    2 => 'H&eacute;bgergement',
+                    1 => 'Salle de Réunion', 
+                    2 => 'Hébgergement',
                     3 => 'Restauration', 
                 ];
                 foreach($step_1_data["services_souhaites"] as $key => $value){
@@ -319,29 +319,27 @@
                     }
                 }
                 $step_1_data["services_souhaites"] = implode (', ', $step_1_data["services_souhaites"]);
-                $step_1_data["demandes_specifiques"] = "Mes Demandes Sp&eacute;cifiques";
-
                 $texte_html= '
                 <p>R&eacute;ception de demande de Devis:</p>
-                <p><span><strong>Nom de votre &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["nom_evt"]) . ' </p>'.
-                '<p><span><strong>Type de votre &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["type_evt"]) . ' </p>'.
-                '<p><span><strong>Lieu s&eacute;lectionn&eacute;</strong>:</span>'. htmlspecialchars($step_1_data["fiche_infos"]) . ' </p>'.
-                '<p><span><strong>Nombre de Participants</strong>:</span>'. htmlspecialchars($step_1_data["nombre_participant"]) . ' </p>'.
-                '<p><span><strong>Destination Souhait&eacute;e</strong>:</span>'. htmlspecialchars($step_1_data["destination_souhaitee"]) . ' </p>'.
-                '<p><span><strong>Budget</strong>:</span>'. htmlspecialchars($step_1_data["budget"]) . ' </p>'.
-                '<p><span><strong>Lieu de votre dernier &eacute;v&egrave;nement</strong>:</span>'. htmlspecialchars($step_1_data["lieu_dernier_evt"]) . ' </p>'.
-                '<p><span><strong>Date D&eacute;but</strong>:</span>'. htmlspecialchars($step_1_data["date_debut"]) . ' </p>'.
-                '<p><span><strong>Date Fin</strong>:</span>'. htmlspecialchars($step_1_data["date_fin"]) . ' </p>'.
-                '<p><span><strong>Dates Flexibles</strong>:</span>'. htmlspecialchars($step_1_data["date_flexible"]) . ' </p>'.
-                '<p><span><strong>Services Souhait&eacute;s</strong>:</span>'. htmlspecialchars($step_1_data["services_souhaites"]) . ' </p>'.
-                '<p><span><strong>Demandes Sp&eacute;cifiques</strong>:</span>'. htmlspecialchars($step_1_data["demandes_specifiques"]) . ' </p>'.
+                <p><span><strong>Nom de votre &eacute;v&egrave;nement</strong>:</span>'. htmlentities($step_1_data["nom_evt"]) . ' </p>'.
+                '<p><span><strong>Type de votre &eacute;v&egrave;nement</strong>:</span>'. htmlentities($step_1_data["type_evt"]) . ' </p>'.
+                '<p><span><strong>Lieu s&eacute;lectionn&eacute;</strong>:</span>'. htmlentities($step_1_data["fiche_infos"]) . ' </p>'.
+                '<p><span><strong>Nombre de Participants</strong>:</span>'. htmlentities($step_1_data["nombre_participant"]) . ' </p>'.
+                '<p><span><strong>Destination Souhait&eacute;e</strong>:</span>'. htmlentities($step_1_data["destination_souhaitee"]) . ' </p>'.
+                '<p><span><strong>Budget</strong>:</span>'. htmlentities($step_1_data["budget"]) . ' </p>'.
+                '<p><span><strong>Lieu de votre dernier &eacute;v&egrave;nement</strong>:</span>'. htmlentities($step_1_data["lieu_dernier_evt"]) . ' </p>'.
+                '<p><span><strong>Date D&eacute;but</strong>:</span>'. htmlentities($step_1_data["date_debut"]) . ' </p>'.
+                '<p><span><strong>Date Fin</strong>:</span>'. htmlentities($step_1_data["date_fin"]) . ' </p>'.
+                '<p><span><strong>Dates Flexibles</strong>:</span>'. htmlentities($step_1_data["date_flexible"]) . ' </p>'.
+                '<p><span><strong>Services Souhait&eacute;s</strong>:</span>'. htmlentities($step_1_data["services_souhaites"]) . ' </p>'.
+                '<p><span><strong>Demandes Sp&eacute;cifiques</strong>:</span>'. htmlentities($step_1_data["demandes_specifiques"]) . ' </p>'.
                 
-                '<p><span><strong>Pr&eacute;nom</strong>:</span>'. htmlspecialchars($step_2_data["customer_prenom"]) . ' </p>'.
-                '<p><span><strong>Nom</strong>:</span>'. htmlspecialchars($step_2_data["customer_nom"]) . ' </p>'.
-                '<p><span><strong>Soci&eacute;t&eacute;</strong>:</span>'. htmlspecialchars($step_2_data["customer_societe"]) . ' </p>'.
-                '<p><span><strong>T&eacute;l&eacute;phone</strong>:</span>'. htmlspecialchars($step_2_data["customer_telephone"]) . ' </p>'.
-                '<p><span><strong>E-Mail</strong>:</span>'. htmlspecialchars($step_2_data["customer_email"]) . ' </p>';
-                $titre_mail = 'Confirmation Devis';
+                '<p><span><strong>Pr&eacute;nom</strong>:</span>'. htmlentities($step_2_data["customer_prenom"]) . ' </p>'.
+                '<p><span><strong>Nom</strong>:</span>'. htmlentities($step_2_data["customer_nom"]) . ' </p>'.
+                '<p><span><strong>Soci&eacute;t&eacute;</strong>:</span>'. htmlentities($step_2_data["customer_societe"]) . ' </p>'.
+                '<p><span><strong>T&eacute;l&eacute;phone</strong>:</span>'. htmlentities($step_2_data["customer_telephone"]) . ' </p>'.
+                '<p><span><strong>E-Mail</strong>:</span>'. htmlentities($step_2_data["customer_email"]) . ' </p>';
+                $titre_mail = htmlentities('Confirmation Devis');
 
                 $sending_result = $service_handling->_notification_mail_smtp ($step_2_data["customer_email"],$to_cc,$texte_html,$titre_mail );
                 if($sending_result == 0){
