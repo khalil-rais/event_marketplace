@@ -83,7 +83,9 @@ class ItemAutoCompleteController extends ControllerBase {
 
       $results[] = [
         'value' => EntityAutocomplete::getEntityLabels([$taxo]),
-        'label' => '📌 ' . implode(' ', $label),
+        // Remove the pin label
+        //'label' => '📌 ' . implode(' ', $label),
+        'label' => implode(' ', $label),
       ];
     }
     // End of Extract cities.
@@ -109,7 +111,9 @@ class ItemAutoCompleteController extends ControllerBase {
       $results[] = [
         'value' => EntityAutocomplete::getEntityLabels([$node]),
         //'label' => '<strong>' . implode(' ', $label) . '</strong>',
-        'label' => '🏢 ' . implode(' ', $label),
+        // Remove the building label.
+        //'label' => '🏢 ' . implode(' ', $label),
+        'label' => implode(' ', $label),
       ];
     }
     // End of Extract the establishments list

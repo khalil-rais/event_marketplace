@@ -59,6 +59,7 @@
         "drupal/twig_tweak": "^3.2",
         "drupal/views_field_formatter": "^4.0",
         "drupal/views_show_more": "^2.0",
+        "drupal/visitors": "^2.19",
         "drupal/webform": "^6.2",
         "drupal/xmlsitemap": "^1.5",
         "drush/drush": "^12.4",

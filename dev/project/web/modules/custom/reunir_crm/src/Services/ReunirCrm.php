@@ -4,6 +4,8 @@ namespace Drupal\reunir_crm\Services;
 
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\Core\Database\Connection;
+use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\datetime\Plugin\Field\FieldType\DateTimeItemInterface;
 
 class ReunirCrm {
 
@@ -14,7 +16,7 @@ class ReunirCrm {
    */
   protected $database;
 
-  const FRONT_PAGE_ID = "26637";
+  const FRONT_PAGE_ID = "26634";
 
   public function __construct(Connection $database) {
     $this->database = $database;
@@ -237,6 +239,7 @@ class ReunirCrm {
   public function addCRMImageToEntity($nodeId, $crmRows){
     $image_source_prefix = 'https://static2.reunir.com/images/banner/';
     $carouselList = [];
+    $image_data = '';
     
     $node = \Drupal::entityTypeManager()->getStorage('node')->load($nodeId);
     $field_paragraph_multi_1 = $node->get('field_paragraph_multi_1')->getValue();
@@ -251,15 +254,17 @@ class ReunirCrm {
       if(!empty($crmItem['file_name'])){
         $image_source_path = $image_source_prefix . $crmItem['file_name'];
         $image_target_path = 'public://carrousel-images/' . $crmItem['file_name'];
-        $image_data = file_get_contents ($image_source_path);
-        $image_alt = $crmItem['title'];
-        $image_object = \Drupal::service('file.repository')
-                          ->writeData($image_data, $image_target_path);
-        $paragraph->set('field_image_mono_1', [
-            'target_id' => $image_object->id(),
-            'alt' => $image_alt,
-            'title' => $image_alt,
-        ]);
+        if($image_data = file_get_contents ($image_source_path)){
+          //$image_data = file_get_contents ($image_source_path);
+          $image_alt = $crmItem['title'];
+          $image_object = \Drupal::service('file.repository')
+                            ->writeData($image_data, $image_target_path);
+          $paragraph->set('field_image_mono_1', [
+              'target_id' => $image_object->id(),
+              'alt' => $image_alt,
+              'title' => $image_alt,
+          ]);
+        }
       }
 
       // Set field_link_mono_1
@@ -278,14 +283,16 @@ class ReunirCrm {
       }
     
       // Set field_text_long_mono_1
-      $paragraph->set('field_text_long_mono_1', $crmItem['title']);
-      $paragraph->isNew();
-      $paragraph->save();	
+      if(!empty($image_data)){
+        $paragraph->set('field_text_long_mono_1', $crmItem['title']);
+        $paragraph->isNew();
+        $paragraph->save();	
+        $field_paragraph_multi_1[] = [
+          'target_id' => $paragraph->id(),
+          'target_revision_id' => $paragraph->getRevisionId(),
+        ];
+      }
       
-      $field_paragraph_multi_1[] = [
-        'target_id' => $paragraph->id(),
-        'target_revision_id' => $paragraph->getRevisionId(),
-      ];
     }
 
     // Assign the paragraphs to the node
@@ -393,4 +400,246 @@ class ReunirCrm {
       $this->addCRMImageToEntity(self::FRONT_PAGE_ID, $crmRows);
     }    
   }
+
+  private function setConvertDate($field_date){
+    $output = '';
+    if(!empty($field_date)){
+      $output =  new DrupalDateTime($field_date, 'Europe/Paris');
+      $field_my_date =  $output->setTimezone(
+          new \DateTimeZone('UTC')
+        )->format('Y-m-d');
+      $field_my_time =  $output->setTimezone(
+          new \DateTimeZone('UTC')
+        )->format('H:i:s');
+      $output = $field_my_date . 'T' . $field_my_time;
+    }
+    return $output;
+
+  }
+
+  // Add the promotions left to Promotion Entities.
+  private function addTop5FromCrm($top5List){
+    // CRM Top5 List
+    foreach($top5List as $top5){
+      // Get the title of the establishment.
+      $nodeFiche = \Drupal::entityTypeManager()->getStorage('node')->load($top5['field_etablissement']);
+
+      //The article is a machine name of a bundle of a content type.
+      $top_destination = \Drupal::entityTypeManager()->getStorage('top_destination')->create([
+        'label' => 'CRM: ' . $nodeFiche->label(),
+        // Editeur User
+        'uid' => '9',
+        'status' => 1,
+        "field_capacite_maximale" => $top5['field_capacite_maximale'],
+        "field_capacite" => $top5['field_capacite'],
+        "field_date_debut" => $this->setConvertDate($top5['field_date_debut']),
+        "field_date_fin" => $this->setConvertDate($top5['field_date_fin']),
+        "field_lieu" => $top5['field_lieu'],
+        "field_section_affichage" => $top5['field_section_affichage'],
+        "field_etablissement" => $top5['field_etablissement'],
+        'field_boolean_mono_1' => 1,
+      ]);
+      $top_destination->save();
+    }
+  }  
+
+  public function updateTop5(){
+    // Get the list of Top5 to be updated.
+    $top5 = $this->getTop5FromCrm();
+
+    // Remove from the top5 the ones that are already implemented.
+    $this->removeTop5Input($top5);
+
+    // Add the promotions left to Promotion Entities.
+    $this->addTop5FromCrm($top5);
+
+  }
+
+  // Remove from the top5 the ones that are already implemented.
+  private function removeTop5Input(&$top5){
+    // Load the current promotion entities.
+    $query = \Drupal::entityQuery('top_destination');
+    $now = new DrupalDateTime('now');
+    $query->condition('field_date_debut', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '<=');
+    $query->condition('field_date_fin', $now->format(DateTimeItemInterface::DATETIME_STORAGE_FORMAT), '>=');
+    $query->condition('status', 1);
+    $query->condition('field_boolean_mono_1', 1);
+    $query->accessCheck(TRUE);
+    $destination_ids = $query->execute();
+    $destinations = \Drupal::entityTypeManager()->getStorage('top_destination')->loadMultiple($destination_ids); //process the nodes however is desired
+    $result = [];
+    $promoteNodes = [];
+    // Extracting the destinations.
+    foreach($destinations as $destination){
+      $comparingResult = $this->searchInCRMRows($destination, $top5);
+      if(!$comparingResult){
+        // This active entity is no longer part of CRM Row.
+        // So Deactivate it.
+        $destination->set('status', 0);
+        $destination->save();
+
+      }
+    }
+  }
+
+  // Convert and set the date
+  private function setDateWithTz($field_date_field){
+    $field_date = '' ;
+    if(!empty($field_date_field)){
+      $field_date =  new DrupalDateTime(
+        $field_date_field[0]['value'], 'UTC');
+      $field_date =  $field_date->setTimezone(
+          new \DateTimeZone('Europe/Paris')
+        )->format('Y-m-d H:i:s');
+    }
+    return $field_date;
+  }
+
+  // Check if destination exists in top5
+  // and remove it from the top5 if it exists
+  private function searchInCRMRows($destination, &$top5){
+    
+    $field_capacite_maximale = !empty($destination->get('field_capacite_maximale')->getValue()) ? $destination->get('field_capacite_maximale')->getValue() : [['value' => '']];
+    $field_capacite = !empty($destination->get('field_capacite')->getValue()) ? $destination->get('field_capacite')->getValue() : [['value' => '']];
+    $field_date_debut = $this->setDateWithTz($destination->get('field_date_debut')->getValue());
+    $field_date_fin = $this->setDateWithTz($destination->get('field_date_fin')->getValue());
+    $field_lieu = !empty($destination->get('field_lieu')->getValue()) ? $destination->get('field_lieu')->getValue() : [['target_id' => '']];
+    $field_section_affichage = !empty($destination->get('field_section_affichage')->getValue()) ? $destination->get('field_section_affichage')->getValue() : [['value' => '']];
+    $field_etablissement = !empty($destination->get('field_etablissement')->getValue()) ? $destination->get('field_etablissement')->getValue() : [['target_id' => '']];
+    $foundInTop5 = false;
+    $capacite = [
+      '25' => ['min' => '', 'max' => '25'],
+      '50' => ['min' => '25', 'max' => '50'],
+      '100' => ['min' => '50', 'max' => '100'],
+      '400' => ['min' => '100', 'max' => '400'],
+      '500' => ['min' => '400', 'max' => ''],
+    ];
+    $section_affichage = [
+      '0' => 'top_five',
+      '1' => 'first_page',
+    ];
+
+    $i = count($top5) - 1;
+
+    $entity = [
+      "field_capacite_maximale" => $field_capacite_maximale[0]['value'],
+      "field_capacite" => $field_capacite[0]['value'],
+      "field_date_debut" => $field_date_debut,
+      "field_date_fin" => $field_date_fin,
+      "field_lieu" =>  $field_lieu[0]['target_id'],
+      "field_section_affichage" => $field_section_affichage[0]['value'],
+      "field_etablissement" => $field_etablissement[0]['target_id'],
+    ];
+    
+    $top5Keys = array_keys($top5);
+    while($i >= 0 && !$foundInTop5){
+      if(
+        $entity['field_capacite_maximale'] == $top5[$top5Keys[$i]]['field_capacite_maximale'] &&
+        $entity['field_capacite'] == $top5[$top5Keys[$i]]['field_capacite'] &&
+        $entity['field_date_debut'] == $top5[$top5Keys[$i]]['field_date_debut'] &&
+        $entity['field_date_fin'] == $top5[$top5Keys[$i]]['field_date_fin'] &&
+        $entity['field_lieu'] == $top5[$top5Keys[$i]]['field_lieu'] &&
+        $entity['field_section_affichage'] == $top5[$top5Keys[$i]]['field_section_affichage'] &&
+        $entity['field_etablissement'] == $top5[$top5Keys[$i]]['field_etablissement']
+      ){
+        $foundInTop5 = true;
+        unset($top5[$top5Keys[$i]]);
+      }
+      $i --;
+    }    
+
+    return $foundInTop5;
+
+  }
+
+  // Get the list of Top5 to be updated.
+  private function getTop5FromCrm(){
+    $today = date('Y-m-d');
+    $capacite = [
+      '25' => ['min' => '', 'max' => '25'],
+      '50' => ['min' => '25', 'max' => '50'],
+      '100' => ['min' => '50', 'max' => '100'],
+      '400' => ['min' => '100', 'max' => '400'],
+      '500' => ['min' => '400', 'max' => ''],
+    ];
+    $rows = [];
+    $section_affichage = [
+      '0' => 'top_five',
+      '1' => 'first_page',
+    ];
+      
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    $query = $db->select('t_VenueFR_top5', 't_VenueFR_top5');
+    $query->fields('t_VenueFR_top5', [
+      'idInUrl',
+      'capacityId',
+      'regionId',
+      'departementId ',
+      'villeId',
+      'date_from',
+      'date_to',
+      'first_page_only',
+    ]);
+    $query->condition('t_VenueFR_top5.date_from', $today,'<=');
+    $query->condition('t_VenueFR_top5.date_to', $today,'>=');
+
+    // Execute the request
+    $tag_name = $query->distinct()->execute()->fetchAll();
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+    foreach ($tag_name as $val){
+      // Récupération de l'identifiant de la ville.
+      $lookup = \Drupal::service('migrate.lookup');
+      $lieu = '';
+      if ($val->villeId != '0'){                
+        $lookupOuput = $lookup->lookup('reunir_ville', [$val->villeId]);
+        if(isset($lookupOuput[0]['tid'])){
+          $lieu = $lookupOuput[0]['tid'];
+        }    
+      }
+      elseif($val->departementId != '0'){                
+        $lookupOuput = $lookup->lookup('reunir_departement', [$val->departementId]);
+        if(isset($lookupOuput[0]['tid'])){
+          $lieu = $lookupOuput[0]['tid'];
+        }    
+      }
+      elseif($val->regionId != '0'){                
+        $lookupOuput = $lookup->lookup('reunir_region', [$val->regionId]);
+        if(isset($lookupOuput[0]['tid'])){
+          $lieu = $lookupOuput[0]['tid'];
+        }    
+      }
+
+      // Getting the id of fiche based on dossier id.
+      $nid = '';
+      $query = \Drupal::entityQuery('node'); 
+      $query->condition('field_text_mono_10', $val->idInUrl); 
+      $query->accessCheck(TRUE);
+      $node_ids = $query->execute();
+      $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($node_ids); //process the nodes however is desired
+      $result = [];
+
+      foreach($nodes as $node){
+        $nid = $node->id();
+      }
+
+      // Filling the output.
+      if(!empty($nid) &&
+      !empty($lieu)){
+        $rows[] = [
+          'field_capacite_maximale' => $capacite[$val->capacityId]['max'],
+          'field_capacite' =>  $capacite[$val->capacityId]['min'],
+          'field_date_debut' => $val->date_from . ' 00:00:00',
+          'field_date_fin' => $val->date_to . ' 23:59:59',
+          'field_lieu' => $lieu,
+          'field_section_affichage' => $section_affichage[$val->first_page_only],
+          'field_etablissement' => $nid,
+        ];
+      }
+    }
+    return $rows;    
+  }
+
+
 }

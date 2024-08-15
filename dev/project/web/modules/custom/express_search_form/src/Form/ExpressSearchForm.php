@@ -233,36 +233,30 @@ class ExpressSearchForm extends FormBase
         $reunion_search_location = $form_state->getValue($tabs_field_mapping[$current_tab]['location']);
 
         if(isset($reunion_search_location)){
-            if(str_contains($reunion_search_location, '🏢')){
-                
-                // Provides: <body text='black'>
-                $reunion_search_location = str_replace("🏢 ", "", $reunion_search_location);
+            // Check first if we have any establishment having the same name as the building.
+            $query = \Drupal::entityQuery('node'); 
+            $query->condition('title', $reunion_search_location); //searching the title for a search term
+            $query->accessCheck(TRUE);
+            $node_ids = $query->execute();
+            $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($node_ids); //process the nodes however is desired
+            $result = [];
 
-                $query = \Drupal::entityQuery('node'); 
-                $query->condition('title', $reunion_search_location); //searching the title for a search term
-                $query->accessCheck(TRUE);
-                $node_ids = $query->execute();
-                $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($node_ids); //process the nodes however is desired
-                $result = [];
-    
-                foreach($nodes as $node){
-                  $result[] = $node->id();
-                }
-                if(count($result) > 0){
-                    $route_destination = 'entity.node.canonical';
-                    $route_arguments['node'] = $result[0];
-                }
-                else{
-                    $route_destination = 'view.recherche_lieux_seminaires.page_1';
-                }
+            foreach($nodes as $node){
+              $result[] = $node->id();
             }
+            if(count($result) > 0){
+                $route_destination = 'entity.node.canonical';
+                $route_arguments['node'] = $result[0];
+            }
+            // No buildings are found, let's check the places.
             else{
                 $termFieldMapping = [
                     'ville' => 'field_taxo_mono_4_target_id',
                     'departement' => 'field_taxo_mono_2_target_id',
                     'region' => 'field_taxo_mono_1_target_id',
                 ];
-                $reunion_search_location = str_replace("📌 ", "", $reunion_search_location);
+                // Remove the pin symbol
+                //$reunion_search_location = str_replace("📌 ", "", $reunion_search_location);
                 $query = \Drupal::entityQuery('taxonomy_term'); 
                 // Garder pour un prochain usage pour généraliser la recherche.
                 $query->condition('name', $reunion_search_location); //searching the title for a search term

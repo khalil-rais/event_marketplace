@@ -59,10 +59,13 @@ class ReunirCrmController extends ControllerBase {
   public function debug($name = 'test')
   {
 
+    // Update Top5
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $crmService->updateTop5();
 
     // Update Coup de Coeur.
-    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
-    $crmService->updateCoupDeCoeur();
+    //$crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    //$crmService->updateCoupDeCoeur();
 
     // Update Home Page Carousel.
     /*$crmService = \Drupal::service('reunir_crm.ReunirCrm');
