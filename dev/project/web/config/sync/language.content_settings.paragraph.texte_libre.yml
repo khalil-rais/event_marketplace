@@ -1,0 +1,11 @@
+uuid: ec8eaf26-e7ee-46ad-a338-90da28666f61
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.texte_libre
+id: paragraph.texte_libre
+target_entity_type_id: paragraph
+target_bundle: texte_libre
+default_langcode: site_default
+language_alterable: false

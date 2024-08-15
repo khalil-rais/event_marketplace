@@ -1,0 +1,11 @@
+uuid: d9d29e64-b5f9-49a1-b2db-9257a2b1aff8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.cta
+id: paragraph.cta
+target_entity_type_id: paragraph
+target_bundle: cta
+default_langcode: fr
+language_alterable: false

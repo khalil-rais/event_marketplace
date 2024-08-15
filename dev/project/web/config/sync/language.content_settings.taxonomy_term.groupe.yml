@@ -1,0 +1,11 @@
+uuid: 18e1a0a9-2784-4aac-80b9-df7bd16d6bc0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.groupe
+id: taxonomy_term.groupe
+target_entity_type_id: taxonomy_term
+target_bundle: groupe
+default_langcode: site_default
+language_alterable: false

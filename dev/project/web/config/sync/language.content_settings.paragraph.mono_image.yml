@@ -1,0 +1,11 @@
+uuid: fbfc5a99-d0ac-42d6-a76b-b692b2235666
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.mono_image
+id: paragraph.mono_image
+target_entity_type_id: paragraph
+target_bundle: mono_image
+default_langcode: fr
+language_alterable: false

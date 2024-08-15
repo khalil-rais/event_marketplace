@@ -1,0 +1,11 @@
+uuid: 2e74f23b-17dc-45a8-ad31-a59b068fb2ac
+langcode: fr
+status: true
+dependencies:
+  config:
+    - block_content.type.basic
+id: block_content.basic
+target_entity_type_id: block_content
+target_bundle: basic
+default_langcode: fr
+language_alterable: false

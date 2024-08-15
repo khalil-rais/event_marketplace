@@ -3,5 +3,5 @@ langcode: en
 status: true
 dependencies: {  }
 formId: detailed_devis_form
-captchaType: recaptcha/reCAPTCHA
+captchaType: recaptcha_v3/my_recpatcha
 label: detailed_devis_form

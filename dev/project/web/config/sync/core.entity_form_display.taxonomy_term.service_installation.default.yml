@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.service_installation.field_image_mono
+    - field.field.taxonomy_term.service_installation.field_image_mono_2
     - image.style.thumbnail
     - taxonomy.vocabulary.service_installation
   module:
@@ -26,6 +27,14 @@ content:
   field_image_mono:
     type: image_image
     weight: 2
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_image_mono_2:
+    type: image_image
+    weight: 4
     region: content
     settings:
       progress_indicator: throbber

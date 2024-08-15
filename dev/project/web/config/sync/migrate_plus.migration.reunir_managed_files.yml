@@ -15,7 +15,7 @@ source:
     - private
     - public
   constants:
-    source_base_path: /var/www/html
+    source_base_path: /home/reunir/www/refonte/dev
     test: test
     status: 1
     images_subpath: images
@@ -42,4 +42,5 @@ process:
     plugin: assign_editor
 destination:
   plugin: 'entity:file'
+  no_stub: true
 migration_dependencies: null

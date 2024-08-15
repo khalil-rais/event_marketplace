@@ -1,0 +1,124 @@
+uuid: e3e3f8ae-b47e-4f94-b5af-d1166616a295
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_node_fiche_agence
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: Agence
+source:
+  plugin: reunir_node_fiche_agence
+  key: migrate
+  constants:
+    default_country: FR
+    default_format: full_html
+    id: id
+    my_file: hello
+    revision_id: revision_id
+    is_published: true
+    type_agence: '99'
+process:
+  title: nom
+  uid:
+    plugin: assign_editor
+  field_address/postal_code: code_postal
+  field_address/address_line1: adresse_ligne1
+  field_address/address_line2: adresse_ligne2
+  field_address/locality: ville
+  field_address/country_code: iso1
+  field_taxo_mono_3:
+    plugin: migration_lookup
+    migration: reunir_pays
+    source: pays_id
+    no_stub: true
+  field_email_mono_1: email
+  field_link_mono_1/uri: web
+  field_link_mono_1/title: nom
+  field_text_mono_4: fax
+  field_text_mono_3: telephone
+  field_integer_mono_5: etoiles
+  field_text_mono_7: fiche_id
+  field_text_mono_8: num_dossier_id
+  body/value: texte
+  body/format: constants/default_format
+  body/summary: summary
+  temporary_ids_access:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial_access
+    source: fiche_id
+    no_stub: true
+  field_paragraph_multi_5/0/target_id:
+    plugin: if_condition
+    source: '@temporary_ids_access'
+    condition: 'not:empty'
+    do_get: '@temporary_ids_access/0'
+  field_paragraph_multi_5/0/target_revision_id:
+    plugin: if_condition
+    source: '@temporary_ids_access'
+    condition: 'not:empty'
+    do_get: '@temporary_ids_access/1'
+  temporary_ids_contact:
+    plugin: migration_lookup
+    migration: reunir_contact
+    source: contact_id
+    no_stub: true
+  field_paragraph_multi_1:
+    plugin: extract_contact_entities
+    source: '@temporary_ids_contact'
+  temporary_ids:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial_agence
+    source: fiche_id_list
+  temporary_ids_large:
+    plugin: migration_lookup
+    migration: reunir_contenu_editorial_large
+    source: meeting_facilities_id
+  field_paragraph_multi_2:
+    plugin: extract_editor_entities
+    source:
+      - '@temporary_ids'
+      - '@temporary_ids_large'
+  field_image_multi_1:
+    plugin: sub_process
+    source: list_images
+    process:
+      target_id:
+        plugin: migration_lookup
+        migration: reunir_managed_files
+        source: value
+        no_stub: true
+  field_image_multi_2:
+    plugin: sub_process
+    source: file_source
+    process:
+      target_id:
+        -
+          plugin: image_import
+          source: source
+        -
+          plugin: extract
+          index:
+            - target_id
+      title:
+        -
+          plugin: get
+          source: title
+      alt:
+        -
+          plugin: get
+          source: alt
+  field_file_mono_1:
+    plugin: file_import
+    source: pdf
+  status: constants/is_published
+  path/alias: slug
+  field_type_de_lieu: constants/type_agence
+  field_boolean_mono_3: surface
+destination:
+  plugin: 'entity:node'
+  default_bundle: fiche_etablissement
+  no_stub: true
+migration_dependencies: null

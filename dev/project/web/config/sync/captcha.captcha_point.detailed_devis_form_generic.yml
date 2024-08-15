@@ -1,0 +1,7 @@
+uuid: 01348d27-0cf6-47a5-9480-b87a0e678d8e
+langcode: en
+status: true
+dependencies: {  }
+formId: detailed_devis_form_generic
+captchaType: recaptcha_v3/my_recpatcha
+label: detailed_devis_form_generic

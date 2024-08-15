@@ -1,0 +1,38 @@
+uuid: 4881ebfd-57c4-41d9-85f5-fe5610995869
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_image_mono_2
+    - taxonomy.vocabulary.type_evenement
+  module:
+    - image
+id: taxonomy_term.type_evenement.field_image_mono_2
+field_name: field_image_mono_2
+entity_type: taxonomy_term
+bundle: type_evenement
+label: 'Icône Nouveau Template'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'png gif jpg jpeg svg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: ''
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

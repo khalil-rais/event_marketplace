@@ -1,0 +1,19 @@
+uuid: 74f9e81f-3cf1-4aa9-8205-cdd2cdcdec82
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_text_mono_10
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_text_mono_10
+field_name: field_text_mono_10
+entity_type: node
+bundle: fiche_etablissement
+label: 'Num Dossier CRM'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

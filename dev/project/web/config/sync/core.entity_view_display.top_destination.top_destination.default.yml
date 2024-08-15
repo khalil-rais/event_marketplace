@@ -3,7 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.top_destination.top_destination.field_boolean_mono_1
     - field.field.top_destination.top_destination.field_capacite
+    - field.field.top_destination.top_destination.field_capacite_maximale
     - field.field.top_destination.top_destination.field_date_debut
     - field.field.top_destination.top_destination.field_date_fin
     - field.field.top_destination.top_destination.field_etablissement
@@ -46,6 +48,16 @@ content:
     third_party_settings: {  }
     weight: 10
     region: content
+  field_boolean_mono_1:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 28
+    region: content
   field_capacite:
     type: number_integer
     label: above
@@ -54,6 +66,15 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 25
+    region: content
+  field_capacite_maximale:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 27
     region: content
   field_date_debut:
     type: datetime_default

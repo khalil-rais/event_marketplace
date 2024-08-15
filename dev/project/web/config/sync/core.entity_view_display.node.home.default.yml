@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.home.body
+    - field.field.node.home.field_boolean_mono_1
     - field.field.node.home.field_paragraph_multi_1
     - field.field.node.home.field_paragraph_multi_2
     - node.type.home
@@ -22,6 +23,16 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 101
+    region: content
+  field_boolean_mono_1:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 6
     region: content
   field_paragraph_multi_1:
     type: entity_reference_revisions_entity_view

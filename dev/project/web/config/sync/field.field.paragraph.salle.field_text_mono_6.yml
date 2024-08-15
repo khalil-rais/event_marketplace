@@ -1,0 +1,19 @@
+uuid: 8cf531d6-300e-43c7-82b7-8f31d70629b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_6
+    - paragraphs.paragraphs_type.salle
+id: paragraph.salle.field_text_mono_6
+field_name: field_text_mono_6
+entity_type: paragraph
+bundle: salle
+label: 'Disposition en Classe'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

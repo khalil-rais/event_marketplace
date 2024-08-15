@@ -5,5 +5,5 @@ dependencies: {  }
 _core:
   default_config_hash: 7zUmOK1ti1l0bc78ieysHa3_57MOin7IgHpHhwbSugs
 formId: contact_message_personal_form
-captchaType: default
+captchaType: recaptcha_v3/my_recpatcha
 label: contact_message_personal_form

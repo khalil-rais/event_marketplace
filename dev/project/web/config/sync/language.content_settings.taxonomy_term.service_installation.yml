@@ -1,0 +1,11 @@
+uuid: ed63c7fe-a861-4742-962c-831ff2480e6b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.service_installation
+id: taxonomy_term.service_installation
+target_entity_type_id: taxonomy_term
+target_bundle: service_installation
+default_langcode: site_default
+language_alterable: false

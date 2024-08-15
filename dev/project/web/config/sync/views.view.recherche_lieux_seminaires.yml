@@ -12,6 +12,7 @@ dependencies:
     - taxonomy.vocabulary.activite
     - taxonomy.vocabulary.capacite
     - taxonomy.vocabulary.departement
+    - taxonomy.vocabulary.groupe
     - taxonomy.vocabulary.region
     - taxonomy.vocabulary.service_installation
     - taxonomy.vocabulary.ville
@@ -226,7 +227,7 @@ display:
           click_sort_column: value
           type: text_summary_or_trimmed
           settings:
-            trim_length: 600
+            trim_length: 200
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -433,7 +434,7 @@ display:
         type: full
         options:
           offset: 0
-          items_per_page: 5
+          items_per_page: 30
           total_pages: null
           id: 0
           tags:
@@ -536,22 +537,34 @@ display:
         options: {  }
       empty: {  }
       sorts:
-        created:
-          id: created
-          table: node_field_data
-          field: created
+        field_boolean_mono_3_value:
+          id: field_boolean_mono_3_value
+          table: node__field_boolean_mono_3
+          field: field_boolean_mono_3_value
           relationship: none
           group_type: group
           admin_label: ''
-          entity_type: node
-          entity_field: created
-          plugin_id: date
-          order: DESC
+          plugin_id: standard
+          order: ASC
           expose:
             label: ''
             field_identifier: ''
           exposed: false
-          granularity: second
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: title
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
       arguments: {  }
       filters:
         status:
@@ -948,7 +961,7 @@ display:
           click_sort_column: value
           type: text_summary_or_trimmed
           settings:
-            trim_length: 600
+            trim_length: 200
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -1591,6 +1604,143 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
+        field_taxo_mono_5_target_id:
+          id: field_taxo_mono_5_target_id
+          table: node__field_taxo_mono_5
+          field: field_taxo_mono_5_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_taxo_mono_5_target_id_op
+            label: Groupe
+            description: ''
+            use_operator: false
+            operator: field_taxo_mono_5_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_taxo_mono_5_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: groupe
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
+        field_integer_mono_1_value_1:
+          id: field_integer_mono_1_value_1
+          table: node__field_integer_mono_1
+          field: field_integer_mono_1_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: numeric
+          operator: between
+          value:
+            min: ''
+            max: ''
+            value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_integer_mono_1_value_1_op
+            label: ''
+            description: ''
+            use_operator: false
+            operator: field_integer_mono_1_value_1_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_integer_mono_1_value_1
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+            min_placeholder: ''
+            max_placeholder: ''
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+        field_text_mono_10_value:
+          id: field_text_mono_10_value
+          table: node__field_text_mono_10
+          field: field_text_mono_10_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: '='
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_text_mono_10_value_op
+            label: 'Num Dossier CRM'
+            description: ''
+            use_operator: false
+            operator: field_text_mono_10_value_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_text_mono_10_value
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              administrator: '0'
+              content_editor: '0'
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
       filter_groups:
         operator: AND
         groups:
@@ -2004,7 +2154,7 @@ display:
           click_sort_column: value
           type: text_summary_or_trimmed
           settings:
-            trim_length: 600
+            trim_length: 200
           group_column: value
           group_columns: {  }
           group_rows: true

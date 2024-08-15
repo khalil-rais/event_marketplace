@@ -3,7 +3,9 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.top_destination.top_destination.field_boolean_mono_1
     - field.field.top_destination.top_destination.field_capacite
+    - field.field.top_destination.top_destination.field_capacite_maximale
     - field.field.top_destination.top_destination.field_date_debut
     - field.field.top_destination.top_destination.field_date_fin
     - field.field.top_destination.top_destination.field_etablissement
@@ -17,9 +19,23 @@ targetEntityType: top_destination
 bundle: top_destination
 mode: default
 content:
+  field_boolean_mono_1:
+    type: boolean_checkbox
+    weight: 9
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_capacite:
     type: number
     weight: 5
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_capacite_maximale:
+    type: number
+    weight: 6
     region: content
     settings:
       placeholder: ''
@@ -58,7 +74,7 @@ content:
     third_party_settings: {  }
   field_section_affichage:
     type: options_select
-    weight: 6
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -72,7 +88,7 @@ content:
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 7
+    weight: 8
     region: content
     settings:
       display_label: false

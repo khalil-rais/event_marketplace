@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.node.home.body
+    - field.field.node.home.field_boolean_mono_1
     - field.field.node.home.field_paragraph_multi_1
     - field.field.node.home.field_paragraph_multi_2
     - node.type.home
@@ -47,6 +48,7 @@ third_party_settings:
     group_composant:
       children:
         - field_paragraph_multi_2
+        - field_boolean_mono_1
       label: Composant
       region: content
       parent_name: group_tabs
@@ -69,6 +71,13 @@ content:
     weight: 2
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_boolean_mono_1:
+    type: boolean_checkbox
+    weight: 8
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_paragraph_multi_1:
     type: paragraphs
@@ -157,6 +166,11 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   body: true

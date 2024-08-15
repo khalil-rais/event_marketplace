@@ -7,4 +7,4 @@ _core:
 id: short
 label: 'Date courte par défaut'
 locked: false
-pattern: 'd/m/Y - H:i'
+pattern: 'm/d/Y - H:i'

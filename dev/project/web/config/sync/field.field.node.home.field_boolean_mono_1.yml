@@ -1,0 +1,21 @@
+uuid: 20a8c294-9c53-45df-86b5-ea58b265d6d3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boolean_mono_1
+    - node.type.home
+id: node.home.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: node
+bundle: home
+label: 'Nouveau Template'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

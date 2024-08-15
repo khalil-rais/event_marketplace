@@ -21,6 +21,7 @@ process:
     plugin: migration_lookup
     migration: reunir_departement
     source: departementId
+    no_stub: true
 destination:
   plugin: 'entity:taxonomy_term'
   default_bundle: ville

@@ -1,0 +1,11 @@
+uuid: 82998432-bf97-449c-b282-c817d6fae5d8
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.formulaire_integre
+id: paragraph.formulaire_integre
+target_entity_type_id: paragraph
+target_bundle: formulaire_integre
+default_langcode: fr
+language_alterable: false

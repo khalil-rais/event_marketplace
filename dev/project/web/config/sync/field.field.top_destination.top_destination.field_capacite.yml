@@ -10,7 +10,7 @@ id: top_destination.top_destination.field_capacite
 field_name: field_capacite
 entity_type: top_destination
 bundle: top_destination
-label: Capacité
+label: 'Capacité minimale'
 description: ''
 required: false
 translatable: false

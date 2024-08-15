@@ -12,7 +12,7 @@ field_name: field_image_multi_1
 entity_type: node
 bundle: fiche_etablissement
 label: Carrousel
-description: ''
+description: "{# node--fiche_etablissement.html.twig #}\r\n{%\r\n  set image_field = content.field_image['#items'].entity.uri.value\r\n%}\r\n{% if content.field_image %}\r\n  <a href=\"{{ file_url(image_field) }}\" target=\"_blank\">\r\n    {{ content.field_image }}\r\n  </a>\r\n{% endif %}"
 required: false
 translatable: false
 default_value: {  }

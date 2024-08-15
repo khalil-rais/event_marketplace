@@ -3,7 +3,7 @@ _core:
 langcode: fr
 enable_globally: 0
 enable_globally_on_admin_routes: false
-default_challenge: captcha/Math
+default_challenge: recaptcha_v3/my_recpatcha
 description: "Cette question sert à vérifier si vous êtes un visiteur humain ou non afin d'éviter les soumissions de pourriel (spam) automatisées."
 title: CAPTCHA
 administration_mode: false
@@ -11,6 +11,6 @@ administration_mode_on_admin_routes: false
 whitelist_ips: ''
 wrong_captcha_response_message: 'La réponse saisie pour le CAPTCHA est incorrecte.'
 default_validation: 1
-persistence: 1
+persistence: 3
 enable_stats: false
 log_wrong_responses: false

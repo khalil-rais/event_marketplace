@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.home.body
+    - field.field.node.home.field_boolean_mono_1
     - field.field.node.home.field_paragraph_multi_1
     - field.field.node.home.field_paragraph_multi_2
     - node.type.home
@@ -30,6 +31,7 @@ content:
     weight: 100
     region: content
 hidden:
+  field_boolean_mono_1: true
   field_paragraph_multi_1: true
   field_paragraph_multi_2: true
   langcode: true

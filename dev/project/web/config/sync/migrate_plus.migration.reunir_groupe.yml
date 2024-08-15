@@ -1,0 +1,23 @@
+uuid: 634c4fba-9721-4772-9819-2efe002e078e
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_groupe
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: 'Groupe Taxonomy tags'
+source:
+  plugin: reunir_groupe
+process:
+  vid:
+    plugin: default_value
+    default_value: groupe
+  name: nom
+  weight: id
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: groupe
+migration_dependencies: {  }

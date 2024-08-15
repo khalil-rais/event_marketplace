@@ -19,7 +19,10 @@ default_value: {  }
 default_value_callback: ''
 settings:
   available_countries:
+    BE: BE
     FR: FR
+    CH: CH
+    TN: TN
   langcode_override: ''
   field_overrides:
     givenName:
@@ -30,9 +33,19 @@ settings:
       override: hidden
     organization:
       override: hidden
+    addressLine1:
+      override: optional
+    addressLine2:
+      override: optional
+    addressLine3:
+      override: optional
+    postalCode:
+      override: optional
     sortingCode:
       override: hidden
     dependentLocality:
       override: hidden
+    locality:
+      override: optional
   fields: {  }
 field_type: address

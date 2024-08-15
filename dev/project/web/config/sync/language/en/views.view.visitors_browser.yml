@@ -1,0 +1,64 @@
+label: Browsers
+description: 'Web browser reports'
+display:
+  default:
+    display_title: Default
+    display_options:
+      fields:
+        config_browser_name:
+          label: Browser
+        visitor_id:
+          label: 'Unique visitors'
+      pager:
+        options:
+          tags:
+            next: ››
+            previous: ‹‹
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      footer:
+        result:
+          content: '@start - @end of @total'
+  browser:
+    display_title: Browsers
+    display_options:
+      footer:
+        result:
+          content: '@start - @end of @total <br/>'
+        visitors_display_link:
+          label: 'Browser Version'
+  engine:
+    display_title: Engine
+    display_options:
+      fields:
+        config_browser_engine:
+          label: Engine
+        visitor_id:
+          label: 'Unique visitors'
+  version:
+    display_title: Version
+    display_options:
+      fields:
+        config_browser_name:
+          label: 'Browser Name'
+        config_browser_version:
+          label: 'Browser Version'
+          alter:
+            text: '{{ config_browser_name }} {{ config_browser_version }} '
+        visitor_id:
+          label: 'Unique visitors'
+      display_description: 'Browser version'
+      footer:
+        result:
+          content: '@start - @end of @total <br/>'
+        visitors_display_link:
+          label: Browsers

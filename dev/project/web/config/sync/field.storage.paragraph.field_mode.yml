@@ -17,6 +17,9 @@ settings:
     -
       value: '2'
       label: 'Tri Mode'
+    -
+      value: '3'
+      label: 'Images Défilantes'
   allowed_values_function: ''
 module: options
 locked: false

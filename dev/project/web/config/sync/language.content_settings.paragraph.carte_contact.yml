@@ -1,0 +1,11 @@
+uuid: 31f93e06-a30d-4e3d-aac4-6ef970daca37
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.carte_contact
+id: paragraph.carte_contact
+target_entity_type_id: paragraph
+target_bundle: carte_contact
+default_langcode: fr
+language_alterable: false

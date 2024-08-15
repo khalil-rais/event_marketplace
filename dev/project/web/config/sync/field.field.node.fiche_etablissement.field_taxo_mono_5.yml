@@ -1,0 +1,29 @@
+uuid: d185b0a9-4656-4c2a-b71e-6ae24e75a81e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_taxo_mono_5
+    - node.type.fiche_etablissement
+    - taxonomy.vocabulary.groupe
+id: node.fiche_etablissement.field_taxo_mono_5
+field_name: field_taxo_mono_5
+entity_type: node
+bundle: fiche_etablissement
+label: Groupe
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      groupe: groupe
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

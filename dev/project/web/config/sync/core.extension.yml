@@ -73,7 +73,11 @@ module:
   page_cache: 0
   path: 0
   path_alias: 0
+  quick_node_clone: 0
   recaptcha_v3: 0
+  redirect: 0
+  responsive_image: 0
+  reunir_crm: 0
   reunir_devis: 0
   reunir_migration: 0
   search: 0
@@ -81,6 +85,7 @@ module:
   search_form: 0
   serialization: 0
   shortcut: 0
+  smtp: 0
   svg_image: 0
   system: 0
   taxonomy: 0
@@ -96,7 +101,9 @@ module:
   views_field_formatter: 0
   views_show_more: 0
   views_ui: 0
+  visitors: 0
   webform: 0
+  webform_ui: 0
   pathauto: 1
   xmlsitemap: 1
   views: 10

@@ -1,0 +1,11 @@
+uuid: 62d32e65-c732-47fd-862b-6704eae9ff57
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.bi_image
+id: paragraph.bi_image
+target_entity_type_id: paragraph
+target_bundle: bi_image
+default_langcode: fr
+language_alterable: false

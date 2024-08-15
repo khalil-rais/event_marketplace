@@ -1,0 +1,11 @@
+uuid: 7a1dd02d-cb26-4e7f-8eea-b114354ce551
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.texte_image_simple
+id: paragraph.texte_image_simple
+target_entity_type_id: paragraph
+target_bundle: texte_image_simple
+default_langcode: site_default
+language_alterable: false

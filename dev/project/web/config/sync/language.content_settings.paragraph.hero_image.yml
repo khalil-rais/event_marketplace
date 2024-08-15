@@ -1,0 +1,11 @@
+uuid: 43e7294e-cf79-472b-98ca-e4a30ddd6e24
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.hero_image
+id: paragraph.hero_image
+target_entity_type_id: paragraph
+target_bundle: hero_image
+default_langcode: fr
+language_alterable: false

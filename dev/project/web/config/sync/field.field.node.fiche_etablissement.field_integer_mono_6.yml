@@ -1,0 +1,23 @@
+uuid: fc6a5dca-de2c-4aae-bd1d-04b8f0ba4ec4
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_6
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_6
+field_name: field_integer_mono_6
+entity_type: node
+bundle: fiche_etablissement
+label: 'Nombre d’Auditoriums'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,21 @@
+uuid: d05fcfd4-7247-4b1e-bcf8-af3dc53f82bc
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_boolean_mono_4
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_boolean_mono_4
+field_name: field_boolean_mono_4
+entity_type: node
+bundle: fiche_etablissement
+label: 'Template revisité'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Activé
+  off_label: Désactivé
+field_type: boolean

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.texte_libre.field_boolean_mono_1
     - field.field.paragraph.texte_libre.field_html_mono_1
     - paragraphs.paragraphs_type.texte_libre
   module:
@@ -17,7 +18,8 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 3
+    weight: 0
     region: content
 hidden:
+  field_boolean_mono_1: true
   search_api_excerpt: true

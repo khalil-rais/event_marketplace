@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.type_evenement.field_image_mono
+    - field.field.taxonomy_term.type_evenement.field_image_mono_2
     - image.style.thumbnail
     - taxonomy.vocabulary.type_evenement
   module:
@@ -16,16 +17,24 @@ bundle: type_evenement
 mode: default
 content:
   description:
-    type: text_textfield
-    weight: 0
+    type: text_textarea
+    weight: 1
     region: content
     settings:
-      size: 60
+      rows: 5
       placeholder: ''
     third_party_settings: {  }
   field_image_mono:
     type: image_image
-    weight: 2
+    weight: 3
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_image_mono_2:
+    type: image_image
+    weight: 4
     region: content
     settings:
       progress_indicator: throbber
@@ -40,7 +49,7 @@ content:
     third_party_settings: {  }
   name:
     type: string_textfield
-    weight: -5
+    weight: 0
     region: content
     settings:
       size: 60
@@ -48,13 +57,13 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 30
+    weight: 5
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 100
+    weight: 6
     region: content
     settings:
       display_label: true

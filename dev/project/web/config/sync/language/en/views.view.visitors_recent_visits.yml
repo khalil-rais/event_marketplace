@@ -1,0 +1,55 @@
+label: 'Recent Visits'
+display:
+  default:
+    display_title: Default
+    display_options:
+      fields:
+        visitors_id:
+          label: ID
+          format_plural_string: !!binary MQNAY291bnQ=
+        visitors_date_time:
+          label: Date
+        visitors_url:
+          label: URL
+        name:
+          label: User
+          separator: ', '
+        nothing:
+          label: Details
+          alter:
+            text: details
+            path: 'internal:/visitors/hits/{{ visitors_id }}'
+      pager:
+        options:
+          tags:
+            next: ››
+            previous: ‹‹
+            first: '« First'
+            last: 'Last »'
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      arguments:
+        route:
+          exception:
+            title: All
+      header:
+        result:
+          content: 'Displaying @start - @end of @total'
+  host:
+    display_title: Host
+    display_options:
+      arguments:
+        visitors_ip:
+          exception:
+            title: All
+  recent:
+    display_title: Route

@@ -1,0 +1,11 @@
+uuid: b4a4d279-9bcd-4814-b3be-ba106568dfb3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.iconographie
+id: paragraph.iconographie
+target_entity_type_id: paragraph
+target_bundle: iconographie
+default_langcode: fr
+language_alterable: false

@@ -1,0 +1,11 @@
+uuid: 09bd6296-8a63-4b1b-bce2-0a94a232c821
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.salle
+id: paragraph.salle
+target_entity_type_id: paragraph
+target_bundle: salle
+default_langcode: site_default
+language_alterable: false

@@ -1,11 +1,11 @@
 _core:
   default_config_hash: ae8AQLsAFXvfcLPmE4YUBcxThAqf7psqRTHzhccslls
 langcode: fr
-site_key: ''
-secret_key: ''
+site_key: 6LeoilApAAAAADSt-uMB2k9f6j0_FQUmWuXadJEt
+secret_key: 6LeoilApAAAAAOb9dUer6pjLyBUZb_fjrALyf2Wq
 hide_badge: false
 verify_hostname: true
-default_challenge: captcha\Math
+default_challenge: captcha/Math
 error_message: 'La vérification contre les robots a échoué.'
 cacheable: false
 library_use_recaptcha_net: false

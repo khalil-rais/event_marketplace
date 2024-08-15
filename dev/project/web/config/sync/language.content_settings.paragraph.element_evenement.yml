@@ -1,0 +1,11 @@
+uuid: 023b3fae-5dc2-44b8-88a3-8e6449f136c0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.element_evenement
+id: paragraph.element_evenement
+target_entity_type_id: paragraph
+target_bundle: element_evenement
+default_langcode: fr
+language_alterable: false

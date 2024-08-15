@@ -1,0 +1,11 @@
+uuid: 37795e32-b443-4877-91e7-a4a2919c89f5
+langcode: fr
+status: true
+dependencies:
+  config:
+    - shortcut.set.default
+id: shortcut.default
+target_entity_type_id: shortcut
+target_bundle: default
+default_langcode: site_default
+language_alterable: false

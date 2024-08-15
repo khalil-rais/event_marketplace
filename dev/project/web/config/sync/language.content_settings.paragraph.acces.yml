@@ -1,0 +1,11 @@
+uuid: 35f60af9-f282-495c-ad68-39738d68ba81
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.acces
+id: paragraph.acces
+target_entity_type_id: paragraph
+target_bundle: acces
+default_langcode: fr
+language_alterable: false

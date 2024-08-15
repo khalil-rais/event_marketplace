@@ -8,7 +8,9 @@ dependencies:
     - field.field.node.fiche_etablissement.field_boolean_mono_1
     - field.field.node.fiche_etablissement.field_boolean_mono_2
     - field.field.node.fiche_etablissement.field_boolean_mono_3
+    - field.field.node.fiche_etablissement.field_boolean_mono_4
     - field.field.node.fiche_etablissement.field_email_mono_1
+    - field.field.node.fiche_etablissement.field_file_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_image_multi_2
     - field.field.node.fiche_etablissement.field_integer_mono_1
@@ -16,6 +18,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_integer_mono_3
     - field.field.node.fiche_etablissement.field_integer_mono_4
     - field.field.node.fiche_etablissement.field_integer_mono_5
+    - field.field.node.fiche_etablissement.field_integer_mono_6
+    - field.field.node.fiche_etablissement.field_integer_mono_7
     - field.field.node.fiche_etablissement.field_link_mono_1
     - field.field.node.fiche_etablissement.field_meta_tags
     - field.field.node.fiche_etablissement.field_paragraph_multi_1
@@ -28,10 +32,12 @@ dependencies:
     - field.field.node.fiche_etablissement.field_taxo_mono_2
     - field.field.node.fiche_etablissement.field_taxo_mono_3
     - field.field.node.fiche_etablissement.field_taxo_mono_4
+    - field.field.node.fiche_etablissement.field_taxo_mono_5
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
     - field.field.node.fiche_etablissement.field_text_mono_1
+    - field.field.node.fiche_etablissement.field_text_mono_10
     - field.field.node.fiche_etablissement.field_text_mono_2
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
@@ -39,11 +45,13 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_6
     - field.field.node.fiche_etablissement.field_text_mono_7
     - field.field.node.fiche_etablissement.field_text_mono_8
+    - field.field.node.fiche_etablissement.field_text_mono_9
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - node.type.fiche_etablissement
   module:
     - address
     - entity_reference_revisions
+    - file
     - link
     - metatag
     - options
@@ -99,12 +107,30 @@ content:
     third_party_settings: {  }
     weight: 134
     region: content
+  field_boolean_mono_4:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 144
+    region: content
   field_email_mono_1:
     type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 109
+    region: content
+  field_file_mono_1:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 139
     region: content
   field_image_multi_1:
     type: image
@@ -180,6 +206,24 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 125
+    region: content
+  field_integer_mono_6:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 141
+    region: content
+  field_integer_mono_7:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 140
     region: content
   field_link_mono_1:
     type: link
@@ -286,6 +330,14 @@ content:
     third_party_settings: {  }
     weight: 130
     region: content
+  field_taxo_mono_5:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 143
+    region: content
   field_taxo_multi_1:
     type: entity_reference_entity_view
     label: hidden
@@ -318,6 +370,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 119
+    region: content
+  field_text_mono_10:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 145
     region: content
   field_text_mono_2:
     type: string
@@ -374,6 +434,14 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 137
+    region: content
+  field_text_mono_9:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 142
     region: content
   field_type_de_lieu:
     type: list_default

@@ -1,0 +1,11 @@
+uuid: 233b22fb-d4d7-4486-8ea7-e5845378bdb5
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.groupe
+id: node.groupe
+target_entity_type_id: node
+target_bundle: groupe
+default_langcode: fr
+language_alterable: false

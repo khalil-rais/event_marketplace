@@ -4,9 +4,15 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.salle.field_text_mono_1
+    - field.field.paragraph.salle.field_text_mono_10
     - field.field.paragraph.salle.field_text_mono_2
     - field.field.paragraph.salle.field_text_mono_3
     - field.field.paragraph.salle.field_text_mono_4
+    - field.field.paragraph.salle.field_text_mono_5
+    - field.field.paragraph.salle.field_text_mono_6
+    - field.field.paragraph.salle.field_text_mono_7
+    - field.field.paragraph.salle.field_text_mono_8
+    - field.field.paragraph.salle.field_text_mono_9
     - paragraphs.paragraphs_type.salle
 id: paragraph.salle.default
 targetEntityType: paragraph
@@ -21,15 +27,7 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_text_mono_2:
-    type: string_textfield
-    weight: 2
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_text_mono_3:
+  field_text_mono_10:
     type: string_textfield
     weight: 3
     region: content
@@ -37,9 +35,65 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_text_mono_2:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_3:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_text_mono_4:
     type: string_textfield
+    weight: 8
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_5:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_6:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_7:
+    type: string_textfield
     weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_8:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_9:
+    type: string_textfield
+    weight: 6
     region: content
     settings:
       size: 60

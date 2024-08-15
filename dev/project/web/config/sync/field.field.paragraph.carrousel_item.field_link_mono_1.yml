@@ -1,0 +1,23 @@
+uuid: 63398c0e-ec4b-4d08-bbfa-c39a4379eee9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link_mono_1
+    - paragraphs.paragraphs_type.carrousel_item
+  module:
+    - link
+id: paragraph.carrousel_item.field_link_mono_1
+field_name: field_link_mono_1
+entity_type: paragraph
+bundle: carrousel_item
+label: Lien
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -17,31 +17,57 @@ id: contact
 title: Contact
 description: 'Basic email contact webform.'
 categories: {  }
-elements: |
+elements: |-
   name:
-    '#title': 'Your Name'
     '#type': textfield
+    '#title': 'Your Name'
+    '#title_display': invisible
+    '#placeholder': 'Nom, prénom*'
     '#required': true
     '#default_value': '[current-user:display-name]'
   email:
-    '#title': 'Your Email'
     '#type': email
+    '#title': 'Your Email'
+    '#title_display': invisible
+    '#placeholder': 'Adresse e-mail*'
     '#required': true
     '#default_value': '[current-user:mail]'
   subject:
-    '#title': Subject
     '#type': textfield
+    '#title': Subject
+    '#title_display': invisible
+    '#placeholder': 'à quel sujet ?*'
     '#required': true
     '#test': 'Testing contact webform from [site:name]'
   message:
-    '#title': Message
     '#type': textarea
+    '#title': Message
+    '#title_display': invisible
+    '#placeholder': 'VOTRE MESSAGE*'
     '#required': true
     '#test': 'Please ignore this email.'
+  entreprise:
+    '#type': textfield
+    '#title': Entreprise
+    '#title_display': invisible
+    '#placeholder': 'Raison sociale*'
+    '#required': true
+  telephone:
+    '#type': tel
+    '#title': Téléphone
+    '#title_display': invisible
+    '#placeholder': 'Numéro de téléphone*'
+    '#required': true
+  terms_of_service:
+    '#type': checkbox
+    '#title': 'Je souhaite être rappelé par téléphone'
+  captcha:
+    '#type': captcha
+    '#captcha_type': recaptcha_v3/my_recpatcha
   actions:
     '#type': webform_actions
     '#title': 'Submit button(s)'
-    '#submit__label': 'Send message'
+    '#submit__label': Envoyer
 css: ''
 javascript: ''
 settings:
@@ -74,7 +100,7 @@ settings:
   form_disable_autocomplete: false
   form_novalidate: false
   form_disable_inline_errors: false
-  form_required: false
+  form_required: true
   form_autofocus: false
   form_details_toggle: false
   form_reset: false
@@ -222,7 +248,8 @@ access:
     users: {  }
     permissions: {  }
   configuration:
-    roles: {  }
+    roles:
+      - administrator
     users: {  }
     permissions: {  }
 handlers:
@@ -237,23 +264,24 @@ handlers:
     settings:
       states:
         - completed
-      to_mail: '[current-user:mail]'
+      to_mail: _default
       to_options: {  }
-      bcc_mail: ''
+      bcc_mail: projetseminaire@reunir.com
       bcc_options: {  }
-      cc_mail: ''
+      cc_mail: projetseminaire@reunir.com
       cc_options: {  }
       from_mail: _default
       from_options: {  }
       from_name: _default
-      reply_to: ''
-      return_path: ''
-      sender_mail: ''
-      sender_name: ''
+      reply_to: projetseminaire@reunir.com
+      return_path: '[webform_submission:values:email:raw]'
+      sender_mail: _default
+      sender_name: '[webform_submission:values:entreprise:raw]'
       subject: '[webform_submission:values:subject:raw]'
       body: '[webform_submission:values:message:value]'
-      excluded_elements: {  }
-      ignore_access: false
+      excluded_elements:
+        terms_of_service: terms_of_service
+      ignore_access: true
       exclude_empty: true
       exclude_empty_checkbox: false
       exclude_attachments: false
@@ -268,22 +296,22 @@ handlers:
     handler_id: email_notification
     label: 'Notification par courriel'
     notes: ''
-    status: true
+    status: false
     conditions: {  }
     weight: 2
     settings:
       states:
         - completed
-      to_mail: _default
+      to_mail: projetseminaire@reunir.com
       to_options: {  }
-      bcc_mail: ''
+      bcc_mail: _default
       bcc_options: {  }
       cc_mail: ''
       cc_options: {  }
-      from_mail: '[webform_submission:values:email:raw]'
+      from_mail: projetseminaire@reunir.com
       from_options: {  }
       from_name: '[webform_submission:values:name:raw]'
-      reply_to: ''
+      reply_to: projetseminaire@reunir.com
       return_path: ''
       sender_mail: ''
       sender_name: ''
@@ -291,7 +319,7 @@ handlers:
       body: '[webform_submission:values:message:value]'
       excluded_elements: {  }
       ignore_access: false
-      exclude_empty: true
+      exclude_empty: false
       exclude_empty_checkbox: false
       exclude_attachments: false
       html: true

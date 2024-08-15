@@ -1,0 +1,11 @@
+uuid: d042d558-882a-4767-b8e1-0dcf743fcac0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.fiche_grille
+id: paragraph.fiche_grille
+target_entity_type_id: paragraph
+target_bundle: fiche_grille
+default_langcode: fr
+language_alterable: false

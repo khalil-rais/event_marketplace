@@ -1,0 +1,27 @@
+uuid: bef9d9e1-88e3-4b5b-aed2-ba0491be4967
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_file_mono_1
+    - node.type.fiche_etablissement
+  module:
+    - file
+id: node.fiche_etablissement.field_file_mono_1
+field_name: field_file_mono_1
+entity_type: node
+bundle: fiche_etablissement
+label: Brochure
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: '[date:custom:Y]-[date:custom:m]'
+  file_extensions: pdf
+  max_filesize: ''
+  description_field: false
+field_type: file

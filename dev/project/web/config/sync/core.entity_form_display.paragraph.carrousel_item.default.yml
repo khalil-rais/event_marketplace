@@ -3,18 +3,28 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.carrousel_item.field_boolean_mono_1
     - field.field.paragraph.carrousel_item.field_image_mono_1
+    - field.field.paragraph.carrousel_item.field_link_mono_1
     - field.field.paragraph.carrousel_item.field_text_alignement
     - field.field.paragraph.carrousel_item.field_text_long_mono_1
     - image.style.thumbnail
     - paragraphs.paragraphs_type.carrousel_item
   module:
+    - link
     - svg_image
 id: paragraph.carrousel_item.default
 targetEntityType: paragraph
 bundle: carrousel_item
 mode: default
 content:
+  field_boolean_mono_1:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_image_mono_1:
     type: image_image
     weight: 1
@@ -22,6 +32,14 @@ content:
     settings:
       progress_indicator: throbber
       preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_link_mono_1:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
   field_text_alignement:
     type: options_select

@@ -7,7 +7,7 @@ _core:
 id: feedback
 label: 'Retours utilisateurs sur le site web'
 recipients:
-  - khalil.rais@reunir.com
+  - projetseminaire@reunir.com
 reply: ''
 weight: 0
 message: 'Votre message a été envoyé.'

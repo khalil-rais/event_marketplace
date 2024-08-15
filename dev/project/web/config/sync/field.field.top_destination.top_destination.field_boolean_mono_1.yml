@@ -1,0 +1,22 @@
+uuid: fde838fb-a2cb-463f-896b-fe01b0ad3f36
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.top_destination.field_boolean_mono_1
+  module:
+    - top_destination
+id: top_destination.top_destination.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: top_destination
+bundle: top_destination
+label: 'Imported from CRM'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Activé
+  off_label: Désactivé
+field_type: boolean

@@ -1,0 +1,8 @@
+uuid: 7a108599-2959-413d-a767-9608b4c1ef08
+langcode: fr
+status: true
+dependencies: {  }
+id: my_recpatcha
+label: 'My Recpatcha'
+threshold: 0.5
+challenge: ''

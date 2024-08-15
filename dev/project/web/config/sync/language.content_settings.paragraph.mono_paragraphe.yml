@@ -1,0 +1,11 @@
+uuid: b2682edb-3263-4954-9f96-a307de6cf463
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.mono_paragraphe
+id: paragraph.mono_paragraphe
+target_entity_type_id: paragraph
+target_bundle: mono_paragraphe
+default_langcode: site_default
+language_alterable: false

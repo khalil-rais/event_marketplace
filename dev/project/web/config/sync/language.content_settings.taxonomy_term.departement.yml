@@ -1,0 +1,11 @@
+uuid: 6873d2fa-8905-425b-bd93-6178ee472f8c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.departement
+id: taxonomy_term.departement
+target_entity_type_id: taxonomy_term
+target_bundle: departement
+default_langcode: site_default
+language_alterable: false

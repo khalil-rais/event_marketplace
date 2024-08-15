@@ -13,6 +13,6 @@ disable_search: false
 allow_single_deselect: false
 disabled_themes: {  }
 chosen_include: 2
-placeholder_text_multiple: 'Choose some options'
+placeholder_text_multiple: 'Sélectionner parmi la liste'
 placeholder_text_single: 'Choose an option'
 no_results_text: 'No results match'

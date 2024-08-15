@@ -1,0 +1,26 @@
+uuid: 1f4c5bd0-4133-4d7d-a8ea-7641713424f7
+langcode: en
+status: true
+dependencies: {  }
+id: reunir_redirect
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags: null
+migration_group: reunir_migrate_drupal_7
+label: 'Fiche Etablissement'
+source:
+  plugin: reunir_redirect
+  key: migrate
+  constants:
+    default_language: und
+    default_status_code: 301
+process:
+  redirect_source/path: slug
+  redirect_redirect: file_url
+  language: constants/default_language
+  status_code: constants/default_status_code
+destination:
+  plugin: 'entity:redirect'
+  no_stub: true
+migration_dependencies: null

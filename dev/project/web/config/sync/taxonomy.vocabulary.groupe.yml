@@ -1,0 +1,8 @@
+uuid: 9f5ab0ab-ae8f-4f64-9120-10e532b8dc9e
+langcode: fr
+status: true
+dependencies: {  }
+name: Groupe
+vid: groupe
+description: ''
+weight: 0

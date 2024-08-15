@@ -1,0 +1,11 @@
+uuid: d3b419b7-70b8-4772-9d4d-525bf10f875c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.contact
+id: paragraph.contact
+target_entity_type_id: paragraph
+target_bundle: contact
+default_langcode: fr
+language_alterable: false

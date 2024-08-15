@@ -1,0 +1,56 @@
+label: 'Top Visits'
+display:
+  default:
+    display_title: Default
+    display_options:
+      fields:
+        visitors_path:
+          label: Path
+        visitors_id:
+          label: Visits
+          format_plural_string: 1\x03@count
+      pager:
+        options:
+          tags:
+            next: ››
+            previous: ‹‹
+            first: '« First'
+            last: 'Last »'
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      header:
+        result:
+          content: 'Displaying @start - @end of @total'
+  host:
+    display_title: Hosts
+    display_options:
+      fields:
+        visitors_ip:
+          label: Host
+          alter:
+            path: 'internal:/visitors/hosts/{{ visitors_ip }}'
+        visitors_id:
+          label: Visits
+          format_plural_string: 1\x03@count
+  path:
+    display_title: Paths
+  route:
+    display_title: Routes
+    display_options:
+      fields:
+        route:
+          label: Route
+          alter:
+            path: 'internal:/visitors/route/{{ route }}'
+        visitors_id:
+          label: Visits
+          format_plural_string: 1\x03@count

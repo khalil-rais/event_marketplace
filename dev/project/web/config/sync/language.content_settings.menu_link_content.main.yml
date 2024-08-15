@@ -1,0 +1,11 @@
+uuid: 15c64436-7d0a-4804-8f98-95e5ff935c4d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - system.menu.main
+id: menu_link_content.main
+target_entity_type_id: menu_link_content
+target_bundle: main
+default_langcode: fr
+language_alterable: false

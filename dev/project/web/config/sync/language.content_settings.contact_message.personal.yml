@@ -1,0 +1,11 @@
+uuid: fc8988e5-173c-4118-a0b7-8322f5b86990
+langcode: fr
+status: true
+dependencies:
+  config:
+    - contact.form.personal
+id: contact_message.personal
+target_entity_type_id: contact_message
+target_bundle: personal
+default_langcode: fr
+language_alterable: false

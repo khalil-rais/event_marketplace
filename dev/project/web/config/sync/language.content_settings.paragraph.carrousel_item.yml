@@ -1,0 +1,11 @@
+uuid: 5d1d8cb6-342c-493f-ba25-32962818fba1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.carrousel_item
+id: paragraph.carrousel_item
+target_entity_type_id: paragraph
+target_bundle: carrousel_item
+default_langcode: fr
+language_alterable: false

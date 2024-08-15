@@ -1,0 +1,11 @@
+uuid: 971f1a31-2d9e-4dd2-88d6-2500416b8683
+langcode: fr
+status: true
+dependencies:
+  config:
+    - comment.type.comment
+id: comment.comment
+target_entity_type_id: comment
+target_bundle: comment
+default_langcode: fr
+language_alterable: false

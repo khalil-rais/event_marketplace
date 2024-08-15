@@ -56,6 +56,9 @@ settings:
     -
       value: '15'
       label: 'CAT F - A & P France'
+    -
+      value: '99'
+      label: 'Prestataire de Service'
   allowed_values_function: ''
 module: options
 locked: false

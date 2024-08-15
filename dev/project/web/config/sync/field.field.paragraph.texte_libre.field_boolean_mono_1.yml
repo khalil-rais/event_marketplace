@@ -1,0 +1,21 @@
+uuid: 7a76f4bb-ecd5-4f19-8799-a613c701f687
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_boolean_mono_1
+    - paragraphs.paragraphs_type.texte_libre
+id: paragraph.texte_libre.field_boolean_mono_1
+field_name: field_boolean_mono_1
+entity_type: paragraph
+bundle: texte_libre
+label: 'Ligne inférieure'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

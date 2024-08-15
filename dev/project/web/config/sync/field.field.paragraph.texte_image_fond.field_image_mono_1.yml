@@ -11,7 +11,7 @@ id: paragraph.texte_image_fond.field_image_mono_1
 field_name: field_image_mono_1
 entity_type: paragraph
 bundle: texte_image_fond
-label: 'Image de fond'
+label: 'Image de fond desktop'
 description: ''
 required: false
 translatable: false

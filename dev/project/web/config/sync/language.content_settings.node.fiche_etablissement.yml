@@ -1,0 +1,11 @@
+uuid: 980d7397-c61e-47ea-85bd-2ccc4778ab16
+langcode: fr
+status: true
+dependencies:
+  config:
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement
+target_entity_type_id: node
+target_bundle: fiche_etablissement
+default_langcode: fr
+language_alterable: false

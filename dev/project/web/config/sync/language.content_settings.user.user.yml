@@ -1,0 +1,11 @@
+uuid: d8d7fe94-8cac-43e9-8a69-85ef433e89b1
+langcode: fr
+status: true
+dependencies:
+  module:
+    - user
+id: user.user
+target_entity_type_id: user
+target_bundle: user
+default_langcode: fr
+language_alterable: false

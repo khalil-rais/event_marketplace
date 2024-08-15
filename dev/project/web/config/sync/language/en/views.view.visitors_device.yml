@@ -1,0 +1,88 @@
+label: Devices
+description: 'Device reports'
+display:
+  default:
+    display_title: Default
+    display_options:
+      fields:
+        config_device_type:
+          label: Device
+        visitor_id:
+          label: 'Unique visitors'
+      pager:
+        options:
+          tags:
+            next: ››
+            previous: ‹‹
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      footer:
+        result:
+          content: '@start - @end of @total'
+  brand:
+    display_title: Brand
+    display_options:
+      fields:
+        config_device_brand:
+          label: Brand
+        visitor_id:
+          label: 'Unique visitors'
+  config:
+    display_title: Configuration
+    display_options:
+      fields:
+        config_os:
+          label: 'Operating System'
+        config_browser_name:
+          label: 'Browser Name'
+        config_resolution:
+          label: Configurations
+          alter:
+            text: '{{ config_os }} / {{ config_browser_name }} / {{ config_resolution }} '
+        visitor_id:
+          label: 'Unique visitors'
+      footer:
+        result:
+          content: '@start - @end of @total<br/>'
+        visitors_display_link:
+          label: Resolution
+  model:
+    display_title: Model
+    display_options:
+      fields:
+        config_device_brand:
+          label: 'Device brand'
+          alter:
+            text: '{{ config_device_brand }} - '
+        config_device_model:
+          label: Model
+        config_device_type:
+          label: 'Device model'
+          alter:
+            text: '{{ config_device_brand }}{{ config_device_model }} {{ config_device_type }} '
+        visitor_id:
+          label: 'Unique visitors'
+  resolution:
+    display_title: Resolution
+    display_options:
+      fields:
+        config_resolution:
+          label: Resolution
+        visitor_id:
+          label: 'Unique visitors'
+      footer:
+        result:
+          content: '@start - @end of @total<br/>'
+        visitors_display_link:
+          label: Configurations
+  type:
+    display_title: Type

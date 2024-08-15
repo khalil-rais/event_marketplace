@@ -1,0 +1,23 @@
+uuid: 24da86e5-7756-4c10-9fcd-e3295824b956
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_integer_mono_7
+    - node.type.fiche_etablissement
+id: node.fiche_etablissement.field_integer_mono_7
+field_name: field_integer_mono_7
+entity_type: node
+bundle: fiche_etablissement
+label: 'Nombre d’Amphis'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

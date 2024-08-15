@@ -8,7 +8,9 @@ dependencies:
     - field.field.node.fiche_etablissement.field_boolean_mono_1
     - field.field.node.fiche_etablissement.field_boolean_mono_2
     - field.field.node.fiche_etablissement.field_boolean_mono_3
+    - field.field.node.fiche_etablissement.field_boolean_mono_4
     - field.field.node.fiche_etablissement.field_email_mono_1
+    - field.field.node.fiche_etablissement.field_file_mono_1
     - field.field.node.fiche_etablissement.field_image_multi_1
     - field.field.node.fiche_etablissement.field_image_multi_2
     - field.field.node.fiche_etablissement.field_integer_mono_1
@@ -16,6 +18,8 @@ dependencies:
     - field.field.node.fiche_etablissement.field_integer_mono_3
     - field.field.node.fiche_etablissement.field_integer_mono_4
     - field.field.node.fiche_etablissement.field_integer_mono_5
+    - field.field.node.fiche_etablissement.field_integer_mono_6
+    - field.field.node.fiche_etablissement.field_integer_mono_7
     - field.field.node.fiche_etablissement.field_link_mono_1
     - field.field.node.fiche_etablissement.field_meta_tags
     - field.field.node.fiche_etablissement.field_paragraph_multi_1
@@ -28,10 +32,12 @@ dependencies:
     - field.field.node.fiche_etablissement.field_taxo_mono_2
     - field.field.node.fiche_etablissement.field_taxo_mono_3
     - field.field.node.fiche_etablissement.field_taxo_mono_4
+    - field.field.node.fiche_etablissement.field_taxo_mono_5
     - field.field.node.fiche_etablissement.field_taxo_multi_1
     - field.field.node.fiche_etablissement.field_taxo_multi_2
     - field.field.node.fiche_etablissement.field_taxo_multi_3
     - field.field.node.fiche_etablissement.field_text_mono_1
+    - field.field.node.fiche_etablissement.field_text_mono_10
     - field.field.node.fiche_etablissement.field_text_mono_2
     - field.field.node.fiche_etablissement.field_text_mono_3
     - field.field.node.fiche_etablissement.field_text_mono_4
@@ -39,12 +45,14 @@ dependencies:
     - field.field.node.fiche_etablissement.field_text_mono_6
     - field.field.node.fiche_etablissement.field_text_mono_7
     - field.field.node.fiche_etablissement.field_text_mono_8
+    - field.field.node.fiche_etablissement.field_text_mono_9
     - field.field.node.fiche_etablissement.field_type_de_lieu
     - image.style.thumbnail
     - node.type.fiche_etablissement
   module:
     - address
     - field_group
+    - file
     - link
     - metatag
     - paragraphs
@@ -77,6 +85,7 @@ third_party_settings:
         - field_integer_mono_1
         - field_taxo_multi_3
         - field_boolean_mono_1
+        - field_boolean_mono_3
         - field_text_mono_1
         - field_integer_mono_5
         - field_integer_mono_4
@@ -84,6 +93,9 @@ third_party_settings:
         - field_integer_mono_2
         - field_tags
         - field_taxo_multi_1
+        - field_integer_mono_7
+        - field_integer_mono_6
+        - field_text_mono_9
       label: Caractéristiques
       region: content
       parent_name: group_tabs
@@ -163,9 +175,12 @@ third_party_settings:
         - field_boolean_mono_2
         - field_text_mono_6
         - field_type_de_lieu
-        - field_boolean_mono_3
         - field_text_mono_7
         - field_text_mono_8
+        - field_text_mono_10
+        - field_file_mono_1
+        - field_taxo_mono_5
+        - field_boolean_mono_4
       label: Divers
       region: content
       parent_name: group_tabs
@@ -282,7 +297,14 @@ content:
     third_party_settings: {  }
   field_boolean_mono_3:
     type: boolean_checkbox
-    weight: 40
+    weight: 47
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_boolean_mono_4:
+    type: boolean_checkbox
+    weight: 45
     region: content
     settings:
       display_label: true
@@ -294,6 +316,13 @@ content:
     settings:
       placeholder: ''
       size: 60
+    third_party_settings: {  }
+  field_file_mono_1:
+    type: file_generic
+    weight: 43
+    region: content
+    settings:
+      progress_indicator: throbber
     third_party_settings: {  }
   field_image_multi_1:
     type: image_image
@@ -320,28 +349,42 @@ content:
     third_party_settings: {  }
   field_integer_mono_2:
     type: number
-    weight: 51
+    weight: 52
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_3:
     type: number
-    weight: 50
+    weight: 51
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_4:
     type: number
-    weight: 49
+    weight: 50
     region: content
     settings:
       placeholder: ''
     third_party_settings: {  }
   field_integer_mono_5:
     type: number
-    weight: 48
+    weight: 49
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_integer_mono_6:
+    type: number
+    weight: 56
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_integer_mono_7:
+    type: number
+    weight: 55
     region: content
     settings:
       placeholder: ''
@@ -454,7 +497,7 @@ content:
     third_party_settings: {  }
   field_tags:
     type: options_buttons
-    weight: 52
+    weight: 53
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -498,9 +541,19 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_taxo_mono_5:
+    type: entity_reference_autocomplete
+    weight: 44
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_taxo_multi_1:
     type: options_buttons
-    weight: 53
+    weight: 54
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -518,10 +571,18 @@ content:
     third_party_settings: {  }
   field_text_mono_1:
     type: string_textfield
-    weight: 47
+    weight: 48
     region: content
     settings:
       size: 20
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_10:
+    type: string_textfield
+    weight: 42
+    region: content
+    settings:
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_text_mono_2:
@@ -566,7 +627,7 @@ content:
     third_party_settings: {  }
   field_text_mono_7:
     type: string_textfield
-    weight: 41
+    weight: 40
     region: content
     settings:
       size: 60
@@ -574,7 +635,15 @@ content:
     third_party_settings: {  }
   field_text_mono_8:
     type: string_textfield
-    weight: 42
+    weight: 41
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_text_mono_9:
+    type: string_textfield
+    weight: 57
     region: content
     settings:
       size: 60
@@ -637,5 +706,10 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden: {  }

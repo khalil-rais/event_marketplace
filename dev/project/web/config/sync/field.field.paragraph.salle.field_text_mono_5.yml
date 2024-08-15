@@ -1,0 +1,19 @@
+uuid: 0fa5c9be-eac3-4d3e-b5b9-bb2a7a675bdc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text_mono_5
+    - paragraphs.paragraphs_type.salle
+id: paragraph.salle.field_text_mono_5
+field_name: field_text_mono_5
+entity_type: paragraph
+bundle: salle
+label: Théâtre
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

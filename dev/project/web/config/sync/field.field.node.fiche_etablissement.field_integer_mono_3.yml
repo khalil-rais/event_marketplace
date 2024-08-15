@@ -9,7 +9,7 @@ id: node.fiche_etablissement.field_integer_mono_3
 field_name: field_integer_mono_3
 entity_type: node
 bundle: fiche_etablissement
-label: Place
+label: Salle
 description: ''
 required: false
 translatable: false

@@ -1,0 +1,11 @@
+uuid: c2b0883b-713c-4a89-a29e-2b1cc6628500
+langcode: fr
+status: true
+dependencies:
+  config:
+    - crop.type.focal_point
+id: crop.focal_point
+target_entity_type_id: crop
+target_bundle: focal_point
+default_langcode: fr
+language_alterable: false

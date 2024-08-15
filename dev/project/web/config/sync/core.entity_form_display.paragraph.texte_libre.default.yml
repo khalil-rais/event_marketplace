@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.texte_libre.field_boolean_mono_1
     - field.field.paragraph.texte_libre.field_html_mono_1
     - paragraphs.paragraphs_type.texte_libre
   module:
@@ -12,6 +13,13 @@ targetEntityType: paragraph
 bundle: texte_libre
 mode: default
 content:
+  field_boolean_mono_1:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_html_mono_1:
     type: text_textarea
     weight: 3

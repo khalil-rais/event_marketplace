@@ -1,0 +1,11 @@
+uuid: 9d422266-9bab-44ec-9d00-68b36da9b296
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.image_carrelage
+id: paragraph.image_carrelage
+target_entity_type_id: paragraph
+target_bundle: image_carrelage
+default_langcode: fr
+language_alterable: false

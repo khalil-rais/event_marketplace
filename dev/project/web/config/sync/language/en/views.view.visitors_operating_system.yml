@@ -1,0 +1,56 @@
+label: 'Operating Systems'
+display:
+  default:
+    display_title: Default
+    display_options:
+      fields:
+        config_os:
+          label: 'Operating System families'
+        visitor_id:
+          label: 'Unique visitors'
+      pager:
+        options:
+          tags:
+            next: ››
+            previous: ‹‹
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      footer:
+        result:
+          content: '@start - @end of @total'
+  family:
+    display_title: Family
+    display_options:
+      footer:
+        result:
+          content: '@start - @end of @total <br/>'
+        visitors_display_link:
+          label: 'Operating System versions'
+  version:
+    display_title: Version
+    display_options:
+      fields:
+        config_os_version:
+          label: 'Operating System versions'
+          alter:
+            text: '{{ config_os }} {{ config_os_version }} '
+        config_os:
+          label: 'Operating System versions'
+          alter:
+            text: '{{ config_os }}  {{ config_os_version }}'
+        visitor_id:
+          label: 'Unique visitors'
+      footer:
+        result:
+          content: '@start - @end of @total <br/>'
+        visitors_display_link:
+          label: 'Operating System families'

@@ -3,12 +3,13 @@ _core:
 langcode: fr
 uuid: 77e1bd0a-0cab-49af-8b10-0e8a8402c857
 name: Réunir
-mail: khalil.rais@reunir.com
+mail: projetseminaire@reunir.com
 slogan: ''
 page:
   403: ''
   404: ''
-  front: /node
+  front: /node/26634
 admin_compact_mode: false
 weight_select_max: 100
 default_langcode: fr
+mail_notification: projetseminaire@reunir.com

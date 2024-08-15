@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.texte_image_fond.field_html_mono_1
     - field.field.paragraph.texte_image_fond.field_image_fond
     - field.field.paragraph.texte_image_fond.field_image_mono_1
+    - field.field.paragraph.texte_image_fond.field_image_mono_2
     - field.field.paragraph.texte_image_fond.field_mode_rectangle
     - field.field.paragraph.texte_image_fond.field_text_mono_1
     - field.field.paragraph.texte_image_fond.field_text_mono_2
@@ -36,6 +37,21 @@ content:
   field_image_mono_1:
     type: image
     label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_image_mono_2:
+    type: image
+    label: above
     settings:
       image_link: ''
       image_style: ''

@@ -9,7 +9,7 @@ id: paragraph.salle.field_text_mono_3
 field_name: field_text_mono_3
 entity_type: paragraph
 bundle: salle
-label: 'Surfaces M2'
+label: 'Surfaces M²'
 description: ''
 required: false
 translatable: false

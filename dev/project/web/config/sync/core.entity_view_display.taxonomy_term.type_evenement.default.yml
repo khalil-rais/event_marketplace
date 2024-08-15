@@ -4,9 +4,11 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.type_evenement.field_image_mono
+    - field.field.taxonomy_term.type_evenement.field_image_mono_2
     - taxonomy.vocabulary.type_evenement
   module:
     - extra_image_field_classes
+    - svg_image
     - text
 id: taxonomy_term.type_evenement.default
 targetEntityType: taxonomy_term
@@ -31,6 +33,21 @@ content:
         attribute: lazy
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_image_mono_2:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings: {  }
+    weight: 2
     region: content
 hidden:
   langcode: true

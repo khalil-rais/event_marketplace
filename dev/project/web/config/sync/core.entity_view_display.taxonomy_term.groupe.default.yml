@@ -1,0 +1,23 @@
+uuid: 79a4c754-9976-4bbc-ad61-f2dc9a6a94c5
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.groupe
+  module:
+    - text
+id: taxonomy_term.groupe.default
+targetEntityType: taxonomy_term
+bundle: groupe
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

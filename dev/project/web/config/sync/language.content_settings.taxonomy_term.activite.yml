@@ -1,0 +1,11 @@
+uuid: a30ff33f-4180-4451-92e1-046ab791adc4
+langcode: fr
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.activite
+id: taxonomy_term.activite
+target_entity_type_id: taxonomy_term
+target_bundle: activite
+default_langcode: site_default
+language_alterable: false

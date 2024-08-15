@@ -1,0 +1,11 @@
+uuid: 818bbadf-f6f8-4e10-a0c5-87f930972e64
+langcode: fr
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.partenaire
+id: paragraph.partenaire
+target_entity_type_id: paragraph
+target_bundle: partenaire
+default_langcode: site_default
+language_alterable: false
