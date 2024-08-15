@@ -74,6 +74,10 @@ accueil_new:
   css:
     component:
       css/style-home-new.css: {}
+      css/style-home-new-max-1520.css: {}
+      css/style-home-new-min-1520.css: {}
+      css/style-home-new-max-1200.css: {}
+      css/style-home-new-max-768.css: {}
       css/style-footer-new.css: {}
     theme:
       https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap: { type: external }
@@ -100,3 +104,10 @@ listing_etablissement:
 five_star_family:
   js:
     js/five_star_family.js: {}
+
+article:
+  css:
+    component:
+      https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css: {}: {}
+  js:
+    js/bootstrap.js: {}

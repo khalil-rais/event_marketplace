@@ -175,6 +175,15 @@
 				autoplaySpeed: 2000,
 				prevArrow: false,
 				nextArrow: false,
+				responsive: [
+					{
+						breakpoint: 767,
+						settings: {
+						slidesToShow: 2,
+						slidesToScroll: 1,
+						}
+					}
+				]
 			});
 		}
 	});

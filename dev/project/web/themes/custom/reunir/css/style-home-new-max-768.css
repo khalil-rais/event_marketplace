@@ -1,0 +1,273 @@
+@media only screen and (max-width: 768px) {
+  /******* Section Logo - Début *****/
+  .reunir-home .right-box-header a:first-child  {
+    margin-right: 10px;
+  }
+  
+  /******* Section Logo - Fin *****/
+
+  /********* Formulaire de Recherche Express - Début *********/
+  .reunir-home .fixed-banner-search, #home .fixed-banner-search {
+    padding-right: 10px;
+    padding-left: 10px;
+    position: relative;
+    z-index: 99;
+    top: -89px;
+    width: 100%;
+    left: 0px;
+  }
+
+  .reunir-home .hr-custom hr {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .reunir-home .express-search-form {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .reunir-home .express-search-form .portfolio {
+    max-width: 768px;
+    margin: 0px auto;
+    width: auto;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.btn-group.filter-buttons.filter-list ul.dropdown-menu {
+    display: none;
+  }
+  .reunir-home .express-search-form .form-filter-wrapper {
+    background: rgba(19, 86, 119, 1);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements {
+    padding-top: 0;
+    width: 290px;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion {
+    display: flex;
+  }
+  .reunir-home .express-search-form .content {
+    padding-left: 9px;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content {
+    margin-right: 0;
+  }
+  .reunir-home .express-search-form .filter-elements .search-box {
+    position: relative !important;
+    top: 0 !important;
+    max-width: 394px;
+    margin-right: auto;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.filter-elements div.reunion div.content div.search-box div.js-form-item.js-form-type-textfield.form-type-textfield.js-form-item-reunion-search-location.form-item-reunion-search-location {
+    top: 6px !important;
+  }
+  .reunir-home .express-search-form .search-box input[type="text"], #home .express-search-form .search-box .form-item-reunion-search-location input.search-input {
+    padding-right: 10px;
+  }
+
+  .reunir-home .express-search-form .search-box input[type="text"], 
+  #home .express-search-form .search-box .form-item-reunion-search-location input.search-input {
+    display: block;
+    position: relative;
+    padding: 0 0 0 56px;
+
+    color:  #115677;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Roboto;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 40px; /* 250% */
+    letter-spacing: 0.6px;
+    
+    border: 0px solid transparent;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    
+    background: #FFFDFD url("/themes/custom/reunir/images/icon-search_new.svg") left 1rem center no-repeat;
+    cursor: pointer;
+    width: 100%;
+    height: 40px;
+
+  }
+
+  
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.btn-send {
+    display: flex;
+    margin-right: 12px;
+    margin-left: 15px;
+  }
+  .reunir-home .express-search-form div#express-search-form-container.full-width-box div.full-width-box.cm-padding-bottom-36.works div.portfolio div.form-filter-wrapper div.btn-send input#edit-btn-send.btn {
+    position: absolute;
+    height: 50px;
+    width: auto;
+  }
+  .reunir-home .express-search-form .filter-elements .reunion_search_capacite {
+    display: none;
+  }
+  .reunir-home .express-search-form .reunion_search_capacite .form-item-reunion-search-capacite::after, 
+  .reunir-home .express-search-form .reunion_search_capacite .form-item-reunion-search-capacite-2::after, 
+  .reunir-home .express-search-form .reunion_search_capacite .form-item-reunion-search-capacite-3::after, 
+  .reunir-home .express-search-form .reunion_search_capacite .form-item-reunion-search-capacite-4::after, 
+  .reunir-home .express-search-form .reunion_search_capacite .reunion-search-capacite::after {
+    content: "";
+    margin-right: 14px;
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 4px solid;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 1px;
+    transform: translateY(-10px) rotate(135deg);
+    left: 200px;
+    bottom: 22px;
+    position: relative;
+    color: #F48A69;
+  }
+  /********* Formulaire de Recherche Express - Fin *********/
+
+
+  /******************Grille Début***********************/
+  .reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing {
+    margin-top: 55px;
+    display: flex;
+    justify-content: space-between;
+    
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+  }
+  .reunir-home .editorial-element-container.fiche-grille:not(:first-child) .fiches-horizontal-listing {
+    margin-top: 0;
+  }
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .slick-list{
+  width: 1250px;
+}
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item{
+	width: 380px !important;
+	height: 289px;
+  margin-bottom: 20px;
+}
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card.node--type-fiche-etablissement-suggestion:hover{
+  border-radius: 10px;
+  border: 2px solid rgba(19, 86, 119, 0.80);
+  width: 384px;
+  justify-content: center;
+  border-radius: 13px;  
+}
+  
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card.node--type-fiche-etablissement-suggestion .card-out{
+  background-color: #427892;
+  margin-top: 0;
+  width: 380px;
+  height: 63px;
+  margin: 0;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  justify-content: center;
+  align-items: center;
+}
+  
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card-img-top img {
+  width: 380px !important;
+  height: 226px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.reunir-home .editorial-element-container.fiche-grille .container,
+.reunir-home .contact-class.we-offer-area.text-center .container,
+.reunir-home .texte-image-fond .container {
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 25px;
+  padding-left: 25px;
+}
+
+  /******************Grille Fin***********************/
+
+
+/***************Notre Savoir-Faire Début*************/
+
+  
+.reunir-home .paragraph.paragraph--type--texte-libre{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: auto;
+  color: #115677;
+  text-align: center;
+  margin-top: 0px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+/*************** Texte Libre  Début      *************/
+
+.reunir-home .hr-custom hr {
+  border: 1px solid #F0582A;
+  max-width: 410px;
+  margin: 0;
+}
+
+/*************** Texte Libre  Fin        *************/
+/***************Notre Savoir-Faire Début*************/  
+.reunir-home .we-offer-area.text-center .item .img-container {
+	height: auto;
+}
+.reunir-home .we-offer-area.text-center .item {
+	border: none;
+	padding: 0;
+	margin-bottom: 30px;
+}
+.reunir-home .editorial-content .we-offer-area .row.our-offer-items.less-carousel {
+	padding-top: 50px;
+	height: auto;
+}
+.reunir-home .editorial-content .we-offer-area .contact-class:has(.title-row) {
+	height: auto;
+}
+/**** Notre Savoir-Faire - Fin            ****/
+/**** Confiez nous votre projet - Début ****/
+  .reunir-home .texte-image-fond .texte-image-fond-content {
+    max-width: 1022px;
+    width: auto;
+  }
+  .reunir-home .texte-image-fond .container .end .assist-content p.contact {
+    flex-direction: column;
+  }
+  .reunir-home .editorial-content .we-offer-area .contact-class {
+    margin-top: 50px;
+    height: auto;
+  }
+  .reunir-home .texte-image-fond .container .end .assist-content p.contact {
+    flex-direction: column;
+  }
+/**** Confiez nous votre projet - Fin ****/
+
+
+/**** CTA - Début ****/
+.reunir-home .paragraph.paragraph--type--texte-libre .double-cta {
+	flex-direction: column;
+}
+.reunir-home .paragraph.paragraph--type--texte-libre .double-cta .single-cta:first-child{
+	margin-bottom: 20px;
+}
+
+/**** CTA - Fin   ****/  
+/**** Défilement Logo - Début ****/
+  .slick-slide img {
+  	margin-left: auto;
+  	margin-right: auto;
+  }
+/**** Défilement Logo - Fin   ****/  
+  
+}

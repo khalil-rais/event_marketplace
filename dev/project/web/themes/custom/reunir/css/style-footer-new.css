@@ -20,11 +20,6 @@ footer.new-footer .container .footer-container{
   position: relative;
 }
 
-footer.new-footer .container .footer-container .footer-left-container{
-  width: 1300px;
-  display: flex;
-
-}
 footer.new-footer .container .footer-container .footer-left-container .reunir-info-container{
   width: 230px;
 }
@@ -32,16 +27,22 @@ footer.new-footer .container .footer-container .menu-listing-container{
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    padding-top: 27px;
     position: relative;
-    width: 819px;
-    margin-top: -190px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 315px;
+    margin-right: 315px;
+    z-index: 50;
+    justify-content: space-between;
+}
+footer.new-footer .container .footer-container .menu-listing-container.first-menu-line{
+  margin-top: -182px;
+  padding-top: 27px;
+}
+footer.new-footer .container .footer-container .menu-listing-container:not(.first-menu-line){
+  padding-top: 37px;
 }
 footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content{
-  width: 270px;
   text-align: center;
+  width: 150px;
 }
 footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content:nth-child(4),
 footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content:nth-child(5), 
@@ -57,12 +58,12 @@ footer.new-footer .container .footer-container .menu-listing-container .menu-lis
   line-height: normal;
 }
 footer.new-footer .container .footer-container .footer-bottom-container {
-	width: 642px;
+	width: 529px;
 	position: absolute;
 	right: 0;
 	display: flex;
 	flex-direction: row;
-  padding-top: 157px;
+  z-index: 20;
 }
 footer.new-footer .footer-container .social-network-container {
 	width: 100%;
@@ -71,7 +72,7 @@ footer.new-footer .footer-container .social-network-container {
 	justify-content: space-around;
 	position: relative;
 	margin: 0 auto;
-  padding-top: 43px;
+  padding-top: 21px;
 }
 footer.new-footer .footer-container .social-network-inner-container{
   width: 204px;
@@ -127,4 +128,87 @@ footer.new-footer .terms-of-service-content a{
   line-height: normal;
   text-decoration-line: underline;
 
+}
+@media only screen and (max-width: 1520px) {
+
+  footer.new-footer .container .footer-container .footer-left-container{
+    max-width: 1300px;
+    display: flex;
+  }
+
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    padding-top: 170px;
+  }
+}
+
+@media only screen and (min-width: 1520px) {
+
+  footer.new-footer .container .footer-container .footer-left-container{
+    width: 1300px;
+    display: flex;
+  }
+
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    padding-top: 157px;
+  }
+
+}
+
+@media only screen and (max-width: 1200px)  and (min-width: 768px) {
+  footer.new-footer .container .footer-container .menu-listing-container.first-menu-line,
+  footer.new-footer .container .footer-container .menu-listing-container{
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  footer.new-footer .container .footer-container .menu-listing-container {
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: nowrap;
+  }
+
+  footer.new-footer .container .footer-container .menu-listing-container .menu-listing-content {
+    text-align: center;
+    width: 125px;
+  }
+
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    width: auto;
+    position: initial;
+  }
+
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    padding-top: 10px;
+  }
+
+  footer.new-footer .container .footer-container .menu-listing-container.first-menu-line {
+    margin-top: auto;
+    order: 1;
+  }
+  footer.new-footer .container .footer-container .menu-listing-container:not(.first-menu-line) {
+    order: 2;
+  }
+
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    position: initial;
+    width: auto;
+    max-width: 768px;
+  }
+  footer.new-footer .footer-container .social-network-container {
+    order: 3;
+  }
+  footer.new-footer .container .footer-container .footer-left-container {
+    justify-content: center;
+    order: 5;
+    padding-top: 20px;
+  }
+  footer.new-footer .container .footer-container .footer-bottom-container {
+    padding-top: 30px;
+    order: 8;
+  }
+  footer.new-footer .terms-of-service-container .terms-of-service-content{
+    text-align: center;
+  }
 }

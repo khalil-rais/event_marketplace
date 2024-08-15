@@ -1,0 +1,114 @@
+@media only screen and (min-width: 1520px) {
+
+  .reunir-home #inner-header .logo-component {
+    background-color: #FFFFFF;
+    padding: 20px 31px 26px 33px;
+    height: 85px;
+  }
+  
+  .reunir-home #inner-header .logo-component .devis-home-link{
+    width: 301px;
+    height: 39px;
+  }
+  
+  .reunir-home #inner-header .logo-component img {
+    width: 132px;
+    height: 45px;
+  }
+  
+  .reunir-home #inner-header .logo-component .right-box-header{
+    width: 301px;
+  }
+  
+  .reunir-home .home-heart-container{
+    border: 2px solid #94AFC0;
+    border-radius: 6px;	
+    width: 40px;
+    height: 39px;
+    padding: 7px 14px 14px 7px;
+    display: flex;
+  }  
+
+  /******************Grille Début***********************/
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .slick-list{
+  width: 1449px;
+}
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item{
+	width: 416px !important;
+	height: 289px;
+}
+
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card.node--type-fiche-etablissement-suggestion:hover{
+  border-radius: 10px;
+  border: 2px solid rgba(19, 86, 119, 0.80);
+  width: 420px;
+  justify-content: center;
+  border-radius: 13px;  
+}
+   
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card.node--type-fiche-etablissement-suggestion .card-out{
+  background-color: #427892;
+  margin-top: 0;
+  width: 416px;
+  height: 63px;
+  margin: 0;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  justify-content: center;
+  align-items: center;
+}
+  
+.reunir-home .editorial-element-container.fiche-grille .fiches-horizontal-listing .grille-item .card-img-top img {
+  width: 416px !important;
+  height: 226px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+  
+.reunir-home .editorial-element-container.fiche-grille .container,
+.reunir-home .contact-class.we-offer-area.text-center .container,
+.reunir-home .texte-image-fond .container {
+  max-width: 1520px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 76px;
+  padding-left: 76px;
+}
+  /******************Grille Fin***********************/
+
+
+/***************Notre Savoir-Faire Début*************/
+
+  
+.reunir-home .paragraph.paragraph--type--texte-libre{
+  display: flex;
+  width: 1520px;
+  flex-direction: column;
+  justify-content: center;
+
+  color: #115677;
+  text-align: center;
+  margin-top: 50px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/***************Notre Savoir-Faire Fin*************/  
+
+/*************** Texte Libre  Début      *************/
+
+/*************** Texte Libre  Fin        *************/
+
+.reunir-home .hr-custom hr {
+  border: 1px solid #F0582A;
+  width: 410px;
+  margin: 0;
+}
+
+
+/**********************************************/
+  
+
+}

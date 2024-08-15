@@ -1181,9 +1181,12 @@ function tabs() {
 							.animate({ height : '100%' })
 							.removeClass('e-hidden');
 					} else {
+						//This section allows to add the isotope effect on the express serach form.
+						//Transition is deactivated to avoid the visual effect.												
 						filterElems.isotope({
 							filter: selector,
-							layoutMode: 'fitRows'
+							layoutMode: 'fitRows',
+							transitionDuration: 0
 						});
 					}
 				}
