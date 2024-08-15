@@ -18,27 +18,29 @@
   %}
   
   {% if label_hidden %}
-    {% if multiple %}
-      <div class="slider rs-slider full-width load">
-        <div class="tp-banner-container">
-          <div class="rev_slider tp-banner">
-            <ul>
-              {% for item in items %}
-                <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
-                  {{ item.content }}
-                </li>
-              {% endfor %}     
-            </ul>
+    {% if items | length > 0 %}
+      {% if multiple %}
+        <div class="slider rs-slider full-width load">
+          <div class="tp-banner-container">
+            <div class="rev_slider tp-banner">
+              <ul>
+                {% for item in items %}
+                  <li data-delay="7000" data-transition="slidehorizontal" data-masterspeed="1000">
+                    {{ item.content }}
+                  </li>
+                {% endfor %}     
+              </ul>
+            </div>
+            <div class="fixed-banner-search">
+              {{ express_search_form }}
+            </div>                            
           </div>
-          <div class="fixed-banner-search">
-            {{ express_search_form }}
-          </div>                            
         </div>
-      </div>
-    {% else %}
-      {% for item in items %}
-        <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
-      {% endfor %}
+      {% else %}
+        {% for item in items %}
+          <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
+        {% endfor %}
+      {% endif %}
     {% endif %}
   {% else %}
     <div{{ attributes.addClass(classes) }}>
