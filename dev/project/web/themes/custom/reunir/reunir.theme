@@ -1095,9 +1095,27 @@ function reunir_preprocess_form__detailed_devis (&$variables) {
 function reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement(&$variables) {
     if(isset($variables['element']['#object'])){
         $variables['carousel_id'] = $variables['element']['#object']->id();
-
+        $new_template = $variables['element']['#object']->get('field_boolean_mono_4')->getValue();
+        // Cas du nouveau template.
+        if (isset($new_template[0]['value']) &&
+        $new_template[0]['value'] == '1'){
+            if(isset($variables['items'])){
+                $variables['element']['thumbnail_list'] = [];
+                // Search the image files.
+                foreach($variables['items'] as $myImageItem){
+                    if(isset($myImageItem['content']['#item'])){
+                        $myImage = $myImageItem['content']['#item']->getValue();
+                        if(isset($myImage['target_id'])){
+                            $file = \Drupal::entityTypeManager()
+                            ->getStorage('file')
+                            ->load($myImage['target_id']);
+                            $variables['element']['thumbnail_list'][] = $file->getFileUri();
+                        }
+                    }
+                }
+            }
+        }
     }
-    //ddl($variables, "field__node__field_image_multi_1__fiche_etablissement 1");
     
 }
 function reunir_preprocess_field__node__field_image_multi_2__fiche_etablissement (&$variables) {
