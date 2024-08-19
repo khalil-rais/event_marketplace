@@ -4,12 +4,13 @@
 	var x = window.matchMedia("(max-width: 576px)");
 	if (!mediaQuery.matches) {
 		$(function(){
+			// Fix the header on the home page and the establishment.
 			var startPos = 0;
 			var headerElem = $('#fixed-header');
 			var headerElement = $('#inner-header');
 			var threshold = 200;
 
-			if($('#home').length){
+			if($('#home').length || $('.fiche-new').length){
 				headerElem.css({
 					'transform': 'translateY(-180px)'
 				  });
@@ -37,7 +38,7 @@
 				}
 				
 			  } else {
-				if($('#home').length){
+				if($('#home').length || $('.fiche-new').length){
 					headerElem.css({
 						'transform': 'translateY(-180px)'
 					});
