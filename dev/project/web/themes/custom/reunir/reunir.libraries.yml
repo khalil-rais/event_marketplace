@@ -3,6 +3,9 @@ fiche_etablissement:
   js:
     //stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js: {}
     //unpkg.com/leaflet@1.9.4/dist/leaflet.js: {}
+fiche_etablissement_new:
+  js:
+    js/new-fiche.js: {}
 global:
   js:
 #    js/jquery-3.0.0.min.js: {}    
@@ -78,6 +81,7 @@ accueil_new:
       css/style-home-new-min-1520.css: {}
       css/style-home-new-max-1200.css: {}
       css/style-home-new-max-768.css: {}
+      css/style-header-new.css: {}
       css/style-footer-new.css: {}
     theme:
       https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap: { type: external }
@@ -88,6 +92,7 @@ fiche_new:
     component:
       css/style-fiche-new.css: {}
       css/style-footer-new.css: {}
+      css/style-header-new.css: {}
     theme:
       https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap: { type: external }
       https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap: { type: external }
