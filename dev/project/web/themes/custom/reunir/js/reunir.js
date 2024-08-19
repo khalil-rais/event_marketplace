@@ -4,22 +4,18 @@
  * Fit locations.
  */
 
- //(function (Drupal) {
+
   (function($, Drupal, drupalSettings, once) {  
   "use strict";
   Drupal.behaviors.mapSystem = {
     attach: function (context, settings) {
 
-        //console.log("Initialization");
-        //console.log(context);
         $(once('myfeature', '#map-element', context)).each(function () {
           if(typeof settings.gestion != 'undefined' &&
           typeof settings.gestion.longitude != 'undefined' &&
           typeof settings.gestion.latitude != 'undefined' ){
             // Creating map options
-            //console.log('Coords are: ' + settings.gestion.longitude + '-' + settings.gestion.latitude + '.');
             var mapOptions = {
-              //center: [settings.gestion.longitude, settings.gestion.latitude],
               center: [settings.gestion.latitude, settings.gestion.longitude],
               zoom: 10
             }
@@ -30,24 +26,20 @@
             
             // Adding layer to the map
             map.addLayer(layer);
-            //L.marker([settings.gestion.longitude, settings.gestion.latitude]).addTo(map);
             L.marker([settings.gestion.latitude, settings.gestion.longitude]).addTo(map);
 
 
             $('#exampleModal').on('shown.bs.modal', function () {
               setTimeout(function() {
-                //console.log("Versuch 135");
-                //map.invalidateSize();
                 if(typeof map != 'undefined'){ 
                   map.invalidateSize();
-                  //console.log("Versuch 145");            
                 }
               }, 10);
             });
           }
         });
     }
-  };  
+  };
   Drupal.behaviors.maps = {
     attach:function (context, settings) {
       //leaflet

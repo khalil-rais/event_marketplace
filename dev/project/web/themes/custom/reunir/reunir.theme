@@ -1046,9 +1046,6 @@ function reunir_preprocess_node__fiche_etablissement (&$variables) {
     if(isset($variables['elements']['#node'])){
         $longitude = $variables['elements']['#node']->get('field_text_mono_2')->getValue();
         $latitude = $variables['elements']['#node']->get('field_text_mono_5')->getValue();
-        //ddl($variables,"reunir_preprocess_node__fiche_etablissement");
-        //ddl($longitude,"Longitude");
-        //ddl($latitude,"Latitude");
         if(isset($longitude[0]['value']) &&
         $longitude[0]['value'] > -4 &&
         $longitude[0]['value'] < 13 &&
@@ -1065,6 +1062,7 @@ function reunir_preprocess_node__fiche_etablissement (&$variables) {
 }
 
 function reunir_preprocess_node__fiche_etablissement_new_template (&$variables) {
+    $variables['#attached']['library'][] =  'reunir/fiche_etablissement_new';
     reunir_preprocess_node__fiche_etablissement($variables);
 }
 
@@ -1116,8 +1114,12 @@ function reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement
             }
         }
     }
-    
 }
+
+function reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement_new_template(&$variables) {
+    reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement($variables);
+}
+
 function reunir_preprocess_field__node__field_image_multi_2__fiche_etablissement (&$variables) {
     // Add the group taxonomy link.s
     if(isset($variables['element']['#object'])){
@@ -1245,6 +1247,20 @@ function reunir_theme_suggestions_field_alter (&$suggestions, array $variables) 
                 $new_template[0]['value'] == '1'){  
                     $suggestions[] = 'field__node__field_paragraph_multi_4__fiche_etablissement_new_template';
                 }                                   
+            }
+            elseif(in_array('field__node__field_paragraph_multi_1__fiche_etablissement',$suggestions)){
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'field__node__field_paragraph_multi_1__fiche_etablissement_new_template';
+                }
+            }
+            elseif(in_array('field__node__field_image_multi_1__fiche_etablissement',$suggestions)){
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'field__node__field_image_multi_1__fiche_etablissement_new_template';
+                }
             }
             elseif(in_array('field__node__field_text_mono_3__fiche_etablissement',$suggestions)){
                 $new_template = $node->get('field_boolean_mono_4')->getValue();
