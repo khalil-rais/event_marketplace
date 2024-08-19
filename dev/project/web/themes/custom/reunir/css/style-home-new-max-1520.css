@@ -1,34 +1,5 @@
 @media only screen and (max-width: 1520px)  and (min-width: 1200px) {
 
-  .reunir-home #inner-header .logo-component {
-    background-color: #FFFFFF;
-    padding: 22px 45px 22px 45px;
-    height: 85px;
-  }
-  
-  .reunir-home #inner-header .logo-component .devis-home-link{
-    width: 242px;
-    height: 39px;
-  }
-  
-  .reunir-home #inner-header .logo-component .devis-home-link .devis-home-link-container{
-    text-align: center;
-    border-radius: 6px; 
-    box-shadow: 1px 5px 7px 1px #c3c3c3;
-    width: 143px;
-    height: 100%;
-    padding-top: 8px;
-  }
-  
-  .reunir-home #inner-header .logo-component img {
-    width: 134px;
-    height: 45px;
-  }
-  
-  .reunir-home #inner-header .logo-component .right-box-header{
-    width: 242px;
-  }
-
   .reunir-home .home-heart-container{
     border: 2px solid #94AFC0;
     border-radius: 6px;	

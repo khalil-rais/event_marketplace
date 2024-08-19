@@ -1,11 +1,3 @@
-.reunir-new-fiche #inner-header .logo-component {
-	background-color: #FFFFFF;
-	padding: 20px 31px 26px 33px;
-	height: 85px;
-  border-radius: 0px 0px 10px 10px;
-  box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.25);
-}
-
 @media (min-width: 1200px) {
   .node--type-fiche-etablissement.container {
     max-width: 1293px;
@@ -38,56 +30,6 @@
 
 .reunir-new-fiche .node__content{
   margin-top: 26px;
-}
-
-.reunir-new-fiche #inner-header .logo-component .devis-home-link{
-  text-align: center;
-  border-radius: 6px;
-  
-  box-shadow: 1px 5px 7px 1px #c3c3c3;
-
-  width: 172px;
-  height: 39px;
-  padding-top: 8px;
-}
-
-.reunir-new-fiche #inner-header .logo-component .devis-home-link a{
-  /* paragraphe */
-  font-family: Roboto;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;  
-  color: #115677;
-}
-
-.reunir-new-fiche #inner-header .logo-component img {
-	width: 132px;
-	height: 45px;
-}
-
-.reunir-new-fiche #inner-header .logo-component .right-box-header{
-  width: 242px;
-}
-
-.reunir-new-fiche .home-login-container{
-  width: 183px;
-  text-align: center;
-  background-color: #115677;
-  border-radius: 5px;
-  padding-top: 8px;
-  height: 39px;
-  margin-right: 19px;
-}
-
-.reunir-new-fiche .home-login-container a{    
-  font-family: Roboto;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  color: #FFF;
-  margin-left: 0;
 }
 
 .reunir-new-fiche .home-heart-container{
@@ -604,8 +546,7 @@
 	border-radius: 10px;
 	padding: 0px  73px 0px 123px;
 	/*padding: 42px  73px 30px 123px;*/
-	width: 1295px;
-  height: 247px;
+  flex-direction: column;
 }
 .reunir-new-fiche .lieu-row .contact .contact-item .contact-info{
   display: flex;  
@@ -728,3 +669,25 @@ html.js body.layout-no-sidebars.page-node-25858.path-node.node--type-fiche-etabl
 }
 
 /* Top Carrusel End*/
+
+/* Internal Menu */
+.reunir-new-fiche .internal-menu ul {
+	display: flex;
+	justify-content: space-around;
+}
+
+.reunir-new-fiche .internal-menu.menu-reached{
+  position: fixed;
+  top: 85px;
+  left: 0;
+  width: 100%;
+}
+
+.reunir-new-fiche .internal-menu.menu-still-down{
+  position: static;
+}
+
+/* Decaler la page par rapport à l'entête */
+.reunir-new-fiche .layout-main-wrapper{
+  padding-top: 70px;
+}

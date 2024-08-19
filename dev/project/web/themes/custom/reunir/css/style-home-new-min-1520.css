@@ -1,24 +1,4 @@
 @media only screen and (min-width: 1520px) {
-
-  .reunir-home #inner-header .logo-component {
-    background-color: #FFFFFF;
-    padding: 20px 31px 26px 33px;
-    height: 85px;
-  }
-  
-  .reunir-home #inner-header .logo-component .devis-home-link{
-    width: 301px;
-    height: 39px;
-  }
-  
-  .reunir-home #inner-header .logo-component img {
-    width: 132px;
-    height: 45px;
-  }
-  
-  .reunir-home #inner-header .logo-component .right-box-header{
-    width: 301px;
-  }
   
   .reunir-home .home-heart-container{
     border: 2px solid #94AFC0;

@@ -1,53 +1,7 @@
 
-.reunir-home #inner-header .logo-component .devis-home-link a{
-  /* paragraphe */
-  font-family: Roboto;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;  
-  color: #115677;
-}
-
-.reunir-home .home-login-container{
-  width: 183px;
-  text-align: center;
-  background-color: #115677;
-  border-radius: 5px;
-  padding-top: 8px;
-  height: 39px;
-  margin-right: 19px;
-}
-
-.reunir-home .home-login-container a{
-  font-family: Roboto;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  color: #FFF;
-  margin-left: 0;
-}
-
-.reunir-home .devis-home-link .devis-home-link-container{
-  background-image: url("/themes/custom/reunir/images/devis-background.svg");
-  background-repeat: no-repeat;
-  height: 46px;
-	text-align: center;
-	width: 172px;
-	padding-top: 9px;
-  background-size: 172px 46px;
-}
 
 .reunir-home .right-box-header a{
   margin-left: 0;
-}
-
-.reunir-home main.custom-header {
-	height: 85px;
-	position: fixed;
-	z-index: 150;
-	width: 100%;
 }
 
 .reunir-home .full-width-box nav#slider-nav{
@@ -88,7 +42,6 @@
   flex-direction: column;
   align-items: center;  
 }
-
 
 .reunir-home .elements .carousel-header .carousel-title-container{
   text-align: center;
