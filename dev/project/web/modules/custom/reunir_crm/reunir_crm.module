@@ -8,5 +8,18 @@ function reunir_crm_cron() {
   // Update Coup de Coeur.
   $crmService->updateCoupDeCoeur();
   // Update Top5
-  $crmService->updateTop5();  
+  $crmService->updateTop5();
+}
+
+// hook_views_pre_render
+function reunir_crm_views_pre_render($view) {
+  if( $view->id() == 'recherche_lieux_seminaires'){
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $searchNodeList = [];
+    foreach($view->result as $resultItem){
+      $searchNodeList[] = $resultItem->_entity->id();
+    }
+    // Add the statistics for each displayed result.
+    $crmService->updateSearchResultStats($searchNodeList);
+  }
 }

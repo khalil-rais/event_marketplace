@@ -540,6 +540,7 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
         $result = [];
         $promoteNodes = [];
         // Extracting the destinations.
+        $crmService = \Drupal::service('reunir_crm.ReunirCrm');
         foreach($destinations as $destination){
             $field_etablissement_id = $destination->get('field_etablissement')->getValue();
             $field_section_affichage = $destination->get('field_section_affichage')->getValue();
@@ -549,6 +550,10 @@ function reunir_preprocess_views_view_unformatted__recherche_lieux_seminaires(&$
                 // Setting the top_five and first_page blocks.
                 $entity_type = 'node';
                 $entity_id = $field_etablissement_id[0]['target_id'];
+                // Update the display in search results statistics
+                if(is_numeric($entity_id)){
+                    $crmService->updateSearchResultStats([$entity_id]);
+                }
                 $view_mode = $field_section_affichage[0]['value'];
                 if(!isset($promoteNodes[$view_mode])){
                     $promoteNodes[$view_mode] = [];

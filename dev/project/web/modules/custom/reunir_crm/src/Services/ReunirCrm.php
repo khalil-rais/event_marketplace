@@ -641,5 +641,85 @@ class ReunirCrm {
     return $rows;    
   }
 
+  // Update the statistics for the search result list.
+  public function updateSearchResultStats($searchNodeList){
+    foreach($searchNodeList as $searchNodeListItem){
+      // Extract the numDossier of the related node.
+      $numDossier = $this->getNumDossier($searchNodeListItem);
+      if(is_numeric($numDossier)){
+        // Update the search stat of the numDossier.
+        $this->updateNumDossierSearchStats($numDossier);
+
+      }
+    }
+  }
+
+  // Get num dossier either from the field or from the URL.
+  private function getNumDossier($searchNodeListItem){
+    $numDossier = '';
+
+    // Extract the alias from the field
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($searchNodeListItem);
+    $field_text_mono_10 = $node->get('field_text_mono_10')->getValue();
+    if(isset($field_text_mono_10[0]['value'])){
+      return $field_text_mono_10[0]['value'];
+    }
+    else{
+      //Get the alias of the node.
+      $alias  = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $searchNodeListItem);
+      $alias = explode("-", $alias);
+      if(count($alias) > 0 &&  is_numeric($alias[count($alias) - 1]) ) {
+        return $alias[count($alias) - 1];
+      }
+    }
+    return $numDossier;
+  }
+
+  // Update the search stat of the numDossier.
+  private function updateNumDossierSearchStats($numDossier, $date = ''){
+    $stats = 1;
+    if(empty($date)){
+      // Example: 2024-06-01
+      $date = date("Y-m-d");
+    }
+    // Check if there is a statistic for numDossier.
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    $query = $db->select('stats_DisplayInSearchResults', 'stats_DisplayInSearchResults');
+    $query->fields('stats_DisplayInSearchResults', [
+      'count',
+    ]);
+    $query->condition('date', $date);
+    $query->condition('ficheId', $numDossier);
+
+    // Execute the request
+    $tag_name = $query->distinct()->execute()->fetchAll();
+    if(count($tag_name) > 0){
+      $stats = $tag_name[0]->count + 1;
+      // Update request
+      $db->update('stats_DisplayInSearchResults')
+      ->fields([
+        'count' => $stats,
+      ])
+      ->condition('date', $date)
+      ->condition('ficheId', $numDossier)
+      ->execute();
+    }
+    else{
+      // Insert request
+      ddl($numDossier . "-" . $date . "-" . $stats, "Insert request");
+      $result = $db->insert('stats_DisplayInSearchResults')
+        ->fields([
+          'ficheId' => $numDossier,
+          'date' => $date ,
+          'count' => $stats,
+        ])
+        ->execute();
+
+    }
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+  }
+
 
 }

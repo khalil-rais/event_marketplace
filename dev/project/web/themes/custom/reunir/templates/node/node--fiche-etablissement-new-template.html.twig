@@ -191,19 +191,16 @@
         <div class="internal-menu">
           <ul>
             <li>
-              Presentation du lieu
+              <a href="#section-edito">Présentation du lieu</a>
             </li>
             <li>
-              Activités
+              <a href="#section-activite">Activités</a>
+            </li>
+            <li>              
+              <a href="#section-capacite-salle">Capacités des salles</a>
             </li>
             <li>
-              Capacités des salles
-            </li>
-            <li>
-              Carte et accès
-            </li>
-            <li>
-              Avis
+              <a href="#section-carte-access">Carte et accès</a>              
             </li>
           </ul>
         </div>
@@ -310,7 +307,7 @@
 
         {#Section Activités#}
         {% if content.field_taxo_multi_1['#items'].value | length > 0 %}
-          <div class="lieu-row general-infos">
+          <div id="section-activite" class="lieu-row general-infos">
             <div class="lieu-blc">
               <div class="title">Activités </div>
               <div class="icons">
@@ -322,7 +319,7 @@
 
         {% if content.field_boolean_mono_3['#items'].value != '1' %}
           {{ content.field_paragraph_multi_4 }}
-          <div class="lieu-row">
+          <div id="section-carte-access" class="lieu-row">
             <div class="col-md-6">
               <div id="map-element" style="height: 200px;">
               </div>
