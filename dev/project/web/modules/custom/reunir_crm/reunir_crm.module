@@ -9,6 +9,8 @@ function reunir_crm_cron() {
   $crmService->updateCoupDeCoeur();
   // Update Top5
   $crmService->updateTop5();
+  // Update fiche statistics
+  $crmService->updateFicheStats();
 }
 
 // hook_views_pre_render

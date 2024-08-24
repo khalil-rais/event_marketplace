@@ -16,7 +16,7 @@ class ReunirCrm {
    */
   protected $database;
 
-  const FRONT_PAGE_ID = "26634";
+  private const FRONT_PAGE_ID = "26634";
 
   public function __construct(Connection $database) {
     $this->database = $database;
@@ -127,7 +127,6 @@ class ReunirCrm {
 
   // Extract how many visits accessed to the pageUrl during the two dates.
   private function getPageVisitors($pageUrl, $startingDate, $endingDate){
-    //public function getPageVisitors($pageUrl, $startingDate, $endingDate){
       $startingDate = strtotime($startingDate);	
       $endingDate = strtotime($endingDate);
 
@@ -136,7 +135,7 @@ class ReunirCrm {
       $query->condition('bot', 1, '<>');
       $query->condition('visitors_path', $pageUrl);
       $query->condition('visitors_date_time', $endingDate,'<=');
-      $query->condition('visitors_date_time', $startingDate, '>=');       
+      $query->condition('visitors_date_time', $startingDate, '>=');
       $results = $query->execute()->fetchAll();
       return count($results);
   }
@@ -660,16 +659,18 @@ class ReunirCrm {
 
     // Extract the alias from the field
     $node = \Drupal::entityTypeManager()->getStorage('node')->load($searchNodeListItem);
-    $field_text_mono_10 = $node->get('field_text_mono_10')->getValue();
-    if(isset($field_text_mono_10[0]['value'])){
-      return $field_text_mono_10[0]['value'];
-    }
-    else{
-      //Get the alias of the node.
-      $alias  = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $searchNodeListItem);
-      $alias = explode("-", $alias);
-      if(count($alias) > 0 &&  is_numeric($alias[count($alias) - 1]) ) {
-        return $alias[count($alias) - 1];
+    if($node->bundle() == 'fiche_etablissement'){
+      $field_text_mono_10 = $node->get('field_text_mono_10')->getValue();
+      if(isset($field_text_mono_10[0]['value'])){
+        return $field_text_mono_10[0]['value'];
+      }
+      else{
+        //Get the alias of the node.
+        $alias  = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $searchNodeListItem);
+        $alias = explode("-", $alias);
+        if(count($alias) > 0 &&  is_numeric($alias[count($alias) - 1]) ) {
+          return $alias[count($alias) - 1];
+        }
       }
     }
     return $numDossier;
@@ -721,5 +722,70 @@ class ReunirCrm {
     \Drupal\Core\Database\Database::setActiveConnection();
   }
 
+  // Update fiche statistics
+  public function updateFicheStats(){
 
+    // Get the stats from the visitors table
+    $visitorsStatistics = $this->getDrupalFicheStats();
+
+    // Set the stats into the CRM.
+    $this->setCRMFicheStats($visitorsStatistics);
+  }
+
+  // Get the stats from the visitors table
+  private function getDrupalFicheStats(){
+    // SELECT * FROM `visitors_counter`where entity_id = '25858';
+    $output = [];
+    $query = $this->database->select('visitors_counter', 'v');
+    $query->fields('v', ['today', 'timestamp', 'entity_id']);
+    $results = $query->execute()->fetchAll();
+
+    foreach ($results as $resultItem){
+      $numDossier = $this->getNumDossier($resultItem->entity_id);
+
+      if(is_numeric($numDossier) &&
+        !empty($resultItem->timestamp) &&
+        $resultItem->today != '0'
+        ){
+        // Get the date from the timestamp
+        $date = date("Y-m-d", $resultItem->timestamp);
+        $output[] = [
+          'ficheId' => $numDossier,
+          'date' => $date,
+          'count' => $resultItem->today,
+        ];
+      }
+    }
+    return $output;
+  }
+
+  // Set the stats into the CRM.
+  private function setCRMFicheStats($visitorsStatistics){
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    foreach($visitorsStatistics as $visitorItem){
+      // We try first to update the row
+      $num_updated = $db->update('stats_PageDisplay')
+      ->fields([
+        'count' => $visitorItem['count'],
+      ])
+      ->condition('ficheId', $visitorItem['ficheId'])
+      ->condition('date', $visitorItem['date'])
+      ->execute();
+
+      if($num_updated == 0){
+        // We will insert the item
+        $result = $db->insert('stats_PageDisplay')
+        ->fields([
+          'ficheId' => $visitorItem['ficheId'],
+          'date' => $visitorItem['date'] ,
+          'count' => $visitorItem['count'],
+        ])
+        ->execute();
+        ddl("setCRMFicheStats: insert table");
+      }
+    }
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+  }
 }
