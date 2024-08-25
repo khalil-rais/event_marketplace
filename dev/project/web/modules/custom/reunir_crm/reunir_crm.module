@@ -11,6 +11,8 @@ function reunir_crm_cron() {
   $crmService->updateTop5();
   // Update fiche statistics
   $crmService->updateFicheStats();
+  // Update the statistcs coming from clics in the front page
+  $crmService->setHomePageClics();
 }
 
 // hook_views_pre_render

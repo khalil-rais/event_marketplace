@@ -708,7 +708,6 @@ class ReunirCrm {
     }
     else{
       // Insert request
-      ddl($numDossier . "-" . $date . "-" . $stats, "Insert request");
       $result = $db->insert('stats_DisplayInSearchResults')
         ->fields([
           'ficheId' => $numDossier,
@@ -782,10 +781,248 @@ class ReunirCrm {
           'count' => $visitorItem['count'],
         ])
         ->execute();
-        ddl("setCRMFicheStats: insert table");
       }
     }
     // Stop the connection
     \Drupal\Core\Database\Database::setActiveConnection();
+  }
+
+  // Set the clicks from the home page.
+  public function setHomePageClics(){
+    $alreadyInserted = $this->checkHomePageClics();
+    if($alreadyInserted > 0){
+      return;
+    }
+    $carouselPromotedNodes = [
+      'carousel' => [],
+      'coup_de_coeur' => [],
+    ];
+
+    $visitorsFromHomePageVisits = [
+      'carousel' => [],
+      'coup_de_coeur' => [],
+    ];
+    // Get the home page nodes promoted in the carousel.
+    $node = \Drupal::entityTypeManager()->getStorage('node')
+              ->load(self::FRONT_PAGE_ID);
+
+    $field_paragraph_multi_1_value = $node->get('field_paragraph_multi_1')->getValue();
+    if(is_array($field_paragraph_multi_1_value)){
+      for($i=0; $i < count($field_paragraph_multi_1_value) ; $i++){
+        $paragraph = \Drupal::entityTypeManager()->getStorage('paragraph')
+            ->load($field_paragraph_multi_1_value[$i]['target_id']);
+        if(isset($paragraph)){
+          $field_link_mono_1 = $paragraph->get('field_link_mono_1')->getValue();
+          if(isset($field_link_mono_1[0]['uri'])){
+            if(str_starts_with($field_link_mono_1[0]['uri'], 'internal')){
+              $nodeUrl = \Drupal\Core\Url::fromUri($field_link_mono_1[0]['uri'])->getRouteParameters();
+              if(isset($nodeUrl['node'])){
+                $carouselPromotedNodes['carousel'][] = '/node/' . $nodeUrl['node'];
+              }
+            }
+            elseif(str_starts_with($field_link_mono_1[0]['uri'], 'entity:')){
+              $carouselPromotedNodes['carousel'][] = str_replace("entity:", "/", $field_link_mono_1[0]['uri']);
+            }
+            elseif(str_starts_with($field_link_mono_1[0]['uri'], 'https://www.reunir.com/fr/')){
+              $nodeUrl = str_replace("https://www.reunir.com/fr/", "", $field_link_mono_1[0]['uri']);
+              $nodeUrl = \Drupal\Core\Url::fromUri('internal:/' . $nodeUrl)->getRouteParameters();
+              if(isset($nodeUrl['node'])){
+                $carouselPromotedNodes['carousel'][] = '/node/' . $nodeUrl['node'];
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Get the home page nodes promoted in the coup de coeur.
+    $field_paragraph_multi_2 = $node->get('field_paragraph_multi_2')
+                                  ->getValue();
+    foreach($field_paragraph_multi_2 as $composantEditorial){
+      if(isset($composantEditorial['target_id'])){
+        $composant = \Drupal::entityTypeManager()->getStorage('paragraph')
+                      ->load($composantEditorial['target_id']);
+        if($composant->bundle() == 'fiche_grille'){
+          $field_content_multi_1 = $composant->get('field_content_multi_1')
+                                      ->getValue();
+          if(!empty($field_content_multi_1)){
+            foreach($field_content_multi_1 as $destinationNode){
+              if(isset($destinationNode['target_id'])){
+                $carouselPromotedNodes['coup_de_coeur'][] = '/node/' . $destinationNode['target_id'];
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Set the inspection date for yesterday.
+    $startingDate = strtotime("yesterday");
+    $endingDate = $startingDate + 24 * 3600;
+    $referrer = [
+      'https://www.reunir.com/fr',
+      'https://www.reunir.com/en'
+    ];
+    // Get from the Drupal database all the yesterday access related to the node with home referrer.
+    if(!empty($carouselPromotedNodes['carousel'])){
+      $visitorsFromHomePageVisits['carousel'] = $this->getPageVisitorsReferrer($carouselPromotedNodes['carousel'], $startingDate, $endingDate, $referrer);
+    }
+/*
+array:4 [▼
+  0 => "/node/26498"
+  1 => "/node/26186"
+  2 => "/node/25850"
+  3 => "/node/25716"
+]
+
+1724364000
+1724450400
+
+array:1 [▼
+  0 => "https://www.reunir.com/fr"
+]
+
+    select visitors_path, visitors_date_time
+    from visitors
+    where 
+    bot != '1'
+    and 
+    visitors_path in ('/node/26498', '/node/26186', '/node/25850', '/node/25716')    
+    and 
+    visitors_date_time <= 1724450400
+    and 
+    visitors_date_time >= 1724364000
+    and 
+    visitors_referer in ('https://www.reunir.com/fr', 'https://www.reunir.com/en')
+    ;
+
+    select visitors_path, visitors_date_time
+    from visitors
+    where 
+    bot != '1'
+    and 
+    visitors_path in ('/node/26356', '/node/26589', '/node/25773')    
+    and 
+    visitors_referer in ('https://www.reunir.com/fr', 'https://www.reunir.com/en')
+    ;
+
+    select visitors_path, visitors_date_time
+    from visitors
+    where 
+    bot != '1'
+    and 
+    visitors_referer in ('https://www.reunir.com/fr', 'https://www.reunir.com/en')
+    and
+    route = 'entity.node.canonical'
+    order by visitors_date_time desc
+    limit 10
+    ;
+
+    select visitors_path, visitors_date_time
+    from visitors
+    where 
+    bot != '1'
+    and 
+    visitors_date_time <= 1724544000
+    and 
+    visitors_date_time >= 1724457600
+    and
+    route = 'entity.node.canonical'
+    order by visitors_date_time desc
+    limit 15;
+*/
+
+    if(!empty($carouselPromotedNodes['coup_de_coeur'])){
+      $visitorsFromHomePageVisits['coup_de_coeur'] = $this->getPageVisitorsReferrer($carouselPromotedNodes['coup_de_coeur'], $startingDate, $endingDate, $referrer);
+    }
+
+    // Insert into the CRM database the referring entries from carousel.
+    if(!empty($visitorsFromHomePageVisits['carousel'])){
+      $this->updateCRMStatsCarousel($visitorsFromHomePageVisits['carousel']);
+    }
+
+    // Insert into the CRM database the referring entries from coup de coeur.
+    if(!empty($visitorsFromHomePageVisits['coup_de_coeur'])){
+      $this->updateCRMStatsCarousel($visitorsFromHomePageVisits['coup_de_coeur']);
+    }
+
+  }
+
+  // Extract how many visits accessed to the pageUrl during the two dates.
+  private function getPageVisitorsReferrer($pageUrlList, $startingDate, $endingDate, $referrer){
+    $output = [];
+
+    $query = $this->database->select('visitors', 'v');
+    $query->fields('v', ['visitors_path', 'visitors_date_time']);
+    $query->condition('bot', 1, '<>');
+    $query->condition('visitors_path', $pageUrlList, 'IN');
+    $query->condition('visitors_date_time', $endingDate,'<=');
+    $query->condition('visitors_date_time', $startingDate, '>=');
+    $query->condition('visitors_referer', $referrer, 'IN');
+    $results = $query->execute()->fetchAll();
+
+    foreach ($results as $resultItem){
+      if(isset($resultItem->visitors_path)){
+        if(isset($output[$resultItem->visitors_path])){
+          $output[$resultItem->visitors_path]['count'] ++;
+        }
+        else{
+          // Getting the num dossier from node path
+          $visitors_path = explode("/", $resultItem->visitors_path);
+          if(count($visitors_path) == 3 && is_numeric($visitors_path[2])){
+            $numDossier = $this->getNumDossier($visitors_path[2]);
+            if(is_numeric($numDossier) &&
+              !empty($resultItem->visitors_date_time)
+            ){
+              // Get the date from the timestamp
+              $date = date("Y-m-d", $resultItem->visitors_date_time);
+              $output[$resultItem->visitors_path]= [
+                'count' => 1,
+                'ficheId' => $numDossier,
+                'date' => $date,
+                'venueId' => 0,
+              ];
+            }
+          }
+        }
+      }
+    }
+    return $output;
+  }
+
+  // Insert into the CRM database the referring entries from carousel.
+  private function updateCRMStatsCarousel($visitorsFromHomePageVisits){
+    // Check if there is a statistic for numDossier.
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    // Insert request
+    $query = $db->insert('stats_CarouselClick')
+        ->fields(['count', 'ficheId', 'date', 'venueId']);
+/*
+                'count' => 1,
+                'ficheId' => $numDossier,
+                'date' => $date,
+                'venueId' => 0,
+*/
+    foreach ($visitorsFromHomePageVisits as $record) {
+      $query->values($record);
+    }
+    $query->execute();
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+  }
+
+  private function checkHomePageClics(){
+    $startingDate = date('Y-m-d', strtotime("yesterday"));
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+
+    $query = $db->select('stats_CarouselClick', 'stats_CarouselClick');
+    $query->fields('stats_CarouselClick', ['id']);
+    $query->condition('stats_CarouselClick.date', $startingDate);
+    $result = $query->distinct()->execute()->fetchAll();
+    \Drupal\Core\Database\Database::setActiveConnection();
+
+    return count($result);
   }
 }
