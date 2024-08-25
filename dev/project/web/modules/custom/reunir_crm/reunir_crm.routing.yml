@@ -6,3 +6,12 @@ reunir_crm.debug:
     _permission: 'access content'
   options:
     no_cache: 'TRUE'
+
+reunir_crm.www_forward:
+  path: '/www_forward/{numDossier}'
+  defaults:
+    _controller: '\Drupal\reunir_crm\Controller\ReunirCrmController::visitFicheSite'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'

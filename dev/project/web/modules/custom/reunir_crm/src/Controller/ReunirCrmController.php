@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Drupal\visitors\VisitorsReportInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Database\Connection;
+use Drupal\Core\Routing\TrustedRedirectResponse;
 
 
 /**
@@ -53,6 +54,40 @@ class ReunirCrmController extends ControllerBase {
 
     $this->report = $report_service;
     $this->database = $database;
+
+  }
+
+  // Redirect to website related to the node dossier.
+  public function visitFicheSite($numDossier){
+    // Load the node having the numDossier
+    //www_forward'
+
+    $query = \Drupal::entityQuery('node')
+    ->condition('type', 'fiche_etablissement')
+    ->condition('field_text_mono_10', $numDossier)
+    ->accessCheck(TRUE);
+    $results = $query->execute();
+
+    $output = [];
+
+    foreach($results as $value){
+      // Extract the node.
+      $node = \Drupal::entityTypeManager()->getStorage('node')->load($value);
+      // Load the establishment website link
+      if(!empty($node->get('field_link_mono_1')->getValue())){
+        $field_link_mono_1 = $node->get('field_link_mono_1')->getValue();
+        if(!empty($field_link_mono_1[0]['uri'])){
+          // Update the statistics when the user clics the external website link.
+          ddl($numDossier, "Controller: Update the statistics when the user clics the external website link.");
+          $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+          $crmService->updatePageClickWebsite($numDossier);
+          // Redirect to the establishment website link
+          return new TrustedRedirectResponse($field_link_mono_1[0]['uri']);
+        }
+      }
+    }
+    // Redirect to the home page
+    return $this->redirect('<front>');
 
   }
 

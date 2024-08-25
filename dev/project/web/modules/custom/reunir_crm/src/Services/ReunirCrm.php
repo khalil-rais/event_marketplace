@@ -1025,4 +1025,44 @@ array:1 [▼
 
     return count($result);
   }
+
+  // Update the statistics when the user clics the external website link.
+  public function updatePageClickWebsite($numDossier){
+    ddl($numDossier, "Update the statistics when the user clics the external website link.");
+    if(!is_numeric($numDossier)){
+      return ;
+    }
+    // Get the current counter
+    $date = date("Y-m-d");
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    $query = $db->select('stats_PageClickWebsite', 'stats_PageClickWebsite');
+    $query->fields('stats_PageClickWebsite', ['count', 'id']);
+    $query->condition('stats_PageClickWebsite.ficheId', $numDossier);
+    $query->condition('stats_PageClickWebsite.date', $date);
+    $result = $query->distinct()->execute()->fetchAll();
+
+    if(count($result)==0){
+      // We insert a new row
+      $result = $db->insert('stats_PageClickWebsite')
+        ->fields([
+          'ficheId' => $numDossier,
+          'date' => $date ,
+          'count' => 1,
+        ])
+        ->execute();
+    }
+    else{
+      // We increnment the counter of the existing row.
+      foreach($result as $resultItem){
+        $num_updated = $db->update('stats_PageClickWebsite')
+          ->fields([
+            'count' => $resultItem->count + 1,
+        ])
+        ->condition('id', $resultItem->id)
+        ->execute();
+      }
+    }
+  }
+
 }

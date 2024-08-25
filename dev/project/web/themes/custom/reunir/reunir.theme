@@ -702,6 +702,26 @@ function reunir_preprocess_node__home_new_template (&$variables) {
     $variables['#attached']['library'][] =  'express_search_form/express_search_form';
 }
 
+function reunir_preprocess_field__node__field_link_mono_1__fiche_etablissement(&$variables){
+    // Transform the establishment external link into a forward link.
+    if(isset($variables['element']['#object'])){
+        $field_link_mono_1 = $variables['element']['#object']->get('field_link_mono_1');
+        $field_text_mono_10 = $variables['element']['#object']->get('field_text_mono_10');
+        if(isset($field_link_mono_1) &&
+        isset($field_text_mono_10) &&
+        !empty($field_link_mono_1->getValue()) &&
+        !empty($field_text_mono_10->getValue())
+        ){
+            $field_link_mono_1 = $field_link_mono_1->getValue();
+            $field_text_mono_10 = $field_text_mono_10->getValue();
+            if(!empty($field_link_mono_1[0]['uri'])  &&
+            $field_text_mono_10[0]['value']){
+                $variables['www_forward'] = '/www_forward/' . $field_text_mono_10[0]['value'];
+            }
+        }
+    }
+}
+
 function reunir_preprocess_field__node__field_tags__fiche_etablissement__suggestion (&$variables){
     if(isset($variables['element']['#object'])){
         $variables['element']['node_link'] = $variables['element']['#object']->toUrl()->toString();
