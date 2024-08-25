@@ -1028,7 +1028,6 @@ array:1 [▼
 
   // Update the statistics when the user clics the external website link.
   public function updatePageClickWebsite($numDossier){
-    ddl($numDossier, "Update the statistics when the user clics the external website link.");
     if(!is_numeric($numDossier)){
       return ;
     }
@@ -1065,4 +1064,92 @@ array:1 [▼
     }
   }
 
+  // Get the source traffic data between two intervals.
+  private function getVisitorsTraffic($startingDate, $endingDate){
+    $output = [];
+
+    $query = $this->database->select('visitors', 'v');
+    $query->fields('v', ['visitors_date_time', 'visitors_ip', 'visitor_id', 'visitors_uid', 'visitors_path']);
+    $query->condition('bot', 1, '<>');
+    $query->condition('route', 'entity.node.canonical');
+    $query->condition('visitors_date_time', $endingDate,'<=');
+    $query->condition('visitors_date_time', $startingDate, '>=');
+    $results = $query->execute()->fetchAll();
+
+    foreach ($results as $resultItem){
+      //2024-08-14 22:25:23
+      $date = date("Y-m-d H:i:s",$resultItem->visitors_date_time);
+      // Getting the num dossier from node path
+      $visitors_path = explode("/", $resultItem->visitors_path);
+      if(count($visitors_path) == 3 && is_numeric($visitors_path[2])){
+        $numDossier = $this->getNumDossier($visitors_path[2]);
+        if(!empty($numDossier)){
+          $output[] = [
+            'date' => $date,
+            'ipAddress' => $resultItem->visitors_ip,
+            'sessionId' => $resultItem->visitor_id,
+            'userId' => $resultItem->visitors_uid,
+            'numDossier' => $numDossier,
+            'isp' => '',
+            'network' => '',
+          ];
+        }
+      }
+    }
+    return $output;
+  }
+
+  // Set the traffic list into visitors table.
+  private function setVisitorsTraffic($trafficList){
+
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    // Insert request
+    $query = $db->insert('stats_PageTraffic')
+        ->fields(['date', 'ipAddress', 'sessionId', 'userId', 'numDossier', 'isp', 'network']);
+    foreach ($trafficList as $record) {
+      $query->values($record);
+    }
+    $query->execute();
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+  }
+
+  // Check if the visitros traffic entries are already provided.
+  private function getCRMVisitorsTraffic($startingDate){
+    // SELECT id FROM `stats_PageTraffic` WHERE date > '2024-08-24 00:00:00' limit 1;
+    \Drupal\Core\Database\Database::setActiveConnection('crm');
+    $db = \Drupal\Core\Database\Database::getConnection();
+    $query = $db->select('stats_PageTraffic', 'stats_PageTraffic');
+    $query->fields('stats_PageTraffic', ['id']);
+    $query->condition('stats_PageTraffic.date', $startingDate,'>=');
+    $query->range(0, 1);
+
+    // Execute the request
+    $result = $query->distinct()->execute()->fetchAll();
+    // Stop the connection
+    \Drupal\Core\Database\Database::setActiveConnection();
+    return($result);
+  }
+
+  // Update the traffic statistics
+  public function updatePageTraffic(){
+    // Set the inspection date for yesterday.
+    $startingDate = strtotime("yesterday");
+    $endingDate = $startingDate + 24 * 3600;
+
+    // Check if the visitros traffic entries are already provided.
+    $existingEntries = $this->getCRMVisitorsTraffic(date("Y-m-d", $startingDate));
+    if(count($existingEntries) > 0){
+      return;
+    }
+
+    // Get the source traffic data between two intervals.
+    $trafficList = $this->getVisitorsTraffic($startingDate, $endingDate);
+    //ddl($trafficList, "Get the source traffic data between two intervals.");
+
+    // Set the traffic list into visitors table.
+    $this->setVisitorsTraffic($trafficList);
+
+  }
 }
