@@ -187,6 +187,7 @@ class ReunirCrm {
     // Is there an entry in the crmRows identical to the current paragraph item.
     while($i < count($crmRows) && !$elementFound){
       if(isset($field_link_mono_1) &&
+      isset($crmRows[$i]['redirect_url']) &&
       $field_link_mono_1[0]['uri'] == $crmRows[$i]['redirect_url'] &&
       isset($field_text_long_mono_1) &&
       $field_text_long_mono_1[0]['value'] == $crmRows[$i]['title'] &&
@@ -645,12 +646,41 @@ class ReunirCrm {
     foreach($searchNodeList as $searchNodeListItem){
       // Extract the numDossier of the related node.
       $numDossier = $this->getNumDossier($searchNodeListItem);
-      if(is_numeric($numDossier)){
+      $ficheId = $this->getFicheId($numDossier);
+      if(is_numeric($ficheId)){
         // Update the search stat of the numDossier.
-        $this->updateNumDossierSearchStats($numDossier);
+        $this->updateNumDossierSearchStats($ficheId);
 
       }
     }
+  }
+
+  // Get fiche id from the num dossier
+  public function getFicheId($numDossier){
+    $ficheId='';
+    if(is_numeric($numDossier)){
+
+      \Drupal\Core\Database\Database::setActiveConnection('crml');
+      $db = \Drupal\Core\Database\Database::getConnection();
+      $query = $db->select('catalogue_fiche', 'catalogue_fiche');
+      $query->fields('catalogue_fiche', ['__id']);
+      $query->leftJoin('
+        catalogue_dossier',
+        'catalogue_dossier',
+        'catalogue_fiche.num_dossier_id = catalogue_dossier.id'
+      );
+      $query->condition('catalogue_dossier.num_dossier', $numDossier);
+      $query->range(0, 1);
+
+      // Execute the request
+      $result = $query->distinct()->execute()->fetchAll();
+      foreach($result as $resultItem){
+        $ficheId = $resultItem->__id;
+      }
+      // Stop the connection
+      \Drupal\Core\Database\Database::setActiveConnection();
+    }
+    return $ficheId;
   }
 
   // Get num dossier either from the field or from the URL.
@@ -741,15 +771,17 @@ class ReunirCrm {
 
     foreach ($results as $resultItem){
       $numDossier = $this->getNumDossier($resultItem->entity_id);
+      $ficheId = $this->getFicheId($numDossier);
+      //\Drupal::logger('reunir_crm')->notice($numDossier . "-" . $ficheId);
 
-      if(is_numeric($numDossier) &&
+      if(is_numeric($ficheId) &&
         !empty($resultItem->timestamp) &&
         $resultItem->today != '0'
         ){
         // Get the date from the timestamp
         $date = date("Y-m-d", $resultItem->timestamp);
         $output[] = [
-          'ficheId' => $numDossier,
+          'ficheId' => $ficheId,
           'date' => $date,
           'count' => $resultItem->today,
         ];
@@ -971,14 +1003,15 @@ array:1 [▼
           $visitors_path = explode("/", $resultItem->visitors_path);
           if(count($visitors_path) == 3 && is_numeric($visitors_path[2])){
             $numDossier = $this->getNumDossier($visitors_path[2]);
-            if(is_numeric($numDossier) &&
+            $ficheId = $this->getFicheId($numDossier);
+            if(is_numeric($ficheId) &&
               !empty($resultItem->visitors_date_time)
             ){
               // Get the date from the timestamp
               $date = date("Y-m-d", $resultItem->visitors_date_time);
               $output[$resultItem->visitors_path]= [
                 'count' => 1,
-                'ficheId' => $numDossier,
+                'ficheId' => $ficheId,
                 'date' => $date,
                 'venueId' => 0,
               ];

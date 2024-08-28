@@ -78,9 +78,9 @@ class ReunirCrmController extends ControllerBase {
         $field_link_mono_1 = $node->get('field_link_mono_1')->getValue();
         if(!empty($field_link_mono_1[0]['uri'])){
           // Update the statistics when the user clics the external website link.
-          ddl($numDossier, "Controller: Update the statistics when the user clics the external website link.");
           $crmService = \Drupal::service('reunir_crm.ReunirCrm');
-          $crmService->updatePageClickWebsite($numDossier);
+          $ficheId = $crmService->getFicheId($numDossier);
+          $crmService->updatePageClickWebsite($ficheId);
           // Redirect to the establishment website link
           return new TrustedRedirectResponse($field_link_mono_1[0]['uri']);
         }
