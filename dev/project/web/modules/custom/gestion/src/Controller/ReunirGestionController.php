@@ -29,12 +29,16 @@ class ReunirGestionController extends ControllerBase {
       $lookupOuput = $lookup->lookup('reunir_region', [$region_id]);
       $path = '/etablissement?field_taxo_mono_1_target_id[]=' . $lookupOuput[0]['tid'];
       $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-      $response->send();
     }
     else{    
       $path = '/etablissement' ;
       $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+    }
+    if(isset($response)){
       $response->send();
+    }
+    else{
+      return $this->redirect('<front>');
     }
   }
 
