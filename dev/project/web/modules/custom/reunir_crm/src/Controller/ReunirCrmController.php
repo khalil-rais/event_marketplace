@@ -94,8 +94,9 @@ class ReunirCrmController extends ControllerBase {
   public function debug($name = 'test')
   {
     // Update the traffic statistics
-    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
-    $crmService->updatePageTraffic();
+    // $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    // $crmService->updateCoupDeCoeur();
+    //$crmService->updatePageTraffic();
 
     // Update the clics statistics
     /*
