@@ -189,12 +189,16 @@ class ReunirCrm {
     $i = 0;
     // Is there an entry in the crmRows identical to the current paragraph item.
     while($i < count($crmRows) && !$elementFound){
-      if(isset($field_link_mono_1) &&
+      // Relax condition to consider that the carrousel item is the crm item.
+      /*if(isset($field_link_mono_1) &&
       isset($crmRows[$i]['redirect_url']) &&
       $field_link_mono_1[0]['uri'] == $crmRows[$i]['redirect_url'] &&
       isset($field_text_long_mono_1) &&
       $field_text_long_mono_1[0]['value'] == $crmRows[$i]['title'] &&
-      $field_image_mono_1 == $crmRows[$i]['file_name']){
+      $field_image_mono_1 == $crmRows[$i]['file_name']){*/
+      if(isset($field_link_mono_1) &&
+      isset($crmRows[$i]['redirect_url']) &&
+      $field_link_mono_1[0]['uri'] == $crmRows[$i]['redirect_url']){
         $elementFound = true;
         unset($crmRows[$i]);
       }
