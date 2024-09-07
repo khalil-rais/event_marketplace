@@ -282,7 +282,8 @@
         </div>
 
 
-        <div id="section-edito" class="composant-editorial">
+        <div class="composant-editorial">
+          <div id="section-edito" class="content-anchor"></div>
           <div class="lieu-row">
               {{ content.body }}
           </div>
@@ -307,7 +308,8 @@
 
         {#Section Activités#}
         {% if content.field_taxo_multi_1['#items'].value | length > 0 %}
-          <div id="section-activite" class="lieu-row general-infos">
+          <div class="lieu-row general-infos">
+            <div id="section-activite" class="content-anchor"></div>
             <div class="lieu-blc">
               <div class="title">Activités </div>
               <div class="icons">
@@ -319,7 +321,8 @@
 
         {% if content.field_boolean_mono_3['#items'].value != '1' %}
           {{ content.field_paragraph_multi_4 }}
-          <div id="section-carte-access" class="lieu-row">
+          <div class="lieu-row">
+            <div id="section-carte-access" class="content-anchor"></div>
             <div class="col-md-6">
               <div id="map-element" style="height: 200px;">
               </div>
