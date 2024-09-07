@@ -8,7 +8,7 @@ namespace Drupal\gestion\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
-
+use Drupal\Core\Url;
 
 /**
  * Manage invoice access and generation.
@@ -27,19 +27,30 @@ class ReunirGestionController extends ControllerBase {
       // Lookup new id from the migration tables
       $lookup = \Drupal::service('migrate.lookup');
       $lookupOuput = $lookup->lookup('reunir_region', [$region_id]);
-      $path = '/etablissement?field_taxo_mono_1_target_id[]=' . $lookupOuput[0]['tid'];
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
+      //$path = '/etablissement?field_taxo_mono_1_target_id[]=' . $lookupOuput[0]['tid'];
+      $path = $lookupOuput[0]['tid'];
+      if(is_numeric($path)){
+        $url = Url::fromRoute(
+          'view.recherche_lieux_seminaires.page_1', [
+            'view_id' => 'recherche_lieux_seminaires',
+            'display_id' => 'page_1',
+          ],
+          [
+            'query' => [
+              'field_taxo_mono_1_target_id[]' => $path,
+            ]
+          ]
+        );
+        return new RedirectResponse($url->toString());
+      }
     }
-    else{    
-      $path = '/etablissement' ;
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-    }
-    if(isset($response)){
-      $response->send();
-    }
-    else{
-      return $this->redirect('<front>');
-    }
+    $url = Url::fromRoute(
+      'view.recherche_lieux_seminaires.page_1', [
+        'view_id' => 'recherche_lieux_seminaires',
+        'display_id' => 'page_1',
+      ],
+    );
+    return new RedirectResponse($url->toString());
   }
 
   /**
@@ -54,15 +65,30 @@ class ReunirGestionController extends ControllerBase {
       // Lookup new id from the migration tables
       $lookup = \Drupal::service('migrate.lookup');
       $lookupOuput = $lookup->lookup('reunir_departement', [$departement_id]);
-      $path = '/etablissement?field_taxo_mono_2_target_id[]=' . $lookupOuput[0]['tid'];
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-      $response->send();
+      //$path = '/etablissement?field_taxo_mono_2_target_id[]=' . $lookupOuput[0]['tid'];
+      $path = $lookupOuput[0]['tid'];
+      if(is_numeric($path)){
+        $url = Url::fromRoute(
+          'view.recherche_lieux_seminaires.page_1', [
+            'view_id' => 'recherche_lieux_seminaires',
+            'display_id' => 'page_1',
+          ],
+          [
+            'query' => [
+              'field_taxo_mono_2_target_id[]' => $path,
+            ]
+          ]
+        );
+        return new RedirectResponse($url->toString());
+      }
     }
-    else{    
-      $path = '/etablissement' ;
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-      $response->send();
-    }
+    $url = Url::fromRoute(
+      'view.recherche_lieux_seminaires.page_1', [
+        'view_id' => 'recherche_lieux_seminaires',
+        'display_id' => 'page_1',
+      ],
+    );
+    return new RedirectResponse($url->toString());
   }
 
   /**
@@ -73,21 +99,33 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function etablissement_ville($ville_id, $ville_label): RedirectResponse
   {
-    
     if(is_numeric($ville_id)){
       // Lookup new id from the migration tables
       $lookup = \Drupal::service('migrate.lookup');
       $lookupOuput = $lookup->lookup('reunir_ville', [$ville_id]);
-      $path = '/etablissement?field_taxo_mono_4_target_id[]=' . $lookupOuput[0]['tid'];
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-      $response->send();
+      $path = $lookupOuput[0]['tid'];
+      if(is_numeric($path)){
+        $url = Url::fromRoute(
+          'view.recherche_lieux_seminaires.page_1', [
+            'view_id' => 'recherche_lieux_seminaires',
+            'display_id' => 'page_1',
+          ],
+          [
+            'query' => [
+              'field_taxo_mono_4_target_id[]' => $path,
+            ]
+          ]
+        );
+        return new RedirectResponse($url->toString());
+      }
     }
-    else{
-      \Drupal::logger('gestion')->error("La ville " . $ville_id . " n'est pas numérique");
-      $path = '/etablissement' ;
-      $response = new \Symfony\Component\HttpFoundation\RedirectResponse($path);
-      $response->send();
-    }
+    $url = Url::fromRoute(
+      'view.recherche_lieux_seminaires.page_1', [
+        'view_id' => 'recherche_lieux_seminaires',
+        'display_id' => 'page_1',
+      ],
+    );
+    return new RedirectResponse($url->toString());
   }
 
   /**
