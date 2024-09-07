@@ -12,7 +12,7 @@ use Drupal\visitors\VisitorsReportInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Routing\TrustedRedirectResponse;
-
+use Drupal\Core\Url;
 
 /**
  * Manage invoice access and generation.
@@ -57,6 +57,26 @@ class ReunirCrmController extends ControllerBase {
 
   }
 
+  // Update Coup de Coeur.
+  public function coup_de_coeur(){
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $crmService->updateCoupDeCoeur();
+    return [
+      '#type' => 'markup',
+      '#markup' => 'Mise à jour de la section coup de cœur effectuée.',
+    ];
+  }
+
+  // Update Home Page Carousel.
+  public function carrousel_crm(){
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $crmService->updateHomePageCarousel();
+    return [
+      '#type' => 'markup',
+      '#markup' => 'Mise à jour de la section carrousel effectuée.',
+    ];
+  }
+
   // Redirect to website related to the node dossier.
   public function visitFicheSite($numDossier){
     // Load the node having the numDossier
@@ -93,6 +113,19 @@ class ReunirCrmController extends ControllerBase {
 
   public function debug($name = 'test')
   {
+    $url = Url::fromRoute(
+      'view.recherche_lieux_seminaires.page_1', [
+        'view_id' => 'recherche_lieux_seminaires', 
+        'display_id' => 'page_1',
+      ],
+      [
+        'query' => [
+          'field_taxo_mono_4_target_id[]' => 4588,
+        ]
+      ]
+    );
+
+    return new RedirectResponse($url->toString());
     // Update the traffic statistics
     // $crmService = \Drupal::service('reunir_crm.ReunirCrm');
     // $crmService->updateCoupDeCoeur();
