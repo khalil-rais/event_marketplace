@@ -83,6 +83,10 @@
 <div class="contact-info contact-items">
   <span>Web : </span>
   {% for item in items %}
-    <a href="{{ item.content['#url'] }}">{{ item.content['#url'] }}</a>
+    {% if www_forward is not empty %}
+      <a href="{{ www_forward }}">{{ item.content['#url'] }}</a>
+    {% else %}
+      <a href="{{ item.content['#url'] }}">{{ item.content['#url'] }}</a>
+    {% endif %}
   {% endfor %}
 </div>
