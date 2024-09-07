@@ -15,3 +15,21 @@ reunir_crm.www_forward:
     _permission: 'access content'
   options:
     no_cache: 'TRUE'
+
+reunir_crm.coup_de_coeur:
+  path: '/reunir-crm/coup-de-coeur'
+  defaults:
+    _controller: '\Drupal\reunir_crm\Controller\ReunirCrmController::coup_de_coeur'
+  requirements:
+    _permission: 'administer nodes'
+  options:
+    no_cache: 'TRUE'
+
+reunir_crm.carrousel_crm:
+  path: '/reunir-crm/carrousel-crm'
+  defaults:
+    _controller: '\Drupal\reunir_crm\Controller\ReunirCrmController::carrousel_crm'
+  requirements:
+    _permission: 'administer nodes'
+  options:
+    no_cache: 'TRUE'
