@@ -12,25 +12,22 @@
 		$(".custom-model-main").removeClass('model-open');
 	});
 
-	/*$(".popup-card, .popup-card *").click(function(){
-		console.log("Propagate 15");
-		$(this).find(".form-radio.form-check-input").click();
-		event.stopPropagation();
-	});*/
-
 	$(".popup-card").click(function(){
 		$(this).find(".form-radio.form-check-input").click();
 		event.stopPropagation();
 	});
 
+	// When we click on title, the color changes.
+	$(".popup-card .form-check-label.card-title").click(function(){
+		$(this).find(".form-radio.form-check-input").click();
+		event.stopPropagation();
+	});
+
 	$(".mini-devis-form .popup-card .form-radio.form-check-input").click(function(event){
-		//console.log("Propagate 25");
 		if($(this).parents('.popup-card').hasClass('hovered')){
-			//console.log("Propagate 35");
 			$(this).parents('.popup-card').removeClass('hovered');			
 		}
 		else{
-			//console.log("Propagate 45");
 			$(this).parents('.lieu-cards').find(".popup-card").removeClass('hovered');
 			$(this).parents('.popup-card').addClass('hovered');
 		}
@@ -48,8 +45,6 @@
 		else{
 			$(this).parents('form.mini-devis-form .dropdown').find(".dropdown-label").text("-- Sélectionner les services  --");
 		}
-		//console.log("Propagate 350:" + number_of_services);
-
 	});
 	  
 	  
