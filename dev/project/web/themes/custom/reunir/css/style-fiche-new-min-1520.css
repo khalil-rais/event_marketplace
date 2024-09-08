@@ -1,0 +1,21 @@
+@media (min-width: 1520px) {
+  .node--type-fiche-etablissement.container {
+    width: 1520px;
+    padding-right: 57px;
+    padding-left: 57px;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .reunir-new-fiche .left-header,
+  .reunir-new-fiche .lieu-row .lieu-img,
+  .lieu-row .lieu-img .carousel .lieu-img{
+    width: 751px;    
+  }
+
+  .reunir-new-fiche .right-header{
+    width: 560px;
+    padding-right: 66px;
+    padding-left: 29px;
+  }
+}
