@@ -86,15 +86,20 @@
   {% set stars =  item.content['#markup']  | integer %}
   {% set empty_stars =  5 - stars %}
   {% if stars > 0 %}
-    <div class="stars-icons">
-      {% for i in 1 .. stars %}
-        <i class="fa fa-star"></i>
-      {% endfor %}
-      {% if empty_stars > 0 %}
-        {% for i in 1 .. empty_stars  %}
-          <i class="fa fa-star-o"></i>
+    <div class="category-container">
+      <div class="star-label">
+        <h3>Catégorie</h3>
+      </div>
+      <div class="stars-icons">
+        {% for i in 1 .. stars %}
+          <i class="fa fa-star"></i>
         {% endfor %}
-      {% endif %}
+        {#% if empty_stars > 0 %}
+          {% for i in 1 .. empty_stars  %}
+            <i class="fa fa-star-o"></i>
+          {% endfor %}
+        {% endif %#}
+      </div>
     </div>
   {% endif %}
 {% endfor %}
