@@ -5,7 +5,7 @@
 }
 
 .reunir-home .full-width-box nav#slider-nav{
-  margin-top: 105px;
+  margin-top: 20px;
 }
 
 .reunir-home .right-box-header .home-heart-container a .fa-heart {  
@@ -17,11 +17,18 @@
 .reunir-home section#home{
 	height: 452px;
 	overflow: hidden;
+  top: 85px;
+  position: relative;
 }
 
-.reunir-home .elements img{
-  width: 100%;
+.reunir-home .elements .picture-container{
   height: 452px;
+}
+
+.reunir-home .elements img,
+.reunir-home .elements picture,
+.reunir-home .elements .picture-container{
+  width: 100%;
 }
 
 .reunir-home .express-search-form .portfolio {
@@ -103,7 +110,7 @@
 .reunir-home .fixed-banner-search {
 	position: relative;
 	z-index: 99;
-	top: -81px;
+	top: 4px;
 	width: 100%;
 	left: 0px;
 }
@@ -414,10 +421,6 @@
 
 .reunir-home #services.we-offer-area.text-center {
 	margin-top: 0px;
-}
-
-.reunir-home .editorial-content{
-  margin-top: -82px;
 }
 
 .reunir-home .editorial-element-container:has(.title-v2){
