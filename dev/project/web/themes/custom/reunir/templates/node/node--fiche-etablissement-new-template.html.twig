@@ -78,53 +78,36 @@
   <div{{ content_attributes.addClass('node__content', 'clearfix') }}>
     <section id="lieu" class="full-width-box cm-padding-bottom-36 lieu">
       <header class="page-header">
-        <div class="container">
-      <div class="top-content">
-        <div class="left-header">
-          <h1 class="title">{{ label }}</h1>
+        <div class="top-content">
+          <div class="left-header">
+            <h1 class="title">{{ label }}</h1>
+          </div>
+          <div class="right-header">
             {{ content.field_integer_mono_5 }}
-        </div>
-          {% if (content.field_text_mono_5 | render != '') and
-            (content.field_text_mono_2 | render != '')
-          %}
-        <div class="location">
-          {% if show_map %}
-            <!-- Button trigger modal -->
-            <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/picto-lieux-references.svg" alt="Localisation Etablissement"><span class="voir_sur_carte"> Voir sur la carte</span></button>
-          {% endif %}
-              <!-- Modal -->
-              <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-lg" role="document">
-                  <div class="modal-content">
-                    <div class="modal-header">
-                      <h4 class="modal-title" id="myLargeModalLabel">{{ label }}</h4>
-                      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                      </button>
-                    </div>
-                    <div class="modal-body">
-                    </div>
-                  </div>
-                </div>
+            {% if (content.field_text_mono_2 | render != '') %}
+              <div class="location">
+                {% if show_map %}
+                  <!-- Button trigger modal -->
+                  <button type="button" class="btn btn-link" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/picto-lieux-references.svg" alt="Localisation Etablissement"><span class="voir_sur_carte"> Voir sur la carte</span></button>
+                {% endif %}
               </div>
-            </div>
-          {% endif %}
+            {% endif %}
+          </div>
         </div>
         
         <div class="custom-tag">
-            {% if content.field_boolean_mono_3['#items'].value != '1'  or
+          {% if content.field_boolean_mono_3['#items'].value != '1'  or
             content.field_type_de_lieu['#items'].value == '99'%}
-              {% set i = 1 %}
-              {% for paragraph_item in field_paragraph_multi_2 %}
-          <div class="express-access">
-            <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
-          </div>
-                {% set i = i + 1 %}
-              {% endfor %}
-            {% endif %}
-            {#{ dump(field_paragraph_multi_2) }#}
+            {% set i = 1 %}
+            {% for paragraph_item in field_paragraph_multi_2 %}
+              <div class="express-access">
+                <a href={{ "#card-" ~ i }}>{{ paragraph_item }}</a>
+              </div>
+              {% set i = i + 1 %}
+            {% endfor %}
+          {% endif %}
         </div>
-        <div class="lieu-row">
+        <div class="lieu-row carrousel-devis-express">
           <div class="lieu-img">
             {{ content.field_image_multi_1 }}
             {{ content.field_image_multi_2 }}
@@ -140,34 +123,25 @@
                 {% set i = i + 1 %}
               {% endfor %}
             {% endif %}
-            {#{ dump(field_paragraph_multi_2) }#}
           </div>  
           <div class="lieu-info">
-            <div class="title">
-              Devis gratuit 
-            </div>
-            <div class="subtitle">
-              Obtenez une estimation 
-            </div>
             {{ mini_devis_form }}
-
-
-        {# Section Contact - Begin #}
-        <div class="lieu-row">
-          <div class="contact">
-              {% if content.field_boolean_mono_3['#items'].value != '1' %}
-                {{ content.field_paragraph_multi_1 }}
-              {% else %}
-              <div class="contact-info contact-items st-btm-20">
-                <div class="contact-info contact-items st-btm-20">
-                  <div class="title">Service Commercial</div>
-                  <div class="field field--name-field-text-mono-1 field--type-string field--label-hidden field__item">
+            {# Section Contact - Begin #}
+            <div class="lieu-row lieu-contact">
+              <div class="contact">
+                {% if content.field_boolean_mono_3['#items'].value != '1' %}
+                  {{ content.field_paragraph_multi_1 }}
+                {% else %}
+                  <div class="contact-info contact-items st-btm-20">
+                    <div class="contact-info contact-items st-btm-20">
+                      <div class="title">Service Commercial</div>
+                      <div class="field field--name-field-text-mono-1 field--type-string field--label-hidden field__item">
                         Salima Jouahi
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              {% endif %}
-              <div class="contact-item">
+                {% endif %}
+                <div class="contact-item">
                   {% if content.field_boolean_mono_3['#items'].value != '1' %}
                     {{ content.field_text_mono_3 }}
                     {{ content.field_text_mono_4 }}
@@ -182,108 +156,106 @@
                       <span>Email :</span>projetseminaire@reunir.com
                     </div>
                   {% endif %}
+                </div>
               </div>
-          </div>
-        </div>
-        {# Section Contact - End #}
+            </div>
+            {# Section Contact - End #}
           </div>
         </div>
         <div class="internal-menu">
           <ul>
-            <li>
+            <li class="section-edito">
               <a href="#section-edito">Présentation du lieu</a>
             </li>
-            <li>
+            <li class="section-activite">
               <a href="#section-activite">Activités</a>
             </li>
-            <li>              
+            <li class="section-capacite-salle">
               <a href="#section-capacite-salle">Capacités des salles</a>
             </li>
-            <li>
+            <li class="section-carte-access">
               <a href="#section-carte-access">Carte et accès</a>              
             </li>
           </ul>
         </div>
-        <div class="lieu-row general-infos">
-        
+ 
         {#Section Services & installations et Capacité#}
-          {% if content.field_tags['#items'].value | length > 0 or
+        {% if content.field_tags['#items'].value | length > 0 or
             content.field_integer_mono_1['#items'].value or
             content.field_integer_mono_3['#items'].value or
             content.field_integer_mono_2['#items'].value or
             content.field_integer_mono_7['#items'].value or
             content.field_integer_mono_6['#items'].value or
             content.field_text_mono_9['#items'].value
-          %}
-                 {# Attention le div a été déjà ouverte #}
-                 {% if content.field_integer_mono_1['#items'].value or
-                 content.field_integer_mono_3['#items'].value or
-                 content.field_integer_mono_2['#items'].value or
-                 content.field_integer_mono_7['#items'].value or
-                 content.field_integer_mono_6['#items'].value or
-                 content.field_text_mono_9['#items'].value
-                 %}
-            <div class="title">
-                Capacité
-            </div>
-                {% endif %}
+        %}
+          <div class="lieu-row general-infos capacite-infos">
+            {# Attention le div a été déjà ouverte #}
+            {% if content.field_integer_mono_1['#items'].value or
+                   content.field_integer_mono_3['#items'].value or
+                   content.field_integer_mono_2['#items'].value or
+                   content.field_integer_mono_7['#items'].value or
+                   content.field_integer_mono_6['#items'].value or
+                   content.field_text_mono_9['#items'].value
+            %}
+              <div class="title">
+                  Capacité
+              </div>
+            {% endif %}
             <div class="icons-orange">
-                {% if content.field_integer_mono_1['#items'].value %}
-              <div class="star-header col-md-2">
-                  <div class="star-header-icon col-md-3">
-                    <img class="icon-blue" src="/themes/custom/reunir/images/capacite_new.svg">
-                  </div>
-                  <div class="star-header-label col-md-9">{{ content.field_integer_mono_1 }}</div>
-              </div>
-                  {% endif %}
-                  {% if content.field_integer_mono_3['#items'].value %}
-              <div class="star-header col-md-2">
-                <div class="star-header-icon col-md-6">
-                  <img class="icon-blue" src="/themes/custom/reunir/images/salle.svg">
-                </div>
-                <div class="star-header-label col-md-6">{{ content.field_integer_mono_3 }}</div>
-              </div>
-                  {% endif %}
-                  {% if content.field_integer_mono_2['#items'].value %}
-                  <div class="star-header col-md-2">
-                    <div class="star-header-icon col-md-6">
-                      <img class="icon-blue" src="/themes/custom/reunir/images/hebergement_new.svg">
+              {% if content.field_integer_mono_1['#items'].value %}
+                <div class="star-header">
+                    <div class="star-header-icon">
+                      <img class="icon-blue" src="/themes/custom/reunir/images/capacite_new.svg">
                     </div>
-                    <div class="star-header-label col-md-6">{{ content.field_integer_mono_2 }}</div>
+                    <div class="star-header-label">{{ content.field_integer_mono_1 }}</div>
+                </div>
+              {% endif %}
+              {% if content.field_integer_mono_3['#items'].value %}
+                <div class="star-header">
+                  <div class="star-header-icon">
+                    <img class="icon-blue" src="/themes/custom/reunir/images/salle.svg">
                   </div>
-                   {% endif %}
-                   {% if content.field_integer_mono_7['#items'].value %}
-                   <div class="star-header col-md-2">
-                     <div class="star-header-icon col-md-3">
-                      <img class="icon-blue" src="/themes/custom/reunir/images/amphitheater.svg">
-                     </div>
-                     <div class="star-header-label col-md-9">{{ content.field_integer_mono_7 }}</div>
-                   </div>
-                   {% endif %}
-                   {% if content.field_integer_mono_6['#items'].value %}
-                   <div class="star-header col-md-2">
-                     <div class="star-header-icon col-md-3">
-                      <img class="icon-blue" src="/themes/custom/reunir/images/auditorium.svg">
-                     </div>
-                     <div class="star-header-label col-md-9">{{ content.field_integer_mono_6 }}</div>
-                   </div>
-                   {% endif %}
-                   {% if content.field_text_mono_9['#items'].value %}
-                   <div class="star-header col-md-2">
-                     <div class="star-header-icon col-md-6">
-                      <img class="icon-blue" src="/themes/custom/reunir/images/parking_new.svg">
-                     </div>
-                     <div class="star-header-label col-md-6">{{ content.field_text_mono_9 }}</div>
-                   </div>
-                   {% endif %}                
+                  <div class="star-header-label">{{ content.field_integer_mono_3 }}</div>
+                </div>
+              {% endif %}
+              {% if content.field_integer_mono_2['#items'].value %}
+                <div class="star-header">
+                  <div class="star-header-icon">
+                    <img class="icon-blue" src="/themes/custom/reunir/images/hebergement_new.svg">
+                  </div>
+                  <div class="star-header-label">{{ content.field_integer_mono_2 }}</div>
+                </div>
+              {% endif %}
+              {% if content.field_integer_mono_7['#items'].value %}
+                <div class="star-header">
+                  <div class="star-header-icon">
+                    <img class="icon-blue" src="/themes/custom/reunir/images/amphitheater.svg">
+                  </div>
+                  <div class="star-header-label">{{ content.field_integer_mono_7 }}</div>
+                </div>
+              {% endif %}
+              {% if content.field_integer_mono_6['#items'].value %}
+                <div class="star-header">
+                  <div class="star-header-icon">
+                    <img class="icon-blue" src="/themes/custom/reunir/images/auditorium.svg">
+                  </div>
+                  <div class="star-header-label">{{ content.field_integer_mono_6 }}</div>
+                </div>
+              {% endif %}
+              {% if content.field_text_mono_9['#items'].value %}
+                <div class="star-header">
+                  <div class="star-header-icon">
+                    <img class="icon-blue" src="/themes/custom/reunir/images/parking_new.svg">
+                  </div>
+                  <div class="star-header-label">{{ content.field_text_mono_9 }}</div>
+                </div>
+              {% endif %}
             </div>
           </div>
-          {% endif %}
-        </div>
-
+        {% endif %}
 
         <div class="composant-editorial">
-          <div id="section-edito" class="content-anchor"></div>
+          <div id="section-edito" class="internal-menu-item content-anchor"></div>
           <div class="lieu-row">
               {{ content.body }}
           </div>
@@ -294,7 +266,7 @@
         </div>
 
         {% if  content.field_tags['#items'].value | length > 0 %}
-          <div class="lieu-row general-infos">
+          <div class="lieu-row general-infos services-installations">
             <div class="lieu-blc">
               <div class="title">
                   Services & installations
@@ -308,8 +280,8 @@
 
         {#Section Activités#}
         {% if content.field_taxo_multi_1['#items'].value | length > 0 %}
-          <div class="lieu-row general-infos">
-            <div id="section-activite" class="content-anchor"></div>
+          <div class="lieu-row general-infos activities">
+            <div id="section-activite" class="internal-menu-item content-anchor"></div>
             <div class="lieu-blc">
               <div class="title">Activités </div>
               <div class="icons">
@@ -322,7 +294,7 @@
         {% if content.field_boolean_mono_3['#items'].value != '1' %}
           {{ content.field_paragraph_multi_4 }}
           <div class="lieu-row">
-            <div id="section-carte-access" class="content-anchor"></div>
+            <div id="section-carte-access" class="internal-menu-item content-anchor"></div>
             <div class="col-md-6">
               <div id="map-element" style="height: 200px;">
               </div>
