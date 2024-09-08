@@ -6,6 +6,7 @@ fiche_etablissement:
 fiche_etablissement_new:
   js:
     js/new-fiche.js: {}
+    https://static.addtoany.com/menu/page.js: {}
 global:
   js:
 #    js/jquery-3.0.0.min.js: {}    
@@ -91,6 +92,7 @@ fiche_new:
   css:
     component:
       css/style-fiche-new.css: {}
+      css/style-fiche-new-min-1520.css: {}
       css/style-footer-new.css: {}
       css/style-header-new.css: {}
     theme:
