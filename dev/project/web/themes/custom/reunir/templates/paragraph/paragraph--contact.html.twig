@@ -55,8 +55,11 @@
   </div>
 {% endblock paragraph %}
 #}
-
-<div{{ attributes.setAttribute('id', 'paragraph-' ~ paragraph.id.value) }} class="contact-info contact-items st-btm-20">
-  <div class="title">{{ content.field_poste }}</div>
-  {{ content.field_text_mono_1 }}
-</div>
+{% if content.field_poste.0['#markup'] == 'Contact'  %}
+  <div class="contact-item">
+    <div{{ attributes.setAttribute('id', 'paragraph-' ~ paragraph.id.value) }} class="contact-info contact-items st-btm-20">
+      <div class="title">{{ content.field_poste }}</div>
+      {{ content.field_text_mono_1 }}
+    </div>
+  </div>
+{% endif %}
