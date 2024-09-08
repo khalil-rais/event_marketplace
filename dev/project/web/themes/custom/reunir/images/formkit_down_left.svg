@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="20"
+   height="38.463047"
+   viewBox="0 0 20 38.463047"
+   fill="none"
+   version="1.1"
+   id="svg9"
+   sodipodi:docname="formkit_down_left.svg"
+   inkscape:version="1.2.2 (1:1.2.2+202212051550+b0a8486541)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview11"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="4.3367347"
+     inkscape:cx="-15.334118"
+     inkscape:cy="45.08"
+     inkscape:window-width="1848"
+     inkscape:window-height="1016"
+     inkscape:window-x="72"
+     inkscape:window-y="27"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg9" />
+  <g
+     id="formkit:down"
+     clip-path="url(#clip0_1076_9143)"
+     transform="matrix(1.2886129,0,0,1.2886129,-2.6023022,-12.774588)">
+    <path
+       id="Vector"
+       d="m 2.04758,24.844 c -0.00225,0.1955 0.03411,0.3894 0.10675,0.5692 0.07263,0.1798 0.17993,0.3415 0.315,0.4747 L 15.122,39.3139 c 0.5623,0.5968 1.4339,0.5973 1.9963,0.0013 0.5623,-0.5961 0.5623,-1.5204 0,-2.1172 L 5.44973,24.8162 17.0902,12.4784 c 0.5623,-0.596 0.5623,-1.5204 0,-2.1171 -0.5624,-0.59668 -1.434,-0.59721 -1.9963,-0.0012 L 2.44121,23.7708 c -0.28117,0.298 -0.42175,0.6855 -0.42175,1.0434 z"
+       fill="#f48a69" />
+  </g>
+  <defs
+     id="defs7">
+    <clipPath
+       id="clip0_1076_9143">
+      <rect
+         width="47.715599"
+         height="19.682699"
+         fill="#ffffff"
+         transform="matrix(0,-1,-1,-6.0863e-4,20.3247,48.7129)"
+         id="rect4"
+         x="0"
+         y="0" />
+    </clipPath>
+  </defs>
+</svg>
