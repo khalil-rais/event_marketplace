@@ -1,10 +1,10 @@
 # Main theme library.
 fiche_etablissement:
   js:
-    //stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js: {}
     //unpkg.com/leaflet@1.9.4/dist/leaflet.js: {}
 fiche_etablissement_new:
   js:
+    https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js: { weight: -2 }
     js/new-fiche.js: {}
     https://static.addtoany.com/menu/page.js: {}
 global:
@@ -12,8 +12,8 @@ global:
 #    js/jquery-3.0.0.min.js: {}    
     //cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js: {}
     js/slick-min.js: {}
-    js/bootstrap.js: {}
     js/custom.js: {}
+    //stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js: { weight: -1 }
     js/jquery.carouFredSel-6.2.1-packed.js: {}
     js/jquery.touchwipe.min.js: {}
     js/jquery.elevateZoom-3.0.8.min.js: {}

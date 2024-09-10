@@ -71,4 +71,7 @@
     }
   });
 
+  // Gestion des têtes de tables des capacités de salles
+  $('[data-toggle="tooltip"]').tooltip();
+
 })(jQuery);

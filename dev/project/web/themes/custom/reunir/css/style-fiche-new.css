@@ -575,6 +575,16 @@
 /* Section Activités End */
 
 /* Section Tableaux des Salles Begin */
+.tooltip-inner {
+  background-color: #0a5778;
+  font-family: Roboto;
+  font-size: 16px;
+}
+
+.tooltip.bs-tooltip-top .arrow:before {
+  border-top-color: #0a5778 !important;
+}
+
 .reunir-new-fiche .lieu-row table {
   table-layout: fixed;
   width: 976px;
