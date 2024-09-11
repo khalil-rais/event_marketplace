@@ -20,24 +20,25 @@ class ReunirMailService
 		//$mail->SMTPDebug = 1; // enables SMTP debug information (for testing)
 		// 1 = errors and messages
 		// 2 = messages only
-		$mail->Username   = "khalil.rais@reunir.com";     // SMTP server username
+		$mail->Username   = settings::get('reunir_mail_login');     // SMTP server username
 		$mail->Password   = settings::get('reunir_mail_pwd');            // SMTP server password
 
 		$mail->SMTPSecure   = "ssl"; // option
 		//$mail->IsSendmail();  // tell the class to use Sendmail		
 		
-		$mail->AddReplyTo("khalil.rais@reunir.com","Khalil Rais");
-		$mail->From       = "khalil.rais@reunir.com";
-		$mail->FromName   = "Projet Séminaire";
-		$mail->addCC('khalil.rais@reunir.com', 'khalil rais');		
-		$mail->AddAddress('projetseminaire@reunir.com');
+		$mail->AddReplyTo(settings::get('reunir_mail_login'),"Groupe REUNIR");
+		$mail->From       = settings::get('reunir_mail_login');
+		$mail->FromName   = "Groupe REUNIR";
+		$mail->addCC('projetseminaire@reunir.com', htmlentities('Projet Séminaire'));
+		$mail->AddAddress($to_address);
 		$mail->Subject = $subject;
 		$mail->MsgHTML($body);
 		$mail->AltBody = strip_tags($body); // optional, comment out and test
 		
 		if ($to_cc != null){		
-			$mail->addCC('projetseminaire@reunir.com');
+			$mail->addCC($to_cc);
 		}
+		// E-Mail Sending
 		if(!$mail->Send()) {
 			\Drupal::logger('Reunir')->notice('_notification_mail_smtp: '."Mailer Error: " . $mail->ErrorInfo);
 		}

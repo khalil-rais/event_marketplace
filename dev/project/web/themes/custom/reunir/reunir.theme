@@ -797,15 +797,12 @@ function reunir_preprocess_form_element__type_evt_new_template(&$variables){
     }
 }
 
-function reunir_theme_suggestions_form_alter(&$suggestions, array $variables) {    
-    //dpm($variables);
-    //
+function reunir_theme_suggestions_form_alter(&$suggestions, array $variables) {
     if (isset($variables['element']['#id']) && 
     ($variables['element']['#id'] == 'detailed-devis-form' || $variables['element']['#id'] == 'detailed-devis-form-generic')){
         $suggestions[] = 'form__detailed_devis';
 
     }
-    //"#name" => "type_evt"
 }
 
 function reunir_theme_suggestions_form_element_alter(&$suggestions, array $variables) {    
@@ -1115,6 +1112,13 @@ function reunir_preprocess_form__detailed_devis (&$variables) {
         $variables['form_step'] = 1;
     }   
 }
+
+function reunir_preprocess_form (&$variables) {
+    if(isset($variables['element']['#form_id']) && $variables['element']['#form_id'] == 'detailed_devis_form_generic'){
+        reunir_preprocess_form__detailed_devis ($variables);
+    }
+}
+
 function reunir_preprocess_field__node__field_image_multi_1__fiche_etablissement(&$variables) {
     if(isset($variables['element']['#object'])){
         $variables['carousel_id'] = $variables['element']['#object']->id();

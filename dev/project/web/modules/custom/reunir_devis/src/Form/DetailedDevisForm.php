@@ -17,9 +17,7 @@
             $session = \Drupal::request()->getSession();
             $cpage = $session->get("cpage");
             //$this->messenger()->addMessage('Formulaire de Routage: '.time());
-            
-
-            if(isset($cpage) && $cpage == 1){
+            if(isset($cpage) && ($cpage == 1 || $cpage == 3)){
                 $data = $session->get("session_information");
                 return $this->firstForm($form, $data, $form_state);
             }
@@ -287,7 +285,21 @@
 
                 // Sending e-mail notification.
                 $service_handling  = \Drupal ::service('reunir.email') ;
-                $to_cc=null;
+                // Get the route parameters
+                $route_name = \Drupal::routeMatch()->getRouteName();
+                $to_cc = 'projetseminaire@reunir.com';
+                // If the company is premium, we add it is e-mail.
+                if($route_name=='reunir_devis.detailed_devis_form'){
+                    $node_ref = \Drupal::routeMatch()->getParameter('node_ref');
+                    $node = \Drupal::entityTypeManager()->getStorage('node')->load($node_ref);
+                    $field_boolean_mono_3 = $node->get('field_boolean_mono_3')->getValue();
+                    $field_email_mono_1 = $node->get('field_email_mono_1')->getValue();
+                    if(!(isset($field_boolean_mono_3[0]['value']) && $field_boolean_mono_3[0]['value'] == 1)){
+                        if(isset($field_email_mono_1[0]['value'])){
+                            $to_cc = $field_email_mono_1[0]['value'];
+                        }
+                    }
+                }
 
                 if(!empty($step_1_data["type_evt"])){
                     $vid = 'type_evenement';
@@ -348,7 +360,6 @@
                 else{
                     $this->messenger()->addMessage('Erreur lors de l\'envoi du Devis. Veuillez refaire votre saisie.', 'error');
                 }
-
             }
         }
     }

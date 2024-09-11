@@ -90,8 +90,10 @@
             $form_state->setRebuild(TRUE);
         }
     
-        public function firstForm(array $form, FormStateInterface $form_state) {    
+        public function firstForm(array $form, FormStateInterface $form_state) {
             $form_state->set("cpage", 1);
+            $session = \Drupal::request()->getSession();
+            $session->set("cpage", 1);
             $form_state->setRebuild(TRUE);
             $form_state_values = $form_state->getValues();
             //$this->messenger()->addMessage('First Form: ' . implode(", ", $form_state_values));
@@ -271,13 +273,8 @@
             if($cpage == 2){
                 $step_1_data = $session->get('step_1_data');
                 $session->set('step_1_data',[]);
-                //$step_2_data = $session->get('step_2_data');
                 $step_2_data = $form_state->getValues();
-                //dpm($step_2_data);
-                //$session->set('step_2_data',[]);
-
-                $session->set("cpage", 3);
-                //$this->messenger()->addMessage('Votre Demande a été transmise avec succès. Nous vous contacterons par courriel ou par télphone dans la journée pour un premier retour.');
+                $session->set("cpage", null);
 
                 $form_state->setRebuild(TRUE);
 
