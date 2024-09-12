@@ -327,7 +327,7 @@
                 <p>R&eacute;ception de demande de Devis:</p>
                 <p><span><strong>Nom de votre &eacute;v&egrave;nement</strong>:</span>'. $step_1_data["nom_evt"] . ' </p>'.
                 '<p><span><strong>Type de votre &eacute;v&egrave;nement</strong>:</span>'. $step_1_data["type_evt"] . ' </p>'.
-                '<p><span><strong>Lieu s&eacute;lectionn&eacute;</strong>:</span>Aucune Fiche Sélectionnée </p>'.
+                '<p><span><strong>Lieu s&eacute;lectionn&eacute;</strong>:</span>Aucune Fiche S&eacute;lectionn&eacute;e </p>'.
                 '<p><span><strong>Nombre de Participants</strong>:</span>'. $step_1_data["nombre_participant"] . ' </p>'.
                 '<p><span><strong>Destination Souhait&eacute;e</strong>:</span>'. $step_1_data["destination_souhaitee"] . ' </p>'.
                 '<p><span><strong>Budget</strong>:</span>'. $step_1_data["budget"] . ' </p>'.
