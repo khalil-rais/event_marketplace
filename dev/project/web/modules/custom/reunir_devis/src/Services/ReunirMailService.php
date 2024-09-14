@@ -40,7 +40,7 @@ class ReunirMailService
 		}
 		// E-Mail Sending
 		if(!$mail->Send()) {
-			\Drupal::logger('Reunir')->notice('_notification_mail_smtp: '."Mailer Error: " . $mail->ErrorInfo);
+			\Drupal::logger('Reunir')->error('_notification_mail_smtp: '."Mailer Error: " . $mail->ErrorInfo);
 		}
 		else{
 			\Drupal::logger('Reunir')->notice('_notification_mail_smtp: e-mail sent.');

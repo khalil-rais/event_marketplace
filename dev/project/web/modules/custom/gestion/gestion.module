@@ -297,7 +297,30 @@ function gestion_form_alter(&$form, FormStateInterface &$form_state, $form_id) {
     //views-exposed-form-recherche-lieux-seminaires-page-2
     //views-exposed-form-recherche-lieux-seminaires-page
     //ddl($form,"customer_support_form_alter");
-  }  
+  }
+  elseif(str_starts_with($form_id, 'webform_submission_contact_add_form')){
+    // Add a handler for the contact form in order to send later a contact notification.
+    $form['actions']['submit']['#submit'][] = 'gestion_notification_contact';
+  }
+}
+
+// Notification de contact par e-mail.
+function gestion_notification_contact(array $form, FormStateInterface $form_state){
+  $form_state_values = $form_state->getValues();
+  $service_handling  = \Drupal ::service('reunir.email') ;
+  $texte_html= '
+  <p>' . htmlentities("Réception d'une demande de contact: ") . '</p>
+  <p><span><strong>' . htmlentities("Nom: ") . '</strong>:</span>'. htmlentities($form_state_values['name']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("Entreprise: ") . '</strong>:</span>'. htmlentities($form_state_values['entreprise']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("Téléphone: ") . '</strong>:</span>'. htmlentities($form_state_values['telephone']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("E-Mail: ") . '</strong>:</span>'. htmlentities($form_state_values['email']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("Sujet: ") . '</strong>:</span>'. htmlentities($form_state_values['subject']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("Message: ") . '</span>'. htmlentities($form_state_values['message']) . ' </p>'.
+  '<p><span><strong>' . htmlentities("Souhaite être contacté: ") . '</span>'. $form_state_values['terms_of_service'] == 1 ? 'Oui' : 'Non' . ' </p>';
+  $titre_mail = htmlentities('Notification de Contact');
+  $address = 'khalil.rais@reunir.com';
+
+  $service_handling->_notification_mail_smtp ($address, 'projetseminaire@reunir.com', $texte_html, $titre_mail );
 }
 
 function gestion_page_attachments_alter(array &$attachments){
