@@ -308,6 +308,12 @@ function gestion_form_alter(&$form, FormStateInterface &$form_state, $form_id) {
 function gestion_notification_contact(array $form, FormStateInterface $form_state){
   $form_state_values = $form_state->getValues();
   $service_handling  = \Drupal ::service('reunir.email') ;
+  if($form_state_values['terms_of_service'] == 1){
+    $form_state_values['terms_of_service'] = 'Oui';
+  }
+  else{
+    $form_state_values['terms_of_service'] = 'Non';
+  }
   $texte_html= '
   <p>' . htmlentities("Réception d'une demande de contact: ") . '</p>
   <p><span><strong>' . htmlentities("Nom: ") . '</strong>:</span>'. htmlentities($form_state_values['name']) . ' </p>'.
@@ -316,11 +322,11 @@ function gestion_notification_contact(array $form, FormStateInterface $form_stat
   '<p><span><strong>' . htmlentities("E-Mail: ") . '</strong>:</span>'. htmlentities($form_state_values['email']) . ' </p>'.
   '<p><span><strong>' . htmlentities("Sujet: ") . '</strong>:</span>'. htmlentities($form_state_values['subject']) . ' </p>'.
   '<p><span><strong>' . htmlentities("Message: ") . '</span>'. htmlentities($form_state_values['message']) . ' </p>'.
-  '<p><span><strong>' . htmlentities("Souhaite être contacté: ") . '</span>'. $form_state_values['terms_of_service'] == 1 ? 'Oui' : 'Non' . ' </p>';
+  '<p><span><strong>' . htmlentities("Souhaite être contacté: ") . '</span>'. $form_state_values['terms_of_service'] . ' </p>';
   $titre_mail = htmlentities('Notification de Contact');
-  $address = 'khalil.rais@reunir.com';
+  $address = 'projetseminaire@reunir.com';
 
-  $service_handling->_notification_mail_smtp ($address, 'projetseminaire@reunir.com', $texte_html, $titre_mail );
+  $service_handling->_notification_mail_smtp ($address, null, $texte_html, $titre_mail);
 }
 
 function gestion_page_attachments_alter(array &$attachments){
