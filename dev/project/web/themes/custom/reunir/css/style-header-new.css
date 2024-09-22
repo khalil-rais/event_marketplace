@@ -178,18 +178,21 @@
 }
 
 @media only screen and (max-width: 1520px)  and (min-width: 1200px) {
-  .reunir-home #inner-header .logo-component {
+  .reunir-home #inner-header .logo-component,
+  .reunir-new-fiche #inner-header .logo-component {
     background-color: #FFFFFF;
     padding: 22px 45px 22px 45px;
     height: 85px;
   }
   
-  .reunir-home #inner-header .logo-component .devis-home-link{
+  .reunir-home #inner-header .logo-component .devis-home-link,
+  .reunir-new-fiche #inner-header .logo-component .devis-home-link {
     width: 242px;
     height: 39px;
   }
   
-  .reunir-home #inner-header .logo-component .devis-home-link .devis-home-link-container{
+  .reunir-home #inner-header .logo-component .devis-home-link .devis-home-link-container,
+  .reunir-new-fiche #inner-header .logo-component .devis-home-link .devis-home-link-container {
     text-align: center;
     border-radius: 6px; 
     box-shadow: 1px 5px 7px 1px #c3c3c3;
@@ -198,12 +201,14 @@
     padding-top: 8px;
   }
   
-  .reunir-home #inner-header .logo-component img {
+  .reunir-home #inner-header .logo-component img,
+  .reunir-new-fiche #inner-header .logo-component img {
     width: 134px;
     height: 45px;
   }
   
-  .reunir-home #inner-header .logo-component .right-box-header{
+  .reunir-home #inner-header .logo-component .right-box-header,
+  .reunir-new-fiche #inner-header .logo-component .right-box-header {
     width: 242px;
   }
 }
