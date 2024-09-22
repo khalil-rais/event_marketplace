@@ -1,8 +1,14 @@
-@media (min-width: 1520px) {
+@media (min-width: 1368px) {
+  .reunir-new-fiche #breadcrumbs {
+    width: 1368px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .node--type-fiche-etablissement.container {
-    width: 1520px;
-    padding-right: 57px;
-    padding-left: 57px;
+    width: 1368px;
+    padding-right: 0px;
+    padding-left: 0px;
     margin-right: auto;
     margin-left: auto;
     max-width: 100%;
@@ -15,7 +21,136 @@
 
   .reunir-new-fiche .right-header{
     width: 560px;
-    padding-right: 66px;
+    padding-right: 0px;
     padding-left: 29px;
+  }
+
+  .reunir-new-fiche .lieu-row .lieu-info {
+    width: 546px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    margin-left: 30px;
+    justify-content: space-between;
+  }
+  /* Carrousel Begin */
+  .reunir-new-fiche .page-header .lieu-row.carrousel-devis-express .lieu-img-container{
+    background-color: rgba(148, 175, 192, 0.10);
+    border-radius: 10px;
+  }
+
+.reunir-new-fiche .lieu-row.lieu-contact {
+  border-radius: 10px;
+  border: 1px solid var(--Bleu-primaire, #115677);
+  background: rgba(148, 175, 192, 0.10);
+  width: 546px;
+  margin-top: 45px;
+  margin-bottom: 0;
+  padding: 14px 0 17px 26px;
+}
+
+  .reunir-new-fiche .lieu-row.carrousel-devis-express{
+    margin-bottom: 73px;
+  }
+  
+  .reunir-new-fiche .card-img-top .lieu-row .lieu-img{
+    padding-top: 23px;
+    padding-bottom: 19px;
+    padding-right: 0;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  
+  .reunir-new-fiche .carousel.slide .carousel-control-next-icon {
+    background-image: url("../images/formkit_down_right.svg");
+    width: 20px;
+    height: 48px;
+    margin-left: 0;
+    margin-bottom: 120px;
+  }
+  
+  .reunir-new-fiche .carousel.slide .carousel-control-prev-icon {
+    background-image: url("../images/formkit_down_left.svg");
+    width: 20px;
+    height: 48px;
+    margin-right: 0;
+    margin-bottom: 120px;
+  }
+  
+  .reunir-new-fiche .carousel-item{
+    width: 684px;
+    padding-left: 30px;
+  }
+  
+  .reunir-new-fiche .carousel.slide a.carousel-control-prev
+  {
+    width: 20px;
+    margin-left: 5px;
+  }
+  
+  .reunir-new-fiche .carousel.slide a.carousel-control-next
+  {
+    width: 20px;
+    margin-right: 5px;
+  }
+  
+  .reunir-new-fiche .carousel-inner img {
+    width: 685px;
+  }
+  
+  .reunir-new-fiche #custCarousel .carousel-indicators {
+    position: static;
+    margin-top: 16px;
+    padding-bottom: 0;
+    margin-right: 25px;
+    margin-left: 25px;
+    justify-content: space-around;
+    margin-bottom: 0;
+  }
+  
+  .reunir-new-fiche #custCarousel .carousel-indicators > li {
+    width: 158px;
+    height: auto;
+    background: transparent;
+    margin-right: 0;
+    margin-left: 0;
+  }  
+  /* Carrousel End */
+  /* Carte Begin */
+  .reunir-new-fiche .lieu-row .carte-body {
+    width: 716px;
+    z-index: 10;
+  }
+
+  .reunir-new-fiche .lieu-row.lieu-localisation .carte-body #map-element{    
+    height: 279px; 
+    width: 716px;
+  }
+
+  .reunir-new-fiche .lieu-row .acces-body{
+    width: 593px;
+  }  
+/* Carte End */
+/* Lieux Similaires */
+  .reunir-new-fiche .fiches-horizontal-listing .grille-item .img-top img {
+  	width: 416px !important;
+  	height: 226px;
+  	border-bottom-left-radius: 0;
+  	border-bottom-right-radius: 0;
+    border-top-right-radius: 10px;
+    border-top-left-radius: 10px;
+  }
+
+  .reunir-new-fiche .fiches-horizontal-listing .grille-item .node--type-fiche-etablissement-suggestion .card-label {
+    background-color: #427892;
+    display: flex;
+    margin-top: 0;
+    width: 416px;
+    height: 63px;
+    margin: 0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    justify-content: center;
+    align-items: center;
   }
 }
