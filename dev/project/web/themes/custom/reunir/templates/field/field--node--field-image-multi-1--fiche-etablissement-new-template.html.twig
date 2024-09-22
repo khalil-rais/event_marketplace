@@ -54,7 +54,6 @@
 
 {% if label_hidden %}
   {% if multiple %}
-    <div class="card">
       <div class="card-img-top">
         <div{{ attributes.addClass('carousel', 'slide') }} id="carousel{{ carousel_id }}" data-interval="false">
         <div class="lieu-row">
@@ -64,7 +63,7 @@
                     <div class="carousel-inner">
                       {% set i = 0 %}
                       {% for item in element.thumbnail_list %}
-                        {% if i < 4 %}
+                        {% if i < 100 %}
                           {% if i == 0  %}
                             <div class="carousel-item active">
                           {% else %}
@@ -108,7 +107,6 @@
         </div>
         </div>
       </div>
-    </div>
   {% else %}
     {% for item in items %}
       <div{{ attributes.addClass(classes, 'field__item') }}>{{ item.content }}</div>
