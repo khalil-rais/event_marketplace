@@ -1,7 +1,9 @@
 (function($) {
 	'use strict';
 	// Localize the internal menu position.
-	var fixmeTop = $('.internal-menu').offset().top - 100;
+  if ( $( ".internal-menu" ).length ) {
+    var fixmeTop = $('.internal-menu').offset().top - 100;
+  }
   // List of the sections to be monitored.
   const sections = document.querySelectorAll(".internal-menu-item");
   // List of the navigations item
@@ -9,6 +11,9 @@
   const navUl = document.querySelectorAll(".internal-menu ul");
 
 	$(window).scroll(function() {
+    if ( !$( ".internal-menu" ).length ) {
+      return;
+    }
 		var currentScroll = $(window).scrollTop();
 		if (currentScroll >= fixmeTop) {
 			// Menu is up
