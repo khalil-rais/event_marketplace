@@ -108,7 +108,7 @@
           {% endif %}
         </div>
         <div class="lieu-row carrousel-devis-express">
-          <div class="lieu-img">
+          <div class="lieu-img-container">
             {{ content.field_image_multi_1 }}
             {{ content.field_image_multi_2 }}
           </div>
@@ -127,57 +127,71 @@
           <div class="lieu-info">
             {{ mini_devis_form }}
             {# Section Contact - Begin #}
-            <div class="lieu-row lieu-contact">
-              <div class="contact">
-                {% if content.field_boolean_mono_3['#items'].value != '1' %}
-                  {{ content.field_paragraph_multi_1 }}
-                {% else %}
-                  <div class="contact-info contact-items st-btm-20">
-                    <div class="contact-info contact-items st-btm-20">
-                      <div class="title">Service Commercial</div>
-                      <div class="field field--name-field-text-mono-1 field--type-string field--label-hidden field__item">
-                        Salima Jouahi
+            {% if content.field_boolean_mono_3['#items'].value == '1' %}
+              <div class="lieu-row lieu-contact lieu-contact-default">
+                <div class="contact">
+                  <div class="default-contact-reunir">
+                    <div class="contact-item">
+                      <div class="contact-info contact-items">
+                        <div class="title contact-label">
+                          <div class="field--name-field-poste">Contact</div>
+                        </div>
+                        <div class="field field--name-field-text-mono-1 field--type-string field--label-hidden field__item">Réunir Serenity </div>
                       </div>
                     </div>
                   </div>
-                {% endif %}
-                <div class="contact-item">
-                  {% if content.field_boolean_mono_3['#items'].value != '1' %}
-                    {{ content.field_text_mono_3 }}
-                    {{ content.field_text_mono_4 }}
-                  {% else %}
-                    <div class="contact-info contact-items"><span>Téléphone :</span> 01 53 60 61 87</div>
-                  {% endif %}
-                  {% if content.field_boolean_mono_3['#items'].value != '1' %}
-                    {{ content.field_email_mono_1 }}
-                    {{ content.field_link_mono_1 }}
-                  {% else %}
-                    <div class="contact-info contact-items">
-                      <span>Email :</span>projetseminaire@reunir.com
+                  <div class="contact-info contact-items">
+                    <div class="contact-info-label"><span>Téléphone :</span> </div>
+                    <div class="contact-info-value">
+                      01 53 60 61 87
                     </div>
-                  {% endif %}
+                  </div>
+                  <div class="contact-info contact-items">
+                    <div class="contact-info-label">
+                      <span>Email :</span>
+                    </div>
+                    <div class="contact-info-value">
+                      <a href="mailto:Commercial1.max@mileade.com">projetseminaire@reunir.com</a>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            {% else %}
+              <div class="lieu-row lieu-contact lieu-contact-fiche">
+                <div class="contact">
+                  {{ content.field_paragraph_multi_1 }}
+                  <div class="contact-item">
+                    {{ content.field_text_mono_3 }}
+                    {{ content.field_text_mono_4 }}
+                    {{ content.field_email_mono_1 }}
+                    {{ content.field_link_mono_1 }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
             {# Section Contact - End #}
           </div>
         </div>
-        <div class="internal-menu">
-          <ul>
-            <li class="section-edito">
-              <a href="#section-edito">Présentation du lieu</a>
-            </li>
-            <li class="section-activite">
-              <a href="#section-activite">Activités</a>
-            </li>
-            <li class="section-capacite-salle">
-              <a href="#section-capacite-salle">Capacités des salles</a>
-            </li>
-            <li class="section-carte-access">
-              <a href="#section-carte-access">Carte et accès</a>              
-            </li>
-          </ul>
-        </div>
+
+        {% if content.field_boolean_mono_3['#items'].value != '1'  or
+        content.field_type_de_lieu['#items'].value == '99'%}
+          <div class="internal-menu">
+            <ul>
+              <li class="section-edito">
+                <a href="#section-edito">Présentation du lieu</a>
+              </li>
+              <li class="section-activite">
+                <a href="#section-activite">Activités</a>
+              </li>
+              <li class="section-capacite-salle">
+                <a href="#section-capacite-salle">Capacités des salles</a>
+              </li>
+              <li class="section-carte-access">
+                <a href="#section-carte-access">Carte et accès</a>
+              </li>
+            </ul>
+          </div>
+        {% endif %}
  
         {#Section Services & installations et Capacité#}
         {% if content.field_tags['#items'].value | length > 0 or
@@ -293,13 +307,14 @@
 
         {% if content.field_boolean_mono_3['#items'].value != '1' %}
           {{ content.field_paragraph_multi_4 }}
-          <div class="lieu-row">
-            <div id="section-carte-access" class="internal-menu-item content-anchor"></div>
-            <div class="col-md-6">
-              <div id="map-element" style="height: 279px; width: 716px;">
-              </div>
+          <div id="section-carte-access" class="internal-menu-item content-anchor"></div>
+          <div class="lieu-row lieu-localisation">
+            <div class="carte-body">
+              <h3>Carte</h3>
+              {#<div id="map-element" style="height: 279px; width: 716px;">#}
+              <div id="map-element"></div>
             </div>
-            <div class="col-md-6">
+            <div class="acces-body">
               <div class="composant-editorial">
                 {{ content.field_paragraph_multi_5 }}
               </div>
@@ -310,12 +325,42 @@
       <div class="hr-custom"></div>
     </section>
       
-      {% if same_city_fiches is not empty %}
-    <h3>Destinations similaires dans la même région</h3>
+    {% if same_city_fiches is not empty %}
+      <h3 class="similar-destination">Destinations similaires dans la même région</h3>
+      {% set same_city_mod = same_city_fiches.length % 3 %}
+      {% if same_city_mod == 0 %}
+        <div class="fiches-horizontal-listing">
+      {% else %}
+        <div class="fiches-horizontal-listing justify-to-left">
+      {% endif %}
+      {% set i = 0 %}
+      {% for fiche in same_city_fiches %}
+        {% if i < 6 %}
+          <div class="grille-item">
+            <div class="node--type-fiche-etablissement-suggestion">
+              <div class="img-top">
+                <a href="{{ fiche.alias }}">
+                  <img loading="lazy" class="d-block w-100" src="{{ file_url(fiche.fiche_image | image_style('lieux_similaires_206_216') ) }}">
+                </a>
+              </div>
+              <div class="card-label">
+                <a href="{{ fiche.alias }}">
+                  <h4 class="card-title">
+                    <span class="field field--name-title field--type-string field--label-hidden">{{ fiche.title }}</span>
+                  </h4>
+                </a>
+                <div class="inch-icons"></div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% set i = i + 1 %}
+      {% endfor %}
+    </div>
+{#
     <section id="card-scroll" class="full-width-box cm-padding-bottom-36 card-scroll">
       <div class="wrapper">
         <div class="container">
-          <div class="my-slider">
             {% for fiche in same_city_fiches %}
               <div class="card">
                 <div class="card-img-top">
@@ -331,14 +376,10 @@
                   </div>
                 {% endif %}
               </div>
-            {% endfor %}               
-            {#{ other_fiches | raw}#}
-            {#{ other_fiches }#}
-            {#{ file_url(other_fiches) }#}
-          </div>
+            {% endfor %}
         </div>
       </div>
-    </section>      
+    </section>      #}
       {% endif %}
   </div>
 </article>
