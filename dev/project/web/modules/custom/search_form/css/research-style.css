@@ -542,3 +542,8 @@
 .field--name-field-paragraph-multi-1 table#field-paragraph-multi-1-values tbody tr.odd {
     background-color: #eee;
 }
+
+/*Temporarily hiding the revisiting theme*/
+.node-fiche-etablissement-edit-form .form-item--field-boolean-mono-4-value{
+    display: none;
+}

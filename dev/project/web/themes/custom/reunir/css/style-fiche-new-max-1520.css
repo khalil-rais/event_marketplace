@@ -1,4 +1,10 @@
 @media (max-width: 1367px) {
+  .reunir-new-fiche #breadcrumbs {
+    width: 1192px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   /* Header Section Begin */
   .reunir-new-fiche .top-content {
     width: 1192px;
@@ -66,7 +72,7 @@
 
 
     .reunir-new-fiche .lieu-row.carrousel-devis-express{
-      margin-bottom: 73px;
+      margin-bottom: 50px;
     }
     
     .reunir-new-fiche .card-img-top .lieu-row .lieu-img,

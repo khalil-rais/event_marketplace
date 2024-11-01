@@ -38,6 +38,7 @@
 }
 .reunir-new-fiche .left-header {
   align-self: flex-start;
+  margin-bottom: 35px;
 }
 
 .reunir-new-fiche .top-content {
@@ -550,6 +551,10 @@
   line-height: normal;
 }
 
+.reunir-new-fiche .lieu-row.activities .lieu-blc .title {
+  margin-bottom: 60px;
+}
+
 /* Section Services & installations End */
 /* Section Activités Begin */
 .reunir-new-fiche .lieu-row.general-infos.activities .lieu-blc .icons .field--name-field-image-mono-2{
@@ -752,6 +757,7 @@
   display: flex;
   flex-wrap: wrap;
   margin-top: 0;
+  margin-bottom: 24px;
 }
 
 .reunir-new-fiche .node--type-fiche-etablissement .custom-tag .express-access{
@@ -760,7 +766,7 @@
   border: 1px solid #F48A69;
   padding: 8px 9px;
   margin-right: 20px;
-  margin-top: 20px;
+  margin-top: 0px;
   min-width: 190px;
   text-align: center;
 }
@@ -1018,7 +1024,7 @@ html.js body.layout-no-sidebars.page-node-25858.path-node.node--type-fiche-etabl
 
 /* Decaler la page par rapport à l'entête */
 .reunir-new-fiche .layout-main-wrapper{
-  padding-top: 70px;
+  padding-top: 90px;
 }
 
 /* offsetting an html anchor to adjust for fixed header */

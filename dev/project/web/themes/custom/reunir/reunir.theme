@@ -620,6 +620,23 @@ function reunir_preprocess_page__etablissement(&$variables){
     }   
 }
 
+function reunir_theme_suggestions_block_alter(&$suggestions, array $variables) {
+    if(in_array('block__reunir_breadcrumbs', $suggestions)){
+        $route_name = \Drupal::routeMatch()->getRouteName();
+        if($route_name=='entity.node.canonical'){
+            $node = \Drupal::routeMatch()->getParameter('node');
+            if ($node->getType() == 'fiche_etablissement') {
+                ddl("reunir_theme_suggestions_block_alter 1");
+                $new_template = $node->get('field_boolean_mono_4')->getValue();
+                if (isset($new_template[0]['value']) &&
+                $new_template[0]['value'] == '1'){
+                    $suggestions[] = 'block__reunir_breadcrumbs_new_template';
+                }
+            }
+        }
+    }
+}
+
 function reunir_theme_suggestions_taxonomy_term_alter(&$suggestions, array $variables) {
     if(in_array('taxonomy_term__activite', $suggestions)){
         $route_name = \Drupal::routeMatch()->getRouteName();
