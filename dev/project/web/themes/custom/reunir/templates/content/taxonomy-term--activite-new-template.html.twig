@@ -42,4 +42,10 @@
 </div>
 #}
 
-{{ content.field_image_mono_2 }}
+{% if taxo_name is not empty %}
+  <div scope="col" data-toggle="tooltip" data-placement="top" title="" class="tool-tip-container" data-original-title="{{ taxo_name }}">
+    {{ content.field_image_mono_2 }}
+  </div>
+{% else %}
+  {{ content.field_image_mono_2 }}
+{% endif %}

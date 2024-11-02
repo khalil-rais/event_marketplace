@@ -532,10 +532,6 @@
   margin-bottom: 70px;
 }
 
-.reunir-new-fiche .lieu-row.general-infos.services-installations .lieu-blc .icons .field--name-field-image-mono-2{
-  margin-right: 35px;
-}
-
 .reunir-new-fiche .lieu-row.general-infos.services-installations .lieu-blc,
 .reunir-new-fiche .lieu-row.general-infos.services-installations  .lieu-blc .field--type-image img {
   margin-bottom: 0;
@@ -557,7 +553,7 @@
 
 /* Section Services & installations End */
 /* Section Activités Begin */
-.reunir-new-fiche .lieu-row.general-infos.activities .lieu-blc .icons .field--name-field-image-mono-2{
+.reunir-new-fiche .lieu-row.general-infos.activities .lieu-blc .icons .tool-tip-container{
   margin-right: 67px;
 }
 
@@ -706,7 +702,7 @@
 }
 /* Section Localisation End */
 
-.reunir-new-fiche .lieu-row.general-infos .lieu-blc .icons .field--name-field-image-mono-2{
+.reunir-new-fiche .lieu-row.general-infos.services-installations .lieu-blc .icons .tool-tip-container{
   margin-right: 35px;
 }
 

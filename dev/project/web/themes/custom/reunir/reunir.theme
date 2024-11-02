@@ -626,7 +626,6 @@ function reunir_theme_suggestions_block_alter(&$suggestions, array $variables) {
         if($route_name=='entity.node.canonical'){
             $node = \Drupal::routeMatch()->getParameter('node');
             if ($node->getType() == 'fiche_etablissement') {
-                ddl("reunir_theme_suggestions_block_alter 1");
                 $new_template = $node->get('field_boolean_mono_4')->getValue();
                 if (isset($new_template[0]['value']) &&
                 $new_template[0]['value'] == '1'){
@@ -712,6 +711,21 @@ function reunir_theme_suggestions_node_alter(&$suggestions, array $variables) {
             }
         }
     }    
+}
+
+function reunir_preprocess_taxonomy_term__service_installation_new_template(&$variables){
+    // Extracting the name of the taxonomy without any other html attributes
+    // Used in the tool tip for new template.
+    if(isset($variables['term'])){
+        $taxoName = $variables['term']->get('name')->getValue();
+        if(isset($taxoName[0]['value'])){
+            $variables['taxo_name'] = $taxoName[0]['value'];
+        }
+    }
+}
+
+function reunir_preprocess_taxonomy_term__activite_new_template(&$variables){
+    reunir_preprocess_taxonomy_term__service_installation_new_template($variables);
 }
 
 function reunir_preprocess_node__home_new_template (&$variables) {
