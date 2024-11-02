@@ -133,9 +133,9 @@ class ReunirCrm {
       $startingDate = strtotime($startingDate);	
       $endingDate = strtotime($endingDate);
 
-      $query = $this->database->select('visitors', 'v');
+      //$query = $this->database->select('visitors', 'v');
+      $query = $this->database->select('visitors_raw', 'v');
       $query->fields('v', ['visitors_id']);
-      $query->condition('bot', 1, '<>');
       $query->condition('visitors_path', $pageUrl);
       $query->condition('visitors_date_time', $endingDate,'<=');
       $query->condition('visitors_date_time', $startingDate, '>=');
@@ -779,6 +779,98 @@ class ReunirCrm {
     $this->setCRMFicheStats($visitorsStatistics);
   }
 
+  // Get the stats from the raw visitors table
+  public function getHostingRawFicheStats($startingDay = ''){
+
+    if(empty($startingDay)){
+      $startingDay = date("Y-m-d", strtotime("yesterday"));
+    }
+
+    $filterDay = \DateTimeImmutable::createFromFormat("Y-m-d H:i:s", $startingDay ." 00:00:00")->getTimestamp();
+
+    // Check if the database was already filled
+    $connection = \Drupal::service('database');
+    $query = $connection->select('visitors_raw', 'v');
+    $query->fields('v', ['visitors_date_time']);
+    $query->condition('visitors_date_time', $filterDay, '>=');
+    $results = $query->execute()->fetchAll();
+
+    if(!isset($results) || count($results) == 0){
+      // /home/reunir/logs/2024-10/www.reunir.com-31.log.gz
+      //$startingDay = "2024-10-31";
+      $startingDayList = explode('-', $startingDay);
+      if(is_array($startingDayList) && count($startingDayList) == 3){
+        $sourceFileName =
+        '/home/reunir/logs/' .
+        $startingDayList[0] .
+        '-' .
+        $startingDayList[1] .
+        '/www.reunir.com-' .
+        $startingDayList[2] .
+        '.log.gz';
+        $fileName = '/home/reunir/www/www/dev/project/web/sites/default/files/visits/www.reunir.com-' .
+        $startingDayList[2] .
+        '.log.gz';
+        if(!file_exists($sourceFileName)){
+          return;
+        }
+        copy($sourceFileName,$fileName);
+        $handle = gzopen($fileName, "r");
+        $ip_address = '([\d]{1,3}\.[\d]{1,3}\.[\d]{1,3}\.[\d]{1,3})';
+        $log_time = '([\d]{1,2}\/[\S]{3}\/[\d]{4}:[\d]{2}:[\d]{2}:[\d]{2})';
+        $http_code = '([\d]{3})';
+        $url = '[\s\S]+GET ([[\s\S]+) HTTP[\s\S]+" ' . $http_code . '[\s\S]+ "-" ';
+        $navigator = '"([\s\S]+)" 0 0 ';
+        $pattern = "/" . $ip_address  . " - - \[" . $log_time . $url . $navigator . "/i";
+        if ($handle) {
+            $query = $connection->insert('visitors_raw')->fields([
+              'visitors_ip',
+              'visitors_date_time',
+              'visitors_url',
+              'visitors_path',
+              'visitors_user_agent',
+              'route'
+            ]);
+            while (($line = fgets($handle)) !== false) {
+                // process the line read.
+                preg_match($pattern, $line,$matches);
+                if(isset($matches[0])){
+                  if(!str_starts_with($matches[3],'/sites/default/files')){
+                    $res = \DateTimeImmutable::createFromFormat(
+                      "d/M/Y:H:i:s",
+                      $matches[2]
+                    );
+                    if(!str_contains($matches[3], '/etablissement')){
+                      $path = $matches[3];
+                      if(str_starts_with($path,'/fr/')){
+                        $path = str_replace("/fr", "", $path);
+                      }
+                      $path = \Drupal::service('path_alias.manager')->getPathByAlias($path);
+                      if(str_starts_with($path,'/node')){
+                        $record = [
+                          'visitors_ip' => $matches[1],
+                          'visitors_date_time' => $res->getTimestamp(),
+                          'visitors_url' => 'https://reunir.com' . $matches[3],
+                          'visitors_path' => $path,
+                          'visitors_user_agent' => $matches[5],
+                          'route' => 'entity.node.canonical',
+                        ] ;
+                        $query->values($record);
+                      }
+                    }
+                  }
+                }
+            }
+            $query->execute();
+            fclose($handle);
+            // Remove the file
+            unlink ($fileName);
+        }
+      }
+
+    }
+  }
+
   // Get the stats from the visitors table
   private function getDrupalFicheStats($startingDay = ''){
     // Get time stamp from date
@@ -794,9 +886,9 @@ class ReunirCrm {
     $endingDate = \DateTimeImmutable::createFromFormat("Y-m-d H:i:s", $res->format('Y-m-t 23:59:59'))->getTimestamp();
 
     $output = [];
-    $query = $this->database->select('visitors', 'v');
+    //$query = $this->database->select('visitors', 'v');
+    $query = $this->database->select('visitors_raw', 'v');
     $query->fields('v', ['visitors_path']);
-    $query->condition('bot', 1, '<>');
     $query->condition('route', 'entity.node.canonical');
     $query->condition('visitors_date_time', $endingDate,'<=');
     $query->condition('visitors_date_time', $startingDate, '>=');
@@ -1153,9 +1245,9 @@ array:1 [▼
   private function getVisitorsTraffic($startingDate, $endingDate){
     $output = [];
 
-    $query = $this->database->select('visitors', 'v');
-    $query->fields('v', ['visitors_date_time', 'visitors_ip', 'visitor_id', 'visitors_uid', 'visitors_path']);
-    $query->condition('bot', 1, '<>');
+    //$query = $this->database->select('visitors', 'v');
+    $query = $this->database->select('visitors_raw', 'v');
+    $query->fields('v', ['visitors_date_time', 'visitors_ip', 'visitors_path']);
     $query->condition('route', 'entity.node.canonical');
     $query->condition('visitors_date_time', $endingDate,'<=');
     $query->condition('visitors_date_time', $startingDate, '>=');
@@ -1172,8 +1264,8 @@ array:1 [▼
           $output[] = [
             'date' => $date,
             'ipAddress' => $resultItem->visitors_ip,
-            'sessionId' => $resultItem->visitor_id,
-            'userId' => $resultItem->visitors_uid,
+            'sessionId' => '',
+            'userId' => 0,
             'numDossier' => $numDossier,
             'isp' => '',
             'network' => '',
@@ -1224,10 +1316,12 @@ array:1 [▼
     $endingDate = $startingDate + 24 * 3600;
 
     // Check if the visitros traffic entries are already provided.
+    \Drupal::logger('reunir_crm')->notice("updatePageTraffic 1.");
     $existingEntries = $this->getCRMVisitorsTraffic(date("Y-m-d", $startingDate));
     if(count($existingEntries) > 0){
       return;
     }
+    \Drupal::logger('reunir_crm')->notice("updatePageTraffic 2.");
 
     // Get the source traffic data between two intervals.
     $trafficList = $this->getVisitorsTraffic($startingDate, $endingDate);

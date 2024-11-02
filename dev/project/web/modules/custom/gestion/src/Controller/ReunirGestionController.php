@@ -168,8 +168,15 @@ class ReunirGestionController extends ControllerBase {
   //public function content($name)
   public function debug($name)
   {
+    // Process the visitors file
+/*
+    $crmService = \Drupal::service('reunir_crm.ReunirCrm');
+    $crmService->updatePageTraffic();
+    //$crmService->getHostingRawFicheStats();
+*/
     // Route to specific node.
     //  	/www_forward/14591/
+    /*
     ddl("Route to specific node","Debug 2");
 
     $query = \Drupal::entityQuery('path_alias');
@@ -178,7 +185,7 @@ class ReunirGestionController extends ControllerBase {
     $query->accessCheck(TRUE);
     $path_ids = $query->execute();
     var_dump($path_ids);
-    ddl($path_ids,"debug output");
+    ddl($path_ids,"debug output");*/
 
     //return $this->redirect('entity.node.canonical', ['node' => '26589']);
 

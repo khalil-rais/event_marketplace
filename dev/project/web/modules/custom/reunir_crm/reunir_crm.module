@@ -7,6 +7,8 @@ function reunir_crm_cron() {
   //$crmService->updateHomePageCarousel();
   // Update Coup de Coeur.
   //$crmService->updateCoupDeCoeur();
+  // Update Raw Visitors Table
+  $crmService->getHostingRawFicheStats();
   // Update Top5
   $crmService->updateTop5();
   // Update fiche statistics
