@@ -51,7 +51,13 @@
             ];
 
             foreach ($default_values_keys as $values){
-                $session->set($values, $form_state->getValue([$values]));
+                if($values == 'type_evt'){
+                    $session->set($values, $form_state->getValue(['type_evt_simple']));
+                }
+                else{
+                    $session->set($values, $form_state->getValue([$values]));
+                }
+                
             }
 
             $form_state->setRebuild(TRUE);
@@ -110,9 +116,9 @@
                 '#title' => 'Nom de votre évènement',
                 '#default_value' => $session->get('nom_evt'),
             ];
-            $form['type_evt'] = [
+            $form['type_evt_simple'] = [
                 '#type' => 'select',
-                '#title' => 'Type de votre évènement',
+                '#title' => 'Nature de votre évènement',
                 '#options' => [],
                 '#empty_option' => 'Choisir',
                 '#empty_value' => 'aucun',
@@ -121,7 +127,7 @@
             $vid = 'type_evenement';
             $terms =\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree($vid);
             foreach ($terms as $term) {
-                $form['type_evt']['#options'][$term->tid] = $term->name;
+                $form['type_evt_simple']['#options'][$term->tid] = $term->name;
             }
             $form['nombre_participant'] = [
                 '#type' => 'textfield',
@@ -178,8 +184,7 @@
                     2 => 'Hébgergement', 
                     3 => 'Restauration', 
                 ],
-                '#default_value' => !empty($session->get('services_souhaites')) ? $session->get('services_souhaites') : [],
-                
+                '#default_value' => !empty($session->get('formule')) ? $session->get('formule') : [],
             );
 
             $form['demandes_specifiques'] = array(

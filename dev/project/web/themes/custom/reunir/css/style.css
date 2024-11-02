@@ -5230,6 +5230,12 @@ transition: .4s linear;
   color: #10100F;
   margin-bottom: 0px;
 }
+.devis-form .detailed-devis-form #edit-type-evt-simple.form-select{
+  max-width: 300px;
+  border: 1px solid #A49F9F;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
 @media (max-width: 575.98px) {
   .devis-form .title {
     font-weight: 700;
@@ -5398,7 +5404,7 @@ transition: .4s linear;
 .devis-form .form-content .form-container label span {
   color: #771111;
 }
-.devis-form .form-content .form-container input {
+.devis-form .form-content .form-container input{
   width: 100%;
   border: 1px solid #A49F9F;
   border-radius: 10px;
