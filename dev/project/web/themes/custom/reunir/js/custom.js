@@ -181,6 +181,8 @@
 				]
 			});
 		}
+		// Once the page is loaded, show the express search
+		$('#express-search-form-container').removeClass("hide-first-load");
 	});
 	  
   var $ = jQuery;

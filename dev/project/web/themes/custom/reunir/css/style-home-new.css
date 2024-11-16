@@ -115,6 +115,9 @@
 	left: 0px;
 }
 
+.hide-first-load {
+	display: none;
+}
 
 .reunir-home .express-search-form .form-filter-wrapper .filter-elements {
 	background: transparent;
