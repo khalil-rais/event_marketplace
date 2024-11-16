@@ -1087,3 +1087,37 @@ div.content-anchor {
 	line-height: normal;
 	text-decoration-line: underline;
 }
+
+.reunir-new-fiche .acces-body .lieu-row .lieu-blc strong{
+  color: #115677;
+  /* H2 */
+  font-family: "Playfair Display";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.reunir-new-fiche .modal.show .modal-dialog{
+  max-width: 1368px;
+}
+
+.reunir-new-fiche .modal.show .modal-dialog .modal-content{
+  height: 800px;
+}
+
+.reunir-new-fiche .modal.show .modal-dialog div.modal-content .modal-body .carousel-item{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    max-height: 550px;
+}
+
+.reunir-new-fiche .modal.show .modal-dialog .modal-content .modal-body{
+    align-content: center;
+    height: 100%;
+}
+
+.reunir-new-fiche .modal.show .modal-dialog .modal-content .modal-body .carousel-item img{
+  max-height: 550px;
+}

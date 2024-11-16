@@ -69,7 +69,9 @@
                           {% else %}
                             <div class="carousel-item">
                           {% endif %}
-                            <img src="{{file_url(item | image_style('carousel_main_bis'))}}">
+                              <a href="#" data-toggle="modal" data-target="#bannerformmodal{{ i }}">
+                                <img src="{{file_url(item | image_style('carousel_main_bis'))}}">
+                              </a>
                             {#<img src="{{file_url(item)}}">#}
                           </div>
                         {% endif %}
