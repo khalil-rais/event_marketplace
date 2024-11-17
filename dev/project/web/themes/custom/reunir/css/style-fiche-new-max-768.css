@@ -6,5 +6,112 @@
 
   .reunir-new-fiche #breadcrumbs {
     width: 100%;
-  }  
+  }
+
+  .reunir-new-fiche .carrousel-devis-express{
+    flex-direction: column;
+  }
+
+  .reunir-new-fiche .carrousel-devis-express .lieu-img-container{
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .reunir-new-fiche .internal-menu ul {
+    flex-wrap: wrap;
+  }
+
+  .reunir-new-fiche .internal-menu ul li:not(:first-child) {
+    margin-left: auto;
+  }
+
+  /* Formatting the Room Tables*/
+  .reunir-new-fiche .lieu-row table {
+    margin-top: 15px;
+    width: 100%;
+    border: none;
+  }
+
+  .reunir-new-fiche .salle-table thead { 
+		display: none; 
+	}
+
+  .reunir-new-fiche .table-espace tr td:first-child,
+  .reunir-new-fiche .table-espace tr td {
+    width: 100%;
+  }
+	/* Force table to not be like tables anymore */
+	.reunir-new-fiche .salle-table table, 
+  .reunir-new-fiche .salle-table tbody, 
+  .reunir-new-fiche .salle-table th, 
+  .reunir-new-fiche .salle-table td, 
+  .reunir-new-fiche .salle-table tr { 
+		display: block; 
+	}
+	
+	/* Hide table headers (but not display: none;, for accessibility) */
+	.reunir-new-fiche .salle-table thead tr { 
+		position: absolute;
+		top: -9999px;
+		left: -9999px;
+	}
+	
+	.reunir-new-fiche .salle-table td { 
+		/* Behave  like a "row" */
+		border: none;
+		border-bottom: 1px solid #eee; 
+		position: relative;
+		padding-left: 50%; 
+	}
+	
+	.reunir-new-fiche .salle-table td:before { 
+		/* Now like a table header */
+		position: absolute;
+		/* Top/left values mimic padding */
+		top: 6px;
+		left: 6px;
+		width: 45%; 
+		padding-right: 10px; 
+		white-space: nowrap;
+	}
+	
+	/*
+	Label the data
+	*/
+	.reunir-new-fiche .salle-table td:nth-of-type(1):before { content: "Salle"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(2):before { content: "Surface"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(3):before { content: "Mode Réunion"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(4):before { content: "Tables en U"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(5):before { content: "Théâtre"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(6):before { content: "Cabaret"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(7):before { content: "Date of Birth"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(8):before { content: "Rang d'école"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(9):before { content: "Banquet"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(10):before { content: "Cocktail"; }
+	.reunir-new-fiche .salle-table td:nth-of-type(10):before { content: "Lumière du jour"; }
+
+  .reunir-new-fiche .salle-table .table-espace tr{
+    border: none;
+    margin-bottom: 10px;
+  }
+
+  .reunir-new-fiche .lieu-row.salle-table .table-espace tbody tr td div {
+    padding-top: 24px;
+  }
+
+  .reunir-new-fiche .table-espace tr td,
+  .reunir-new-fiche .lieu-row.salle-table .table-espace tbody tr:last-child td {
+    border: 1px solid #0A5778;
+    border-top: none;
+  }
+
+  .reunir-new-fiche .table-espace tr td:first-child {
+    border-top: 1px solid #0A5778;
+    border-left: 1px solid #0A5778;
+  }
+
+  .reunir-new-fiche .lieu-row.salle-table .table-espace tbody tr:last-child td:first-child {
+    border-top: 1px solid #0A5778;
+  }
+
 }
