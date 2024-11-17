@@ -115,8 +115,12 @@
 	left: 0px;
 }
 
-.hide-first-load {
+#express-search-form-container.hide-first-load {
 	display: none;
+}
+
+.reunir-home .editorial-content.hide-first-load{
+  margin-top: 148px;
 }
 
 .reunir-home .express-search-form .form-filter-wrapper .filter-elements {
