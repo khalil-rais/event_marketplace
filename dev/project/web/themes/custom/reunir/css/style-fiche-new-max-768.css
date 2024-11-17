@@ -1,0 +1,10 @@
+@media only screen and (max-width: 768px) {
+  .reunir-new-fiche #main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .reunir-new-fiche #breadcrumbs {
+    width: 100%;
+  }  
+}

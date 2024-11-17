@@ -95,7 +95,8 @@ fiche_new:
     component:
       css/style-fiche-new.css: {}
       css/style-fiche-new-min-1520.css: {}
-      css/style-fiche-new-max-1520.css: {}
+      css/style-fiche-new-max-1368.css: {}
+      css/style-fiche-new-max-768.css: {}
       css/style-footer-new.css: {}
       css/style-header-new.css: {}
     theme:
