@@ -182,7 +182,10 @@
 			});
 		}
 		// Once the page is loaded, show the express search
-		$('#express-search-form-container').removeClass("hide-first-load");
+		setTimeout(function() {
+			$('#express-search-form-container.hide-first-load').removeClass("hide-first-load");
+			$('.editorial-content.hide-first-load').removeClass("hide-first-load");
+		}, 2000);
 	});
 	  
   var $ = jQuery;
