@@ -64,6 +64,10 @@ class ItemAutoCompleteController extends ControllerBase {
     $input = Xss::filter($input);
 
     // Extract cities
+    $result_list_limit = 20;
+    if (str_contains(strtolower($input), 'paris')) {
+      $result_list_limit = 22;
+    }
     $vid_lists = ['ville', 'departement', 'region'];
     $query = $this->taxonomyStorage->getQuery()
     ->condition('vid', $vid_lists, 'IN')
@@ -71,7 +75,7 @@ class ItemAutoCompleteController extends ControllerBase {
     ->condition('name', $input, 'CONTAINS')
     ->groupBy('tid')
     ->sort('name', 'ASC')
-    ->range(0, 10);
+    ->range(0, $result_list_limit);
 
     $ids = $query->execute();
     $taxos = $ids ? $this->taxonomyStorage->loadMultiple($ids) : [];
@@ -80,45 +84,68 @@ class ItemAutoCompleteController extends ControllerBase {
       $label = [
         $taxo->getName()
       ];
+      // Suppression du résultat Asie - Paris
+      if(implode(' ', $label) != "Asie - Paris"){
+        $result_list_limit --;
+        $results[] = [
+          'value' => EntityAutocomplete::getEntityLabels([$taxo]),
+          // Remove the pin label
+          //'label' => '📌 ' . implode(' ', $label),
+          'label' => implode(' ', $label),
+        ];
+      }
 
-      $results[] = [
-        'value' => EntityAutocomplete::getEntityLabels([$taxo]),
-        // Remove the pin label
-        //'label' => '📌 ' . implode(' ', $label),
-        'label' => implode(' ', $label),
-      ];
+      if (str_contains(strtolower($input), 'paris')) {
+        usort($results, [$this, 'compare']);
+      }
     }
     // End of Extract cities.
 
     // Extract the establishments list
-    $query = $this->nodeStorage->getQuery()
-      ->condition('type', 'fiche_etablissement')
-      ->accessCheck(TRUE)
-      ->condition('title', $input, 'CONTAINS')
-      ->condition('status', 1)
-      ->groupBy('nid')
-      ->sort('title', 'ASC')
-      ->range(0, 10);
+    if( count($results) < $result_list_limit){
+      $query = $this->nodeStorage->getQuery()
+        ->condition('type', 'fiche_etablissement')
+        ->accessCheck(TRUE)
+        ->condition('title', $input, 'CONTAINS')
+        ->condition('status', 1)
+        ->groupBy('nid')
+        ->sort('title', 'ASC')
+        ->range(0, $result_list_limit - count($results));
 
-    $ids = $query->execute();
-    $nodes = $ids ? $this->nodeStorage->loadMultiple($ids) : [];
-
-    foreach ($nodes as $node) {
-      $label = [
-        $node->getTitle()
-      ];
-
-      $results[] = [
-        'value' => EntityAutocomplete::getEntityLabels([$node]),
-        //'label' => '<strong>' . implode(' ', $label) . '</strong>',
-        // Remove the building label.
-        //'label' => '🏢 ' . implode(' ', $label),
-        'label' => implode(' ', $label),
-      ];
+      $ids = $query->execute();
+      $nodes = $ids ? $this->nodeStorage->loadMultiple($ids) : [];
+  
+      foreach ($nodes as $node) {
+        $label = [
+          $node->getTitle()
+        ];
+  
+        $results[] = [
+          'value' => EntityAutocomplete::getEntityLabels([$node]),
+          //'label' => '<strong>' . implode(' ', $label) . '</strong>',
+          // Remove the building label.
+          //'label' => '🏢 ' . implode(' ', $label),
+          'label' => implode(' ', $label),
+        ];
+      }
     }
     // End of Extract the establishments list
 
 
     return new JsonResponse($results);
+  }
+
+  private function compare($a, $b) {
+    $a = str_replace("paris", "", strtolower($a['value']));
+    $a = str_replace(" ", "", $a);
+    $a = str_replace("er", "", $a);
+    $a = intval(str_replace("e", "", $a));
+
+    $b = str_replace("paris", "", strtolower($b['value']));
+    $b = str_replace(" ", "", $b);
+    $b = str_replace("er", "", $b);
+    $b = intval(str_replace("e", "", $b));
+    if ($a == $b) return 0;
+    return ($a < $b) ? -1 : 1;
   }
 }
