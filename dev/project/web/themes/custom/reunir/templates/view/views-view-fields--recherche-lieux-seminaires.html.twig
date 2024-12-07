@@ -46,19 +46,21 @@
     <div {{ attributes.addClass(classes)}}>
       {{ fields.field_image_multi_1.content }}
       <div class="card-out">
-        <h4 class="card-title">{{ fields.title.content }}</h4>
-        <div class="icons">
-          <div class="stars-icons">
-            {{ fields.field_integer_mono_5.content }}
+        <a class="body-link" href="{{ node_link}}">
+          <h4 class="card-title">{{ fields.title.content }}</h4>
+          <div class="icons">
+            <div class="stars-icons">
+              {{ fields.field_integer_mono_5.content }}
+            </div>
+            {{ fields.field_integer_mono_1.content }}
           </div>
-          {{ fields.field_integer_mono_1.content }}
-        </div>
-        {{ fields.field_integer_mono_4.content }}
-        {{ fields.field_text_mono_1.content }}
-        <div class="description">
-          <a class="body-link" href="{{ node_link}}">{{ fields.body.content }}</a>
-          <a href="{{ node_link}}"><i class="fa fa-arrow-right"></i></a>
-        </div>
+          {{ fields.field_integer_mono_4.content }}
+          {{ fields.field_text_mono_1.content }}
+          <div class="description">
+            <a class="body-link" href="{{ node_link}}">{{ fields.body.content }}</a>
+            <a href="{{ node_link}}"><i class="fa fa-arrow-right"></i></a>
+          </div>
+        </a>
 
         <div class="card-btm-option">
           {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}

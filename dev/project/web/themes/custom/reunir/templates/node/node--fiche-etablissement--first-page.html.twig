@@ -44,14 +44,15 @@
       <div {{ attributes.addClass(classes)}}>
         {{ content.field_image_multi_1 }}
         <div class="card-out">
-          <h4 class="card-title">{{ label }}</h4>
-          <div class="icons">
-            {{ content.field_integer_mono_5 }}
-            {{ content.field_integer_mono_1 }}
-          </div>
-          {{ content.field_integer_mono_4 }}
-          <a class="body-link" href="{{ url }}">{{ node.body.summary | raw }} <i class="fa fa-arrow-right"></i></a>
-          {#<a href="{{ url }}"></a>#}
+          <a class="body-link" href="{{ url }}">
+            <h4 class="card-title">{{ label }}</h4>
+            <div class="icons">
+              {{ content.field_integer_mono_5 }}
+              {{ content.field_integer_mono_1 }}
+            </div>
+            {{ content.field_integer_mono_4 }}
+            <span>{{ node.body.summary | raw }} <i class="fa fa-arrow-right"></i></span>
+          </a>
           <div class="card-btm-option">      
             {#<a href="#" class="stars-0p" data-toggle="modal" data-target="#exampleModal"><img src="/themes/custom/reunir/images/share-item.svg">Partager</a>#}
             <!-- AddToAny BEGIN -->
