@@ -114,4 +114,17 @@
     border-top: 1px solid #0A5778;
   }
 
+  .reunir-new-fiche .lieu-row.lieu-localisation .carte-body{
+    width: 100%;
+  }
+
+  .reunir-new-fiche .lieu-row.lieu-localisation h3 {
+    margin-bottom: 30px;
+  }
+
+  .reunir-new-fiche .internal-menu.menu-reached {
+    left: 0;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
 }
