@@ -561,6 +561,12 @@
   margin-bottom: 63px;
 }
 
+@media (min-width: 560px) {
+  .reunir-new-fiche .node .tool-tip-container .field--type-image{
+    margin-right: 0px;
+  }
+}
+
 .reunir-new-fiche .lieu-row.general-infos.activities .lieu-blc {
   margin-bottom: 0;
 }
@@ -598,8 +604,38 @@
 	border-bottom: 1px solid #0A5778;
   border-left: 1px solid silver;
 }
-.reunir-new-fiche .lieu-row tr th:first-child {
+.reunir-new-fiche .lieu-row thead tr th:first-child {
   border-left: 0px;
+  background-color: transparent;
+  border-top-color: transparent;
+}
+.reunir-new-fiche .lieu-row thead tr th:last-child {
+  border-right: 0px;
+  background-color: transparent;
+  border-top-color: transparent;
+}
+.reunir-new-fiche .lieu-row thead tr:last-child {
+  background-color: transparent;
+}
+.reunir-new-fiche .lieu-row tr:last-child td:first-child {
+  border-left: 0px;
+  background-color: transparent;
+  border-top-color: transparent;
+}
+.reunir-new-fiche .lieu-row tr:last-child td:last-child {
+  border-right: 0px;
+  background-color: transparent;
+  border-top-color: transparent;
+}
+.reunir-new-fiche .lieu-row tr:last-child {
+  border-style: none;
+  background-color: transparent;
+}
+.reunir-new-fiche .lieu-row tr:last-child td:first-child {
+  border-right: none;
+}
+.reunir-new-fiche .lieu-row tr:last-child td:last-child {
+  border-right: none;
 }
 .reunir-new-fiche .lieu-row tr th:not(:first-child) {
   width: 70px;
@@ -703,7 +739,7 @@
 /* Section Localisation End */
 
 .reunir-new-fiche .lieu-row.general-infos.services-installations .lieu-blc .icons .tool-tip-container{
-  margin-right: 35px;
+  margin-right: 67px;
 }
 
 
