@@ -183,9 +183,9 @@
 		}
 		// Once the page is loaded, show the express search
 		setTimeout(function() {
-			$('#express-search-form-container.hide-first-load').removeClass("hide-first-load");
+			$('#express-search-form-container.hide-first-load').removeClass("hide-first-load").fadeIn(2000);
 			$('.editorial-content.hide-first-load').removeClass("hide-first-load");
-		}, 2000);
+		}, 3000);		
 	});
 	  
   var $ = jQuery;
